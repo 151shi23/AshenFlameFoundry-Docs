@@ -118,7 +118,8 @@ def nav_tree():
         "desc": SECTION_DESC["start"],
         "children": [
             {"id": gid, "title": gtitle, "children": [
-                {"title": t, "path": p, "desc": PAGES[p]["desc"] if p in PAGES else ""}
+                {"title": t, "path": p,
+                 "desc": PAGES[p]["desc"] if p in PAGES else ("文档总览：五大分区入口与文档目录。" if p == "index.html" else "")}
                 for t, p in pages]}
             for gid, gtitle, pages in START_GROUPS
         ],

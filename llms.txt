@@ -12,7 +12,7 @@
 - 分区首页：https://151shi23.github.io/AshenFlameFoundry-Docs/index.html
 
 ### 基础
-- [概览](https://151shi23.github.io/AshenFlameFoundry-Docs/index.html): 
+- [概览](https://151shi23.github.io/AshenFlameFoundry-Docs/index.html): 文档总览：五大分区入口与文档目录。
 - [安装与更新](https://151shi23.github.io/AshenFlameFoundry-Docs/start/install.html): AshenFlame Foundry 的系统要求、覆盖安装、更新闸门规则与版本号说明。
 - [界面与导航](https://151shi23.github.io/AshenFlameFoundry-Docs/start/ui.html): AshenFlame Foundry 的首页页签、搜索、关于页二级菜单、入口规则与主题。
 

@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -228,16 +229,16 @@
 
 <h2 id="steps">操作步骤</h2>
 <ol class="steps">
-  <li>首页进入「网易存档解密」，点「扫描网易版存档」。被系统隔离时改用「Shizuku 提权扫描」，或点「手动指定存档文件夹」。</li>
-  <li>在扫描结果里选中要导出的存档，点「解密并导出到下载目录」。</li>
-  <li>导出成功的副本位于 <code>Download/MinewaysMobile/网易存档/</code>，并会自动设为当前世界。</li>
-  <li>回到「存档转模型」，按 <a href="../start/flow-model.html">存档转模型</a> 继续导出 OBJ。</li>
+  <li>首页进入「网易存档解密」，点「扫描网易版存档」。被系统隔离时改用「Shizuku 提权扫描（被系统隔离时用）」，或点「手动指定存档文件夹」选到含 <code>level.dat</code> 的那一层（直接解密导出）。</li>
+  <li>扫描完成后在「选择要导出的存档」列表里点一个存档，再点「解密并导出到下载目录」。</li>
+  <li>完成提示「已导出到下载目录」，状态区显示「落点：<路径>（可直接在「导出」页转 OBJ）」；副本位于 <code>Download/MinewaysMobile/网易存档/</code>，并会自动设为当前世界。</li>
+  <li>回到「存档转模型」，按 <a href="../start/flow-model.html">存档转模型</a> 继续导出 OBJ（路径已自动填好）。</li>
 </ol>
 
 <h2 id="check">检查结果</h2>
 <ul>
-  <li>列表会标出「网易加密 / 未加密」与来源路径；原存档不会被修改。</li>
-  <li>导出副本里应有 <code>level.dat</code> 与 <code>region/</code>；普通未加密存档不需要这一步。</li>
+  <li>列表每项显示存档名、大小、「· 网易加密 / · 未加密」与路径；原存档不会被修改。</li>
+  <li>导出副本里应有 <code>level.dat</code> 与 <code>region/</code>；普通未加密存档可直接在「存档转模型」里选，不必先解密。</li>
 </ul>
 </article>
     </main>

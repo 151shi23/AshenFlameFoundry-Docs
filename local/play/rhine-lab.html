@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>莱茵生命终端 · AshenFlame Foundry 文档</title>
-<meta name="description" content="莱茵生命终端：明日方舟莱茵生命终端的 3D 复刻展示：档案阵列与结构查看，全部离线打包（assets/rhinelab，MIT 项目 RhineLabUI），无需联网。">
+<meta name="description" content="莱茵生命终端：明日方舟莱茵生命终端 3D 复刻：档案阵列与结构查看，全离线内嵌页面；首次进入会按需确保资源包就绪再加载页面。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/play/rhine-lab.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="莱茵生命终端">
-<meta property="og:description" content="莱茵生命终端：明日方舟莱茵生命终端的 3D 复刻展示：档案阵列与结构查看，全部离线打包（assets/rhinelab，MIT 项目 RhineLabUI），无需联网。">
+<meta property="og:description" content="莱茵生命终端：明日方舟莱茵生命终端 3D 复刻：档案阵列与结构查看，全离线内嵌页面；首次进入会按需确保资源包就绪再加载页面。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/play/rhine-lab.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "莱茵生命终端", "description": "明日方舟莱茵生命终端的 3D 复刻展示：档案阵列与结构查看，全部离线打包（assets/rhinelab，MIT 项目 RhineLabUI），无需联网。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/play/rhine-lab.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "资源、社区与娱乐 / 演示与小游戏", "keywords": ["莱茵生命终端", "rhinelab", "资源、社区与娱乐", "演示与小游戏", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "资源、社区与娱乐", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/play/index.html"}, {"@type": "ListItem", "position": 4, "name": "演示与小游戏", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/play/index.html#showcase"}, {"@type": "ListItem", "position": 5, "name": "莱茵生命终端", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/play/rhine-lab.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "莱茵生命终端", "description": "明日方舟莱茵生命终端 3D 复刻：档案阵列与结构查看，全离线内嵌页面；首次进入会按需确保资源包就绪再加载页面。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/play/rhine-lab.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "资源、社区与娱乐 / 演示与小游戏", "keywords": ["莱茵生命终端", "rhinelab", "资源、社区与娱乐", "演示与小游戏", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "资源、社区与娱乐", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/play/index.html"}, {"@type": "ListItem", "position": 4, "name": "演示与小游戏", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/play/index.html#showcase"}, {"@type": "ListItem", "position": 5, "name": "莱茵生命终端", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/play/rhine-lab.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -225,19 +226,19 @@
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>莱茵生命终端</h1>
-<p class="lead">明日方舟莱茵生命终端的 3D 复刻展示：档案阵列与结构查看，全部离线打包（assets/rhinelab，MIT 项目 RhineLabUI），无需联网。</p>
+<p class="lead">明日方舟莱茵生命终端 3D 复刻：档案阵列与结构查看，全离线内嵌页面；首次进入会按需确保资源包就绪再加载页面。</p>
 <div class="doc-meta">
   <span><a href="index.html">资源、社区与娱乐</a> › <a href="index.html#showcase">演示与小游戏</a></span>
-  <span class="meta-tag">本地工具 · 离线展示</span>
+  <span class="meta-tag">本地工具 · 内嵌 WebGL</span>
   <code>rhinelab</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「莱茵生命终端」。</div></div>
 <h2 id="steps">操作步骤</h2>
-<ol class="steps"><li>进入后按页面提示浏览档案阵列与 3D 结构（拖拽旋转/缩放）。</li><li>离线站点内所有交互均在本地完成，无额外设置。</li></ol><h2 id="outputs">输出与产物</h2>
-<ul><li>纯展示，无文件产物。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>页面体积较大，首次进入加载稍慢属正常。</li><li>低端设备可关闭其他后台应用以提升帧率。</li></ul><h2 id="errors">常见报错</h2>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">页面白屏或卡顿</td><td>WebView 渲染异常/性能不足。退出重进；更新系统 WebView；关闭后台应用。</td></tr><tr><td class="q">手势无响应</td><td>部分 3D 手势被系统导航手势拦截，可点页面内自带按钮操作。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
-<ul class="doc-list compact"><li><a href="cloud-train.html">云间列车</a><span>落日、云海与穿云而过的列车：零依赖单文件 WebGL2 实时动画（assets/cloudtrain）。</span></li><li><a href="mini-game.html">寂零快跑</a><span>内置小游戏《寂零快跑》，用于导出等进度时打发时间。</span></li><li><a href="plaza.html">资源广场</a><span>官方精选地图、人物模型、纹理包与通用资源聚合页：浏览、预览、下载到设备并交由其他工具打开。</span></li><li><a href="komi-store.html">开源商店</a><span>GitHub 开源安卓应用商店：热门、最近更新、搜索、已浏览，按机型/架构选包下载安装。</span></li></ul>
+<ol class="steps"><li>进入后加载内嵌页面（初次会先准备 <code>rhinelab</code> 资源包，显示加载进度）。</li><li>在页面里浏览档案阵列与 3D 结构，旋转查看（具体操作以页内为准）；返回键先在页内后退，退到底再退出工具。</li></ol><h2 id="outputs">输出与产物</h2>
+<ul><li>只读交互展示，不产生文件（资源包在应用私有目录内）。</li></ul><h2 id="tips">实用技巧</h2>
+<ul><li>首次进入需要解压资源包，稍等进度条走完即可；之后加载更快。</li><li>页面需要 WebGL；老设备或系统 WebView 过旧可能性能较低。</li></ul><h2 id="errors">常见报错</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">页面白屏 / 加载失败</td><td>系统 WebView 过旧或渲染失败。更新系统 WebView 后重进；确认存储空间足够解压资源包。</td></tr><tr><td class="q">返回键没退出</td><td>页面内可后退时会先回上一级；退到根视图再按返回即退出。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<ul class="doc-list compact"><li><a href="cloud-train.html">云间列车</a><span>内嵌的 WebGL 实时动画「落日云海与穿云列车」：可调速度、云量、染色、曝光。</span></li><li><a href="mini-game.html">寂零快跑</a><span>内置单机跑酷小游戏：竖屏触屏操作、完全离线，进度自动保存在本机；切后台自动暂停并弹出游戏暂停菜单，退出前会确认。</span></li><li><a href="plaza.html">资源广场</a><span>官方精选资源目录（地图 / 人物 / 纹理 / 通用）：浏览、搜索、收藏、看排行榜/创作者/合集/每周精选与猜你喜欢。</span></li><li><a href="komi-store.html">开源商店</a><span>发现并安装 GitHub 上的开源安卓应用：热门 / 最近更新 / 已浏览 / 搜索结果。</span></li></ul>
 </article>
 
     </main>
@@ -245,7 +246,7 @@
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/play.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E8%8E%B1%E8%8C%B5%E7%94%9F%E5%91%BD%E7%BB%88%E7%AB%AF&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/play/rhine-lab.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3D 预览 · AshenFlame Foundry 文档</title>
-<meta name="description" content="3D 预览：离线 3D 预览 OBJ 与 MTL，不用安装额外软件。内核是内置的 three.js（OBJLoader / MTLLoader / OrbitControls），完全放在 assets 里，不依赖网络。">
+<meta name="description" content="3D 预览：离线打开导出的 OBJ 与 MTL：单指旋转、双指缩放，自动读取同目录贴图；也可以直接选 .obj 文件，或选 ZIP 解包后预览。内置 three.js 查看器，在本机 WebView 里渲染。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/3d-preview.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="3D 预览">
-<meta property="og:description" content="3D 预览：离线 3D 预览 OBJ 与 MTL，不用安装额外软件。内核是内置的 three.js（OBJLoader / MTLLoader / OrbitControls），完全放在 assets 里，不依赖网络。">
+<meta property="og:description" content="3D 预览：离线打开导出的 OBJ 与 MTL：单指旋转、双指缩放，自动读取同目录贴图；也可以直接选 .obj 文件，或选 ZIP 解包后预览。内置 three.js 查看器，在本机 WebView 里渲染。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/3d-preview.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "3D 预览", "description": "离线 3D 预览 OBJ 与 MTL，不用安装额外软件。内核是内置的 three.js（OBJLoader / MTLLoader / OrbitControls），完全放在 assets 里，不依赖网络。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/3d-preview.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "模型与 3D 创作 / 预览与陈列", "keywords": ["3D 预览", "preview", "模型与 3D 创作", "预览与陈列", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "模型与 3D 创作", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html"}, {"@type": "ListItem", "position": 4, "name": "预览与陈列", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html#preview"}, {"@type": "ListItem", "position": 5, "name": "3D 预览", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/3d-preview.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "3D 预览", "description": "离线打开导出的 OBJ 与 MTL：单指旋转、双指缩放，自动读取同目录贴图；也可以直接选 .obj 文件，或选 ZIP 解包后预览。内置 three.js 查看器，在本机 WebView 里渲染。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/3d-preview.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "模型与 3D 创作 / 预览与陈列", "keywords": ["3D 预览", "preview", "模型与 3D 创作", "预览与陈列", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "模型与 3D 创作", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html"}, {"@type": "ListItem", "position": 4, "name": "预览与陈列", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html#preview"}, {"@type": "ListItem", "position": 5, "name": "3D 预览", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/3d-preview.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -225,19 +226,19 @@
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>3D 预览</h1>
-<p class="lead">离线 3D 预览 OBJ 与 MTL，不用安装额外软件。内核是内置的 three.js（OBJLoader / MTLLoader / OrbitControls），完全放在 assets 里，不依赖网络。</p>
+<p class="lead">离线打开导出的 OBJ 与 MTL：单指旋转、双指缩放，自动读取同目录贴图；也可以直接选 .obj 文件，或选 ZIP 解包后预览。内置 three.js 查看器，在本机 WebView 里渲染。</p>
 <div class="doc-meta">
   <span><a href="index.html">模型与 3D 创作</a> › <a href="index.html#preview">预览与陈列</a></span>
-  <span class="meta-tag">本地工具 · three.js 离线</span>
+  <span class="meta-tag">本地工具 · three.js</span>
   <code>preview</code>
 </div>
-<div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「3D 预览」；也可从「存档转模型」页的「预览模型（自动贴图）」「预览 ZIP 压缩包」进入。</div></div>
+<div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「3D 预览」；也可从「存档转模型」页的「预览模型（自动贴图）」进入，或在「基岩 → Java 转换」等导出成功后的结果里使用。</div></div>
 <h2 id="steps">操作步骤</h2>
-<ol class="steps"><li>从三个来源之一载入模型：最近一次导出、ZIP 压缩包（解压后自动找 OBJ/贴图）或直接选一个 .obj 文件。</li><li>载入后单指旋转、双指缩放查看模型；页面可切线框 / 贴图 / 自动旋转等显示方式。</li><li>需要放进现实场景时，点页面右上角进入「AR 实景摆放」。</li></ol><h2 id="outputs">输出与产物</h2>
-<ul><li>只读预览，不改写模型文件。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>带贴图的 OBJ 需要把 .mtl 与贴图目录（通常是同名 tex/）放在同一目录，用 ZIP 或「最近导出」载入能自动找到贴图。</li><li>模型太大可能加载较慢，精简坐标范围重新导出会更流畅。</li></ul><h2 id="errors">常见报错</h2>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">提示「这是 ZIP，请用『预览 ZIP 压缩包』入口」</td><td>直接把压缩包当成 .obj 选了。返回上一步改走 ZIP 入口，或先解压再选 .obj。</td></tr><tr><td class="q">读取失败：不是有效的 .obj 文件</td><td>选错文件或文件已损坏。确认文件扩展名为 .obj 且内容以模型顶点/面数据开头；重新选择文件。</td></tr><tr><td class="q">「没有找到可预览的 .obj」</td><td>最近一次导出目录里没有产物。先在「存档转模型」成功导出一次，或直接用「选择 .obj 文件」。</td></tr><tr><td class="q">贴图灰白 / 贴图丢失</td><td>MTL 引用的贴图不在相对目录。重新导出为 ZIP 并用 ZIP 入口预览，或把 tex 目录与 OBJ/MTL 放在一起。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
-<ul class="doc-list compact"><li><a href="ar-place.html">AR 实景摆放</a><span>摄像头预览铺底，透明 WebGL 层叠加 three.js 模型，把 Minecraft 作品摆在现实桌面上看比例。</span></li><li><a href="png-to-model.html">图片转模型</a><span>把纯色背景或全透明背景的像素图逐像素转成 Blockbench 的 .bbmodel。</span></li><li><a href="skin-studio.html">角色皮肤工作室</a><span>内嵌 SkinCrafter（基于 eheikes/mc-skin-editor 的 Apache-2.0 内核）：2D 像素笔…</span></li><li><a href="blueprint.html">蓝图中心</a><span>导入 Java / 基岩的建筑结构文件，直接在手机上三维预览、查看尺寸与方块构成，不用先装进存档。</span></li><li><a href="bb-to-obj.html">bb 模型转 OBJ</a><span>把内置的离线 Blockbench 内核当成转换引擎：在 WebView 的 iframe 里加载模型、取回产物。</span></li></ul>
+<ol class="steps"><li>从首页进入时自动加载「最近导出」目录里的 <code>exports/mineways_export.obj</code>（带同目录贴图）；没有可用模型会提示「还没有可预览的模型：请先成功导出一次。」。</li><li>顶部工具栏标题为「3D 预览 · 文件名」；加载时进度条与状态文字显示「正在加载模型…」。</li><li>点「选择 .obj 文件」从系统选择器挑任意位置的 <code>.obj</code>（会把相邻的 <code>.mtl</code>、贴图一并导入缓存再加载）；选到 ZIP 会提示「这是 ZIP，请用「预览 ZIP 压缩包」入口」。</li><li>在模型上单指拖动旋转、双指缩放；右上角「重新加载」重读当前模型。</li><li>「诊断」会显示模型路径、目录与查看器状态（<code>__viewerState()</code>），可「复制」诊断信息；「AR 实景」把当前模型交给 AR 实景摆放页（没有加载模型时提示「请先加载一个模型再进入 AR 实景」）。</li></ol><h2 id="outputs">输出与产物</h2>
+<ul><li>只读预览，不改动模型文件；外部文件导入会复制到应用缓存目录。</li></ul><h2 id="tips">实用技巧</h2>
+<ul><li>在「存档转模型」页点「预览模型（自动贴图）」会自动带上最近一次导出的产物；想换文件用本页「选择 .obj 文件」。</li><li>贴图不显示时先看 <code>.mtl</code> 与贴图是否和 <code>.obj</code> 在同一套相对路径里；外部导入会尽量把同目录素材一起复制。</li><li>预览黑屏或空白时点「诊断」复制信息，先看是不是 WebView 问题（可更新系统 WebView）。</li></ul><h2 id="errors">常见报错</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「还没有可预览的模型：请先成功导出一次。」</td><td>最近导出目录里没有 <code>mineways_export.obj</code>。先到「存档转模型」成功导出一次，或直接点「选择 .obj 文件」。</td></tr><tr><td class="q">「读取失败：不是有效的 .obj 文件」/「无法读取该文件」</td><td>所选文件不是文本 OBJ，或文件选择器返回的 URI 失效。换一个 <code>.obj</code> 重选。</td></tr><tr><td class="q">「这是 ZIP，请用「预览 ZIP 压缩包」入口」</td><td>本页只读 <code>.obj</code>。ZIP 请从「存档转模型」页的「预览 ZIP 压缩包（选择文件）」进入。</td></tr><tr><td class="q">「无法创建缓存目录」/「导入外部文件失败」</td><td>应用缓存不可写或存储空间不足。清理空间后重选文件。</td></tr><tr><td class="q">「打不开文件选择器：…」</td><td>系统文件选择器不可用。重启应用或安装文件管理器后重试。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<ul class="doc-list compact"><li><a href="ar-place.html">AR 实景摆放</a><span>用摄像头把作品摆在桌面上看比例：底层是相机预览。</span></li><li><a href="png-to-model.html">图片转模型</a><span>把像素图（PNG）转成自包含的 .bbmodel：前景像素变成立方体。</span></li><li><a href="skin-studio.html">角色皮肤工作室</a><span>内嵌的皮肤编辑器：2D 像素笔刷 + 3D 实时预览，支持 64×64 / 128×128、粗细模型与镜像绘制。</span></li><li><a href="blueprint.html">蓝图中心</a><span>内嵌网页版蓝图中心：导入 Java / 基岩的建筑文件（.schematic、.litematic、.mcstructure 等…</span></li><li><a href="bb-to-obj.html">bb 模型转 OBJ</a><span>调用内置的离线 Blockbench 内核，把 .bbmodel 转成 .obj + .mtl + 全部贴图。</span></li></ul>
 </article>
 
     </main>
@@ -245,7 +246,7 @@
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/model.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%203D%20%E9%A2%84%E8%A7%88&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/model/3d-preview.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>本地播放器 · AshenFlame Foundry 文档</title>
-<meta name="description" content="本地播放器：KGM / KGMA / VPR 与普通音频统一播，无损且全程不落盘：KGM 走本机 HTTP 流服务边解密边吐字节；普通格式直接把可读路径交给系统解码器。带 EQ、低音、环绕、响度，可选卤蛋臻享母带-V；支持 Shizuku 扫描酷狗目录">
+<meta name="description" content="本地播放器：播放 KGM / KGMA / VPR 与常见音频：KGM 类在内存流里解密不落盘；带 EQ、低音增强、虚拟环绕、响度增强与「卤蛋臻享母带-V」音效曲线；支持 Shizuku 全盘扫描 KGM 与路径诊断。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/local-player.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="本地播放器">
-<meta property="og:description" content="本地播放器：KGM / KGMA / VPR 与普通音频统一播，无损且全程不落盘：KGM 走本机 HTTP 流服务边解密边吐字节；普通格式直接把可读路径交给系统解码器。带 EQ、低音、环绕、响度，可选卤蛋臻享母带-V；支持 Shizuku 扫描酷狗目录">
+<meta property="og:description" content="本地播放器：播放 KGM / KGMA / VPR 与常见音频：KGM 类在内存流里解密不落盘；带 EQ、低音增强、虚拟环绕、响度增强与「卤蛋臻享母带-V」音效曲线；支持 Shizuku 全盘扫描 KGM 与路径诊断。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/local-player.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "本地播放器", "description": "KGM / KGMA / VPR 与普通音频统一播，无损且全程不落盘：KGM 走本机 HTTP 流服务边解密边吐字节；普通格式直接把可读路径交给系统解码器。带 EQ、低音、环绕、响度，可选卤蛋臻享母带-V；支持 Shizuku 扫描酷狗目录、路径直填播放与队列管理。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/local-player.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "素材、转换与影音 / 音频与文本", "keywords": ["本地播放器", "localplayer", "素材、转换与影音", "音频与文本", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "素材、转换与影音", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/index.html"}, {"@type": "ListItem", "position": 4, "name": "音频与文本", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/index.html#audio"}, {"@type": "ListItem", "position": 5, "name": "本地播放器", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/local-player.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "本地播放器", "description": "播放 KGM / KGMA / VPR 与常见音频：KGM 类在内存流里解密不落盘；带 EQ、低音增强、虚拟环绕、响度增强与「卤蛋臻享母带-V」音效曲线；支持 Shizuku 全盘扫描 KGM 与路径诊断。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/local-player.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "素材、转换与影音 / 音频播放", "keywords": ["本地播放器", "localplayer", "素材、转换与影音", "音频播放", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "素材、转换与影音", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/index.html"}, {"@type": "ListItem", "position": 4, "name": "音频播放", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/index.html#audio"}, {"@type": "ListItem", "position": 5, "name": "本地播放器", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/local-player.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf is-active" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -221,23 +222,24 @@
   <div class="content-col">
     <main class="content" id="content">
 
-<nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/media/index.html">素材、转换与影音</a><span class="sep" aria-hidden="true">/</span><a href="../../local/media/index.html#audio">音频与文本</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">本地播放器</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/media/index.html">素材、转换与影音</a><span class="sep" aria-hidden="true">/</span><a href="../../local/media/index.html#audio">音频播放</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">本地播放器</span></nav>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>本地播放器</h1>
-<p class="lead">KGM / KGMA / VPR 与普通音频统一播，无损且全程不落盘：KGM 走本机 HTTP 流服务边解密边吐字节；普通格式直接把可读路径交给系统解码器。带 EQ、低音、环绕、响度，可选卤蛋臻享母带-V；支持 Shizuku 扫描酷狗目录、路径直填播放与队列管理。</p>
+<p class="lead">播放 KGM / KGMA / VPR 与常见音频：KGM 类在内存流里解密不落盘；带 EQ、低音增强、虚拟环绕、响度增强与「卤蛋臻享母带-V」音效曲线；支持 Shizuku 全盘扫描 KGM 与路径诊断。</p>
 <div class="doc-meta">
-  <span><a href="index.html">素材、转换与影音</a> › <a href="index.html#audio">音频与文本</a></span>
-  <span class="meta-tag">本地工具 · 白名单功能</span>
+  <span><a href="index.html">素材、转换与影音</a> › <a href="index.html#audio">音频播放</a></span>
+  <span class="meta-tag">白名单功能 · 解密不落盘</span>
   <code>localplayer</code>
 </div>
-<div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 白名单功能（或全部）→「本地播放器」。</div></div>
-<h2 id="steps">操作步骤</h2>
-<ol class="steps"><li>进入后等待扫描，或直接在路径框粘贴音频完整路径并回车。KGM 常藏在酷狗目录，普通权限读不到时可给 Shizuku 授权后重扫全盘。</li><li>点歌曲播放；后台播放由 MusicService 接管，通知栏可控制。</li><li>调音：EQ/低音/环绕/响度在播放页设置；要切换母带-V 时直接开启即可（接管后不能再叠调音效）。</li></ol><h2 id="outputs">输出与产物</h2>
-<ul><li>无文件产物：KGM 明文只在内存流过，不写盘。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>母带-V 已接管时先关闭它再调 EQ；低音/环绕/响度在部分机型上由系统音频效果决定是否可用。</li><li>没授权 Shizuku 也能用，只是只能扫应用可读目录。</li></ul><h2 id="errors">常见报错</h2>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">未授权 Shizuku，只扫到少量目录</td><td>需要扫描酷狗目录时，先安装并启动 Shizuku 给本应用授权，再重扫全盘；否则可直接粘贴完整路径播放。</td></tr><tr><td class="q">解析失败 / 无法读取文件</td><td>路径失效、文件不是受支持格式或已损坏。确认路径完整且文件存在，换一个文件验证。</td></tr><tr><td class="q">提示「切换母带-V 失败」「这个功能需要先满足条件」</td><td>检查设备音频链是否可用；先在设置里关闭母带-V 再调其他音效，或重启播放器重新切换。</td></tr><tr><td class="q">低音增强 / 虚拟环绕 / 响度增强：本机不支持</td><td>系统音频效果库缺失或机型限制，这三项不可用；EQ 与母带-V 仍可用（视设备而定）。</td></tr><tr><td class="q">启动后台播放失败</td><td>通知权限或前台服务被系统拦截。允许通知、关闭省电限制后重试。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
-<ul class="doc-list compact"><li><a href="format-convert.html">格式转换</a><span>图片、音频、模型三类互转：图片走平台解码（WebP/AVIF/HEIC 等。</span></li><li><a href="bedrock-pack-to-java.html">基岩材质包转 Java</a><span>把基岩版材质包（.mcpack / .zip）离线转成 Java 版资源包：贴图无损转换、动画帧重排、语言文件与声音定义映射。</span></li><li><a href="java-pack-to-bedrock.html">Java 材质包转基岩</a><span>把 Java 版材质包离线转成基岩 .mcpack：改名表反查、动画帧重排成竖条、lang 与声音反写，附降级清单。</span></li><li><a href="gif-workbench.html">GIF 工具</a><span>GIF 工作台五合一：视频 → GIF（MP4/MKV/WebM/MOV 等。</span></li><li><a href="brand-scrub.html">剪辑标识清除</a><span>把剪映 / 快影 / 必剪写进视频元数据的标识抹掉，让平台读不到「剪辑软件同款」线索。</span></li></ul>
+<div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 → 白名单功能 →「本地播放器」。</div></div>
+<h2 id="requires">前提条件</h2>
+<ul class="req-list"><li>进入前会做条件校验（<code>PlayerGate</code>）：不满足时页面显示「这个功能需要先满足条件」及原因，并按需给出「去安装」（跳应用市场）或「用手机验证码登录」按钮。</li><li>KGM 文件常在应用私有目录，普通权限扫不到：给 Shizuku 授权可全盘扫描，或直接填完整路径 / 用「选择文件」手动指定。</li><li>设备/系统不支持低音、环绕或响度增强时会明确提示「本机不支持」。</li></ul><h2 id="steps">操作步骤</h2>
+<ol class="steps"><li>满足条件后进入播放器：点「选择文件」挑一个音频，或点「输入文件路径」直接填完整路径（回车即播；KGM 会自动解密，全程不落盘）。</li><li>点「扫描」开始找本地音频：已授权 Shizuku 会「Shizuku 已授权，开始全盘扫描…」；未授权则提示只扫应用可读目录并给「就这样扫」「去授权」选项。扫到多首会排进队列，可点任意一首开播。</li><li>播放中顶部显示格式与状态（如「KGM · 解密中」「交给后台播放器…」「 · 无损 / 有损 / 母带-V」），以及「正在缓冲…」「正在打开 …」。</li><li>点「音效」区域调整：音效曲线（开/关）、低音增强、虚拟环绕、响度增强；点「母带-V」开关切换音效曲线（「母带-V 已开启：重建播放管线…」/「母带-V 已关闭：恢复系统播放链」）。母带-V 接管时提示「母带-V 已接管：先关闭母带-V 再调音效」。</li><li>遇到打不开的文件可用「路径诊断」填入完整路径查看卡在哪一步，或「直接播放」。</li></ol><h2 id="outputs">输出与产物</h2>
+<ul><li>只播放不落盘：KGM 类解密在内存流中完成，不生成解密后的音频文件。</li><li>缓存/扫描记录在应用私有目录。</li></ul><h2 id="tips">实用技巧</h2>
+<ul><li>扫描不到 KGM：先给 Shizuku 授权重扫，或用「输入文件路径」粘贴完整路径直接播。</li><li>要调 EQ / 低音 / 环绕 / 响度，先把母带-V 关掉。</li><li>提示「本机不支持」某音效项说明当前音频链不支持该能力，不影响其余播放。</li></ul><h2 id="errors">常见报错</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「这个功能需要先满足条件」</td><td>按页面提示完成条件：如提示安装应用点「去安装」，提示登录点「用手机验证码登录」；登录后通过校验会自动进入播放器。</td></tr><tr><td class="q">「未授权 Shizuku，只扫应用可读目录（可在设置里给 Shizuku 授权后重扫）」</td><td>去 Shizuku 授权后重新扫描；或直接用路径 / 选择文件播放。</td></tr><tr><td class="q">「读不到这个文件（可在设置里给 Shizuku 授权后重试）」</td><td>文件在普通权限读不到的目录。授权 Shizuku 重试，或用路径诊断确认卡点。</td></tr><tr><td class="q">「解析失败」/「打不开：…」/「无法读取文件：…」</td><td>文件损坏或格式不被内核支持。用「路径诊断」查看具体步骤并反馈。</td></tr><tr><td class="q">「母带-V 已接管：先关闭母带-V 再调音效」</td><td>先关闭母带-V，再调整 EQ 等音效参数。</td></tr><tr><td class="q">「切换母带-V 失败：…」/「启动后台播放失败：…」</td><td>音效管线或后台服务启动失败。重试或重启应用；仍异常可反馈日志。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<ul class="doc-list compact"><li><a href="format-convert.html">格式转换</a><span>图片、音频、模型互转：页签分「图片 / 音频 / 模型」，选中文件后只列出这个文件真能转的目标格式。</span></li><li><a href="bedrock-pack-to-java.html">基岩材质包转 Java</a><span>把基岩版 .mcpack / .zip 解包目录离线转成 Java 版材质包：贴图无损转换、动画拆帧、语言与声音处理。</span></li><li><a href="java-pack-to-bedrock.html">Java 材质包转基岩</a><span>把 Java 版材质包（.zip 或已解包目录）离线转成基岩 .mcpack：改名表反查、动画帧重排成竖条、lang 与声音反写。</span></li><li><a href="gif-workbench.html">GIF 工具</a><span>GIF 工作台：视频 → GIF、拆帧 PNG、多图合成、图片旋转。</span></li><li><a href="brand-scrub.html">剪辑标识清除</a><span>抹掉剪映 / 快影 / 必剪 等写进视频元数据的标识。</span></li></ul>
 </article>
 
     </main>
@@ -245,13 +247,13 @@
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/media.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E6%9C%AC%E5%9C%B0%E6%92%AD%E6%94%BE%E5%99%A8&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/media/local-player.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

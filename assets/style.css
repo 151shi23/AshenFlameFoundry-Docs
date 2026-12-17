@@ -495,3 +495,13 @@ td.q { width: 34%; font-weight: 500; color: var(--text); }
 }
 pre:hover .copy-btn, .copy-btn:focus { opacity: 1; }
 .copy-btn:hover { color: var(--text); border-color: var(--border-strong); }
+
+/* 功能页：前提条件 / 选项说明 */
+ul.req-list { margin: 10px 0 16px; padding-left: 20px; font-size: 13.5px; line-height: 1.75; color: var(--text-2); }
+ul.req-list li { margin: 0 0 5px; }
+.opt-table td.q { width: 26%; font-weight: 600; color: var(--text); }
+
+/* 功能页：前提条件 / 选项说明 */
+ul.req-list { margin: 10px 0 16px; padding-left: 20px; font-size: 13.5px; line-height: 1.75; color: var(--text-2); }
+ul.req-list li { margin: 0 0 5px; }
+.opt-table td.q { width: 26%; font-weight: 600; color: var(--text); }

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>基岩版存档转 Java · AshenFlame Foundry 文档</title>
-<meta name="description" content="基岩版存档转 Java：用内置的 Chunker 内核离线把基岩版世界（level.dat + db/）转换成 Java 版世界（level.dat + region/）。转换在应用私有目录进行，原始存档只读不动，全程无需联网。">
+<title>存档格式转换 · AshenFlame Foundry 文档</title>
+<meta name="description" content="存档格式转换：内置 Chunker 内核，离线互转 Java 版与基岩版存档。页面卡片名「基岩 → Java 转换」，进入后标题是「存档格式转换」；工作方式是先把选中的存档复制到应用私有目录再转换，不动原始存档。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/bedrock-to-java.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
-<meta property="og:title" content="基岩版存档转 Java">
-<meta property="og:description" content="基岩版存档转 Java：用内置的 Chunker 内核离线把基岩版世界（level.dat + db/）转换成 Java 版世界（level.dat + region/）。转换在应用私有目录进行，原始存档只读不动，全程无需联网。">
+<meta property="og:title" content="存档格式转换">
+<meta property="og:description" content="存档格式转换：内置 Chunker 内核，离线互转 Java 版与基岩版存档。页面卡片名「基岩 → Java 转换」，进入后标题是「存档格式转换」；工作方式是先把选中的存档复制到应用私有目录再转换，不动原始存档。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/bedrock-to-java.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "基岩版存档转 Java", "description": "用内置的 Chunker 内核离线把基岩版世界（level.dat + db/）转换成 Java 版世界（level.dat + region/）。转换在应用私有目录进行，原始存档只读不动，全程无需联网。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/bedrock-to-java.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "存档与世界 / 存档导入与转换", "keywords": ["基岩版存档转 Java", "tools", "存档与世界", "存档导入与转换", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "存档与世界", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html"}, {"@type": "ListItem", "position": 4, "name": "存档导入与转换", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html#import"}, {"@type": "ListItem", "position": 5, "name": "基岩版存档转 Java", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/bedrock-to-java.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "存档格式转换", "description": "内置 Chunker 内核，离线互转 Java 版与基岩版存档。页面卡片名「基岩 → Java 转换」，进入后标题是「存档格式转换」；工作方式是先把选中的存档复制到应用私有目录再转换，不动原始存档。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/bedrock-to-java.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "存档与世界 / 存档导入与转换", "keywords": ["存档格式转换", "tools", "存档与世界", "存档导入与转换", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "存档与世界", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html"}, {"@type": "ListItem", "position": 4, "name": "存档导入与转换", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html#import"}, {"@type": "ListItem", "position": 5, "name": "存档格式转换", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/bedrock-to-java.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf is-active" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf is-active" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -221,23 +222,24 @@
   <div class="content-col">
     <main class="content" id="content">
 
-<nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/world/index.html">存档与世界</a><span class="sep" aria-hidden="true">/</span><a href="../../local/world/index.html#import">存档导入与转换</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">基岩版存档转 Java</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/world/index.html">存档与世界</a><span class="sep" aria-hidden="true">/</span><a href="../../local/world/index.html#import">存档导入与转换</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">存档格式转换</span></nav>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
-<h1>基岩版存档转 Java</h1>
-<p class="lead">用内置的 Chunker 内核离线把基岩版世界（level.dat + db/）转换成 Java 版世界（level.dat + region/）。转换在应用私有目录进行，原始存档只读不动，全程无需联网。</p>
+<h1>存档格式转换</h1>
+<p class="lead">内置 Chunker 内核，离线互转 Java 版与基岩版存档。页面卡片名「基岩 → Java 转换」，进入后标题是「存档格式转换」；工作方式是先把选中的存档复制到应用私有目录再转换，不动原始存档。</p>
 <div class="doc-meta">
   <span><a href="index.html">存档与世界</a> › <a href="index.html#import">存档导入与转换</a></span>
   <span class="meta-tag">本地工具 · Chunker 内核</span>
   <code>tools</code>
 </div>
-<div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「基岩 → Java 转换」，或搜索该名称；也可在「存档转模型」页点「基岩版？去转换」。</div></div>
-<h2 id="steps">操作步骤</h2>
-<ol class="steps"><li>点「选择要转换的存档目录」，在系统文件选择器里选到含 level.dat 的存档根目录（基岩版特征是有 db/ 目录）。应用会把存档复制到独立工作目录，检测到网易加密会自动解密副本。</li><li>确认「目标格式」下拉。列表由 Chunker 内核实际支持的输出格式生成，默认选中第一项；基岩版存档请选择 Java 版目标（界面会说明方向）。</li><li>点「开始转换」。进度条与百分比实时推进，可随时点「取消转换」中止。</li><li>转换成功后结果区显示内核返回的信息，并出现「去导出模型」「打开输出目录」两个按钮：前者把转换结果带入「存档转模型」页，后者用系统应用打开输出目录。</li></ol><h2 id="outputs">输出与产物</h2>
-<ul><li>转换结果：<code>Android/data/com.mineways/files/converted/world/</code>（含 level.dat、region/、data/ 等 Java 版结构）。</li><li>结果文本可长按选中复制；失败时同页给出原因，转换任务会出现在任务中心历史里。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>转换前建议留出足够存储空间；大型世界转换耗时较长，切后台不会中断。</li><li>转换完成后直接点「去导出模型」，即可在同一流程里接着框选、导出 OBJ，不需要手动重新选存档。</li><li>Java → 基岩是同一页的反向用法：选 Java 存档（region/），目标格式选基岩版即可。</li></ul><h2 id="errors">常见报错</h2>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">提示「所选存档无效（缺少 level.dat）」</td><td>选择的目录不是世界根目录。请进入存档文件夹，选到含 level.dat（以及 db/ 或 region/）的那一层。</td></tr><tr><td class="q">下拉框没有可选目标格式 / 无法加载目标格式</td><td>Chunker 内核资源加载失败，通常是安装包不完整或设备架构不支持。请重新安装完整 arm64 安装包，或重启应用后再试。</td></tr><tr><td class="q">转换失败 / 长时间停在 0%</td><td>先看结果区给出的具体原因；常见为存档损坏、空间不足或输入不是有效存档。可缩小问题：换一个已知正常的存档试一次，确认是存档问题还是环境问题。失败报告可在任务中心查看并复制。</td></tr><tr><td class="q">转换完导出模型时提示没有 region/</td><td>说明转换目标不是 Java 版，或转换没有真正完成。回到本页复用转换结果，或重新转换并确认成功后再点「去导出模型」。</td></tr><tr><td class="q">转换被取消后按钮灰着</td><td>等待当前步结束后会自动恢复「开始转换」；若界面异常，退出重进本页即可。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
-<ul class="doc-list compact"><li><a href="save-to-model.html">存档转模型</a><span>把 Java 版 Minecraft 存档（含自动解密的网易存档）离线导出成带贴图的 OBJ / MTL 三维模型。</span></li><li><a href="netease-decrypt.html">网易存档解密</a><span>专门处理网易版《我的世界》的加密存档：扫描本机存档（普通读取或 Shizuku 提权）。</span></li><li><a href="real-world.html">真实世界生成</a><span>内置 Arnis 原项目交叉编译的内核（libarnis.so）：从真实世界地图数据取瓦片。</span></li><li><a href="file-repair.html">文件修复</a><span>自动识别并修复 Prisma3D 工程包（2.0 / 3.0）、通用 ZIP、图片、音频与 Blockbench（BB）导出物。</span></li><li><a href="p3d-tools.html">P3D 工程工具</a><span>处理 Prisma3D 工程包：识别版本与内容、修复被改过的头部、解包到 Download，并导出内部数据结构报告。</span></li></ul>
+<div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「基岩 → Java 转换」；也可在「存档转模型」页点「基岩版？去转换」。</div></div>
+<h2 id="requires">前提条件</h2>
+<ul class="req-list"><li>输入目录必须含 <code>level.dat</code>：基岩版同时有 <code>db/</code>，Java 版同时有 <code>region/</code>。</li><li>网易加密存档在载入时会自动解密副本，并在结果区注明解密了多少个文件。</li></ul><h2 id="steps">操作步骤</h2>
+<ol class="steps"><li>在「1 · 输入存档」卡点「选择要转换的存档目录」，进入存档文件夹选到含 <code>level.dat</code> 的那一层。应用会把目录复制到 <code>files/convert_src/world</code>（后台线程执行），结果区依次显示「已选择目录，正在读取存档文件…」「已载入存档「名称」，共读取 N 个文件。」（网易加密会附「已解密 N 个文件」）。</li><li>在「2 · 目标格式」卡的「转换为」下拉框选目标版本；列表由 Chunker 内核实际支持的输出格式生成。基岩版存档（<code>db/</code>）选 Java 版目标，Java 版存档（<code>region/</code>）选基岩版目标。</li><li>点「3 · 转换」卡的「开始转换」。结果区先显示「正在准备转换（首次使用会解压内置映射，稍等）…」，随后进度条按百分比推进、文字显示「转换进度：N%」。</li><li>转换过程中会出现「取消转换」按钮，点它会把请求标记为取消，内核返回后结果区显示「转换已取消。」并恢复按钮。</li><li>成功后结果区显示内核返回的信息，并出现两个按钮：「去导出模型」把 <code>converted/world</code> 带入「存档转模型」页并刷新存档信息（输出世界不存在时会提示「输出世界还不存在，请先完成一次转换」）；「打开输出目录」用系统应用打开 <code>converted/world</code>。</li></ol><h2 id="outputs">输出与产物</h2>
+<ul><li>转换结果：<code>Android/data/com.mineways/files/converted/world/</code>（含 <code>level.dat</code>、<code>region/</code> 或 <code>db/</code>、<code>data/</code> 等目标版本结构）。</li><li>失败时结果区给出原因，同时由报错通道落盘并弹可选中对话框；可在任务中心看到该次任务记录。</li></ul><h2 id="tips">实用技巧</h2>
+<ul><li>转换在后台线程执行，切到别的应用不会中断；大型世界耗时取决于区块数量，留足存储空间。</li><li>转完直接点「去导出模型」，不用再手动选一次存档：页面会把路径填进那个输入框并刷新世界信息。</li><li>同名输出目录 <code>converted/world</code> 每次转换会覆盖旧结果，需要保留旧转换结果请先自行复制出去。</li></ul><h2 id="errors">常见报错</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「请先选择要转换的存档目录。」</td><td>还没选输入目录。点「选择要转换的存档目录」重新选一次。</td></tr><tr><td class="q">「请选择目标格式。」</td><td>下拉框没有选目标版本；点开「转换为」选一项。</td></tr><tr><td class="q">「所选存档无效（缺少 level.dat）。」</td><td>目录不是存档根。重新选到含 <code>level.dat</code> 的那一层（基岩版带 <code>db/</code>，Java 版带 <code>region/</code>）。</td></tr><tr><td class="q">「所选目录没有 level.dat（不是存档根）」</td><td>选目录时选错了层级。重新选择存档根目录即可。</td></tr><tr><td class="q">「无法创建工作目录」/「选择目录失败：…」</td><td>应用私有目录不可写或文件选择器返回异常。清理存储空间后重试，仍失败可重启应用。</td></tr><tr><td class="q">「目标版本」下拉为空 / 提示「无法加载目标格式：…」</td><td>Chunker 内核映射资源加载失败，通常是安装包不完整或设备架构不支持。重新安装完整 arm64 包后重试。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<ul class="doc-list compact"><li><a href="save-to-model.html">存档转模型</a><span>把 Java 版存档（含自动解密的网易存档）离线导出成带贴图的 OBJ / MTL 模型。</span></li><li><a href="netease-decrypt.html">网易存档解密</a><span>扫描本机网易版《我的世界》存档（普通读取或 Shizuku 提权）。</span></li><li><a href="real-world.html">真实世界生成</a><span>内置交叉编译的 Arnis 内核（libarnis.so）：用真实地图数据（OSM 建筑 / 道路 / 水系 + 高程瓦片）在手…</span></li><li><a href="file-repair.html">文件修复</a><span>自动识别并修复 P3D 工程包（2.0 / 3.0）、通用 ZIP、图片、音频、JSON、OBJ / MTL 与 Blockbe…</span></li><li><a href="p3d-tools.html">P3D 工程工具</a><span>处理 Prisma3D 工程包（.prisma）：识别版本与内容、修复 3.0 的 60 4B 改头、解包、导出数据结构报告、3…</span></li></ul>
 </article>
 
     </main>
@@ -245,13 +247,13 @@
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/world.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E5%9F%BA%E5%B2%A9%E7%89%88%E5%AD%98%E6%A1%A3%E8%BD%AC%20Java&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/world/bedrock-to-java.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E5%AD%98%E6%A1%A3%E6%A0%BC%E5%BC%8F%E8%BD%AC%E6%8D%A2&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/world/bedrock-to-java.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>文件修复 · AshenFlame Foundry 文档</title>
-<meta name="description" content="文件修复：自动识别并修复 Prisma3D 工程包（2.0 / 3.0）、通用 ZIP、图片、音频与 Blockbench（BB）导出物。流程是选文件 → 自动识别 → 开始修复 → 输出报告与可分享的修复产物。">
+<meta name="description" content="文件修复：自动识别并修复 P3D 工程包（2.0 / 3.0）、通用 ZIP、图片、音频、JSON、OBJ / MTL 与 Blockbench 导出物。流程是选文件 → 体检 → 修复 / 强制修复 → 查看报告与产物。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/file-repair.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="文件修复">
-<meta property="og:description" content="文件修复：自动识别并修复 Prisma3D 工程包（2.0 / 3.0）、通用 ZIP、图片、音频与 Blockbench（BB）导出物。流程是选文件 → 自动识别 → 开始修复 → 输出报告与可分享的修复产物。">
+<meta property="og:description" content="文件修复：自动识别并修复 P3D 工程包（2.0 / 3.0）、通用 ZIP、图片、音频、JSON、OBJ / MTL 与 Blockbench 导出物。流程是选文件 → 体检 → 修复 / 强制修复 → 查看报告与产物。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/file-repair.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "文件修复", "description": "自动识别并修复 Prisma3D 工程包（2.0 / 3.0）、通用 ZIP、图片、音频与 Blockbench（BB）导出物。流程是选文件 → 自动识别 → 开始修复 → 输出报告与可分享的修复产物。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/file-repair.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "存档与世界 / 工程与修复", "keywords": ["文件修复", "repair", "存档与世界", "工程与修复", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "存档与世界", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html"}, {"@type": "ListItem", "position": 4, "name": "工程与修复", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html#engineer"}, {"@type": "ListItem", "position": 5, "name": "文件修复", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/file-repair.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "文件修复", "description": "自动识别并修复 P3D 工程包（2.0 / 3.0）、通用 ZIP、图片、音频、JSON、OBJ / MTL 与 Blockbench 导出物。流程是选文件 → 体检 → 修复 / 强制修复 → 查看报告与产物。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/file-repair.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "存档与世界 / 工程与修复", "keywords": ["文件修复", "repair", "存档与世界", "工程与修复", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "存档与世界", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html"}, {"@type": "ListItem", "position": 4, "name": "工程与修复", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html#engineer"}, {"@type": "ListItem", "position": 5, "name": "文件修复", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/file-repair.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -225,7 +226,7 @@
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>文件修复</h1>
-<p class="lead">自动识别并修复 Prisma3D 工程包（2.0 / 3.0）、通用 ZIP、图片、音频与 Blockbench（BB）导出物。流程是选文件 → 自动识别 → 开始修复 → 输出报告与可分享的修复产物。</p>
+<p class="lead">自动识别并修复 P3D 工程包（2.0 / 3.0）、通用 ZIP、图片、音频、JSON、OBJ / MTL 与 Blockbench 导出物。流程是选文件 → 体检 → 修复 / 强制修复 → 查看报告与产物。</p>
 <div class="doc-meta">
   <span><a href="index.html">存档与世界</a> › <a href="index.html#engineer">工程与修复</a></span>
   <span class="meta-tag">本地工具 · 多格式</span>
@@ -233,11 +234,11 @@
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「文件修复」。</div></div>
 <h2 id="steps">操作步骤</h2>
-<ol class="steps"><li>点选文件，从系统文件选择器挑出要修复的对象（.zip、P3D 工程包、图片、音频或 BB 导出文件）。</li><li>页面自动识别文件类型并显示判断结果。</li><li>点「开始修复」。若第一次修复未彻底解决，再点一次会走「强制修复」，尽可能保住最大数据量。</li><li>查看修复报告；产物写在应用外部目录的 <code>repair/</code>，可点「分享 / 导出」直接发出去。</li></ol><h2 id="outputs">输出与产物</h2>
-<ul><li>修复产物：<code>Android/data/com.mineways/files/repair/</code>（文件管理器可能不可见，用页面「分享 / 导出」取出）。</li><li>页面上会显示产物目录完整路径。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>修复只写副本，不会覆盖你选的原始文件。</li><li>ZIP 修复适合下载中断、尾部截断的包；P3D 工程包修复可先到「P3D 工程工具」识别版本再决定。</li></ul><h2 id="errors">常见报错</h2>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">读文件失败</td><td>文件被其他应用占用、已被移动，或文件选择器返回的 URI 失效。重新选一次文件；必要时先复制到 Download 再选。</td></tr><tr><td class="q">修复完成但内容仍不完整</td><td>再点一次「开始修复」触发强制修复（保留最大数据）；如果仍不行，说明源数据缺失过多，只能从原出处重新获取。</td></tr><tr><td class="q">分享失败</td><td>系统没有可接收的应用，或文件提供器授权失败。改用「分享 / 导出」重试，或到 repair/ 目录取出产物。</td></tr><tr><td class="q">页面提示产物目录但文件管理器找不到</td><td>Android 11+ 文件管理器通常看不到 Android/data。请使用页面内的分享按钮，或到「关于 → 快捷入口 → 存储中心」查看占用。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
-<ul class="doc-list compact"><li><a href="save-to-model.html">存档转模型</a><span>把 Java 版 Minecraft 存档（含自动解密的网易存档）离线导出成带贴图的 OBJ / MTL 三维模型。</span></li><li><a href="bedrock-to-java.html">基岩版存档转 Java</a><span>用内置的 Chunker 内核离线把基岩版世界（level.dat + db/）转换成 Java 版世界（level.dat +…</span></li><li><a href="netease-decrypt.html">网易存档解密</a><span>专门处理网易版《我的世界》的加密存档：扫描本机存档（普通读取或 Shizuku 提权）。</span></li><li><a href="real-world.html">真实世界生成</a><span>内置 Arnis 原项目交叉编译的内核（libarnis.so）：从真实世界地图数据取瓦片。</span></li><li><a href="p3d-tools.html">P3D 工程工具</a><span>处理 Prisma3D 工程包：识别版本与内容、修复被改过的头部、解包到 Download，并导出内部数据结构报告。</span></li></ul>
+<ol class="steps"><li>点「选择文件」，在系统文件选择器里选中要修的对象（压缩包、P3D 工程包、图片、音频、BB 导出文件等）。选好后信息区显示文件名、大小与「点「开始修复」开始。」。</li><li>可选的「P3D 转 2.0：开 / 关」开关：开启时会把 P3D 3.0 工程顺带转成 2.0 输出；默认「开」。</li><li>点「开始修复」。信息区先显示「正在体检（识别类型 · 校验结构 · 核对数据）…」，由内核判断健康状态。</li><li>体检发现损坏：直接显示体检摘要并「正在修复…」；体检没发现损坏：弹出标题为「本文件未损坏」的对话框，可点「强制修复」按「最大数据保留」执行（压缩包 / P3D 条目一个不删、内容逐字节保留；图片 / 音频 / JSON / OBJ / MTL 完整时给原始字节副本，最多纠正扩展名），或「取消」保持原样。</li><li>修复完成后信息区显示体检摘要与「— 修复 —」报告，下方列出产物；提示「修复完成」或「强制修复完成（最大数据保留）」，没修好会提示「没能修复（看报告）」。</li><li>产物列表可点「分享 / 导出」把修复结果发出去；页面底部提示产物目录 <code>Android/data/com.mineways/files/repair/</code>。</li></ol><h2 id="outputs">输出与产物</h2>
+<ul><li>修复产物：<code>Android/data/com.mineways/files/repair/</code>（文件管理器可能看不到该目录，用页面里的「分享 / 导出」取出）。</li><li>修复报告直接显示在信息区，可长按选中复制。</li></ul><h2 id="tips">实用技巧</h2>
+<ul><li>修复只读原文件、只写副本，不会改动你选的原始文件。</li><li>ZIP 修复适合下载中断、尾部截断的包；P3D 工程包可以先用「P3D 工程工具」识别版本再决定要不要转 2.0。</li><li>体检结果为「未损坏」但你觉得文件有问题时，点「强制修复」做一次容器重建，内容在时基本无损。</li></ul><h2 id="errors">常见报错</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「读文件失败：…」/「打不开输入流」</td><td>文件被占用、已移动，或选择器返回的 URI 失效。重新选一次文件；文件很长时确认存储权限正常。</td></tr><tr><td class="q">「没能修复（看报告）」</td><td>报告里会写明哪些结构缺失。源数据缺失过多时无法凭空恢复，只能从原出处重新获取。</td></tr><tr><td class="q">「这台设备没有可用的文件选择器：…」</td><td>系统没有文件选择器。安装文件管理器后重试。</td></tr><tr><td class="q">「分享失败：…」</td><td>系统没有可接收的应用，或 FileProvider 授权失败。到产物列表重新点「分享 / 导出」，或到 <code>repair/</code> 目录取出。</td></tr><tr><td class="q">文件管理器找不到产物目录</td><td>Android 11+ 看不到 <code>Android/data</code>。用页面里的「分享 / 导出」，或到「关于 → 快捷入口 → 存储中心」查看占用。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<ul class="doc-list compact"><li><a href="save-to-model.html">存档转模型</a><span>把 Java 版存档（含自动解密的网易存档）离线导出成带贴图的 OBJ / MTL 模型。</span></li><li><a href="bedrock-to-java.html">存档格式转换</a><span>内置 Chunker 内核，离线互转 Java 版与基岩版存档。</span></li><li><a href="netease-decrypt.html">网易存档解密</a><span>扫描本机网易版《我的世界》存档（普通读取或 Shizuku 提权）。</span></li><li><a href="real-world.html">真实世界生成</a><span>内置交叉编译的 Arnis 内核（libarnis.so）：用真实地图数据（OSM 建筑 / 道路 / 水系 + 高程瓦片）在手…</span></li><li><a href="p3d-tools.html">P3D 工程工具</a><span>处理 Prisma3D 工程包（.prisma）：识别版本与内容、修复 3.0 的 60 4B 改头、解包、导出数据结构报告、3…</span></li></ul>
 </article>
 
     </main>
@@ -245,7 +246,7 @@
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/world.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E6%96%87%E4%BB%B6%E4%BF%AE%E5%A4%8D&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/world/file-repair.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>

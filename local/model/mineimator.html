@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mine-imator 动画 · AshenFlame Foundry 文档</title>
-<meta name="description" content="Mine-imator 动画：内置 Mine-imator 动画工作室（Qt/原生引擎）：建模、摆动作、设置关键帧并渲染出片，全离线运行。不支持的 CPU 架构会在进入时提示，不会闪退。">
+<meta name="description" content="Mine-imator 动画：内置 Mine-imator 动画工作室（libmineimator.so + Qt5 原生引擎自绘界面）：建模、摆动作、渲染出片，全离线；导出后自动送进系统相册，☰ 菜单里有我的作品、语言、项目文件夹、引擎日志与崩溃记录。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/mineimator.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="Mine-imator 动画">
-<meta property="og:description" content="Mine-imator 动画：内置 Mine-imator 动画工作室（Qt/原生引擎）：建模、摆动作、设置关键帧并渲染出片，全离线运行。不支持的 CPU 架构会在进入时提示，不会闪退。">
+<meta property="og:description" content="Mine-imator 动画：内置 Mine-imator 动画工作室（libmineimator.so + Qt5 原生引擎自绘界面）：建模、摆动作、渲染出片，全离线；导出后自动送进系统相册，☰ 菜单里有我的作品、语言、项目文件夹、引擎日志与崩溃记录。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/mineimator.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Mine-imator 动画", "description": "内置 Mine-imator 动画工作室（Qt/原生引擎）：建模、摆动作、设置关键帧并渲染出片，全离线运行。不支持的 CPU 架构会在进入时提示，不会闪退。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/mineimator.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "模型与 3D 创作 / 动画与渲染", "keywords": ["Mine-imator 动画", "mineimator", "模型与 3D 创作", "动画与渲染", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "模型与 3D 创作", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html"}, {"@type": "ListItem", "position": 4, "name": "动画与渲染", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html#anim"}, {"@type": "ListItem", "position": 5, "name": "Mine-imator 动画", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/mineimator.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Mine-imator 动画", "description": "内置 Mine-imator 动画工作室（libmineimator.so + Qt5 原生引擎自绘界面）：建模、摆动作、渲染出片，全离线；导出后自动送进系统相册，☰ 菜单里有我的作品、语言、项目文件夹、引擎日志与崩溃记录。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/mineimator.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "模型与 3D 创作 / 动画与渲染", "keywords": ["Mine-imator 动画", "mineimator", "模型与 3D 创作", "动画与渲染", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "模型与 3D 创作", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html"}, {"@type": "ListItem", "position": 4, "name": "动画与渲染", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html#anim"}, {"@type": "ListItem", "position": 5, "name": "Mine-imator 动画", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/mineimator.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -222,22 +223,23 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html">模型与 3D 创作</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html#anim">动画与渲染</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Mine-imator 动画</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>Mine-imator 动画</h1>
-<p class="lead">内置 Mine-imator 动画工作室（Qt/原生引擎）：建模、摆动作、设置关键帧并渲染出片，全离线运行。不支持的 CPU 架构会在进入时提示，不会闪退。</p>
+<p class="lead">内置 Mine-imator 动画工作室（libmineimator.so + Qt5 原生引擎自绘界面）：建模、摆动作、渲染出片，全离线；导出后自动送进系统相册，☰ 菜单里有我的作品、语言、项目文件夹、引擎日志与崩溃记录。</p>
 <div class="doc-meta">
   <span><a href="index.html">模型与 3D 创作</a> › <a href="index.html#anim">动画与渲染</a></span>
-  <span class="meta-tag">本地工具 · 内置工作室</span>
+  <span class="meta-tag">本地工具 · 内置引擎 · 需 arm64</span>
   <code>mineimator</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「Mine-imator 动画」。</div></div>
-<h2 id="steps">操作步骤</h2>
-<ol class="steps"><li>进入工作室后新建或打开工程，在场景里摆放方块/角色模型。</li><li>用时间轴给对象打关键帧，调整动作、镜头与灯光；使用内置界面进行预览。</li><li>设置渲染分辨率、帧范围与输出路径后渲染出片，成品保留在应用工程目录，可分享/导出。</li></ol><h2 id="outputs">输出与产物</h2>
-<ul><li>工程与渲染结果位于应用私有/外部目录，可通过页面提供的导出/保存功能取出。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>首次进入加载引擎稍慢；编辑过程中建议定期保存工程。</li><li>大场景渲染耗时长，建议先低分辨率预览确认镜头，再提高分辨率最终渲染。</li></ul><h2 id="errors">常见报错</h2>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">进入后提示架构不支持</td><td>内置引擎仅支持特定 ABI（arm64）。请使用 64 位 ARM 设备与完整安装包。</td></tr><tr><td class="q">界面无响应 / 渲染很慢</td><td>降低预览分辨率或关闭阴影/抗锯齿；大工程在手机上需要更多时间，不要频繁切后台。</td></tr><tr><td class="q">素材导入失败</td><td>确认文件类型是引擎支持的模型/方块资源；路径含中文或特殊字符时先移到简单路径再试。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
-<ul class="doc-list compact"><li><a href="3d-preview.html">3D 预览</a><span>离线 3D 预览 OBJ 与 MTL，不用安装额外软件。</span></li><li><a href="ar-place.html">AR 实景摆放</a><span>摄像头预览铺底，透明 WebGL 层叠加 three.js 模型，把 Minecraft 作品摆在现实桌面上看比例。</span></li><li><a href="png-to-model.html">图片转模型</a><span>把纯色背景或全透明背景的像素图逐像素转成 Blockbench 的 .bbmodel。</span></li><li><a href="skin-studio.html">角色皮肤工作室</a><span>内嵌 SkinCrafter（基于 eheikes/mc-skin-editor 的 Apache-2.0 内核）：2D 像素笔…</span></li><li><a href="blueprint.html">蓝图中心</a><span>导入 Java / 基岩的建筑结构文件，直接在手机上三维预览、查看尺寸与方块构成，不用先装进存档。</span></li></ul>
+<h2 id="requires">前提条件</h2>
+<ul class="req-list"><li>仅 64 位 ARM（引擎只有 arm64-v8a 版本）；设备能力评估不通过会弹提示，可选择「仍要尝试」；低内存/老机型会以保守适配模式启动。</li></ul><h2 id="steps">操作步骤</h2>
+<ol class="steps"><li>启动时先做设备能力评估：不通过会弹「设备能力评估未通过」（返回 / 仍要尝试），有风险提示会弹「设备能力评估」（仍然进入 / 返回）；进入后由原生引擎自绘完整工作室界面（Projects → New / Open 新建或打开工程，建模、时间轴摆动作、设置镜头与材质）。</li><li>导出视频：点界面上的导出按钮（Export movie），选帧率与分辨率后开始渲染（内核自带 FFmpeg，渲染时别退出工作室）；对话框里若出现「浏览 / 更改文件夹」按钮不要点（安卓版没有通道，点了无反应），直接用默认文件名导出即可。</li><li>导出完成后，点界面上的 ☰ 菜单 →「我的作品（保存到相册）」，对导出的视频/图片点「保存到相册」「分享」或「打开」。开启「导出后自动存相册」时，写稳的成品会自动送进系统相册。</li><li>☰ 菜单其他项：「怎么导出视频？」（步骤说明）、「界面语言」（中文（默认）/ 跟随系统 / English，重新进入工作室后生效）、「项目文件夹（查看 / 切换）」（存储根可在应用私有与外部可见目录间切换）、「引擎日志」（显示/隐藏引擎日志浮层，黑屏时点开看）、「崩溃记录（闪退取证）」、「退出工作室」。</li></ol><h2 id="outputs">输出与产物</h2>
+<ul><li>渲染导出的视频/图片：写入当前项目文件夹（可在 ☰ →「项目文件夹」查看/切换），并可在「我的作品」里保存到相册。</li></ul><h2 id="tips">实用技巧</h2>
+<ul><li>渲染时保持工作室在前台，别锁屏或退出；手机发烫时可用较低的分辨率/帧率。</li><li>黑屏或异常先点 ☰ →「引擎日志」，再看「崩溃记录」；「内核启动失败」对话框提示的详情也可从「崩溃记录」复制反馈。</li><li>改界面语言后要退出并重新进入工作室才生效。</li></ul><h2 id="errors">常见报错</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「设备能力评估未通过」/「设备能力评估」</td><td>设备性能或内存可能带不动引擎。看提示详情后可点「仍要尝试」/「仍然进入」，或换更高配置的 arm64 设备。</td></tr><tr><td class="q">「这台设备的 CPU 架构不受支持：Mine-imator 引擎目前只有 arm64-v8a 版本（需要 64 位 ARM 设备）。」</td><td>设备不是 64 位 ARM，无法运行该引擎。</td></tr><tr><td class="q">「内核启动失败」/ 黑屏</td><td>看对话框里的详情与 ☰ →「引擎日志」「崩溃记录」；重启应用或点「仍要尝试」。</td></tr><tr><td class="q">导出对话框点「浏览 / 更改文件夹」没反应</td><td>安卓版没有文件对话框通道，属预期现象。直接用默认文件名导出，成品自动进相册或用「我的作品」保存。</td></tr><tr><td class="q">☰ 菜单打不开 / 没有反应</td><td>退出工作室重进；仍异常可从关于页反馈日志。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<ul class="doc-list compact"><li><a href="3d-preview.html">3D 预览</a><span>离线打开导出的 OBJ 与 MTL：单指旋转、双指缩放，自动读取同目录贴图。</span></li><li><a href="ar-place.html">AR 实景摆放</a><span>用摄像头把作品摆在桌面上看比例：底层是相机预览。</span></li><li><a href="png-to-model.html">图片转模型</a><span>把像素图（PNG）转成自包含的 .bbmodel：前景像素变成立方体。</span></li><li><a href="skin-studio.html">角色皮肤工作室</a><span>内嵌的皮肤编辑器：2D 像素笔刷 + 3D 实时预览，支持 64×64 / 128×128、粗细模型与镜像绘制。</span></li><li><a href="blueprint.html">蓝图中心</a><span>内嵌网页版蓝图中心：导入 Java / 基岩的建筑文件（.schematic、.litematic、.mcstructure 等…</span></li></ul>
 </article>
 
     </main>
@@ -245,13 +247,13 @@
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/model.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20Mine-imator%20%E5%8A%A8%E7%94%BB&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/model/mineimator.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

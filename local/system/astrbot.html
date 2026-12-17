@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AstrBot 机器人 · AshenFlame Foundry 文档</title>
-<meta name="description" content="AstrBot 机器人：在手机内一键部署 AstrBot（电脑最新版）+ QQ 桥：二级导航分「总览 / 连接 / 运维」——总览做状态与部署前环境自检；连接负责桥、QQ 扫码与跳浏览器打开 WebUI；运维放日志、诊断、重配与卸载。WebUI 不进 App，全部">
+<meta name="description" content="AstrBot 机器人：在手机内一键部署并运行 AstrBot（电脑最新版）+ QQ 桥（NapCat / SnowLuma 两条桥共用同一个 Linux QQ）：总览 / 连接 / 运维三页，检查环境、部署、启停、看在线状态与面板入口。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/astrbot.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="AstrBot 机器人">
-<meta property="og:description" content="AstrBot 机器人：在手机内一键部署 AstrBot（电脑最新版）+ QQ 桥：二级导航分「总览 / 连接 / 运维」——总览做状态与部署前环境自检；连接负责桥、QQ 扫码与跳浏览器打开 WebUI；运维放日志、诊断、重配与卸载。WebUI 不进 App，全部">
+<meta property="og:description" content="AstrBot 机器人：在手机内一键部署并运行 AstrBot（电脑最新版）+ QQ 桥（NapCat / SnowLuma 两条桥共用同一个 Linux QQ）：总览 / 连接 / 运维三页，检查环境、部署、启停、看在线状态与面板入口。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/astrbot.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "AstrBot 机器人", "description": "在手机内一键部署 AstrBot（电脑最新版）+ QQ 桥：二级导航分「总览 / 连接 / 运维」——总览做状态与部署前环境自检；连接负责桥、QQ 扫码与跳浏览器打开 WebUI；运维放日志、诊断、重配与卸载。WebUI 不进 App，全部跳系统浏览器。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/astrbot.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "系统工具与进阶玩法 / 启动器与玩机", "keywords": ["AstrBot 机器人", "astrbot", "系统工具与进阶玩法", "启动器与玩机", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "系统工具与进阶玩法", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html"}, {"@type": "ListItem", "position": 4, "name": "启动器与玩机", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html#power"}, {"@type": "ListItem", "position": 5, "name": "AstrBot 机器人", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/astrbot.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "AstrBot 机器人", "description": "在手机内一键部署并运行 AstrBot（电脑最新版）+ QQ 桥（NapCat / SnowLuma 两条桥共用同一个 Linux QQ）：总览 / 连接 / 运维三页，检查环境、部署、启停、看在线状态与面板入口。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/astrbot.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "系统工具与进阶玩法 / 启动器与玩机", "keywords": ["AstrBot 机器人", "astrbot", "系统工具与进阶玩法", "启动器与玩机", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "系统工具与进阶玩法", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html"}, {"@type": "ListItem", "position": 4, "name": "启动器与玩机", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html#power"}, {"@type": "ListItem", "position": 5, "name": "AstrBot 机器人", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/astrbot.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -222,22 +223,23 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/system/index.html">系统工具与进阶玩法</a><span class="sep" aria-hidden="true">/</span><a href="../../local/system/index.html#power">启动器与玩机</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">AstrBot 机器人</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>AstrBot 机器人</h1>
-<p class="lead">在手机内一键部署 AstrBot（电脑最新版）+ QQ 桥：二级导航分「总览 / 连接 / 运维」——总览做状态与部署前环境自检；连接负责桥、QQ 扫码与跳浏览器打开 WebUI；运维放日志、诊断、重配与卸载。WebUI 不进 App，全部跳系统浏览器。</p>
+<p class="lead">在手机内一键部署并运行 AstrBot（电脑最新版）+ QQ 桥（NapCat / SnowLuma 两条桥共用同一个 Linux QQ）：总览 / 连接 / 运维三页，检查环境、部署、启停、看在线状态与面板入口。</p>
 <div class="doc-meta">
   <span><a href="index.html">系统工具与进阶玩法</a> › <a href="index.html#power">启动器与玩机</a></span>
-  <span class="meta-tag">本地工具 · Shizuku 部署</span>
+  <span class="meta-tag">本地工具 · 需 Shizuku · 云控可开关</span>
   <code>astrbot</code>
 </div>
-<div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「AstrBot 机器人」。</div></div>
-<h2 id="steps">操作步骤</h2>
-<ol class="steps"><li>先安装并启动 Shizuku 并给本应用授权；进入页面在「总览」查看环境检测结果。</li><li>一键部署：下载并解压运行时与容器到 /data/local/tmp/mineways_astrbot；已部署过会保留数据目录只重装运行时。</li><li>到「连接」里配置 QQ 桥、扫码登录，点 WebUI 会跳系统浏览器打开管理后台。</li><li>运维里可看日志、跑诊断、重配或卸载；卸载会停止所有进程并删除容器、QQ 与配置（有确认框）。</li></ol><h2 id="outputs">输出与产物</h2>
-<ul><li>部署在 <code>/data/local/tmp/mineways_astrbot/</code>（需要 Shizuku 权限访问）。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>首次部署需联网下载运行时，耗时取决于网速；部署前先看环境自检缺什么。</li><li>QQ 桥依赖宿主环境与账号风控，扫码失败先确认桥进程是否运行。</li></ul><h2 id="errors">常见报错</h2>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">提示「先授权 Shizuku」/ 环境检测不通过</td><td>安装并启动 Shizuku 后授权；按总览缺项补齐环境再重试。</td></tr><tr><td class="q">部署中一直显示「环境检测中，请稍候」</td><td>Shizuku 服务或探测超时。确认 Shizuku 存活、网络可用，重启页面重试。</td></tr><tr><td class="q">「导入失败」「应用失败」</td><td>多为运行时包损坏或目录权限不足。清理后重新部署；仍失败可导出日志/诊断查原因。</td></tr><tr><td class="q">QQ 扫码/桥连不上</td><td>检查 QQ 桥进程与账号登录状态；被风控时按页面提示重新扫码或更换账号。</td></tr><tr><td class="q">卸载后想找回数据</td><td>卸载会清空容器、QQ 与配置且不可恢复，操作前先确认或备份。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
-<ul class="doc-list compact"><li><a href="vault.html">文件保险箱</a><span>口令 + 密钥双因子加密任意单文件 ⇄ 加密容器（.寂密）：Argon2id 派生主密钥、AES-256-GCM 双层分块加密。</span></li><li><a href="sparse-file.html">稀疏文件制作器</a><span>填文件名与大小，生成一个声明大小等于输入值、磁盘实际占用几乎为 0 字节的稀疏文件（Linux ftruncate 只改 ino…</span></li><li><a href="magicloader.html">基岩版启动器</a><span>托管 Minecraft 基岩版（com.mojang.minecraftpe），加载 MagicLoader 渲染引擎与光影包。</span></li><li><a href="log-diagnosis.html">日志诊断</a><span>选一个日志包或单个日志文件。</span></li><li><a href="security-guard.html">安全守护</a><span>检测「没人碰屏幕但界面自己在动」的远程操控/自动点击器：一屏四段（状态 / 检测 / 处置 / 溯源日志），缺授权才提示。</span></li></ul>
+<div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「AstrBot 机器人」。部署与启动受云控开关控制（页面会显示「云控未开放」「云控暂停部署」「云控暂停启动」等原因）。</div></div>
+<h2 id="requires">前提条件</h2>
+<ul class="req-list"><li>需要 Shizuku 授权（部署与启动时若未授权会提示「先授权 Shizuku」或「请先部署并授权 Shizuku」）。</li><li>需要安装 Linux QQ（arm64 <code>.deb</code>）；未装时页面显示「未安装（NapCat/SnowLuma 未附带，需导入 arm64 安装包）」并提供「安装 QQ（导入 .deb）」与「浏览器打开」下载入口。</li><li>服务器与容器资源占用较大，需足够存储空间。</li></ul><h2 id="steps">操作步骤</h2>
+<ol class="steps"><li>「总览」页先看部署环境自检：点「重新检测」，逐项显示是否满足；汇总显示「全部就绪」或「有 N 项不满足」并标出缺项与「点复制」按钮。</li><li>点「一键部署」开始部署（会先确认）；部署完成后点「启动」（也可「停止」）。状态卡显示 AstrBot WebUI、反向 WS、QQ 桥、消息链路、Linux QQ 各项状态：「运行中 / 在线 / 监听中 / 已连通 / 已安装」或未运行原因；页面还会显示「云控与运维」维护公告。</li><li>「连接」页选择 QQ 桥（NapCat 或 SnowLuma，「两条桥共用同一个 Linux QQ；切换后点「启动」生效」，选中后提示「已选 NapCat；点「启动」生效」），并安装 Linux QQ（导入 <code>.deb</code>）。</li><li>面板入口一律交给系统浏览器：「AstrBot 面板」「QQ 扫码登录」「SnowLuma 面板」「noVNC 桌面」；面板账号可点一下复制（首次启动后自动生成）。</li><li>「运维」页可「重新应用三端配置」「诊断（可复制）」查看运行 / 部署日志，或「卸载 AstrBot」。</li></ol><h2 id="outputs">输出与产物</h2>
+<ul><li>服务运行日志与配置在应用私有目录；面板入口在系统浏览器打开；诊断可复制反馈。</li></ul><h2 id="tips">实用技巧</h2>
+<ul><li>首次部署前先看环境自检与是否安装 Linux QQ；缺 QQ 时按页内入口导入 arm64 <code>.deb</code>。</li><li>切换 NapCat / SnowLuma 后必须重新点「启动」生效。</li><li>云控可能暂停部署或启动（维护中），页面会给出具体原因，不是本地故障。</li></ul><h2 id="errors">常见报错</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「先授权 Shizuku」/「请先部署并授权 Shizuku」</td><td>先在弹出请求里允许 Shizuku 授权；未安装 Shizuku 先安装并启动服务。</td></tr><tr><td class="q">「云控暂停部署（维护中）」/「云控未开放」</td><td>云控暂时关闭了部署/启动能力，等维护结束或配置放开。</td></tr><tr><td class="q">「未安装（NapCat/SnowLuma 未附带，需导入 arm64 安装包）」</td><td>点「安装 QQ（导入 .deb）」并选 arm64 的 Linux QQ 安装包。</td></tr><tr><td class="q">面板打不开 / 账号看不到</td><td>面板一律在系统浏览器打开；首次启动后才生成账号密码，在页面卡片点一下复制。</td></tr><tr><td class="q">启动失败 / 状态一直未运行</td><td>到「运维 → 诊断（可复制）」查看原因并反馈；确认已部署完成并选了 QQ 桥。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<ul class="doc-list compact"><li><a href="vault.html">文件保险箱</a><span>用口令 + 本机密钥双因子加密任意文件为 .寂密 容器，或把 .寂密 解密回明文。</span></li><li><a href="sparse-file.html">稀疏文件制作器</a><span>填文件名与大小，生成一个「声明大小 = 输入值、磁盘实际占用 0 字节」的稀疏文件：只改文件头的长度字段，不写任何数据。</span></li><li><a href="magicloader.html">基岩版启动器</a><span>托管 Minecraft 基岩版（com.mojang.minecraftpe）作为独立游戏进程启动。</span></li><li><a href="log-diagnosis.html">日志诊断</a><span>把日志包（zip）或单个 .log / .txt 扔进来：自动识别来源（MC / 安卓 / Windows / Linux / …</span></li><li><a href="security-guard.html">安全守护</a><span>检测「没人碰屏幕但界面自己在动」：远程操控 / 自动点击器一露头就进入 Lockdown，先只切断嫌疑应用自己的联网。</span></li></ul>
 </article>
 
     </main>
@@ -245,13 +247,13 @@
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/system.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20AstrBot%20%E6%9C%BA%E5%99%A8%E4%BA%BA&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/system/astrbot.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

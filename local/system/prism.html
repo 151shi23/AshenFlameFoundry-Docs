@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>棱镜玩机 · AshenFlame Foundry 文档</title>
-<meta name="description" content="棱镜玩机：按本机系统自动裁剪的玩机工具箱：小米/澎湃OS、vivo/iQOO OriginOS、OPPO/一加/真我 ColorOS 专属表与通用表，用户可手动切换。所有功能都是「读现值 → 写 → 回读校验 → 失败回滚」，首次修改前把原值存入 o">
+<meta name="description" content="棱镜玩机：按本机系统自动适配：澎湃OS / OriginOS / ColorOS 专属开关 + Android 通用项（冻结、卸载、动画速度、状态栏、演示模式、应用管理、权限审计等）；所有可逆改动先备份原值，支持一键恢复。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/prism.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="棱镜玩机">
-<meta property="og:description" content="棱镜玩机：按本机系统自动裁剪的玩机工具箱：小米/澎湃OS、vivo/iQOO OriginOS、OPPO/一加/真我 ColorOS 专属表与通用表，用户可手动切换。所有功能都是「读现值 → 写 → 回读校验 → 失败回滚」，首次修改前把原值存入 o">
+<meta property="og:description" content="棱镜玩机：按本机系统自动适配：澎湃OS / OriginOS / ColorOS 专属开关 + Android 通用项（冻结、卸载、动画速度、状态栏、演示模式、应用管理、权限审计等）；所有可逆改动先备份原值，支持一键恢复。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/prism.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "棱镜玩机", "description": "按本机系统自动裁剪的玩机工具箱：小米/澎湃OS、vivo/iQOO OriginOS、OPPO/一加/真我 ColorOS 专属表与通用表，用户可手动切换。所有功能都是「读现值 → 写 → 回读校验 → 失败回滚」，首次修改前把原值存入 original_*；附权限审计与一键锁屏（需 Shizuku/写设置权限）。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/prism.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "系统工具与进阶玩法 / 启动器与玩机", "keywords": ["棱镜玩机", "prism", "系统工具与进阶玩法", "启动器与玩机", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "系统工具与进阶玩法", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html"}, {"@type": "ListItem", "position": 4, "name": "启动器与玩机", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html#power"}, {"@type": "ListItem", "position": 5, "name": "棱镜玩机", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/prism.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "棱镜玩机", "description": "按本机系统自动适配：澎湃OS / OriginOS / ColorOS 专属开关 + Android 通用项（冻结、卸载、动画速度、状态栏、演示模式、应用管理、权限审计等）；所有可逆改动先备份原值，支持一键恢复。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/prism.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "系统工具与进阶玩法 / 启动器与玩机", "keywords": ["棱镜玩机", "prism", "系统工具与进阶玩法", "启动器与玩机", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "系统工具与进阶玩法", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html"}, {"@type": "ListItem", "position": 4, "name": "启动器与玩机", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html#power"}, {"@type": "ListItem", "position": 5, "name": "棱镜玩机", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/prism.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -222,22 +223,23 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/system/index.html">系统工具与进阶玩法</a><span class="sep" aria-hidden="true">/</span><a href="../../local/system/index.html#power">启动器与玩机</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">棱镜玩机</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>棱镜玩机</h1>
-<p class="lead">按本机系统自动裁剪的玩机工具箱：小米/澎湃OS、vivo/iQOO OriginOS、OPPO/一加/真我 ColorOS 专属表与通用表，用户可手动切换。所有功能都是「读现值 → 写 → 回读校验 → 失败回滚」，首次修改前把原值存入 original_*；附权限审计与一键锁屏（需 Shizuku/写设置权限）。</p>
+<p class="lead">按本机系统自动适配：澎湃OS / OriginOS / ColorOS 专属开关 + Android 通用项（冻结、卸载、动画速度、状态栏、演示模式、应用管理、权限审计等）；所有可逆改动先备份原值，支持一键恢复。</p>
 <div class="doc-meta">
   <span><a href="index.html">系统工具与进阶玩法</a> › <a href="index.html#power">启动器与玩机</a></span>
-  <span class="meta-tag">本地工具 · 多品牌 ROM</span>
+  <span class="meta-tag">本地工具 · 需 Shizuku</span>
   <code>prism</code>
 </div>
-<div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「棱镜玩机」（云控 prism_on=0 时整块下架）。</div></div>
-<h2 id="steps">操作步骤</h2>
-<ol class="steps"><li>进入后看状态卡（本机型号/ROM/通道）与对应品牌分区；ROM 移植/特殊机型可手动切到通用或其他品牌表。</li><li>选择要改的开关或档位（高刷、极暗、指纹动画、插帧等），按提示授权 Shizuku 或写入设置权限。</li><li>改动后应用会自动回读校验，写入被拒会回滚；想恢复时按 original_* 备份还原。</li></ol><h2 id="outputs">输出与产物</h2>
-<ul><li>修改的是系统设置；原值备份保存在本机偏好。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>品牌表只决定先展示哪套界面，能不能改由真实读写判断，不只看品牌名。</li><li>插帧/直驱供电/充电 AOD 等为特定品牌专属且依赖机型与版本，改动可能需重启生效。</li></ul><h2 id="errors">常见报错</h2>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">提示「先激活 Shizuku 或授予写设置权限」「需要先用 Shizuku 授权一次」</td><td>安装并启动 Shizuku 后在本页授权；按提示点「已发起 Shizuku 授权」并允许弹窗。</td></tr><tr><td class="q">「命令失败」「部分包未处理成功」</td><td>该键在当前 ROM 被拒绝或包不存在，应用会自动回滚。换通用表或跳过该项。</td></tr><tr><td class="q">提示「不能操作本应用」</td><td>权限审计/冻结为了保证自身可用，禁止对本应用自身执行。</td></tr><tr><td class="q">「读取失败」</td><td>系统设置读取被拒或通道未就绪，重新授权/重启应用后重试。</td></tr><tr><td class="q">想撤销改动</td><td>按 original_* 保存的原值恢复；若忘记原值，重启或查对应 ROM 默认值。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
-<ul class="doc-list compact"><li><a href="vault.html">文件保险箱</a><span>口令 + 密钥双因子加密任意单文件 ⇄ 加密容器（.寂密）：Argon2id 派生主密钥、AES-256-GCM 双层分块加密。</span></li><li><a href="sparse-file.html">稀疏文件制作器</a><span>填文件名与大小，生成一个声明大小等于输入值、磁盘实际占用几乎为 0 字节的稀疏文件（Linux ftruncate 只改 ino…</span></li><li><a href="magicloader.html">基岩版启动器</a><span>托管 Minecraft 基岩版（com.mojang.minecraftpe），加载 MagicLoader 渲染引擎与光影包。</span></li><li><a href="log-diagnosis.html">日志诊断</a><span>选一个日志包或单个日志文件。</span></li><li><a href="security-guard.html">安全守护</a><span>检测「没人碰屏幕但界面自己在动」的远程操控/自动点击器：一屏四段（状态 / 检测 / 处置 / 溯源日志），缺授权才提示。</span></li></ul>
+<div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「棱镜玩机」。云控 <code>prism_on=0</code> 时提示「棱镜玩机已被云端关闭」。</div></div>
+<h2 id="requires">前提条件</h2>
+<ul class="req-list"><li>需要 Shizuku（顶部「○ 未授权 / ● 已授权」），部分写设置项需要 Shizuku 或「写设置」权限；未授权时提示「先激活 Shizuku 或授予写设置权限」「一键锁屏需要 Shizuku」。</li><li>按 <code>Build.MANUFACTURER</code> + ROM 属性自动识别系统；未识别的 ROM 只显示 Android 通用项。</li></ul><h2 id="steps">操作步骤</h2>
+<ol class="steps"><li>进入时「正在识别本机系统…」，顶部显示品牌 ROM 与授权状态（「● 已授权」/「○ 未授权」）；点「刷新」重新识别，点「授权」按提示激活 Shizuku（或在授权弹窗里允许）。</li><li>功能列表按当前系统裁剪显示：ColorOS 15/16 覆盖最全（高刷/极暗/指纹动画等为 ColorOS 专属）、vivo 有插帧/直驱供电/充电 AOD 等；澎湃OS 只保留可读写校验通过的项，写入被拒会自动回滚。可按关键词搜索功能。</li><li>点单个功能进入其操作页（开关、选择应用、修改名称、授予权限、体检等）：例如「分应用断网」「演示模式」「Animator 时长」「应用管理」「应用待机分组」「权限审计」「电池循环与损耗」等；带「说明」的可先看说明与风险。</li><li>所有可逆功能首次修改前会写入 <code>original_<键></code> 备份；点「一键恢复全部修改」只恢复设置键，不解冻/不装回应用。</li><li>云控会隐藏或停用部分功能：页面显示「隐藏 N 项 / 停用 N 项（灰色行，点按看原因）」「云端限制：只开放到「安全 / 谨慎」档功能」；灰色行点按会显示「该功能已被云端停用，恢复时间以配置为准。」。</li></ol><h2 id="outputs">输出与产物</h2>
+<ul><li>只修改系统设置 / 应用状态；原值备份保存在应用私有目录（<code>original_<键></code>），用于一键恢复。</li></ul><h2 id="tips">实用技巧</h2>
+<ul><li>改风险项前先看功能说明与风险提示；不确定就先备份或跳过。</li><li>某些项写入被拒会自动回滚，这是正常保护，不是没生效的 bug。</li><li>品牌专属项在其他 ROM 上不会显示，是已按当前适配系统自动隐藏。</li><li>「一键恢复全部修改」不会把冻结/卸载的应用装回来，需要手动处理。</li></ul><h2 id="errors">常见报错</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「棱镜玩机已被云端关闭」</td><td>云控关闭了本工具。等配置恢复后再用。</td></tr><tr><td class="q">「○ 未授权」/「先激活 Shizuku 或授予写设置权限」</td><td>点授权按提示启动 Shizuku（无线调试）并允许；部分项可改授系统写设置权限。</td></tr><tr><td class="q">「Shizuku 没有运行…」/「Shizuku 授权被拒绝」</td><td>打开 Shizuku 按首页提示启动服务，回到本页点「激活 Shizuku」；被拒后在 Shizuku 里重新授权。</td></tr><tr><td class="q">「该功能已被云端停用，恢复时间以配置为准。」</td><td>云控把该功能置为停用；等配置恢复或换用其他未停用功能。</td></tr><tr><td class="q">「所有功能都被云端配置关闭了。」/「没有匹配的功能，换个关键词试试。」</td><td>搜索词太窄或云控全部隐藏；清空搜索或等配置恢复。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<ul class="doc-list compact"><li><a href="vault.html">文件保险箱</a><span>用口令 + 本机密钥双因子加密任意文件为 .寂密 容器，或把 .寂密 解密回明文。</span></li><li><a href="sparse-file.html">稀疏文件制作器</a><span>填文件名与大小，生成一个「声明大小 = 输入值、磁盘实际占用 0 字节」的稀疏文件：只改文件头的长度字段，不写任何数据。</span></li><li><a href="magicloader.html">基岩版启动器</a><span>托管 Minecraft 基岩版（com.mojang.minecraftpe）作为独立游戏进程启动。</span></li><li><a href="log-diagnosis.html">日志诊断</a><span>把日志包（zip）或单个 .log / .txt 扔进来：自动识别来源（MC / 安卓 / Windows / Linux / …</span></li><li><a href="security-guard.html">安全守护</a><span>检测「没人碰屏幕但界面自己在动」：远程操控 / 自动点击器一露头就进入 Lockdown，先只切断嫌疑应用自己的联网。</span></li></ul>
 </article>
 
     </main>
@@ -245,13 +247,13 @@
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/system.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E6%A3%B1%E9%95%9C%E7%8E%A9%E6%9C%BA&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/system/prism.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

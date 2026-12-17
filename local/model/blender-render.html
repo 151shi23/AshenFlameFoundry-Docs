@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blender 渲染 · AshenFlame Foundry 文档</title>
-<meta name="description" content="Blender 渲染：在手机本地跑完整 Blender：通过 Shizuku 提权安装 glibc sysroot 与官方 Blender（运行时下载，不打进 APK），选择 .blend 工程或整个工程文件夹，设置渲染参数后后台渲染，支持预览与保存到相册。">
+<meta name="description" content="Blender 渲染：在手机本地跑完整 Blender：官方 glibc 引擎 + 官方 Linux 版 Blender，运行时下载安装（不进 APK），需要 Shizuku 提权。支持 Cycles / EEVEE / Workbench、静帧与动画、PNG">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/blender-render.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="Blender 渲染">
-<meta property="og:description" content="Blender 渲染：在手机本地跑完整 Blender：通过 Shizuku 提权安装 glibc sysroot 与官方 Blender（运行时下载，不打进 APK），选择 .blend 工程或整个工程文件夹，设置渲染参数后后台渲染，支持预览与保存到相册。">
+<meta property="og:description" content="Blender 渲染：在手机本地跑完整 Blender：官方 glibc 引擎 + 官方 Linux 版 Blender，运行时下载安装（不进 APK），需要 Shizuku 提权。支持 Cycles / EEVEE / Workbench、静帧与动画、PNG">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/blender-render.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Blender 渲染", "description": "在手机本地跑完整 Blender：通过 Shizuku 提权安装 glibc sysroot 与官方 Blender（运行时下载，不打进 APK），选择 .blend 工程或整个工程文件夹，设置渲染参数后后台渲染，支持预览与保存到相册。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/blender-render.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "模型与 3D 创作 / 动画与渲染", "keywords": ["Blender 渲染", "blender", "模型与 3D 创作", "动画与渲染", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "模型与 3D 创作", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html"}, {"@type": "ListItem", "position": 4, "name": "动画与渲染", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html#anim"}, {"@type": "ListItem", "position": 5, "name": "Blender 渲染", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/blender-render.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Blender 渲染", "description": "在手机本地跑完整 Blender：官方 glibc 引擎 + 官方 Linux 版 Blender，运行时下载安装（不进 APK），需要 Shizuku 提权。支持 Cycles / EEVEE / Workbench、静帧与动画、PNG 序列或直接视频，带预检、自检与 GPU 探测。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/blender-render.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "模型与 3D 创作 / 动画与渲染", "keywords": ["Blender 渲染", "blender", "模型与 3D 创作", "动画与渲染", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "模型与 3D 创作", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html"}, {"@type": "ListItem", "position": 4, "name": "动画与渲染", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html#anim"}, {"@type": "ListItem", "position": 5, "name": "Blender 渲染", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/blender-render.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -222,22 +223,23 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html">模型与 3D 创作</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html#anim">动画与渲染</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Blender 渲染</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>Blender 渲染</h1>
-<p class="lead">在手机本地跑完整 Blender：通过 Shizuku 提权安装 glibc sysroot 与官方 Blender（运行时下载，不打进 APK），选择 .blend 工程或整个工程文件夹，设置渲染参数后后台渲染，支持预览与保存到相册。</p>
+<p class="lead">在手机本地跑完整 Blender：官方 glibc 引擎 + 官方 Linux 版 Blender，运行时下载安装（不进 APK），需要 Shizuku 提权。支持 Cycles / EEVEE / Workbench、静帧与动画、PNG 序列或直接视频，带预检、自检与 GPU 探测。</p>
 <div class="doc-meta">
   <span><a href="index.html">模型与 3D 创作</a> › <a href="index.html#anim">动画与渲染</a></span>
-  <span class="meta-tag">本地工具 · Shizuku + 运行时</span>
+  <span class="meta-tag">本地工具 · 需 Shizuku · 运行时下载环境</span>
   <code>blender</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「Blender 渲染」。</div></div>
-<h2 id="steps">操作步骤</h2>
-<ol class="steps"><li>先安装并启动 Shizuku，回到页面点「申请 / 检查授权」并允许。</li><li>点安装环境：下载 glibc 运行环境与官方 Blender 运行时（需网络，耗时取决于网速）。</li><li>选择工程：单个 .blend 或用「选择工程文件夹」连同外部贴图/字体等相对路径素材一起导入；可先用模板做自检。</li><li>设置渲染参数（引擎、分辨率、采样、静帧/动画、输出格式等；高级参数可写 key=value 自定义 env），点开始渲染。</li><li>渲染在后台进行，可取消（当前帧中止，已渲好的帧保留）；完成后预览并把结果保存到相册/下载。</li></ol><h2 id="outputs">输出与产物</h2>
-<ul><li>渲染出的图片/帧序列保存在应用可访问的输出目录，可通过页面保存到相册或分享。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>单文件模式只带 .blend 本身，用到外部贴图的工程一定要选整个工程文件夹。</li><li>自检用工程可快速区分「环境问题」和「工程问题」：Cycles 失败多为环境/编译器，只有 Cycles 过则是 GL 路径（EEVEE/Workbench）没通，全过才说明环境没问题。</li><li>部分 GPU 加速依赖厂商驱动（如 Mali 的 panfork 需要自行放入 .so）；不懂时用默认 CPU/Cycles 渲染。</li></ul><h2 id="errors">常见报错</h2>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">提示「没装 Shizuku」或「先授权 Shizuku」</td><td>本功能需要 Shizuku 提供提权环境。到应用商店安装 Shizuku 并按向导启动（无线调试或 ADB 模式），再回来授权。</td></tr><tr><td class="q">提示「先装环境」</td><td>先点安装环境下载运行时；未装环境时无法启动 Blender 内核。</td></tr><tr><td class="q">渲染失败 / 自检不过</td><td>先跑自检看失败在哪一环：环境没装好就重装环境；工程渲染失败检查 .blend 版本、缺失贴图（改用工程文件夹导入）。</td></tr><tr><td class="q">内存不足或被系统杀掉</td><td>手机渲染大工程内存有限：降低分辨率/采样、关闭后台应用，或拆小工程后再渲。</td></tr><tr><td class="q">想用加速模式但不可用</td><td>加速需要设备 GPU 驱动/节点支持；Mali 用户需自行准备对应驱动并切换自定义驱动 env。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
-<ul class="doc-list compact"><li><a href="3d-preview.html">3D 预览</a><span>离线 3D 预览 OBJ 与 MTL，不用安装额外软件。</span></li><li><a href="ar-place.html">AR 实景摆放</a><span>摄像头预览铺底，透明 WebGL 层叠加 three.js 模型，把 Minecraft 作品摆在现实桌面上看比例。</span></li><li><a href="png-to-model.html">图片转模型</a><span>把纯色背景或全透明背景的像素图逐像素转成 Blockbench 的 .bbmodel。</span></li><li><a href="skin-studio.html">角色皮肤工作室</a><span>内嵌 SkinCrafter（基于 eheikes/mc-skin-editor 的 Apache-2.0 内核）：2D 像素笔…</span></li><li><a href="blueprint.html">蓝图中心</a><span>导入 Java / 基岩的建筑结构文件，直接在手机上三维预览、查看尺寸与方块构成，不用先装进存档。</span></li></ul>
+<h2 id="requires">前提条件</h2>
+<ul class="req-list"><li>需要安装并运行 Shizuku 并授权本应用（原生程序不能放在应用私有目录，那里是 noexec）。</li><li>渲染环境与引擎运行时下载，需要网络与较大存储空间；仅 64 位 ARM。</li><li>硬件 GPU 加速只对 EEVEE / Workbench 有意义（Cycles 手机上只能 CPU）；安卓上的硬件路是 Vulkan + Zink（Adreno 用 Mesa Turnip，Mali 用 Panfrost / PanVK）。</li></ul><h2 id="steps">操作步骤</h2>
+<ol class="steps"><li>「① 环境」页签：点「申请 / 检查授权」授权 Shizuku（未装会提示「没装 Shizuku：请先从应用商店安装并启动（root 或 adb 模式都行）」，可用「打开 Shizuku」跳转）。</li><li>「② 渲染环境」页签：点「安装 / 更新」下载安装引擎与 Blender（可选「镜像设置」改下载源、「卸载环境」清理）。</li><li>「③ 工程文件」页签：点「选择 .blend」选单文件（只带 <code>.blend</code> 自身），或点「选择工程文件夹」把相对路径的外部贴图/字体一起复制进来；也可用「模板工程（原生 .blend）」内置模板或官方发行包自带场景直接开工；「工程工具」可处理材质/UV/贴图。</li><li>「④ 渲染参数」页签：选择引擎（Cycles（CPU 光追 · 最稳）/ EEVEE（需软件 OpenGL · 快）/ Workbench（着色预览 · 最快））、分辨率（960×540 预览 / 720p / 1080p / 工程原始分辨率）、输出格式（静帧 PNG / JPEG / WebP / TIFF / BMP / OpenEXR；PNG 序列（可断点续渲）；视频 MP4 H.264 / H.265、WebM VP9、MKV H.264）、帧率、采样数、画质、是否渲染动画及起止帧、透明背景、视频是否带音频等。</li><li>渲染前建议先点「渲染前预检（推荐）」或「最小自检渲染」（256×256 / 1 采样，分别试引擎并给出结论：Cycles 失败=环境问题；只有 Cycles 过=GL 那条路没通；全过=环境没问题）。</li><li>在「④ 硬件加速（GPU）」区可「GPU 探测并试跑」「装 Mesa Vulkan 驱动」「只看设备信息」「自定义驱动 env」。</li><li>点「开始渲染」；进度与日志实时显示，可点「取消」（当前帧中止，已渲好的帧保留）。</li><li>「⑤ 渲染产物」页签：点「刷新」查看产物；PNG 序列可用「序列 → MP4（硬编）」合成视频；「清空产物」清理输出；「工程工具（材质/UV/贴图）」再进工程工具。</li><li>可选组件与体检：「体检并补依赖」「装 ffmpeg 工具」（Debian ffmpeg 用于转码/抽帧/改封装；Blender 本体自带 FFmpeg 可直接渲视频）、「装 BlenderProc」「查看上次崩溃」「复制运行日志」。</li></ol><h2 id="outputs">输出与产物</h2>
+<ul><li>渲染产物保存在环境的数据/输出目录，通过「刷新」列出；PNG 序列可硬编成 MP4。具体路径在产物列表与日志里显示。</li><li>运行日志可「复制运行日志」反馈；崩溃记录在「查看上次崩溃」里。</li></ul><h2 id="tips">实用技巧</h2>
+<ul><li>第一次用先走「安装 / 更新」→「最小自检渲染」→ 再渲正式工程，能最快区分环境问题与工程问题。</li><li>单文件 <code>.blend</code> 不带外部贴图/字体时画面会丢材质，改用「选择工程文件夹」。</li><li>EEVEE / Workbench 依赖 GL；不稳时用 Cycles CPU，或先探测 GPU 再决定。</li><li>动画渲得慢时优先用 PNG 序列（可断点续渲），再用硬编合成 MP4。</li></ul><h2 id="errors">常见报错</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「先授权 Shizuku」</td><td>在「① 环境」点「申请 / 检查授权」，并确保 Shizuku 服务在运行。</td></tr><tr><td class="q">「先装环境」</td><td>在「② 渲染环境」点「安装 / 更新」完成环境安装后再渲染。</td></tr><tr><td class="q">「自检也要用一个工程：先选 .blend 或生成一个模板」</td><td>先选工程文件或生成模板工程，再做最小自检。</td></tr><tr><td class="q">「没装 Shizuku：请先从应用商店安装并启动（root 或 adb 模式都行）」</td><td>安装 Shizuku 并启动服务（root 或 ADB 模式均可）后重试。</td></tr><tr><td class="q">EEVEE / Workbench 起不来</td><td>GL 路径未通。先用 Cycles；或到 GPU 区「GPU 探测并试跑」「装 Mesa Vulkan 驱动」；Mali 设备可能需要自行放 <code>.so</code> 并用「自定义驱动 env」。</td></tr><tr><td class="q">渲染失败 / 闪退</td><td>先看「运行日志」与「查看上次崩溃」，再点「体检并补依赖」；对照最小自检结果判断是环境还是工程问题。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<ul class="doc-list compact"><li><a href="3d-preview.html">3D 预览</a><span>离线打开导出的 OBJ 与 MTL：单指旋转、双指缩放，自动读取同目录贴图。</span></li><li><a href="ar-place.html">AR 实景摆放</a><span>用摄像头把作品摆在桌面上看比例：底层是相机预览。</span></li><li><a href="png-to-model.html">图片转模型</a><span>把像素图（PNG）转成自包含的 .bbmodel：前景像素变成立方体。</span></li><li><a href="skin-studio.html">角色皮肤工作室</a><span>内嵌的皮肤编辑器：2D 像素笔刷 + 3D 实时预览，支持 64×64 / 128×128、粗细模型与镜像绘制。</span></li><li><a href="blueprint.html">蓝图中心</a><span>内嵌网页版蓝图中心：导入 Java / 基岩的建筑文件（.schematic、.litematic、.mcstructure 等…</span></li></ul>
 </article>
 
     </main>
@@ -245,13 +247,13 @@
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/model.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20Blender%20%E6%B8%B2%E6%9F%93&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/model/blender-render.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

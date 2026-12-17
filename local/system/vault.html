@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>文件保险箱 · AshenFlame Foundry 文档</title>
-<meta name="description" content="文件保险箱：口令 + 密钥双因子加密任意单文件 ⇄ 加密容器（.寂密）：Argon2id 派生主密钥、AES-256-GCM 双层分块加密，文件头/元数据/每个数据块都带认证，改一个字节都打不开。全程离线；密钥只保存在本机。">
+<meta name="description" content="文件保险箱：用口令 + 本机密钥双因子加密任意文件为 .寂密 容器，或把 .寂密 解密回明文；密码学全程离线（Argon2id），密钥只保存在本机，可导出迁移。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/vault.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="文件保险箱">
-<meta property="og:description" content="文件保险箱：口令 + 密钥双因子加密任意单文件 ⇄ 加密容器（.寂密）：Argon2id 派生主密钥、AES-256-GCM 双层分块加密，文件头/元数据/每个数据块都带认证，改一个字节都打不开。全程离线；密钥只保存在本机。">
+<meta property="og:description" content="文件保险箱：用口令 + 本机密钥双因子加密任意文件为 .寂密 容器，或把 .寂密 解密回明文；密码学全程离线（Argon2id），密钥只保存在本机，可导出迁移。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/vault.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "文件保险箱", "description": "口令 + 密钥双因子加密任意单文件 ⇄ 加密容器（.寂密）：Argon2id 派生主密钥、AES-256-GCM 双层分块加密，文件头/元数据/每个数据块都带认证，改一个字节都打不开。全程离线；密钥只保存在本机。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/vault.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "系统工具与进阶玩法 / 文件与存储", "keywords": ["文件保险箱", "vault", "系统工具与进阶玩法", "文件与存储", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "系统工具与进阶玩法", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html"}, {"@type": "ListItem", "position": 4, "name": "文件与存储", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html#files"}, {"@type": "ListItem", "position": 5, "name": "文件保险箱", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/vault.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "文件保险箱", "description": "用口令 + 本机密钥双因子加密任意文件为 .寂密 容器，或把 .寂密 解密回明文；密码学全程离线（Argon2id），密钥只保存在本机，可导出迁移。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/vault.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "系统工具与进阶玩法 / 文件与存储", "keywords": ["文件保险箱", "vault", "系统工具与进阶玩法", "文件与存储", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "系统工具与进阶玩法", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html"}, {"@type": "ListItem", "position": 4, "name": "文件与存储", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html#files"}, {"@type": "ListItem", "position": 5, "name": "文件保险箱", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/vault.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -222,22 +223,23 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/system/index.html">系统工具与进阶玩法</a><span class="sep" aria-hidden="true">/</span><a href="../../local/system/index.html#files">文件与存储</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">文件保险箱</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>文件保险箱</h1>
-<p class="lead">口令 + 密钥双因子加密任意单文件 ⇄ 加密容器（.寂密）：Argon2id 派生主密钥、AES-256-GCM 双层分块加密，文件头/元数据/每个数据块都带认证，改一个字节都打不开。全程离线；密钥只保存在本机。</p>
+<p class="lead">用口令 + 本机密钥双因子加密任意文件为 <code>.寂密</code> 容器，或把 <code>.寂密</code> 解密回明文；密码学全程离线（Argon2id），密钥只保存在本机，可导出迁移。</p>
 <div class="doc-meta">
   <span><a href="index.html">系统工具与进阶玩法</a> › <a href="index.html#files">文件与存储</a></span>
-  <span class="meta-tag">本地工具 · 密码学离线</span>
+  <span class="meta-tag">本地工具 · 口令 + 密钥双因子</span>
   <code>vault</code>
 </div>
-<div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「文件保险箱」。</div></div>
-<h2 id="steps">操作步骤</h2>
-<ol class="steps"><li>首次使用先生成密钥（或导入已有密钥），并按提示把密钥导出备份存到别处——丢了密钥，只有口令也解不开。</li><li>加密：选文件 → 输入/确认口令 → 生成 .寂密 容器，产物写到 <code>下载/文件保险箱/</code>。</li><li>解密：选 .寂密 文件 → 输入口令 + 使用对应密钥 → 还原明文到 <code>下载/文件保险箱/解密/</code>。</li><li>换密钥/导出密钥在页面密钥管理区操作；换密钥后旧文件只能用旧密钥打开。</li></ol><h2 id="outputs">输出与产物</h2>
-<ul><li>加密容器：<code>内部存储/Download/文件保险箱/</code>；解密明文：<code>Download/文件保险箱/解密/</code>。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>口令和密钥缺一不可；把导出的密钥与口令分开保管。</li><li>大文件分块进度会显示；全程不联网、不上传。</li></ul><h2 id="errors">常见报错</h2>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「请先生成或导入密钥」/「先选文件」</td><td>按顺序先完成密钥步骤，再选文件执行加解密。</td></tr><tr><td class="q">提示「丢了密钥，只有口令也打不开」</td><td>双因子设计，没有后门。若密钥已丢失，该文件无法恢复；请平时导出备份。</td></tr><tr><td class="q">「KDF 参数超出支持范围（文件可能被伪造）」</td><td>文件头异常或被篡改，拒绝解密以防强制资源耗尽。换用原始文件或重新加密生成容器。</td></tr><tr><td class="q">「无法在『下载』里创建文件」「无法创建输出目录」</td><td>存储空间不足或下载目录不可写。清理空间、检查存储权限后重试。</td></tr><tr><td class="q">「缓存目录不可用」「没有可用的保存对话框」</td><td>系统存储/文件选择器异常。重启应用后重试；必要时换保存位置。</td></tr><tr><td class="q">解密失败</td><td>口令/密钥不匹配，或文件被改过一个字节（认证失败）。确认使用的是加密时那把密钥，并检查文件完整性。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
-<ul class="doc-list compact"><li><a href="sparse-file.html">稀疏文件制作器</a><span>填文件名与大小，生成一个声明大小等于输入值、磁盘实际占用几乎为 0 字节的稀疏文件（Linux ftruncate 只改 ino…</span></li><li><a href="magicloader.html">基岩版启动器</a><span>托管 Minecraft 基岩版（com.mojang.minecraftpe），加载 MagicLoader 渲染引擎与光影包。</span></li><li><a href="log-diagnosis.html">日志诊断</a><span>选一个日志包或单个日志文件。</span></li><li><a href="security-guard.html">安全守护</a><span>检测「没人碰屏幕但界面自己在动」的远程操控/自动点击器：一屏四段（状态 / 检测 / 处置 / 溯源日志），缺授权才提示。</span></li><li><a href="astrbot.html">AstrBot 机器人</a><span>在手机内一键部署 AstrBot（电脑最新版）+ QQ 桥：二级导航分「总览 / 连接 / 运维」——总览做状态与部署前环境自检。</span></li></ul>
+<div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「文件保险箱」。云控 <code>vault_on=0</code> 时提示「文件保险箱已被云端关闭」。</div></div>
+<h2 id="requires">前提条件</h2>
+<ul class="req-list"><li>必须先生成或导入密钥；只记得口令、没有密钥也打不开。换手机前要先用「导出」把密钥带走。</li><li>口令至少 8 位；标准强度 Argon2id 32 MiB × 3，强力强度 256 MiB × 6（抗暴力更强，老机可能卡几十秒）。</li></ul><h2 id="steps">操作步骤</h2>
+<ol class="steps"><li>顶部切换「加密」或「解密」模式。先处理密钥：点「生成新密钥」（会提示「换密钥后，之前用旧密钥加密的文件只能用旧密钥打开…」，确认后显示新密钥指纹），或用「导入」导入已有密钥；也可用「导出」保存密钥文件（丢密钥=打不开）。</li><li>填写「口令」（至少 8 位，建议一句话）和「再输一次，确认没打错」；选强度「标准」或「强力（更慢）」。</li><li>点「选择文件」选要加密的文件（或要解密的 <code>.寂密</code> 容器）；载入后提示「已载入文件，输入口令后点「开始加密」」/「已载入容器，输入口令后点「开始解密」」。</li><li>点「开始加密」或「开始解密」，处理中显示进度并可取消；完成后显示结果与产物路径，可「分享 / 导出」。</li></ol><h2 id="outputs">输出与产物</h2>
+<ul><li>加密产物：<code>内部存储/Download/文件保险箱/</code> 下的 <code><文件名>.寂密</code>。</li><li>解密产物：<code>内部存储/Download/文件保险箱/解密/</code> 下的明文文件。</li></ul><h2 id="tips">实用技巧</h2>
+<ul><li>密钥与口令都要保管好：两者缺一不可，丢了无法找回。</li><li>强力强度适合重要文件；老机型可能卡几十秒，属正常。</li><li>导出密钥后请存到离线安全的地方，不要和加密文件放同一台设备。</li><li>加密/解密在后台进行，可取消；结果区会依次追加报告，结束时显示「完成」「已取消」或「失败：…」。</li></ul><h2 id="errors">常见报错</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「请先生成或导入密钥」/「密钥缺失：点「生成新密钥」」</td><td>还没有本机密钥。点「生成新密钥」，或用「导入」导入之前导出的密钥。</td></tr><tr><td class="q">「口令至少 8 位」/「两次口令不一致」</td><td>按提示改口令：至少 8 位，两次输入完全一致。</td></tr><tr><td class="q">「先选文件」</td><td>还没选择要处理的文件。点「选择文件」重选。</td></tr><tr><td class="q">「读取文件头」/「KDF 参数超出支持范围（文件可能被伪造）」</td><td>所选文件不是有效的 <code>.寂密</code> 容器或已损坏。确认文件来源与完整性。</td></tr><tr><td class="q">「无法在「下载」里创建文件」/「打不开新文件的输出流」/「无法创建输出目录」</td><td>下载目录不可写或空间不足。清理空间后重试。</td></tr><tr><td class="q">「导入失败：…」/「导出失败：…」/「没有可用的保存对话框」</td><td>文件选择器异常或文件损坏。重试；仍异常换文件管理器提供选择器。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<ul class="doc-list compact"><li><a href="sparse-file.html">稀疏文件制作器</a><span>填文件名与大小，生成一个「声明大小 = 输入值、磁盘实际占用 0 字节」的稀疏文件：只改文件头的长度字段，不写任何数据。</span></li><li><a href="magicloader.html">基岩版启动器</a><span>托管 Minecraft 基岩版（com.mojang.minecraftpe）作为独立游戏进程启动。</span></li><li><a href="log-diagnosis.html">日志诊断</a><span>把日志包（zip）或单个 .log / .txt 扔进来：自动识别来源（MC / 安卓 / Windows / Linux / …</span></li><li><a href="security-guard.html">安全守护</a><span>检测「没人碰屏幕但界面自己在动」：远程操控 / 自动点击器一露头就进入 Lockdown，先只切断嫌疑应用自己的联网。</span></li><li><a href="astrbot.html">AstrBot 机器人</a><span>在手机内一键部署并运行 AstrBot（电脑最新版）+ QQ 桥（NapCat / SnowLuma 两条桥共用同一个 Linu…</span></li></ul>
 </article>
 
     </main>
@@ -245,13 +247,13 @@
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/system.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E6%96%87%E4%BB%B6%E4%BF%9D%E9%99%A9%E7%AE%B1&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/system/vault.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

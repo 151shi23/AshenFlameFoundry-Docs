@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PhotoCraft 修图 · AshenFlame Foundry 文档</title>
-<meta name="description" content="PhotoCraft 修图：Rust + egui + wgpu 写的完整修图软件：图层、选区、画笔、调色、曲线、滤镜，原生渲染，全离线。整个界面与引擎静态链接在 libphotocraft_android.so，仅提供 arm64-v8a 产物。">
+<meta name="description" content="PhotoCraft 修图：Rust 引擎的完整修图软件：图层、选区、画笔、调色、曲线、滤镜，原生渲染，全离线；应用内含入口壳与能力检查，实际编辑界面由内置引擎提供。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/photocraft.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="PhotoCraft 修图">
-<meta property="og:description" content="PhotoCraft 修图：Rust + egui + wgpu 写的完整修图软件：图层、选区、画笔、调色、曲线、滤镜，原生渲染，全离线。整个界面与引擎静态链接在 libphotocraft_android.so，仅提供 arm64-v8a 产物。">
+<meta property="og:description" content="PhotoCraft 修图：Rust 引擎的完整修图软件：图层、选区、画笔、调色、曲线、滤镜，原生渲染，全离线；应用内含入口壳与能力检查，实际编辑界面由内置引擎提供。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/photocraft.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "PhotoCraft 修图", "description": "Rust + egui + wgpu 写的完整修图软件：图层、选区、画笔、调色、曲线、滤镜，原生渲染，全离线。整个界面与引擎静态链接在 libphotocraft_android.so，仅提供 arm64-v8a 产物。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/photocraft.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "素材、转换与影音 / 图像与视频", "keywords": ["PhotoCraft 修图", "photocraft", "素材、转换与影音", "图像与视频", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "素材、转换与影音", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/index.html"}, {"@type": "ListItem", "position": 4, "name": "图像与视频", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/index.html#visual"}, {"@type": "ListItem", "position": 5, "name": "PhotoCraft 修图", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/photocraft.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "PhotoCraft 修图", "description": "Rust 引擎的完整修图软件：图层、选区、画笔、调色、曲线、滤镜，原生渲染，全离线；应用内含入口壳与能力检查，实际编辑界面由内置引擎提供。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/photocraft.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "素材、转换与影音 / 图像与视频", "keywords": ["PhotoCraft 修图", "photocraft", "素材、转换与影音", "图像与视频", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "素材、转换与影音", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/index.html"}, {"@type": "ListItem", "position": 4, "name": "图像与视频", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/index.html#visual"}, {"@type": "ListItem", "position": 5, "name": "PhotoCraft 修图", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/photocraft.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf is-active" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -222,22 +223,23 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/media/index.html">素材、转换与影音</a><span class="sep" aria-hidden="true">/</span><a href="../../local/media/index.html#visual">图像与视频</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">PhotoCraft 修图</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>PhotoCraft 修图</h1>
-<p class="lead">Rust + egui + wgpu 写的完整修图软件：图层、选区、画笔、调色、曲线、滤镜，原生渲染，全离线。整个界面与引擎静态链接在 libphotocraft_android.so，仅提供 arm64-v8a 产物。</p>
+<p class="lead">Rust 引擎的完整修图软件：图层、选区、画笔、调色、曲线、滤镜，原生渲染，全离线；应用内含入口壳与能力检查，实际编辑界面由内置引擎提供。</p>
 <div class="doc-meta">
   <span><a href="index.html">素材、转换与影音</a> › <a href="index.html#visual">图像与视频</a></span>
-  <span class="meta-tag">本地工具 · Rust 引擎 · 仅 arm64</span>
+  <span class="meta-tag">本地工具 · 需 arm64</span>
   <code>photocraft</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「PhotoCraft 修图」。</div></div>
-<h2 id="steps">操作步骤</h2>
-<ol class="steps"><li>进入时 Java 侧只做启动闸门：检测到非 arm64 或引擎缺失会提示并拦截。</li><li>在 PhotoCraft 原生界面里打开图片，使用图层/选区/画笔/调色/曲线/滤镜编辑。</li><li>通过界面内的保存/导出功能写出成品。</li></ol><h2 id="outputs">输出与产物</h2>
-<ul><li>修图成品由 PhotoCraft 编辑器内保存（页面/编辑器会提示位置）。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>大面积修图更吃 GPU/内存，手机端建议分图层保存中间结果。</li><li>界面由原生引擎自绘，不跟随 AFF 主题配色属正常。</li></ul><h2 id="errors">常见报错</h2>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">提示不支持或无法启动引擎</td><td>本功能只带 arm64-v8a 引擎。请确认设备为 64 位 ARM 且安装包完整；其他 ABI 会被 PhotoCraftActivity 主动拦下。</td></tr><tr><td class="q">打开大图崩溃/卡顿</td><td>内存与 GPU 限制。先缩小图片尺寸再打开，关闭后台应用。</td></tr><tr><td class="q">保存失败</td><td>检查存储权限与剩余空间；部分系统沙盒下请选择应用可写目录导出。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
-<ul class="doc-list compact"><li><a href="format-convert.html">格式转换</a><span>图片、音频、模型三类互转：图片走平台解码（WebP/AVIF/HEIC 等。</span></li><li><a href="bedrock-pack-to-java.html">基岩材质包转 Java</a><span>把基岩版材质包（.mcpack / .zip）离线转成 Java 版资源包：贴图无损转换、动画帧重排、语言文件与声音定义映射。</span></li><li><a href="java-pack-to-bedrock.html">Java 材质包转基岩</a><span>把 Java 版材质包离线转成基岩 .mcpack：改名表反查、动画帧重排成竖条、lang 与声音反写，附降级清单。</span></li><li><a href="gif-workbench.html">GIF 工具</a><span>GIF 工作台五合一：视频 → GIF（MP4/MKV/WebM/MOV 等。</span></li><li><a href="brand-scrub.html">剪辑标识清除</a><span>把剪映 / 快影 / 必剪写进视频元数据的标识抹掉，让平台读不到「剪辑软件同款」线索。</span></li></ul>
+<h2 id="requires">前提条件</h2>
+<ul class="req-list"><li>仅 64 位 ARM（arm64-v8a）：其他架构会提示不支持；依赖内置原生库与 PhotoCraft 引擎随包资源。</li></ul><h2 id="steps">操作步骤</h2>
+<ol class="steps"><li>进入后先做 arm64 检查，不支持会直接提示；支持则启动「PhotoCraft 引擎」界面（原生渲染）。</li><li>在引擎界面里导入照片，按引擎提供的工具（图层、选区、画笔、调色、曲线、滤镜）编辑，具体操作以该界面为准。</li><li>编辑完导出图片（由引擎自行保存），退出后回到工具箱。</li></ol><h2 id="outputs">输出与产物</h2>
+<ul><li>由 PhotoCraft 引擎导出的图片保存位置以引擎界面提示为准；若需要从相册选图，按系统文件选择器提示授权。</li></ul><h2 id="tips">实用技巧</h2>
+<ul><li>该工具依赖 arm64 原生引擎，模拟器或 32 位设备不可用。</li><li>编辑大图前确认内存与存储空间；若引擎启动失败，先确认安装包完整（含 <code>lib/arm64-v8a</code> 对应库）。</li></ul><h2 id="errors">常见报错</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「当前设备不支持 …」</td><td>设备不是 64 位 ARM。换 arm64 设备并使用完整安装包。</td></tr><tr><td class="q">引擎打不开 / 闪退</td><td>确认安装包完整并重启应用；仍失败可到关于页反馈日志。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<ul class="doc-list compact"><li><a href="format-convert.html">格式转换</a><span>图片、音频、模型互转：页签分「图片 / 音频 / 模型」，选中文件后只列出这个文件真能转的目标格式。</span></li><li><a href="bedrock-pack-to-java.html">基岩材质包转 Java</a><span>把基岩版 .mcpack / .zip 解包目录离线转成 Java 版材质包：贴图无损转换、动画拆帧、语言与声音处理。</span></li><li><a href="java-pack-to-bedrock.html">Java 材质包转基岩</a><span>把 Java 版材质包（.zip 或已解包目录）离线转成基岩 .mcpack：改名表反查、动画帧重排成竖条、lang 与声音反写。</span></li><li><a href="gif-workbench.html">GIF 工具</a><span>GIF 工作台：视频 → GIF、拆帧 PNG、多图合成、图片旋转。</span></li><li><a href="brand-scrub.html">剪辑标识清除</a><span>抹掉剪映 / 快影 / 必剪 等写进视频元数据的标识。</span></li></ul>
 </article>
 
     </main>
@@ -245,13 +247,13 @@
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/media.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20PhotoCraft%20%E4%BF%AE%E5%9B%BE&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/media/photocraft.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

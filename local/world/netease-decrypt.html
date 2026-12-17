@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>网易存档解密 · AshenFlame Foundry 文档</title>
-<meta name="description" content="网易存档解密：专门处理网易版《我的世界》的加密存档：扫描本机存档（普通读取或 Shizuku 提权），识别加密状态，在副本上自动解密并导出到「下载/MinewaysMobile/网易存档」，再交给「存档转模型」转 OBJ。原存档不会被修改。">
+<meta name="description" content="网易存档解密：扫描本机网易版《我的世界》存档（普通读取或 Shizuku 提权），在副本上自动解密并导出到「下载/MinewaysMobile/网易存档」，原存档不会被修改。导出后可直接回「存档转模型」转 OBJ。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/netease-decrypt.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="网易存档解密">
-<meta property="og:description" content="网易存档解密：专门处理网易版《我的世界》的加密存档：扫描本机存档（普通读取或 Shizuku 提权），识别加密状态，在副本上自动解密并导出到「下载/MinewaysMobile/网易存档」，再交给「存档转模型」转 OBJ。原存档不会被修改。">
+<meta property="og:description" content="网易存档解密：扫描本机网易版《我的世界》存档（普通读取或 Shizuku 提权），在副本上自动解密并导出到「下载/MinewaysMobile/网易存档」，原存档不会被修改。导出后可直接回「存档转模型」转 OBJ。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/netease-decrypt.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "网易存档解密", "description": "专门处理网易版《我的世界》的加密存档：扫描本机存档（普通读取或 Shizuku 提权），识别加密状态，在副本上自动解密并导出到「下载/MinewaysMobile/网易存档」，再交给「存档转模型」转 OBJ。原存档不会被修改。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/netease-decrypt.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "存档与世界 / 存档导入与转换", "keywords": ["网易存档解密", "world", "存档与世界", "存档导入与转换", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "存档与世界", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html"}, {"@type": "ListItem", "position": 4, "name": "存档导入与转换", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html#import"}, {"@type": "ListItem", "position": 5, "name": "网易存档解密", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/netease-decrypt.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "网易存档解密", "description": "扫描本机网易版《我的世界》存档（普通读取或 Shizuku 提权），在副本上自动解密并导出到「下载/MinewaysMobile/网易存档」，原存档不会被修改。导出后可直接回「存档转模型」转 OBJ。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/netease-decrypt.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "存档与世界 / 存档导入与转换", "keywords": ["网易存档解密", "world", "存档与世界", "存档导入与转换", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "存档与世界", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html"}, {"@type": "ListItem", "position": 4, "name": "存档导入与转换", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html#import"}, {"@type": "ListItem", "position": 5, "name": "网易存档解密", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/netease-decrypt.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf is-active" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -222,36 +223,37 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/world/index.html">存档与世界</a><span class="sep" aria-hidden="true">/</span><a href="../../local/world/index.html#import">存档导入与转换</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">网易存档解密</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>网易存档解密</h1>
-<p class="lead">专门处理网易版《我的世界》的加密存档：扫描本机存档（普通读取或 Shizuku 提权），识别加密状态，在副本上自动解密并导出到「下载/MinewaysMobile/网易存档」，再交给「存档转模型」转 OBJ。原存档不会被修改。</p>
+<p class="lead">扫描本机网易版《我的世界》存档（普通读取或 Shizuku 提权），在副本上自动解密并导出到「下载/MinewaysMobile/网易存档」，原存档不会被修改。导出后可直接回「存档转模型」转 OBJ。</p>
 <div class="doc-meta">
   <span><a href="index.html">存档与世界</a> › <a href="index.html#import">存档导入与转换</a></span>
-  <span class="meta-tag">本地工具 · 自动扫描/提权</span>
+  <span class="meta-tag">本地工具 · 扫描 / 提权</span>
   <code>world</code>
 </div>
-<div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「网易存档解密」，或搜索该名称。</div></div>
-<h2 id="steps">操作步骤</h2>
-<ol class="steps"><li>点「扫描网易版存档」。Android 11+ 对 Android/data 有隔离时，改用「Shizuku 提权扫描（被系统隔离时用）」，首次会请求 Shizuku 授权。</li><li>选不到时点「手动指定存档文件夹」，在系统文件选择器里选到含 level.dat 的那一层，应用会直接对该目录的副本执行解密导出。</li><li>扫描完成后从列表里选择要导出的存档（列表显示名称、大小、是否网易加密、来源路径）。</li><li>点「解密并导出到下载目录」。完成后会显示落点，并把导出的世界设为当前世界，可直接切到「存档转模型」继续导出 OBJ。</li></ol><h2 id="outputs">输出与产物</h2>
-<ul><li>解密副本：<code>内部存储/Download/MinewaysMobile/网易存档/</code>。</li><li>页面状态区会逐步显示扫描/导出进度；导出成功后可点「打开下载目录」查看。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>Shizuku 授权方式：安装并启动 Shizuku 后，通过无线调试或 ADB 启动服务，再回到本页授权；只做一次即可。</li><li>扫描到多个存档时，列表会标出「网易加密 / 未加密」，优先选加密项验证解密链路。</li></ul><h2 id="errors">常见报错</h2>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">没找到网易版存档</td><td>依次尝试：Shizuku 提权扫描；手动指定存档文件夹（选到含 level.dat 的层级）。Android 11+ 普通读取会被系统挡住 Android/data，属于预期现象。</td></tr><tr><td class="q">Shizuku 一直请求授权 / 扫描无反应</td><td>先确认 Shizuku 正在运行且已给本应用授权；授权弹窗被拒后可在 Shizuku 应用里重新授权，再回到本页点提权扫描。</td></tr><tr><td class="q">导出失败：无法写入或解密失败</td><td>检查是否给了存储权限以及「下载」剩余空间；确认源目录确实含 level.dat。若是普通（未加密）存档，直接走「存档转模型」选存档即可，不需要解密。</td></tr><tr><td class="q">打开下载目录没反应</td><td>部分系统不支持直接跳到 Downloads 界面，请手动打开文件管理器的 Download/MinewaysMobile/网易存档/。</td></tr><tr><td class="q">导出后回到导出页仍提示没有 region/</td><td>请确认当前世界选的是导出的那份副本；必要时在「存档转模型」重新点「选择存档目录」选到导出目录。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
-<ul class="doc-list compact"><li><a href="save-to-model.html">存档转模型</a><span>把 Java 版 Minecraft 存档（含自动解密的网易存档）离线导出成带贴图的 OBJ / MTL 三维模型。</span></li><li><a href="bedrock-to-java.html">基岩版存档转 Java</a><span>用内置的 Chunker 内核离线把基岩版世界（level.dat + db/）转换成 Java 版世界（level.dat +…</span></li><li><a href="real-world.html">真实世界生成</a><span>内置 Arnis 原项目交叉编译的内核（libarnis.so）：从真实世界地图数据取瓦片。</span></li><li><a href="file-repair.html">文件修复</a><span>自动识别并修复 Prisma3D 工程包（2.0 / 3.0）、通用 ZIP、图片、音频与 Blockbench（BB）导出物。</span></li><li><a href="p3d-tools.html">P3D 工程工具</a><span>处理 Prisma3D 工程包：识别版本与内容、修复被改过的头部、解包到 Download，并导出内部数据结构报告。</span></li></ul>
+<div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「网易存档解密」。</div></div>
+<h2 id="requires">前提条件</h2>
+<ul class="req-list"><li>Android 8–12 直接扫描公共目录时需要读存储权限，应用会先申请；拒绝也不阻断，只是可能扫不到被系统隔离的目录。</li><li>Android 11+ 若 <code>Android/data</code> 被系统隔离扫不到，使用「Shizuku 提权扫描（被系统隔离时用）」，需先安装并运行 Shizuku 并授权本应用。</li></ul><h2 id="steps">操作步骤</h2>
+<ol class="steps"><li>点「扫描网易版存档」开始普通扫描；状态文字会显示「正在扫描网易版存档…（Android/data 被系统隔离时，请改用 Shizuku 提权扫描）」。</li><li>扫不到时点「Shizuku 提权扫描（被系统隔离时用）」：未授权会先显示「正在申请 Shizuku 授权…」，允许后自动重新扫描。</li><li>扫描完成会弹出「选择要导出的存档」列表，每项显示存档名、大小、是否「网易加密」或「未加密」以及路径；选中后状态区显示「已选择：名称（大小，网易加密，将自动解密 / 未加密）」。</li><li>也可以点「手动指定存档文件夹」，在系统文件选择器里选到含 <code>level.dat</code> 的那一层：应用会直接对所选目录执行解密导出（不经过列表）。</li><li>点「解密并导出到下载目录」。状态区显示「正在解密并导出，请稍候…」，完成后显示导出结果与「落点：路径（可直接在「导出」页转 OBJ）」，并提示「已导出到下载目录」。</li><li>导出成功后应用会把该世界自动设为当前存档：切到「存档转模型」页即可直接导出 OBJ；也可以点「打开下载目录」去查看（Android 10+ 打开系统「下载」位置，旧系统打开该子目录）。</li></ol><h2 id="outputs">输出与产物</h2>
+<ul><li>解密副本：<code>内部存储/Download/MinewaysMobile/网易存档/</code> 下的世界文件夹（页面状态区会显示具体落点）。</li><li>原存档只读不改；解密只作用于导出副本。</li></ul><h2 id="tips">实用技巧</h2>
+<ul><li>扫描结果列表里的「· 网易加密」标记说明该存档需要解密后使用；「未加密」存档也可用本页导出，但直接去「存档转模型」选它同样可以。</li><li>Shizuku 只需授权一次；Shizuku 服务被系统停掉后需要重新启动再扫。</li><li>手动指定文件夹走的是「直接从 SAF 目录导出」，适合文件管理器能看到但普通扫描扫不到的情况。</li></ul><h2 id="errors">常见报错</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「没找到网易版存档。可以依次试：Shizuku 提权扫描；或者手动指定存档文件夹…」</td><td>普通扫描被 Android 11+ 的 <code>Android/data</code> 隔离挡住。依次试 Shizuku 提权扫描、手动指定存档文件夹（选到含 <code>level.dat</code> 的那一层）。</td></tr><tr><td class="q">「Shizuku 也未找到网易版存档：请用「手动指定存档文件夹」…」</td><td>提权扫描也没有结果，直接用手动指定目录。</td></tr><tr><td class="q">「未检测到 Shizuku。请先安装 Shizuku 并开启其服务。」</td><td>先安装 Shizuku 并通过无线调试或 ADB 启动服务，再回到本页点提权扫描。</td></tr><tr><td class="q">「无法打开文件选择器：…」</td><td>系统选择器不可用。重启应用或换个文件管理器提供选择器后再试。</td></tr><tr><td class="q">「导出失败：…」</td><td>看失败原因：确认所选目录确实含 <code>level.dat</code>、下载目录有剩余空间；若源存档损坏，只能从原出处重新获取。</td></tr><tr><td class="q">点「打开下载目录」没反应</td><td>部分系统不支持跳到 Downloads 界面。手动打开文件管理器的 <code>Download/MinewaysMobile/网易存档/</code>。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<ul class="doc-list compact"><li><a href="save-to-model.html">存档转模型</a><span>把 Java 版存档（含自动解密的网易存档）离线导出成带贴图的 OBJ / MTL 模型。</span></li><li><a href="bedrock-to-java.html">存档格式转换</a><span>内置 Chunker 内核，离线互转 Java 版与基岩版存档。</span></li><li><a href="real-world.html">真实世界生成</a><span>内置交叉编译的 Arnis 内核（libarnis.so）：用真实地图数据（OSM 建筑 / 道路 / 水系 + 高程瓦片）在手…</span></li><li><a href="file-repair.html">文件修复</a><span>自动识别并修复 P3D 工程包（2.0 / 3.0）、通用 ZIP、图片、音频、JSON、OBJ / MTL 与 Blockbe…</span></li><li><a href="p3d-tools.html">P3D 工程工具</a><span>处理 Prisma3D 工程包（.prisma）：识别版本与内容、修复 3.0 的 60 4B 改头、解包、导出数据结构报告、3…</span></li></ul>
 </article>
 
     </main>
-    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../../local/world/bedrock-to-java.html"><span>上一页</span>基岩版存档转 Java</a><a class="pager-next" href="../../local/world/real-world.html"><span>下一页</span>真实世界生成</a></nav>
+    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../../local/world/bedrock-to-java.html"><span>上一页</span>存档格式转换</a><a class="pager-next" href="../../local/world/real-world.html"><span>下一页</span>真实世界生成</a></nav>
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/world.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E7%BD%91%E6%98%93%E5%AD%98%E6%A1%A3%E8%A7%A3%E5%AF%86&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/world/netease-decrypt.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

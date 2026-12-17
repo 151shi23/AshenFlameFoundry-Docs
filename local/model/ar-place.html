@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AR 实景摆放 · AshenFlame Foundry 文档</title>
-<meta name="description" content="AR 实景摆放：摄像头预览铺底，透明 WebGL 层叠加 three.js 模型，把 Minecraft 作品摆在现实桌面上看比例。离线可用、不依赖 ARCore，兼容所有带摄像头的机型；支持 SAF 自选模型、抓拍合成存相册、尺寸滑块与预设、陀螺仪跟随视">
+<meta name="description" content="AR 实景摆放：用摄像头把作品摆在桌面上看比例：底层是相机预览，上层是透明 WebGL 视图渲染模型，不依赖 ARCore，可拖动、缩放、旋转，并把模型与实景合成一张渲染图存进相册。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/ar-place.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="AR 实景摆放">
-<meta property="og:description" content="AR 实景摆放：摄像头预览铺底，透明 WebGL 层叠加 three.js 模型，把 Minecraft 作品摆在现实桌面上看比例。离线可用、不依赖 ARCore，兼容所有带摄像头的机型；支持 SAF 自选模型、抓拍合成存相册、尺寸滑块与预设、陀螺仪跟随视">
+<meta property="og:description" content="AR 实景摆放：用摄像头把作品摆在桌面上看比例：底层是相机预览，上层是透明 WebGL 视图渲染模型，不依赖 ARCore，可拖动、缩放、旋转，并把模型与实景合成一张渲染图存进相册。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/ar-place.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "AR 实景摆放", "description": "摄像头预览铺底，透明 WebGL 层叠加 three.js 模型，把 Minecraft 作品摆在现实桌面上看比例。离线可用、不依赖 ARCore，兼容所有带摄像头的机型；支持 SAF 自选模型、抓拍合成存相册、尺寸滑块与预设、陀螺仪跟随视角。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/ar-place.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "模型与 3D 创作 / 预览与陈列", "keywords": ["AR 实景摆放", "arplace", "模型与 3D 创作", "预览与陈列", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "模型与 3D 创作", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html"}, {"@type": "ListItem", "position": 4, "name": "预览与陈列", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html#preview"}, {"@type": "ListItem", "position": 5, "name": "AR 实景摆放", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/ar-place.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "AR 实景摆放", "description": "用摄像头把作品摆在桌面上看比例：底层是相机预览，上层是透明 WebGL 视图渲染模型，不依赖 ARCore，可拖动、缩放、旋转，并把模型与实景合成一张渲染图存进相册。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/ar-place.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "模型与 3D 创作 / 预览与陈列", "keywords": ["AR 实景摆放", "arplace", "模型与 3D 创作", "预览与陈列", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "模型与 3D 创作", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html"}, {"@type": "ListItem", "position": 4, "name": "预览与陈列", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html#preview"}, {"@type": "ListItem", "position": 5, "name": "AR 实景摆放", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/ar-place.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -222,22 +223,23 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html">模型与 3D 创作</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html#preview">预览与陈列</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">AR 实景摆放</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>AR 实景摆放</h1>
-<p class="lead">摄像头预览铺底，透明 WebGL 层叠加 three.js 模型，把 Minecraft 作品摆在现实桌面上看比例。离线可用、不依赖 ARCore，兼容所有带摄像头的机型；支持 SAF 自选模型、抓拍合成存相册、尺寸滑块与预设、陀螺仪跟随视角。</p>
+<p class="lead">用摄像头把作品摆在桌面上看比例：底层是相机预览，上层是透明 WebGL 视图渲染模型，不依赖 ARCore，可拖动、缩放、旋转，并把模型与实景合成一张渲染图存进相册。</p>
 <div class="doc-meta">
   <span><a href="index.html">模型与 3D 创作</a> › <a href="index.html#preview">预览与陈列</a></span>
-  <span class="meta-tag">本地工具 · 无需 ARCore</span>
+  <span class="meta-tag">本地工具 · 需相机权限 · 离线</span>
   <code>arplace</code>
 </div>
-<div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「AR 实景摆放」，或从 3D 预览右上角进入。</div></div>
-<h2 id="steps">操作步骤</h2>
-<ol class="steps"><li>授权相机权限（仅采集画面，不上传）。从 3D 预览进入会沿用模型；独立进入时自行选择 .obj（及贴图）。</li><li>用尺寸滑块或预设调整模型大小与摆放位置；移动手机时模型可跟随陀螺仪视角。</li><li>调整到满意后点抓拍：把摄像头画面与模型合成为渲染图并存入相册。</li></ol><h2 id="outputs">输出与产物</h2>
-<ul><li>合成图保存到系统相册（MediaStore）。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>保持手机平稳，画面明亮对比强时合成效果最好。</li><li>相机启动失败时仍可查看模型（无实景背景），不影响尺寸/角度调整。</li></ul><h2 id="errors">常见报错</h2>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">相机绑定失败 / 相机启动失败</td><td>相机权限被拒或被其他应用占用。到系统设置允许相机权限后重启本页；没有相机也能继续看模型，但无法抓拍。</td></tr><tr><td class="q">相机未就绪，无法合成实景渲染图</td><td>等预览画面稳定后再点抓拍；若一直未就绪，关闭其他占用相机的应用重试。</td></tr><tr><td class="q">导入外部模型失败 / 不是有效的 .obj</td><td>重新选择有效的 .obj 文件；带贴图时同样建议从 3D 预览的 ZIP 入口进入。</td></tr><tr><td class="q">相册插入失败 / 无法打开输出流</td><td>存储空间不足或系统媒体库不可用。清理空间后重试抓拍。</td></tr><tr><td class="q">陀螺仪不跟随</td><td>设备缺少旋转矢量传感器或权限受限；可手动拖动调整视角。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
-<ul class="doc-list compact"><li><a href="3d-preview.html">3D 预览</a><span>离线 3D 预览 OBJ 与 MTL，不用安装额外软件。</span></li><li><a href="png-to-model.html">图片转模型</a><span>把纯色背景或全透明背景的像素图逐像素转成 Blockbench 的 .bbmodel。</span></li><li><a href="skin-studio.html">角色皮肤工作室</a><span>内嵌 SkinCrafter（基于 eheikes/mc-skin-editor 的 Apache-2.0 内核）：2D 像素笔…</span></li><li><a href="blueprint.html">蓝图中心</a><span>导入 Java / 基岩的建筑结构文件，直接在手机上三维预览、查看尺寸与方块构成，不用先装进存档。</span></li><li><a href="bb-to-obj.html">bb 模型转 OBJ</a><span>把内置的离线 Blockbench 内核当成转换引擎：在 WebView 的 iframe 里加载模型、取回产物。</span></li></ul>
+<div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「AR 实景摆放」；也可在「3D 预览」加载模型后点「AR 实景」。</div></div>
+<h2 id="requires">前提条件</h2>
+<ul class="req-list"><li>需要相机权限；拒绝后仍可看模型，但没有实景背景，也无法合成实景渲染图。</li><li>离线可用，不依赖 ARCore；模型必须是 <code>.obj</code>（附带 <code>.mtl</code> 与贴图）。</li></ul><h2 id="steps">操作步骤</h2>
+<ol class="steps"><li>从首页进入时如果没有带模型，会直接弹出文件选择器让你选 <code>.obj</code>（选到非 <code>.obj</code> 会提示「读取失败：不是有效的 .obj 文件」）；从「3D 预览」进入则直接加载当前模型。</li><li>首次进入会申请相机权限：授权后开始后置摄像头预览，镜头叠加模型；拒绝会提示「未授权相机，将只显示模型」。</li><li>单指拖动移动模型、双指缩放旋转；顶部「大小」滑块显示当前比例（如「大小 100%」）可精细缩放；底部按钮「选模型」更换模型，「视角:跟随 / 视角:固定」切换模型是否跟随手机姿态，「重置」恢复初始位置与大小。</li><li>摆好后点「生成渲染图」：应用抓取相机画面并与模型合成，成功后提示「渲染图已存入相册 AFF_AR」；未授权相机或相机未就绪时会提示「相机未就绪，无法合成实景渲染图」或「未授权相机，将只显示模型」。</li></ol><h2 id="outputs">输出与产物</h2>
+<ul><li>渲染图：系统相册 <code>AFF_AR</code> 相册（<code>Environment.DIRECTORY_PICTURES</code> 下，MediaStore 插入）。</li><li>外部导入的模型复制到应用缓存后使用，不改原文件。</li></ul><h2 id="tips">实用技巧</h2>
+<ul><li>模型太暗或位置歪：先用「重置」再调大小；视角切到「固定」更方便准确摆放。</li><li>合成图需要相机画面，所以必须授权相机并在相机预览正常时再点「生成渲染图」。</li><li>模型带 <code>.mtl</code> 与贴图时同目录一起导入，否则只显示无贴图的白模。</li></ul><h2 id="errors">常见报错</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「未授权相机，将只显示模型」</td><td>到系统设置给本应用相机权限；授权后重新进入本页。</td></tr><tr><td class="q">「相机启动失败，仍可查看模型（无实景背景）」/「相机绑定失败：…」</td><td>相机被其他应用占用或被系统限制。关掉占用的应用后重进；仍失败只能先看模型。</td></tr><tr><td class="q">「相机未就绪，无法合成实景渲染图」</td><td>等相机预览出现稳定画面后再点「生成渲染图」。</td></tr><tr><td class="q">「读取失败：不是有效的 .obj 文件」/「导入失败：…」</td><td>所选文件不是 <code>.obj</code> 或读取失败。重新选一个 OBJ 文件。</td></tr><tr><td class="q">「合成渲染图失败」/「相册插入失败」/「无法打开输出流」</td><td>相册写入失败或存储不足。检查存储空间与相册权限后重试。</td></tr><tr><td class="q">「AR 实景摆放已被云端关闭」</td><td>云控关闭了 AR 入口；恢复后重新进入。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<ul class="doc-list compact"><li><a href="3d-preview.html">3D 预览</a><span>离线打开导出的 OBJ 与 MTL：单指旋转、双指缩放，自动读取同目录贴图。</span></li><li><a href="png-to-model.html">图片转模型</a><span>把像素图（PNG）转成自包含的 .bbmodel：前景像素变成立方体。</span></li><li><a href="skin-studio.html">角色皮肤工作室</a><span>内嵌的皮肤编辑器：2D 像素笔刷 + 3D 实时预览，支持 64×64 / 128×128、粗细模型与镜像绘制。</span></li><li><a href="blueprint.html">蓝图中心</a><span>内嵌网页版蓝图中心：导入 Java / 基岩的建筑文件（.schematic、.litematic、.mcstructure 等…</span></li><li><a href="bb-to-obj.html">bb 模型转 OBJ</a><span>调用内置的离线 Blockbench 内核，把 .bbmodel 转成 .obj + .mtl + 全部贴图。</span></li></ul>
 </article>
 
     </main>
@@ -245,13 +247,13 @@
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/model.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20AR%20%E5%AE%9E%E6%99%AF%E6%91%86%E6%94%BE&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/model/ar-place.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

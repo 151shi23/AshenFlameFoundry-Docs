@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -228,11 +229,11 @@
 <p class="lead">文件保险箱、稀疏文件、日志诊断、安全守护、启动器与玩机，共 8 个功能。</p>
 <h2 id="files">文件与存储<span class="count">2</span></h2>
 <p class="sub-desc">文件保险箱与稀疏文件制作器</p>
-<ul class="doc-list"><li><a class="doc-item-title" href="vault.html">文件保险箱</a><p>口令 + 密钥双因子加密任意单文件 ⇄ 加密容器（.寂密）：Argon2id 派生主密钥、AES-256-GCM 双层分块加密，文件头/元数据/每个数据块都带认证，改一个字节都打不开。</p></li><li><a class="doc-item-title" href="sparse-file.html">稀疏文件制作器</a><p>填文件名与大小，生成一个声明大小等于输入值、磁盘实际占用几乎为 0 字节的稀疏文件（Linux ftruncate 只改 inode size，不分配数据块）。</p></li></ul><h2 id="diag">诊断与守护<span class="count">2</span></h2>
+<ul class="doc-list"><li><a class="doc-item-title" href="vault.html">文件保险箱</a><p>用口令 + 本机密钥双因子加密任意文件为 .寂密 容器，或把 .寂密 解密回明文；密码学全程离线（Argon2id），密钥只保存在本机，可导出迁移。</p></li><li><a class="doc-item-title" href="sparse-file.html">稀疏文件制作器</a><p>填文件名与大小，生成一个「声明大小 = 输入值、磁盘实际占用 0 字节」的稀疏文件：只改文件头的长度字段，不写任何数据。</p></li></ul><h2 id="diag">诊断与守护<span class="count">2</span></h2>
 <p class="sub-desc">日志诊断与安全守护</p>
-<ul class="doc-list"><li><a class="doc-item-title" href="log-diagnosis.html">日志诊断</a><p>选一个日志包或单个日志文件。</p></li><li><a class="doc-item-title" href="security-guard.html">安全守护</a><p>检测「没人碰屏幕但界面自己在动」的远程操控/自动点击器：一屏四段（状态 / 检测 / 处置 / 溯源日志），缺授权才提示；发现异常按策略进入 Lockdown，先只掐嫌疑应用自己的联网，真人按压才确认处置。</p></li></ul><h2 id="power">启动器与玩机<span class="count">4</span></h2>
+<ul class="doc-list"><li><a class="doc-item-title" href="log-diagnosis.html">日志诊断</a><p>把日志包（zip）或单个 .log / .txt 扔进来：自动识别来源（MC / 安卓 / Windows / Linux / macOS / Gradle 等），生成中文诊断报告。</p></li><li><a class="doc-item-title" href="security-guard.html">安全守护</a><p>检测「没人碰屏幕但界面自己在动」：远程操控 / 自动点击器一露头就进入 Lockdown，先只切断嫌疑应用自己的联网；真人按压才确认处置。</p></li></ul><h2 id="power">启动器与玩机<span class="count">4</span></h2>
 <p class="sub-desc">基岩版启动器、AstrBot 与玩机工具</p>
-<ul class="doc-list"><li><a class="doc-item-title" href="magicloader.html">基岩版启动器</a><p>托管 Minecraft 基岩版（com.mojang.minecraftpe），加载 MagicLoader 渲染引擎与光影包。</p></li><li><a class="doc-item-title" href="astrbot.html">AstrBot 机器人</a><p>在手机内一键部署 AstrBot（电脑最新版）+ QQ 桥：二级导航分「总览 / 连接 / 运维」——总览做状态与部署前环境自检；连接负责桥、QQ 扫码与跳浏览器打开 WebUI；运维放日志、诊断、重配与卸载。</p></li><li><a class="doc-item-title" href="gjgjx.html">搞机工具箱</a><p>ADB 图形化玩机：设备信息、应用管理、安装推送、显示控制、终端。</p></li><li><a class="doc-item-title" href="prism.html">棱镜玩机</a><p>按本机系统自动裁剪的玩机工具箱：小米/澎湃OS、vivo/iQOO OriginOS、OPPO/一加/真我 ColorOS 专属表与通用表，用户可手动切换。</p></li></ul>
+<ul class="doc-list"><li><a class="doc-item-title" href="magicloader.html">基岩版启动器</a><p>托管 Minecraft 基岩版（com.mojang.minecraftpe）作为独立游戏进程启动。</p></li><li><a class="doc-item-title" href="astrbot.html">AstrBot 机器人</a><p>在手机内一键部署并运行 AstrBot（电脑最新版）+ QQ 桥（NapCat / SnowLuma 两条桥共用同一个 Linux QQ）：总览 / 连接 / 运维三页，检查环境、部署、启停、看在线状态与面板入口。</p></li><li><a class="doc-item-title" href="gjgjx.html">搞机工具箱</a><p>ADB 图形化玩机（离线网页版 + 原生 USB 桥）：设备信息、应用管理、安装推送、显示控制、终端等；网页打包在本地，USB 连机受云控单独控制。</p></li><li><a class="doc-item-title" href="prism.html">棱镜玩机</a><p>按本机系统自动适配：澎湃OS / OriginOS / ColorOS 专属开关 + Android 通用项（冻结、卸载、动画速度、状态栏、演示模式、应用管理、权限审计等）；所有可逆改动先备份原值，支持一键恢复。</p></li></ul>
 </article>
 
     </main>

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>基岩版启动器 · AshenFlame Foundry 文档</title>
-<meta name="description" content="基岩版启动器：托管 Minecraft 基岩版（com.mojang.minecraftpe），加载 MagicLoader 渲染引擎与光影包。支持导入光影 ZIP/自动发现外部目录、选择后下次启动生效、导出游戏原生库（libminecraftpe.so">
+<meta name="description" content="基岩版启动器：托管 Minecraft 基岩版（com.mojang.minecraftpe）作为独立游戏进程启动，加载 MagicLoader 渲染引擎与光影包：内置 55 个渲染通道（光追、反射、体积光、PBR）的完整光影、光追增强、原版外观与性能优">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/magicloader.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="基岩版启动器">
-<meta property="og:description" content="基岩版启动器：托管 Minecraft 基岩版（com.mojang.minecraftpe），加载 MagicLoader 渲染引擎与光影包。支持导入光影 ZIP/自动发现外部目录、选择后下次启动生效、导出游戏原生库（libminecraftpe.so">
+<meta property="og:description" content="基岩版启动器：托管 Minecraft 基岩版（com.mojang.minecraftpe）作为独立游戏进程启动，加载 MagicLoader 渲染引擎与光影包：内置 55 个渲染通道（光追、反射、体积光、PBR）的完整光影、光追增强、原版外观与性能优">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/magicloader.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "基岩版启动器", "description": "托管 Minecraft 基岩版（com.mojang.minecraftpe），加载 MagicLoader 渲染引擎与光影包。支持导入光影 ZIP/自动发现外部目录、选择后下次启动生效、导出游戏原生库（libminecraftpe.so）等；需要设备已安装对应基岩版。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/magicloader.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "系统工具与进阶玩法 / 启动器与玩机", "keywords": ["基岩版启动器", "magicloader", "系统工具与进阶玩法", "启动器与玩机", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "系统工具与进阶玩法", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html"}, {"@type": "ListItem", "position": 4, "name": "启动器与玩机", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html#power"}, {"@type": "ListItem", "position": 5, "name": "基岩版启动器", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/magicloader.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "基岩版启动器", "description": "托管 Minecraft 基岩版（com.mojang.minecraftpe）作为独立游戏进程启动，加载 MagicLoader 渲染引擎与光影包：内置 55 个渲染通道（光追、反射、体积光、PBR）的完整光影、光追增强、原版外观与性能优化，可导入 ZIP 光影包。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/magicloader.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "系统工具与进阶玩法 / 启动器与玩机", "keywords": ["基岩版启动器", "magicloader", "系统工具与进阶玩法", "启动器与玩机", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "系统工具与进阶玩法", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html"}, {"@type": "ListItem", "position": 4, "name": "启动器与玩机", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html#power"}, {"@type": "ListItem", "position": 5, "name": "基岩版启动器", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/magicloader.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -222,22 +223,23 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/system/index.html">系统工具与进阶玩法</a><span class="sep" aria-hidden="true">/</span><a href="../../local/system/index.html#power">启动器与玩机</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">基岩版启动器</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>基岩版启动器</h1>
-<p class="lead">托管 Minecraft 基岩版（com.mojang.minecraftpe），加载 MagicLoader 渲染引擎与光影包。支持导入光影 ZIP/自动发现外部目录、选择后下次启动生效、导出游戏原生库（libminecraftpe.so）等；需要设备已安装对应基岩版。</p>
+<p class="lead">托管 Minecraft 基岩版（com.mojang.minecraftpe）作为独立游戏进程启动，加载 MagicLoader 渲染引擎与光影包：内置 55 个渲染通道（光追、反射、体积光、PBR）的完整光影、光追增强、原版外观与性能优化，可导入 ZIP 光影包。</p>
 <div class="doc-meta">
   <span><a href="index.html">系统工具与进阶玩法</a> › <a href="index.html#power">启动器与玩机</a></span>
-  <span class="meta-tag">本地工具 · 需 Android 10+</span>
+  <span class="meta-tag">本地工具 · 需 Android 10+ · 需已装基岩版</span>
   <code>magicloader</code>
 </div>
-<div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「基岩版启动器」（云控 magicloader_on=0 时整块下架）。</div></div>
-<h2 id="steps">操作步骤</h2>
-<ol class="steps"><li>确认已安装 Minecraft 基岩版（com.mojang.minecraftpe）；Android 版本需 10 或更高。</li><li>进入页面检查宿主与游戏库状态；导入光影包（ZIP）或点刷新外部目录发现已安装的光影包。</li><li>选中带「完整光影 / 光追增强」标签的包；选择后下一次启动游戏生效。</li><li>需要调试时可用「导出游戏原生库」把 libminecraftpe.so 导出到应用目录。</li></ol><h2 id="outputs">输出与产物</h2>
-<ul><li>光影相关配置/导入包保存在应用目录；导出原生库写到页面提示的导出位置。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>在原版画面上叠加光追需要设备支持硬件光追；不支持光追的机型仍可用普通光影。</li><li>导入包无法自动判定效果时，查看包内 pack.ini 的说明。</li></ul><h2 id="errors">常见报错</h2>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">提示需要 Android 10 或更高版本</td><td>系统版本过低无法运行托管方案。升级系统或使用不受支持的旧方案，不在本工具范围。</td></tr><tr><td class="q">提示「请先安装 com.mojang.minecraftpe」</td><td>设备未安装 Minecraft 基岩版。从正规渠道安装对应版本后返回本页重新检查。</td></tr><tr><td class="q">「检查失败 / 宿主状态读取失败」</td><td>宿主安装状态异常或权限受限。确认游戏可正常启动、存储空间充足后重试；必要时重启设备。</td></tr><tr><td class="q">光影包不显示或效果不对</td><td>包未包含完整光影/光追资源，或设备不支持硬件光追。确认包标签与 pack.ini 说明。</td></tr><tr><td class="q">建目录失败 / 无法启动</td><td>存储不可写或宿主校验未通过。清理空间、重装游戏/启动器后重试。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
-<ul class="doc-list compact"><li><a href="vault.html">文件保险箱</a><span>口令 + 密钥双因子加密任意单文件 ⇄ 加密容器（.寂密）：Argon2id 派生主密钥、AES-256-GCM 双层分块加密。</span></li><li><a href="sparse-file.html">稀疏文件制作器</a><span>填文件名与大小，生成一个声明大小等于输入值、磁盘实际占用几乎为 0 字节的稀疏文件（Linux ftruncate 只改 ino…</span></li><li><a href="log-diagnosis.html">日志诊断</a><span>选一个日志包或单个日志文件。</span></li><li><a href="security-guard.html">安全守护</a><span>检测「没人碰屏幕但界面自己在动」的远程操控/自动点击器：一屏四段（状态 / 检测 / 处置 / 溯源日志），缺授权才提示。</span></li><li><a href="astrbot.html">AstrBot 机器人</a><span>在手机内一键部署 AstrBot（电脑最新版）+ QQ 桥：二级导航分「总览 / 连接 / 运维」——总览做状态与部署前环境自检。</span></li></ul>
+<div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「基岩版启动器」。云控开关 <code>magicloader_on=0</code> 时提示「基岩版启动器已被云端关闭」。</div></div>
+<h2 id="requires">前提条件</h2>
+<ul class="req-list"><li>需要 Android 10 或更高版本（否则提示「基岩版启动器需要 Android 10 或更高版本」）。</li><li>需要本机已安装 <code>com.mojang.minecraftpe</code>（基岩版）；未装会提示「请先安装 com.mojang.minecraftpe，再返回这里检查。」。</li></ul><h2 id="steps">操作步骤</h2>
+<ol class="steps"><li>「首页」先做宿主检查：点「启动游戏」或「重新检查」，状态显示「正在检查宿主」「正在读取已安装游戏信息…」；检查通过后才会允许启动。</li><li>「设置」页可看/改当前配置：渲染注入（开启）、刷新率（读取中）、兼容模式等；点「启动设置」调整，改动在下一次启动生效。</li><li>「光影」页选择当前光影包：内置「完整光影」（55 个渲染通道：光追、反射、体积光、PBR）、「光追增强」（在原版画面上叠加光追，需要设备支持硬件光追）、「原版外观」（不启用任何光影通道，仅加速绘制）、「性能优化」（动态调整分辨率/阴影保帧率，不改变画面风格），以及导入的光影包（「自定义光影」，效果以包内 composite 为准；无法判定的显示「未知效果」）。</li><li>对外部光影包可点「导入 ZIP」选择文件，或点「刷新外部目录」发现已安装的光影包；选择后提示「选择后下一次启动游戏生效。带「完整光影 / 光追增强」标签的包才会改变画面。」。</li><li>点「启动游戏」以独立游戏进程启动（当前配置为注入开启时加载渲染引擎与所选光影）。</li><li>「诊断」页可「刷新诊断」「复制诊断」「抓取原生日志（Bedrock C++）」「导出游戏原生库（libminecraftpe.so）」（复制到应用外部 <code>files</code> 目录，提示已导出路径）。</li></ol><h2 id="outputs">输出与产物</h2>
+<ul><li>导出的游戏原生库：应用外部目录 <code>files/</code> 下的 <code>libminecraftpe.so</code>；外部光影包目录由「刷新外部目录」发现。</li><li>启动器配置与诊断保存在应用私有目录。</li></ul><h2 id="tips">实用技巧</h2>
+<ul><li>首次使用先确认宿主已安装且检查通过，再选光影；切换光影后必须重新启动游戏才生效。</li><li>「光追增强」需要设备支持硬件光追；不支持时用「完整光影」或「性能优化」。</li><li>导入的光影包如果页内不显示效果标签，说明无法自动判定，以包内 <code>pack.ini</code> / <code>composite</code> 为准。</li><li>游戏闪退或黑屏时先在「诊断」页抓原生日志并复制，再反馈。</li></ul><h2 id="errors">常见报错</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「基岩版启动器已被云端关闭」</td><td>云控关闭了启动器。等配置恢复后再用。</td></tr><tr><td class="q">「基岩版启动器需要 Android 10 或更高版本」</td><td>系统版本过低，无法使用独立进程托管。换 Android 10+ 设备。</td></tr><tr><td class="q">「请先安装 com.mojang.minecraftpe，再返回这里检查。」</td><td>本机未安装基岩版游戏。安装后点「重新检查」。</td></tr><tr><td class="q">「当前不能启动，请先检查宿主状态」</td><td>宿主检查未通过。按提示处理（安装/更新基岩版）后重新检查。</td></tr><tr><td class="q">「找不到 …」/「libminecraftpe.so 不存在」/「建目录失败：…」</td><td>导出原生库时找不到游戏安装文件或目录不可写。先确认游戏已安装并能正常启动。</td></tr><tr><td class="q">游戏启动黑屏 / 闪退</td><td>换用「原版外观」或「性能优化」测试；看「诊断」页原生日志并复制反馈。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<ul class="doc-list compact"><li><a href="vault.html">文件保险箱</a><span>用口令 + 本机密钥双因子加密任意文件为 .寂密 容器，或把 .寂密 解密回明文。</span></li><li><a href="sparse-file.html">稀疏文件制作器</a><span>填文件名与大小，生成一个「声明大小 = 输入值、磁盘实际占用 0 字节」的稀疏文件：只改文件头的长度字段，不写任何数据。</span></li><li><a href="log-diagnosis.html">日志诊断</a><span>把日志包（zip）或单个 .log / .txt 扔进来：自动识别来源（MC / 安卓 / Windows / Linux / …</span></li><li><a href="security-guard.html">安全守护</a><span>检测「没人碰屏幕但界面自己在动」：远程操控 / 自动点击器一露头就进入 Lockdown，先只切断嫌疑应用自己的联网。</span></li><li><a href="astrbot.html">AstrBot 机器人</a><span>在手机内一键部署并运行 AstrBot（电脑最新版）+ QQ 桥（NapCat / SnowLuma 两条桥共用同一个 Linu…</span></li></ul>
 </article>
 
     </main>
@@ -245,13 +247,13 @@
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/system.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E5%9F%BA%E5%B2%A9%E7%89%88%E5%90%AF%E5%8A%A8%E5%99%A8&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/system/magicloader.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

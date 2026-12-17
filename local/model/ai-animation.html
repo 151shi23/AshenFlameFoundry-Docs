@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 动画助手 · AshenFlame Foundry 文档</title>
-<meta name="description" content="AI 动画助手：用自然语言描述动画逻辑（主打 logo 场景），由你自配的 OpenAI 兼容接口生成 Blockbench / 基岩版动画 JSON、Snowstorm 粒子 JSON 或 Molang 表达式。提示词内置格式规范、真实组件清单、Mola">
+<meta name="description" content="AI 动画助手：用自然语言描述动画逻辑，调用你自己填的 OpenAI 兼容对话接口生成产物：Blockbench / 基岩版动画 JSON、Snowstorm 粒子 JSON 或纯 Molang 表达式；API 端点、模型名与 Key 只保存在本机。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/ai-animation.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="AI 动画助手">
-<meta property="og:description" content="AI 动画助手：用自然语言描述动画逻辑（主打 logo 场景），由你自配的 OpenAI 兼容接口生成 Blockbench / 基岩版动画 JSON、Snowstorm 粒子 JSON 或 Molang 表达式。提示词内置格式规范、真实组件清单、Mola">
+<meta property="og:description" content="AI 动画助手：用自然语言描述动画逻辑，调用你自己填的 OpenAI 兼容对话接口生成产物：Blockbench / 基岩版动画 JSON、Snowstorm 粒子 JSON 或纯 Molang 表达式；API 端点、模型名与 Key 只保存在本机。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/ai-animation.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "AI 动画助手", "description": "用自然语言描述动画逻辑（主打 logo 场景），由你自配的 OpenAI 兼容接口生成 Blockbench / 基岩版动画 JSON、Snowstorm 粒子 JSON 或 Molang 表达式。提示词内置格式规范、真实组件清单、Molang 要点与 logo 领域映射；API Key 只保存在本机偏好里。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/ai-animation.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "模型与 3D 创作 / 动画与渲染", "keywords": ["AI 动画助手", "ai", "模型与 3D 创作", "动画与渲染", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "模型与 3D 创作", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html"}, {"@type": "ListItem", "position": 4, "name": "动画与渲染", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html#anim"}, {"@type": "ListItem", "position": 5, "name": "AI 动画助手", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/ai-animation.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "AI 动画助手", "description": "用自然语言描述动画逻辑，调用你自己填的 OpenAI 兼容对话接口生成产物：Blockbench / 基岩版动画 JSON、Snowstorm 粒子 JSON 或纯 Molang 表达式；API 端点、模型名与 Key 只保存在本机。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/ai-animation.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "模型与 3D 创作 / 动画与渲染", "keywords": ["AI 动画助手", "ai", "模型与 3D 创作", "动画与渲染", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "模型与 3D 创作", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html"}, {"@type": "ListItem", "position": 4, "name": "动画与渲染", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html#anim"}, {"@type": "ListItem", "position": 5, "name": "AI 动画助手", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/ai-animation.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -222,22 +223,23 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html">模型与 3D 创作</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html#anim">动画与渲染</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">AI 动画助手</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>AI 动画助手</h1>
-<p class="lead">用自然语言描述动画逻辑（主打 logo 场景），由你自配的 OpenAI 兼容接口生成 Blockbench / 基岩版动画 JSON、Snowstorm 粒子 JSON 或 Molang 表达式。提示词内置格式规范、真实组件清单、Molang 要点与 logo 领域映射；API Key 只保存在本机偏好里。</p>
+<p class="lead">用自然语言描述动画逻辑，调用你自己填的 OpenAI 兼容对话接口生成产物：Blockbench / 基岩版动画 JSON、Snowstorm 粒子 JSON 或纯 Molang 表达式；API 端点、模型名与 Key 只保存在本机。</p>
 <div class="doc-meta">
   <span><a href="index.html">模型与 3D 创作</a> › <a href="index.html#anim">动画与渲染</a></span>
-  <span class="meta-tag">本地工具 · 自备 API Key</span>
+  <span class="meta-tag">本地工具 · 需自备 API</span>
   <code>ai</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「AI 动画助手」。</div></div>
-<h2 id="steps">操作步骤</h2>
-<ol class="steps"><li>首次使用先在设置里填写 OpenAI 兼容的接口地址与 API Key（只存本机），选择要生成的目标：动画 JSON / 粒子 JSON / Molang 表达式。</li><li>用一句话描述想要的效果（例如 logo 的旋转、缩放、粒子迸发节奏），可附具体参数。</li><li>点生成，等待模型返回后复制结果；把 JSON 粘贴/导入到 Blockbench、Snowstorm 或基岩版行为包中使用。</li></ol><h2 id="outputs">输出与产物</h2>
-<ul><li>生成的动画 JSON / 粒子 JSON / Molang 表达式文本，可一键复制。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>描述越具体（时长、缓动、出场顺序、循环方式）结果越可用；生成结果是纯文本，仍建议到编辑器里预览。</li><li>Key 只存在本机 SharedPreferences；换设备不迁移，注意不要分享带 Key 的设备备份。</li></ul><h2 id="errors">常见报错</h2>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">生成失败 / 网络错误</td><td>检查接口地址是否可访问、Key 是否有效以及账户额度；部分兼容接口不支持流式或特定参数，换一个 OpenAI 兼容端点再试。</td></tr><tr><td class="q">返回内容不是可解析的 JSON</td><td>模型没有按格式输出。直接复制文本到编辑器检查，或补充一句「只输出 JSON 本身」重试。</td></tr><tr><td class="q">不知道 Key 填什么</td><td>本工具不自带模型额度，需要你提供任意 OpenAI 兼容接口的 Key。</td></tr><tr><td class="q">生成结果不能直接用</td><td>把 JSON 放进 Blockbench / Snowstorm 预览，再手工微调；Molang 表达式可粘贴到粒子或动画的可计算字段。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
-<ul class="doc-list compact"><li><a href="3d-preview.html">3D 预览</a><span>离线 3D 预览 OBJ 与 MTL，不用安装额外软件。</span></li><li><a href="ar-place.html">AR 实景摆放</a><span>摄像头预览铺底，透明 WebGL 层叠加 three.js 模型，把 Minecraft 作品摆在现实桌面上看比例。</span></li><li><a href="png-to-model.html">图片转模型</a><span>把纯色背景或全透明背景的像素图逐像素转成 Blockbench 的 .bbmodel。</span></li><li><a href="skin-studio.html">角色皮肤工作室</a><span>内嵌 SkinCrafter（基于 eheikes/mc-skin-editor 的 Apache-2.0 内核）：2D 像素笔…</span></li><li><a href="blueprint.html">蓝图中心</a><span>导入 Java / 基岩的建筑结构文件，直接在手机上三维预览、查看尺寸与方块构成，不用先装进存档。</span></li></ul>
+<h2 id="requires">前提条件</h2>
+<ul class="req-list"><li>需自备 OpenAI 兼容的 API 端点、模型名与 Key（保存在本机偏好里）；未填会提示「请先填 API 端点、模型名与 Key（只保存在本机）」。</li><li>生成需要联网访问你填的端点。</li></ul><h2 id="steps">操作步骤</h2>
+<ol class="steps"><li>选择「目标产物」：Blockbench / 基岩版 动画 JSON、Snowstorm / 基岩版 粒子 JSON，或纯 Molang 表达式。</li><li>填写 API 端点、模型名、Key（只存本机）；填写「短名」（如 <code>logo</code>）与「循环时长（秒）」（0.5～30，默认 3）。</li><li>在「动画逻辑描述」里写自然语言，例如「logo 上下浮动并缓慢自转，边缘升起金色粒子光环，颜色由白渐变到金」。</li><li>点生成：状态显示「正在调用 API 生成…」，完成后显示「生成完成 ✓（可复制或保存）」；返回不是合法 JSON 时会提示「注意：返回不是合法 JSON（已原样显示，可手动修）」，失败显示「失败：…」。</li><li>点「复制结果」或「保存结果」带走产物；动画 JSON 放资源包 <code>animations/</code> 或在 Blockbench 里 Animation → Import Animations 导入，粒子 JSON 存为 <code>particles/<短名>.particle.json</code> 用 <code>/particle <identifier> ~ ~ ~</code> 播放。</li></ol><h2 id="outputs">输出与产物</h2>
+<ul><li>保存的产物：<code>内部存储/Download/MinewaysMobile/AI动画/</code>（Android 8/9 写应用外部目录 <code>files/AI动画/</code>）。</li></ul><h2 id="tips">实用技巧</h2>
+<ul><li>描述里写清楚：运动方式、节奏快慢、颜色变化、粒子多少；没提的细节模型会自动选柔和、循环、低粒子数。</li><li>Key 只存在本机偏好里，换设备要重新填；不要把 Key 发给别人。</li><li>生成的粒子 JSON 可直接粘进「粒子编辑器」预览调整。</li></ul><h2 id="errors">常见报错</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「请先填 API 端点、模型名与 Key（只保存在本机）」</td><td>补齐三项目；端点需兼容 <code>POST /chat/completions</code> 风格请求。</td></tr><tr><td class="q">「请描述你想要的动画逻辑」</td><td>描述框为空，写一句需求再点生成。</td></tr><tr><td class="q">「失败：HTTP 4xx/5xx：…」</td><td>端点、模型名或 Key 不对，或额度不足。核对配置后再试。</td></tr><tr><td class="q">「响应无 choices：…」</td><td>接口返回的不是预期对话格式。确认端点兼容 OpenAI Chat Completions 协议。</td></tr><tr><td class="q">「注意：返回不是合法 JSON（已原样显示，可手动修）」</td><td>模型输出了多余文字或格式不对。可手动修正，或在描述里强调「只输出 JSON」再生成一次。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<ul class="doc-list compact"><li><a href="3d-preview.html">3D 预览</a><span>离线打开导出的 OBJ 与 MTL：单指旋转、双指缩放，自动读取同目录贴图。</span></li><li><a href="ar-place.html">AR 实景摆放</a><span>用摄像头把作品摆在桌面上看比例：底层是相机预览。</span></li><li><a href="png-to-model.html">图片转模型</a><span>把像素图（PNG）转成自包含的 .bbmodel：前景像素变成立方体。</span></li><li><a href="skin-studio.html">角色皮肤工作室</a><span>内嵌的皮肤编辑器：2D 像素笔刷 + 3D 实时预览，支持 64×64 / 128×128、粗细模型与镜像绘制。</span></li><li><a href="blueprint.html">蓝图中心</a><span>内嵌网页版蓝图中心：导入 Java / 基岩的建筑文件（.schematic、.litematic、.mcstructure 等…</span></li></ul>
 </article>
 
     </main>
@@ -245,13 +247,13 @@
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/model.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20AI%20%E5%8A%A8%E7%94%BB%E5%8A%A9%E6%89%8B&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/model/ai-animation.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

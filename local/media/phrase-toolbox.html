@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>串词工具箱 · AshenFlame Foundry 文档</title>
-<meta name="description" content="串词工具箱：纯本地串词工具箱：内置大量串词与谐音表，可新增/编辑/隐藏，批量勾选后复制或分享（复制时可一键把词换成谐音写法）；还能把勾选的串词渲染成图片表情包存相册并拉起分享；支持从 txt / 剪贴板导入自定义串词与谐音表。">
+<meta name="description" content="串词工具箱：点卡片复制串词、随机来一条，支持谐音替换、谐音表、新增、导入 txt、收藏与最近记录、批量复制/分享，以及把串词存成表情包；云端开关 phrase_on=0 时入口与页面会下架。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/phrase-toolbox.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="串词工具箱">
-<meta property="og:description" content="串词工具箱：纯本地串词工具箱：内置大量串词与谐音表，可新增/编辑/隐藏，批量勾选后复制或分享（复制时可一键把词换成谐音写法）；还能把勾选的串词渲染成图片表情包存相册并拉起分享；支持从 txt / 剪贴板导入自定义串词与谐音表。">
+<meta property="og:description" content="串词工具箱：点卡片复制串词、随机来一条，支持谐音替换、谐音表、新增、导入 txt、收藏与最近记录、批量复制/分享，以及把串词存成表情包；云端开关 phrase_on=0 时入口与页面会下架。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/phrase-toolbox.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "串词工具箱", "description": "纯本地串词工具箱：内置大量串词与谐音表，可新增/编辑/隐藏，批量勾选后复制或分享（复制时可一键把词换成谐音写法）；还能把勾选的串词渲染成图片表情包存相册并拉起分享；支持从 txt / 剪贴板导入自定义串词与谐音表。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/phrase-toolbox.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "素材、转换与影音 / 音频与文本", "keywords": ["串词工具箱", "phrase", "素材、转换与影音", "音频与文本", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "素材、转换与影音", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/index.html"}, {"@type": "ListItem", "position": 4, "name": "音频与文本", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/index.html#audio"}, {"@type": "ListItem", "position": 5, "name": "串词工具箱", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/phrase-toolbox.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "串词工具箱", "description": "点卡片复制串词、随机来一条，支持谐音替换、谐音表、新增、导入 txt、收藏与最近记录、批量复制/分享，以及把串词存成表情包；云端开关 phrase_on=0 时入口与页面会下架。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/phrase-toolbox.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "素材、转换与影音 / 文本与代码", "keywords": ["串词工具箱", "phrase", "素材、转换与影音", "文本与代码", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "素材、转换与影音", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/index.html"}, {"@type": "ListItem", "position": 4, "name": "文本与代码", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/index.html#text"}, {"@type": "ListItem", "position": 5, "name": "串词工具箱", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/phrase-toolbox.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf is-active" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -221,23 +222,23 @@
   <div class="content-col">
     <main class="content" id="content">
 
-<nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/media/index.html">素材、转换与影音</a><span class="sep" aria-hidden="true">/</span><a href="../../local/media/index.html#audio">音频与文本</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">串词工具箱</span></nav>
+<nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/media/index.html">素材、转换与影音</a><span class="sep" aria-hidden="true">/</span><a href="../../local/media/index.html#text">文本与代码</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">串词工具箱</span></nav>
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>串词工具箱</h1>
-<p class="lead">纯本地串词工具箱：内置大量串词与谐音表，可新增/编辑/隐藏，批量勾选后复制或分享（复制时可一键把词换成谐音写法）；还能把勾选的串词渲染成图片表情包存相册并拉起分享；支持从 txt / 剪贴板导入自定义串词与谐音表。</p>
+<p class="lead">点卡片复制串词、随机来一条，支持谐音替换、谐音表、新增、导入 txt、收藏与最近记录、批量复制/分享，以及把串词存成表情包；云端开关 <code>phrase_on=0</code> 时入口与页面会下架。</p>
 <div class="doc-meta">
-  <span><a href="index.html">素材、转换与影音</a> › <a href="index.html#audio">音频与文本</a></span>
-  <span class="meta-tag">本地工具</span>
+  <span><a href="index.html">素材、转换与影音</a> › <a href="index.html#text">文本与代码</a></span>
+  <span class="meta-tag">本地工具 · 云端可下架</span>
   <code>phrase</code>
 </div>
-<div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「串词工具箱」（云控 phrase_on=0 时整页下架）。</div></div>
+<div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「串词工具箱」。</div></div>
 <h2 id="steps">操作步骤</h2>
-<ol class="steps"><li>在列表里勾选要用的串词（可多选），点复制或分享；打开谐音开关后复制会自动替换谐音。</li><li>点出图/表情包按钮，把勾选内容渲染成图片，保存后直接拉起系统分享。</li><li>需要自定义词库：在应用内新增/编辑/隐藏串词；或点导入，从 txt（剪贴板或 Download 文件夹扫描）导入串词、谐音表。</li><li>最近使用过的串词会显示在顶部，方便再次复制。</li></ol><h2 id="outputs">输出与产物</h2>
-<ul><li>复制到剪贴板、系统分享；表情包图片保存到相册/存储并在页面提示位置。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>从剪贴板导入最稳：先把 txt 全文复制，再点「从剪贴板导入」；扫文件夹需要读存储/所有文件访问权限。</li><li>自定义谐音规则按「原词（越长越优先）」匹配，长词优先替换避免被短词抢先。</li></ul><h2 id="errors">常见报错</h2>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">提示「先勾几条再复制 / 先勾几条再分享」</td><td>列表里没有勾选任何条目。先勾选要用的串词。</td></tr><tr><td class="q">「剪贴板是空的」</td><td>先复制 txt 全文再点「从剪贴板导入」。</td></tr><tr><td class="q">扫描不到 .txt / 没给读存储权限</td><td>到系统设置授予「所有文件访问」或读存储权限，回来会自动开始找；找不到就把 txt 放进 Download 目录，或用剪贴板导入。</td></tr><tr><td class="q">「出图失败」「存图失败（可能是没给存储权限）」</td><td>检查存储权限和剩余空间；旧系统需要写入权限，Android 10+ 走相册媒体库。</td></tr><tr><td class="q">「没有能响应文件选择的 App」</td><td>系统缺少文件选择器组件，改用「从剪贴板导入」或扫文件夹的方式。</td></tr><tr><td class="q">正文不能为空 / 读文件失败</td><td>编辑条目时正文未填；导入文件编码异常或已损坏，换一个 UTF-8 文本再试。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
-<ul class="doc-list compact"><li><a href="format-convert.html">格式转换</a><span>图片、音频、模型三类互转：图片走平台解码（WebP/AVIF/HEIC 等。</span></li><li><a href="bedrock-pack-to-java.html">基岩材质包转 Java</a><span>把基岩版材质包（.mcpack / .zip）离线转成 Java 版资源包：贴图无损转换、动画帧重排、语言文件与声音定义映射。</span></li><li><a href="java-pack-to-bedrock.html">Java 材质包转基岩</a><span>把 Java 版材质包离线转成基岩 .mcpack：改名表反查、动画帧重排成竖条、lang 与声音反写，附降级清单。</span></li><li><a href="gif-workbench.html">GIF 工具</a><span>GIF 工作台五合一：视频 → GIF（MP4/MKV/WebM/MOV 等。</span></li><li><a href="brand-scrub.html">剪辑标识清除</a><span>把剪映 / 快影 / 必剪写进视频元数据的标识抹掉，让平台读不到「剪辑软件同款」线索。</span></li></ul>
+<ol class="steps"><li>在搜索框输入关键词筛选（「搜串词（点卡片复制，或点「随机来一条」）」）；点任意卡片即复制到剪贴板，长按可加星收藏或进行其他操作。</li><li>点「随机来一条」从当前筛选结果里随机抽一条；筛选下没内容会提示「当前筛选下没有可抽的串词」。</li><li>顶部分类可切「全部 / ★ 收藏 / 最近 / 管理员 / 云端」；「最近」记录复制过的串词（可清空）。</li><li>「谐音替换」开启后复制会把字替换成谐音；点「谐音表」可管理替换规则；「＋ 新增」写自己的串词；「⇩ 导入 txt」可导入 txt 串词或谐音表。</li><li>点「批量」进入批量模式：可「全选」「取消全选」「复制所选」「分享所选」「退出批量」，复制时同样按需换谐音。</li><li>卡片上的「存表情包」把当前串词生成图片保存到相册 <code>Pictures/串词表情包</code>（老系统退到应用目录），并可把表情包发到其他应用；无存储权限时提示「存图失败（可能是没给存储权限）」。</li></ol><h2 id="outputs">输出与产物</h2>
+<ul><li>表情包图片：<code>相册 Pictures/串词表情包</code>（老系统退到应用目录）；复制内容进系统剪贴板。</li><li>串词与收藏等本地偏好存在应用私有目录；管理员/云端串词来自云控配置。</li></ul><h2 id="tips">实用技巧</h2>
+<ul><li>点卡片就是复制，不用进详情；长按可收藏或管理。</li><li>「谐音替换」适合发评论/群聊时自动换同音字，规则在「谐音表」里维护。</li><li>云端开关关闭时提示「串词工具箱已被云端关闭」，等配置恢复即可。</li></ul><h2 id="errors">常见报错</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「串词工具箱已被云端关闭」</td><td>云控 <code>phrase_on=0</code> 下架了本工具。恢复后入口与页面会重新可用。</td></tr><tr><td class="q">「这里还没内容。点「＋ 新增」自己写一条。」/「还没搜到，换个词试试。」</td><td>当前分类为空或关键词太窄。切回「全部」或换关键词。</td></tr><tr><td class="q">「先勾几条再复制」/「先勾几条再分享」</td><td>批量模式下要先勾选条目。</td></tr><tr><td class="q">「存图失败（可能是没给存储权限）」/「出图失败：…」</td><td>检查存储空间与相册权限后重试。</td></tr><tr><td class="q">「已保存，但没找到可分享的应用」</td><td>系统没有可接收图片的应用。图片已保存到相册，可手动发出。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<ul class="doc-list compact"><li><a href="format-convert.html">格式转换</a><span>图片、音频、模型互转：页签分「图片 / 音频 / 模型」，选中文件后只列出这个文件真能转的目标格式。</span></li><li><a href="bedrock-pack-to-java.html">基岩材质包转 Java</a><span>把基岩版 .mcpack / .zip 解包目录离线转成 Java 版材质包：贴图无损转换、动画拆帧、语言与声音处理。</span></li><li><a href="java-pack-to-bedrock.html">Java 材质包转基岩</a><span>把 Java 版材质包（.zip 或已解包目录）离线转成基岩 .mcpack：改名表反查、动画帧重排成竖条、lang 与声音反写。</span></li><li><a href="gif-workbench.html">GIF 工具</a><span>GIF 工作台：视频 → GIF、拆帧 PNG、多图合成、图片旋转。</span></li><li><a href="brand-scrub.html">剪辑标识清除</a><span>抹掉剪映 / 快影 / 必剪 等写进视频元数据的标识。</span></li></ul>
 </article>
 
     </main>
@@ -245,7 +246,7 @@
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/media.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E4%B8%B2%E8%AF%8D%E5%B7%A5%E5%85%B7%E7%AE%B1&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/media/phrase-toolbox.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>

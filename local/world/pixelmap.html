@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>像素地图存档 · AshenFlame Foundry 文档</title>
-<meta name="description" content="像素地图存档：原生接入像素地图开放平台（goto.pixelmap.cc）的只读接口：搜索玩家公开地图，查看详情后在作者授权允许下载时，直接把地图包下载到「下载/像素地图」，不用离开应用。">
+<meta name="description" content="像素地图存档：原生接入像素地图开放平台（goto.pixelmap.cc）的只读接口：搜索玩家公开地图、看详情，在作者开放直接下载时把地图包保存到「下载/像素地图」。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/pixelmap.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="像素地图存档">
-<meta property="og:description" content="像素地图存档：原生接入像素地图开放平台（goto.pixelmap.cc）的只读接口：搜索玩家公开地图，查看详情后在作者授权允许下载时，直接把地图包下载到「下载/像素地图」，不用离开应用。">
+<meta property="og:description" content="像素地图存档：原生接入像素地图开放平台（goto.pixelmap.cc）的只读接口：搜索玩家公开地图、看详情，在作者开放直接下载时把地图包保存到「下载/像素地图」。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/pixelmap.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "像素地图存档", "description": "原生接入像素地图开放平台（goto.pixelmap.cc）的只读接口：搜索玩家公开地图，查看详情后在作者授权允许下载时，直接把地图包下载到「下载/像素地图」，不用离开应用。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/pixelmap.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "存档与世界 / 地图与生成", "keywords": ["像素地图存档", "pixelmap", "存档与世界", "地图与生成", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "存档与世界", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html"}, {"@type": "ListItem", "position": 4, "name": "地图与生成", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html#map"}, {"@type": "ListItem", "position": 5, "name": "像素地图存档", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/pixelmap.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "像素地图存档", "description": "原生接入像素地图开放平台（goto.pixelmap.cc）的只读接口：搜索玩家公开地图、看详情，在作者开放直接下载时把地图包保存到「下载/像素地图」。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/pixelmap.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "存档与世界 / 地图与生成", "keywords": ["像素地图存档", "pixelmap", "存档与世界", "地图与生成", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "存档与世界", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html"}, {"@type": "ListItem", "position": 4, "name": "地图与生成", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html#map"}, {"@type": "ListItem", "position": 5, "name": "像素地图存档", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/pixelmap.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -222,22 +223,23 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/world/index.html">存档与世界</a><span class="sep" aria-hidden="true">/</span><a href="../../local/world/index.html#map">地图与生成</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">像素地图存档</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>像素地图存档</h1>
-<p class="lead">原生接入像素地图开放平台（goto.pixelmap.cc）的只读接口：搜索玩家公开地图，查看详情后在作者授权允许下载时，直接把地图包下载到「下载/像素地图」，不用离开应用。</p>
+<p class="lead">原生接入像素地图开放平台（goto.pixelmap.cc）的只读接口：搜索玩家公开地图、看详情，在作者开放直接下载时把地图包保存到「下载/像素地图」。</p>
 <div class="doc-meta">
   <span><a href="index.html">存档与世界</a> › <a href="index.html#map">地图与生成</a></span>
-  <span class="meta-tag">本地工具 · 在线搜索下载</span>
+  <span class="meta-tag">本地工具 · 在线搜索与下载</span>
   <code>pixelmap</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「像素地图存档」。</div></div>
-<h2 id="steps">操作步骤</h2>
-<ol class="steps"><li>在搜索框输入关键词搜索地图；列表来自站方公开搜索接口。</li><li>点开详情查看地图信息与是否允许下载。</li><li>允许下载的地图点下载，进度完成后落盘到 <code>下载/像素地图/</code>；页面会显示下载结果与落点。</li><li>可打开下载目录或到文件管理器查看已下载的地图包。</li></ol><h2 id="outputs">输出与产物</h2>
-<ul><li>地图包：<code>内部存储/Download/像素地图/</code>。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>站方要求带可识别 User-Agent，应用已统一使用应用名 + 版本；不需要你额外配置。</li><li>地图包下载权限由原作者控制：不支持下载的地图只提供浏览/跳转，不在应用内强行获取。</li></ul><h2 id="errors">常见报错</h2>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">提示「先允许存储权限，再点一次下载」</td><td>Android 8–9 等旧系统需要存储权限才能写入公共下载目录。到系统设置给本应用存储权限后返回重试；Android 10+ 走系统媒体库，一般无需授权。</td></tr><tr><td class="q">搜索失败 / 网络错误</td><td>检查网络是否可访问像素地图站点；提示「上一个请求还没回」时稍等片刻再点。</td></tr><tr><td class="q">下载失败 / 存进下载目录失败</td><td>检查剩余空间与存储权限；失败后重新点下载即可，已建好的下载记录可复用。</td></tr><tr><td class="q">详情打不开</td><td>站点接口偶发超时或地图已下架，返回列表刷新再试。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
-<ul class="doc-list compact"><li><a href="save-to-model.html">存档转模型</a><span>把 Java 版 Minecraft 存档（含自动解密的网易存档）离线导出成带贴图的 OBJ / MTL 三维模型。</span></li><li><a href="bedrock-to-java.html">基岩版存档转 Java</a><span>用内置的 Chunker 内核离线把基岩版世界（level.dat + db/）转换成 Java 版世界（level.dat +…</span></li><li><a href="netease-decrypt.html">网易存档解密</a><span>专门处理网易版《我的世界》的加密存档：扫描本机存档（普通读取或 Shizuku 提权）。</span></li><li><a href="real-world.html">真实世界生成</a><span>内置 Arnis 原项目交叉编译的内核（libarnis.so）：从真实世界地图数据取瓦片。</span></li><li><a href="file-repair.html">文件修复</a><span>自动识别并修复 Prisma3D 工程包（2.0 / 3.0）、通用 ZIP、图片、音频与 Blockbench（BB）导出物。</span></li></ul>
+<h2 id="requires">前提条件</h2>
+<ul class="req-list"><li>搜索、封面与下载都需要联网；站方要求可识别 User-Agent，应用统一使用 <code>MinewaysMobile/版本号 (Android; 离线工具箱)</code>。</li><li>Android 9 及以下写入公共下载目录需要存储权限，首次下载时会申请。</li></ul><h2 id="steps">操作步骤</h2>
+<ol class="steps"><li>进入页面自动加载地图列表（默认按「最新发布」，每页 20 条）。顶部可切换排序标签「最新发布 / 最近更新 / 最多浏览」，或在搜索框输入地图名后点「搜索」（留空 = 浏览全部）。</li><li>列表每项显示标题、作者、版本、浏览量与「未开放下载」等标记；点一项进入详情（先显示「载入详情…」，失败时提示「详情没取到（…），下面用列表里的信息，下载地址可能要回站内拿」）。</li><li>详情页按需显示封面、简介、版本、分类与作者提供的链接：「⇩ 下载地图包」在作者开放直接下载时出现，「⇩ 下载附加资源」在存在附加资源时出现；否则提示「作者没开放直接下载，只能回站内看」或「这个地图没带回直链，回站内详情页下载」，并可用「在站内打开详情页」。</li><li>点「⇩ 下载地图包」开始下载：按钮变为「取消下载」，状态区显示进度；同一时间只能有一个下载（再点会提示「已经有一个下载在跑了」）。</li><li>下载完成后提示「已存到 下载/像素地图/文件名」；取消时状态显示「下载已取消」，半截文件会被删除，不会留在下载目录。</li></ol><h2 id="outputs">输出与产物</h2>
+<ul><li>地图包与附加资源：<code>内部存储/Download/像素地图/</code>（Android 10+ 通过 MediaStore 直接写入，低版本先下到缓存再发布）。</li></ul><h2 id="tips">实用技巧</h2>
+<ul><li>能不能下载由原作者授权决定：没开放的地图只提供站内详情页入口，应用不会强行获取。</li><li>地图包动辄几百 MB：下载时列表仍可浏览；下载中不要重复点。</li><li>搜索没结果时清空搜索框浏览全部，或换个关键词。</li></ul><h2 id="errors">常见报错</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「先允许存储权限，再点一次下载」</td><td>Android 9 及以下需要写存储权限。在系统弹窗或设置里允许后返回再点一次下载。</td></tr><tr><td class="q">「搜索失败：…」/「没搜到：换个词，或者清空搜索框浏览全部」</td><td>检查网络是否可访问 <code>goto.pixelmap.cc</code>；搜索词太窄可清空搜索框或换词。</td></tr><tr><td class="q">「上一个请求还没回，稍等一下」</td><td>列表或详情请求还没返回，稍等片刻再点。</td></tr><tr><td class="q">「下载失败：…」/「存进「下载」目录失败，看看存储权限」</td><td>检查剩余空间、存储权限与网络；失败后重试，取消或失败的半截文件不会留在下载目录。</td></tr><tr><td class="q">「作者没开放直接下载，只能回站内看」</td><td>作者没有开放直链下载，用「在站内打开详情页」去站点下载。</td></tr><tr><td class="q">「详情没取到（…）」</td><td>详情接口偶发失败，页面会退回用列表信息显示，下载地址可回站内获取或返回列表重进。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<ul class="doc-list compact"><li><a href="save-to-model.html">存档转模型</a><span>把 Java 版存档（含自动解密的网易存档）离线导出成带贴图的 OBJ / MTL 模型。</span></li><li><a href="bedrock-to-java.html">存档格式转换</a><span>内置 Chunker 内核，离线互转 Java 版与基岩版存档。</span></li><li><a href="netease-decrypt.html">网易存档解密</a><span>扫描本机网易版《我的世界》存档（普通读取或 Shizuku 提权）。</span></li><li><a href="real-world.html">真实世界生成</a><span>内置交叉编译的 Arnis 内核（libarnis.so）：用真实地图数据（OSM 建筑 / 道路 / 水系 + 高程瓦片）在手…</span></li><li><a href="file-repair.html">文件修复</a><span>自动识别并修复 P3D 工程包（2.0 / 3.0）、通用 ZIP、图片、音频、JSON、OBJ / MTL 与 Blockbe…</span></li></ul>
 </article>
 
     </main>
@@ -245,13 +247,13 @@
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/world.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E5%83%8F%E7%B4%A0%E5%9C%B0%E5%9B%BE%E5%AD%98%E6%A1%A3&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/world/pixelmap.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

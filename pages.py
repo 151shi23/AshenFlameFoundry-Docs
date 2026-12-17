@@ -177,19 +177,19 @@ PAGES["start/flow-model.html"] = {
     "toc": [("steps", "操作步骤"), ("check", "检查结果"), ("next", "下一步")],
     "html": """
 <h1>存档转模型：从存档到 OBJ</h1>
-<p class="lead">适合 Java 版存档（含自动解密的网易存档）。完整字段说明见 <a href="{p}local/world/save-to-model.html">存档转模型</a>。</p>
+<p class="lead">适合 Java 版存档（含自动解密的网易存档）。每个按钮与字段的完整说明见 <a href="{p}local/world/save-to-model.html">存档转模型</a>。</p>
 
 <h2 id="steps">操作步骤</h2>
 <ol class="steps">
   <li><strong>选存档</strong>：首页进入「存档导出」，点「选择存档目录」，选到含 <code>level.dat</code> 的那一层。</li>
   <li><strong>框范围</strong>：填起点 / 终点坐标，或把 3 个 / 6 个数直接粘进任意一格；留空按 -64 / 319 / 64。</li>
   <li><strong>调选项</strong>：默认即可；需要分组、材质、维度、旋转时点「导出选项」。</li>
-  <li><strong>导出</strong>：点「开始导出 OBJ」，完成后到 <code>Download/MinewaysMobile/</code> 取 ZIP，或点「预览模型」直接看。</li>
+  <li><strong>导出</strong>：点「开始导出 OBJ」，完成后到 <code>Download/MinewaysMobile/</code> 取 ZIP，或点「预览模型（自动贴图）」直接看。</li>
 </ol>
 
 <h2 id="check">检查结果</h2>
 <ul>
-  <li>结果区会显示导出方块数、文件数与产物路径；可复制或分享完整报告。</li>
+  <li>结果区会显示完整报告（环境信息、参数、原生核心输出；成功时还会有「已导出 ZIP：路径（N 个文件，大小）」一行）；可点「复制结果」「分享结果」。</li>
   <li>ZIP 在 <code>Download/MinewaysMobile/</code>；原始 OBJ / MTL / tex 在应用目录 <code>files/exports/</code>。</li>
   <li>导出 0 个方块：先看 <a href="{p}errors/export-obj.html">导出 OBJ 报错</a>。</li>
 </ul>
@@ -208,20 +208,20 @@ PAGES["start/flow-convert.html"] = {
     "toc": [("steps", "操作步骤"), ("check", "检查结果")],
     "html": """
 <h1>基岩转 Java：从基岩存档到模型</h1>
-<p class="lead">基岩版世界不能被 Mineways 内核直接导出，需要先用 Chunker 内核转成 Java 版。完整字段见 <a href="{p}local/world/bedrock-to-java.html">基岩版存档转 Java</a>。</p>
+<p class="lead">基岩版世界不能被 Mineways 内核直接导出，需要先用 Chunker 内核转成 Java 版。完整说明见 <a href="{p}local/world/bedrock-to-java.html">存档格式转换</a>。</p>
 
 <h2 id="steps">操作步骤</h2>
 <ol class="steps">
   <li>首页进入「基岩 → Java 转换」，点「选择要转换的存档目录」，选到含 <code>level.dat</code> 与 <code>db/</code> 的存档根目录。</li>
-  <li>「目标格式」选择 Java 版目标，点「开始转换」。</li>
-  <li>进度到 100% 后点「去导出模型」，应用会把 <code>converted/world</code> 带入「存档转模型」并切到导出页。</li>
+  <li>在「2 · 目标格式」的「转换为」下拉框选 Java 版目标，点「开始转换」；结果区先显示准备提示，随后进度条按百分比推进。</li>
+  <li>转换成功后结果区出现「去导出模型」「打开输出目录」两个按钮。点「去导出模型」，应用会把 <code>converted/world</code> 带入「存档转模型」并切到导出页，提示「已带入转换结果，可以直接导出 OBJ」。</li>
   <li>后续同 <a href="{p}start/flow-model.html">存档转模型</a>：框范围、导出 OBJ。</li>
 </ol>
 
 <h2 id="check">检查结果</h2>
 <ul>
-  <li>转换结果在 <code>files/converted/world/</code>，应含 <code>level.dat</code> 与 <code>region/</code>。</li>
-  <li>切到导出页后如果仍提示没有 <code>region/</code>，说明目标格式不是 Java 版，按 <a href="{p}errors/save-convert.html">存档转换报错</a> 排查。</li>
+  <li>转换结果在 <code>Android/data/com.mineways/files/converted/world/</code>，应含 <code>level.dat</code> 与 <code>region/</code>；同名输出目录会被覆盖，需要保留请先自行复制。</li>
+  <li>点「去导出模型」时若提示「输出世界还不存在，请先完成一次转换」，说明 <code>converted/world/level.dat</code> 还不存在；先确认转换成功，或按 <a href="{p}errors/save-convert.html">存档转换报错</a> 排查。</li>
 </ul>
 """,
 }
@@ -236,16 +236,16 @@ PAGES["start/flow-netease.html"] = {
 
 <h2 id="steps">操作步骤</h2>
 <ol class="steps">
-  <li>首页进入「网易存档解密」，点「扫描网易版存档」。被系统隔离时改用「Shizuku 提权扫描」，或点「手动指定存档文件夹」。</li>
-  <li>在扫描结果里选中要导出的存档，点「解密并导出到下载目录」。</li>
-  <li>导出成功的副本位于 <code>Download/MinewaysMobile/网易存档/</code>，并会自动设为当前世界。</li>
-  <li>回到「存档转模型」，按 <a href="{p}start/flow-model.html">存档转模型</a> 继续导出 OBJ。</li>
+  <li>首页进入「网易存档解密」，点「扫描网易版存档」。被系统隔离时改用「Shizuku 提权扫描（被系统隔离时用）」，或点「手动指定存档文件夹」选到含 <code>level.dat</code> 的那一层（直接解密导出）。</li>
+  <li>扫描完成后在「选择要导出的存档」列表里点一个存档，再点「解密并导出到下载目录」。</li>
+  <li>完成提示「已导出到下载目录」，状态区显示「落点：<路径>（可直接在「导出」页转 OBJ）」；副本位于 <code>Download/MinewaysMobile/网易存档/</code>，并会自动设为当前世界。</li>
+  <li>回到「存档转模型」，按 <a href="{p}start/flow-model.html">存档转模型</a> 继续导出 OBJ（路径已自动填好）。</li>
 </ol>
 
 <h2 id="check">检查结果</h2>
 <ul>
-  <li>列表会标出「网易加密 / 未加密」与来源路径；原存档不会被修改。</li>
-  <li>导出副本里应有 <code>level.dat</code> 与 <code>region/</code>；普通未加密存档不需要这一步。</li>
+  <li>列表每项显示存档名、大小、「· 网易加密 / · 未加密」与路径；原存档不会被修改。</li>
+  <li>导出副本里应有 <code>level.dat</code> 与 <code>region/</code>；普通未加密存档可直接在「存档转模型」里选，不必先解密。</li>
 </ul>
 """,
 }
@@ -272,16 +272,17 @@ PAGES["contribute/index.html"] = {
 ├─ build.py          # 零依赖生成器：结构 + 内容 → 静态站
 ├─ structure.py      # 目录结构：大分类 / 小分类 / 子分类 / 页面顺序
 ├─ pages.py          # 静态文档页正文（开始使用、贡献指南等）
-├─ content.py        # 50 个本地功能条目与全局报错
+├─ content.py        # 合并 catalog/* 的 50 个功能条目 + 全局报错
+├─ catalog/          # 按大分类拆分的功能条目：world / model / media / play / system / about.py
 ├─ data/web_tools.json  # 从源码提取的 132 个在线站点与分类
-├─ assets/           # style.css / app.js / logo.svg / favicon.svg
+├─ assets/           # style.css / app.js / logo.png / favicon-32.png …
 ├─ local/ online/ errors/ start/ contribute/   # 生成的页面，勿手改
 └─ search.json / sitemap.xml / robots.txt / llms.txt</code></pre>
 
 <h2 id="edit">修改一篇文档</h2>
 <ol class="steps">
   <li><strong>Fork 并克隆</strong>：<code>git clone https://github.com/&lt;你的用户名&gt;/AshenFlameFoundry-Docs.git</code>。</li>
-  <li><strong>改内容</strong>：本地功能改 <code>content.py</code> 里对应字典的 <code>summary / steps / outputs / tips / errors</code>；全局报错改 <code>GLOBAL_ERRORS</code>；静态页面改 <code>pages.py</code>。</li>
+  <li><strong>改内容</strong>：本地功能改 <code>catalog/&lt;分类&gt;.py</code> 里对应字典的 <code>summary / entry / requires / steps / options / outputs / tips / errors</code>；全局报错改 <code>content.py</code> 的 <code>GLOBAL_ERRORS</code>；静态页面改 <code>pages.py</code>。</li>
   <li><strong>重新生成</strong>：在仓库根目录执行 <code>python build.py</code>。</li>
   <li><strong>本地预览</strong>：<code>python -m http.server 8000</code> 后打开 <code>http://localhost:8000/</code>。</li>
   <li><strong>提 PR</strong>：说明改了哪些功能、依据的源码位置或复现步骤。</li>

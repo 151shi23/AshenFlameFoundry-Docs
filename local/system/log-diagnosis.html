@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>日志诊断 · AshenFlame Foundry 文档</title>
-<meta name="description" content="日志诊断：选一个日志包或单个日志文件，引擎自动识别来源（MC 启动器/游戏、JVM 崩溃、logcat、tombstone、Windows 事件/蓝屏/CBS/DXDiag、Linux syslog/Xorg、macOS 崩溃、Gradle 等），输">
+<meta name="description" content="日志诊断：把日志包（zip）或单个 .log / .txt 扔进来：自动识别来源（MC / 安卓 / Windows / Linux / macOS / Gradle 等），生成中文诊断报告；支持复制报告、分享或导出 txt，全程本地不上传。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/log-diagnosis.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="日志诊断">
-<meta property="og:description" content="日志诊断：选一个日志包或单个日志文件，引擎自动识别来源（MC 启动器/游戏、JVM 崩溃、logcat、tombstone、Windows 事件/蓝屏/CBS/DXDiag、Linux syslog/Xorg、macOS 崩溃、Gradle 等），输">
+<meta property="og:description" content="日志诊断：把日志包（zip）或单个 .log / .txt 扔进来：自动识别来源（MC / 安卓 / Windows / Linux / macOS / Gradle 等），生成中文诊断报告；支持复制报告、分享或导出 txt，全程本地不上传。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/log-diagnosis.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "日志诊断", "description": "选一个日志包或单个日志文件，引擎自动识别来源（MC 启动器/游戏、JVM 崩溃、logcat、tombstone、Windows 事件/蓝屏/CBS/DXDiag、Linux syslog/Xorg、macOS 崩溃、Gradle 等），输出中文诊断报告。全程离线，不上传任何日志内容。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/log-diagnosis.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "系统工具与进阶玩法 / 诊断与守护", "keywords": ["日志诊断", "logan", "系统工具与进阶玩法", "诊断与守护", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "系统工具与进阶玩法", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html"}, {"@type": "ListItem", "position": 4, "name": "诊断与守护", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html#diag"}, {"@type": "ListItem", "position": 5, "name": "日志诊断", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/log-diagnosis.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "日志诊断", "description": "把日志包（zip）或单个 .log / .txt 扔进来：自动识别来源（MC / 安卓 / Windows / Linux / macOS / Gradle 等），生成中文诊断报告；支持复制报告、分享或导出 txt，全程本地不上传。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/log-diagnosis.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "系统工具与进阶玩法 / 诊断与守护", "keywords": ["日志诊断", "logan", "系统工具与进阶玩法", "诊断与守护", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "系统工具与进阶玩法", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html"}, {"@type": "ListItem", "position": 4, "name": "诊断与守护", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html#diag"}, {"@type": "ListItem", "position": 5, "name": "日志诊断", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/log-diagnosis.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -225,19 +226,19 @@
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>日志诊断</h1>
-<p class="lead">选一个日志包或单个日志文件，引擎自动识别来源（MC 启动器/游戏、JVM 崩溃、logcat、tombstone、Windows 事件/蓝屏/CBS/DXDiag、Linux syslog/Xorg、macOS 崩溃、Gradle 等），输出中文诊断报告。全程离线，不上传任何日志内容。</p>
+<p class="lead">把日志包（zip）或单个 <code>.log / .txt</code> 扔进来：自动识别来源（MC / 安卓 / Windows / Linux / macOS / Gradle 等），生成中文诊断报告；支持复制报告、分享或导出 txt，全程本地不上传。</p>
 <div class="doc-meta">
   <span><a href="index.html">系统工具与进阶玩法</a> › <a href="index.html#diag">诊断与守护</a></span>
-  <span class="meta-tag">本地工具 · 全程离线</span>
+  <span class="meta-tag">本地工具 · 离线诊断</span>
   <code>logan</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「日志诊断」。</div></div>
 <h2 id="steps">操作步骤</h2>
-<ol class="steps"><li>点选日志文件：支持 .zip 日志包，也支持直接选一个 .log / .txt。</li><li>等待自动识别与解析；报告会给出问题类型、关键线索与建议，低置信度会明写「未识别 / 低置信」，不会硬猜。</li><li>点「复制报告」或「分享 / 导出 txt」，把报告发给开发者或自己保存。</li></ol><h2 id="outputs">输出与产物</h2>
-<ul><li>诊断报告文本；落盘副本在 <code>Android/data/com.mineways/files/logan/</code>。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>一次最多读 48MB；包内单个文件超 32MB 会被跳过，行数超 6 万截断，防止手机内存被打爆。</li><li>.evtx（Windows 事件日志）与 .dmp（转储）只认魔数不做深度解析，报告会教你先导出成文本再喂回来。</li></ul><h2 id="errors">常见报错</h2>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">提示「还没选文件」</td><td>先点选文件再点分析。</td></tr><tr><td class="q">「超过 48MB 上限，请先只留崩溃段/最近一段再选」</td><td>日志包过大。只保留崩溃附近的片段或最近一段重新打包/另存为 txt。</td></tr><tr><td class="q">「读取失败，没拿到可用的文件」「分析完成：未识别 / 低置信」</td><td>文件不是文本日志或类型不在支持列表。确认是 .log/.txt 或正确日志包；低置信时按报告建议补关键片段。</td></tr><tr><td class="q">「报告落盘失败」</td><td>外部目录不可写。可先点「复制报告」；清理空间或重启后重试。</td></tr><tr><td class="q">「复制失败：系统剪贴板打不开」</td><td>剪贴板被占用或系统限制，稍后重点复制，或改用分享/导出 txt。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
-<ul class="doc-list compact"><li><a href="vault.html">文件保险箱</a><span>口令 + 密钥双因子加密任意单文件 ⇄ 加密容器（.寂密）：Argon2id 派生主密钥、AES-256-GCM 双层分块加密。</span></li><li><a href="sparse-file.html">稀疏文件制作器</a><span>填文件名与大小，生成一个声明大小等于输入值、磁盘实际占用几乎为 0 字节的稀疏文件（Linux ftruncate 只改 ino…</span></li><li><a href="magicloader.html">基岩版启动器</a><span>托管 Minecraft 基岩版（com.mojang.minecraftpe），加载 MagicLoader 渲染引擎与光影包。</span></li><li><a href="security-guard.html">安全守护</a><span>检测「没人碰屏幕但界面自己在动」的远程操控/自动点击器：一屏四段（状态 / 检测 / 处置 / 溯源日志），缺授权才提示。</span></li><li><a href="astrbot.html">AstrBot 机器人</a><span>在手机内一键部署 AstrBot（电脑最新版）+ QQ 桥：二级导航分「总览 / 连接 / 运维」——总览做状态与部署前环境自检。</span></li></ul>
+<ol class="steps"><li>点「选择日志包 / 文件」选 <code>.zip</code> 日志包，或直接选一个 <code>.log / .txt</code>（也可一次选多个）；底部「选择日志包 / 文件」支持系统文件选择器返回的任意文件。</li><li>点「开始分析」。界面先显示「正在把「文件名」读进临时目录…」「正在解包与识别 …（分析中…）」，分析中显示进度（「已分析 N 个文件，正在看下一个：…」）。</li><li>完成后显示「识别速览」「诊断报告」：报告按文件与严重级别给出结论（⚠严重 / 警告），支持「复制报告」「分享 / 导出 txt」。</li><li>规则说明区列出限制：一次最多读 48MB；包里单个文件超 32MB 跳过；行数超 6 万截断；<code>.evtx</code> 与 <code>.dmp</code> 只认魔数不解深度解析；置信度低于 30% 明写「未识别 / 低置信」；中文 Windows 日志（GBK）自动转码；嵌套压缩包只解一层；<code>__MACOSX</code>、<code>.DS_Store</code>、图片、jar、db 一律跳过。</li></ol><h2 id="outputs">输出与产物</h2>
+<ul><li>诊断报告 txt：<code>Android/data/com.mineways/files/logan/日志分析报告_时间.txt</code>（页面提示「报告已存：…」）；也可直接「复制报告」到剪贴板或用「分享 / 导出 txt」发送。</li></ul><h2 id="tips">实用技巧</h2>
+<ul><li>日志包太大时先只留崩溃段/最近一段再选（上限 48MB）。</li><li><code>.evtx</code> / <code>.dmp</code> 不会深度解析，报告里会说明如何先导出成文本再喂回来。</li><li>认不准时报告会标「低置信」，不会硬猜类型；可结合「识别速览」判断。</li></ul><h2 id="errors">常见报错</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「支持 .zip 日志包，也支持直接选一个 .log / .txt。」/「还没选文件。」</td><td>还没选择日志文件。点「选择日志包 / 文件」先选。</td></tr><tr><td class="q">「文件 超过 48MB 上限，请先只留崩溃段/最近一段再选」/「文件超过 48MB 上限（读到时已 …）」</td><td>日志过大。先裁剪到只留关键段再选。</td></tr><tr><td class="q">「读取所选文件失败：…」/「读取失败，没拿到可用的文件。」/「打不开输入流」</td><td>文件不可读或 URI 失效。重新选择；必要时复制到下载目录再选。</td></tr><tr><td class="q">「这台设备没有可用的文件选择器：…」/「临时目录建不起来：…」</td><td>系统选择器或缓存不可用。重启应用、清理空间后重试。</td></tr><tr><td class="q">「（包里没找到可分析的日志文件）」/「分析没完成。」</td><td>压缩包里没有可识别日志或读取中断。换日志包或直接选 <code>.log/.txt</code> 重试。</td></tr><tr><td class="q">「报告落盘失败：外部目录写不进去，可先点「复制报告」」</td><td>外部目录不可写。先点「复制报告」把内容带走。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<ul class="doc-list compact"><li><a href="vault.html">文件保险箱</a><span>用口令 + 本机密钥双因子加密任意文件为 .寂密 容器，或把 .寂密 解密回明文。</span></li><li><a href="sparse-file.html">稀疏文件制作器</a><span>填文件名与大小，生成一个「声明大小 = 输入值、磁盘实际占用 0 字节」的稀疏文件：只改文件头的长度字段，不写任何数据。</span></li><li><a href="magicloader.html">基岩版启动器</a><span>托管 Minecraft 基岩版（com.mojang.minecraftpe）作为独立游戏进程启动。</span></li><li><a href="security-guard.html">安全守护</a><span>检测「没人碰屏幕但界面自己在动」：远程操控 / 自动点击器一露头就进入 Lockdown，先只切断嫌疑应用自己的联网。</span></li><li><a href="astrbot.html">AstrBot 机器人</a><span>在手机内一键部署并运行 AstrBot（电脑最新版）+ QQ 桥（NapCat / SnowLuma 两条桥共用同一个 Linu…</span></li></ul>
 </article>
 
     </main>
@@ -245,7 +246,7 @@
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/system.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E6%97%A5%E5%BF%97%E8%AF%8A%E6%96%AD&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/system/log-diagnosis.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>

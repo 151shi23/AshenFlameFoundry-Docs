@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>音乐播放器 · AshenFlame Foundry 文档</title>
-<meta name="description" content="音乐播放器：MSCD 静态站点 + 原生播放桥：网页负责搜索、歌单、队列与歌词，出声与锁屏控制在原生 MusicService。支持多个音源轮换、自定义 https 音源、本机导入、悬浮播放条（可拖动/折叠/切歌）。">
+<meta name="description" content="音乐播放器：内嵌网页音乐播放器（Meting 兼容音源）：搜索与播放、后台与锁屏续播、软件内可拖动悬浮条，可选系统悬浮条；支持自定义音源地址、导入音源脚本与下载当前歌曲。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/music-player.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="音乐播放器">
-<meta property="og:description" content="音乐播放器：MSCD 静态站点 + 原生播放桥：网页负责搜索、歌单、队列与歌词，出声与锁屏控制在原生 MusicService。支持多个音源轮换、自定义 https 音源、本机导入、悬浮播放条（可拖动/折叠/切歌）。">
+<meta property="og:description" content="音乐播放器：内嵌网页音乐播放器（Meting 兼容音源）：搜索与播放、后台与锁屏续播、软件内可拖动悬浮条，可选系统悬浮条；支持自定义音源地址、导入音源脚本与下载当前歌曲。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/music-player.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "音乐播放器", "description": "MSCD 静态站点 + 原生播放桥：网页负责搜索、歌单、队列与歌词，出声与锁屏控制在原生 MusicService。支持多个音源轮换、自定义 https 音源、本机导入、悬浮播放条（可拖动/折叠/切歌）。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/music-player.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "素材、转换与影音 / 音频与文本", "keywords": ["音乐播放器", "music", "素材、转换与影音", "音频与文本", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "素材、转换与影音", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/index.html"}, {"@type": "ListItem", "position": 4, "name": "音频与文本", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/index.html#audio"}, {"@type": "ListItem", "position": 5, "name": "音乐播放器", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/music-player.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "音乐播放器", "description": "内嵌网页音乐播放器（Meting 兼容音源）：搜索与播放、后台与锁屏续播、软件内可拖动悬浮条，可选系统悬浮条；支持自定义音源地址、导入音源脚本与下载当前歌曲。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/music-player.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "素材、转换与影音 / 音频播放", "keywords": ["音乐播放器", "music", "素材、转换与影音", "音频播放", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "素材、转换与影音", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/index.html"}, {"@type": "ListItem", "position": 4, "name": "音频播放", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/index.html#audio"}, {"@type": "ListItem", "position": 5, "name": "音乐播放器", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/music-player.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf is-active" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -221,23 +222,24 @@
   <div class="content-col">
     <main class="content" id="content">
 
-<nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/media/index.html">素材、转换与影音</a><span class="sep" aria-hidden="true">/</span><a href="../../local/media/index.html#audio">音频与文本</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">音乐播放器</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/media/index.html">素材、转换与影音</a><span class="sep" aria-hidden="true">/</span><a href="../../local/media/index.html#audio">音频播放</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">音乐播放器</span></nav>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>音乐播放器</h1>
-<p class="lead">MSCD 静态站点 + 原生播放桥：网页负责搜索、歌单、队列与歌词，出声与锁屏控制在原生 MusicService。支持多个音源轮换、自定义 https 音源、本机导入、悬浮播放条（可拖动/折叠/切歌）。</p>
+<p class="lead">内嵌网页音乐播放器（Meting 兼容音源）：搜索与播放、后台与锁屏续播、软件内可拖动悬浮条，可选系统悬浮条；支持自定义音源地址、导入音源脚本与下载当前歌曲。</p>
 <div class="doc-meta">
-  <span><a href="index.html">素材、转换与影音</a> › <a href="index.html#audio">音频与文本</a></span>
-  <span class="meta-tag">本地工具 · 需网络</span>
+  <span><a href="index.html">素材、转换与影音</a> › <a href="index.html#audio">音频播放</a></span>
+  <span class="meta-tag">本地工具 · 在线音源</span>
   <code>music</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「音乐播放器」。</div></div>
-<h2 id="steps">操作步骤</h2>
-<ol class="steps"><li>进入后等待页面加载，搜索歌曲或打开歌单加入队列。</li><li>需要悬浮条时按提示授予「显示在其他应用上层」权限；不想悬浮可在设置里选「只放声音」，声音仍走通知栏。</li><li>在设置里可管理音源：云控下发音源优先轮换，自定义音源会进入顶栏「换源」列表；也支持本机导入音频。</li></ol><h2 id="outputs">输出与产物</h2>
-<ul><li>无下载产物；播放控制与通知由后台服务提供。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>自定义音源只接受 https，指向内网的地址会被拒绝。</li><li>页面底部有状态条与可复制的诊断，出问题先复制诊断保留。</li></ul><h2 id="errors">常见报错</h2>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">提示「页面加载失败」</td><td>网络异常或站点不可达。切网络重试；页面自带重试入口。</td></tr><tr><td class="q">提示「需要先允许显示在其他应用上层」</td><td>到系统设置里给本应用悬浮窗/显示在其他应用上层权限后重试。</td></tr><tr><td class="q">「这台设备暂不支持音乐播放」</td><td>系统缺少可用的音频播放组件或 WebView 音频能力受限；更新系统 WebView 后重试。</td></tr><tr><td class="q">音源保存失败 / 被拒绝</td><td>自定义音源必须 https，且不能指向内网地址；换一个公开的 https 地址。</td></tr><tr><td class="q">锁屏/后台没声音</td><td>系统省电策略杀后台或未授予通知权限；把应用加入电池白名单并允许通知。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
-<ul class="doc-list compact"><li><a href="format-convert.html">格式转换</a><span>图片、音频、模型三类互转：图片走平台解码（WebP/AVIF/HEIC 等。</span></li><li><a href="bedrock-pack-to-java.html">基岩材质包转 Java</a><span>把基岩版材质包（.mcpack / .zip）离线转成 Java 版资源包：贴图无损转换、动画帧重排、语言文件与声音定义映射。</span></li><li><a href="java-pack-to-bedrock.html">Java 材质包转基岩</a><span>把 Java 版材质包离线转成基岩 .mcpack：改名表反查、动画帧重排成竖条、lang 与声音反写，附降级清单。</span></li><li><a href="gif-workbench.html">GIF 工具</a><span>GIF 工作台五合一：视频 → GIF（MP4/MKV/WebM/MOV 等。</span></li><li><a href="brand-scrub.html">剪辑标识清除</a><span>把剪映 / 快影 / 必剪写进视频元数据的标识抹掉，让平台读不到「剪辑软件同款」线索。</span></li></ul>
+<h2 id="requires">前提条件</h2>
+<ul class="req-list"><li>在线搜索播放需要网络与可用音源（默认按云控下发的音源轮换）；设备不支持时提示「这台设备暂不支持音乐播放」。</li><li>Android 13+ 通知权限用于后台播放通知；系统悬浮条需要「显示在其他应用上层」权限。</li></ul><h2 id="steps">操作步骤</h2>
+<ol class="steps"><li>进入后加载播放器网页；顶部显示状态（缓冲中 / 播放中 / 已暂停 / 未播放）。搜索歌曲并点播。</li><li>点页面内的播放后，如需离开音乐页，会弹窗询问「离开音乐页，还在软件里放吗？」：可选「继续放（带悬浮条）」「只放声音」「停止播放」。</li><li>软件内悬浮条可拖动、折成小圆、切歌暂停；想让它在其他应用上也显示，在「⋯ → 开启系统悬浮条」里开启（需要悬浮窗权限）。</li><li>「⋯」菜单还可：设置音源地址（每行一个 Meting 兼容接口，可写「名字=https://…#netease」，只接受 https，指向内网的会被拒绝；保存后进顶栏「换源」列表）、导入音源脚本（.js）、下载当前歌曲、重新加载页面、复制诊断信息。</li><li>页面加载失败或崩溃会显示错误与诊断；提示「音源全部不可用（N 条），可在「⋯ → 设置音源地址」里换」时换源或改地址。</li></ol><h2 id="outputs">输出与产物</h2>
+<ul><li>「下载当前歌曲」把歌曲保存到设备（页面会提示结果）；页面配置与导入的脚本存在应用私有目录。</li></ul><h2 id="tips">实用技巧</h2>
+<ul><li>云控下发音源默认轮换；自己填的音源默认不覆盖云控，需在顶栏「换源」里选中它才优先用。</li><li>播放出错时先点错误信息下的「点我复制诊断」，含当前音源与状态，便于反馈。</li><li>离开音乐页选择「只放声音」可去掉悬浮条，声音继续在通知栏控制。</li></ul><h2 id="errors">常见报错</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「音源全部不可用（N 条），可在「⋯ → 设置音源地址」里换」</td><td>当前所有音源都不可用。在「设置音源地址」里换可用接口，或在顶栏「换源」里切换。</td></tr><tr><td class="q">「这些地址不合法，已拦下：…」</td><td>音源必须是 https 且不能指向内网。修改地址后重新保存。</td></tr><tr><td class="q">「页面加载失败：…」/「网页进程崩溃（didCrash=…），点「重试」重建页面」</td><td>播放器页面异常。点「重试」，或到「⋯ → 重新加载页面」。</td></tr><tr><td class="q">「这台设备暂不支持音乐播放」</td><td>当前设备缺少必要能力（如 WebView/音频支持），无法使用本播放器。</td></tr><tr><td class="q">没有后台播放通知 / 悬浮条不显示</td><td>授予通知权限与悬浮窗权限（系统设置 → 应用 → 显示在其他应用上层）。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<ul class="doc-list compact"><li><a href="format-convert.html">格式转换</a><span>图片、音频、模型互转：页签分「图片 / 音频 / 模型」，选中文件后只列出这个文件真能转的目标格式。</span></li><li><a href="bedrock-pack-to-java.html">基岩材质包转 Java</a><span>把基岩版 .mcpack / .zip 解包目录离线转成 Java 版材质包：贴图无损转换、动画拆帧、语言与声音处理。</span></li><li><a href="java-pack-to-bedrock.html">Java 材质包转基岩</a><span>把 Java 版材质包（.zip 或已解包目录）离线转成基岩 .mcpack：改名表反查、动画帧重排成竖条、lang 与声音反写。</span></li><li><a href="gif-workbench.html">GIF 工具</a><span>GIF 工作台：视频 → GIF、拆帧 PNG、多图合成、图片旋转。</span></li><li><a href="brand-scrub.html">剪辑标识清除</a><span>抹掉剪映 / 快影 / 必剪 等写进视频元数据的标识。</span></li></ul>
 </article>
 
     </main>
@@ -245,13 +247,13 @@
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/media.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E9%9F%B3%E4%B9%90%E6%92%AD%E6%94%BE%E5%99%A8&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/media/music-player.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

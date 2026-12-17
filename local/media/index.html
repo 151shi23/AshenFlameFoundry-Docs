@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -222,17 +223,19 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">素材、转换与影音</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#convert">格式与材质包</a><a href="#visual">图像与视频</a><a href="#audio">音频与文本</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#convert">格式与材质包</a><a href="#visual">图像与视频</a><a href="#audio">音频播放</a><a href="#text">文本与代码</a></div></details>
 <article class="doc">
 <h1>素材、转换与影音</h1>
 <p class="lead">格式转换、材质包、GIF、去标识、剪辑、修图、音频，共 12 个功能。</p>
 <h2 id="convert">格式与材质包<span class="count">3</span></h2>
 <p class="sub-desc">通用格式转换与基岩 / Java 材质包互转</p>
-<ul class="doc-list"><li><a class="doc-item-title" href="format-convert.html">格式转换</a><p>图片、音频、模型三类互转：图片走平台解码（WebP/AVIF/HEIC 等，stb 兜底 BMP/TGA/PSD/HDR/GIF 首帧）。</p></li><li><a class="doc-item-title" href="bedrock-pack-to-java.html">基岩材质包转 Java</a><p>把基岩版材质包（.mcpack / .zip）离线转成 Java 版资源包：贴图无损转换、动画帧重排、语言文件与声音定义映射，并附降级清单。</p></li><li><a class="doc-item-title" href="java-pack-to-bedrock.html">Java 材质包转基岩</a><p>把 Java 版材质包离线转成基岩 .mcpack：改名表反查、动画帧重排成竖条、lang 与声音反写，附降级清单。</p></li></ul><h2 id="visual">图像与视频<span class="count">5</span></h2>
+<ul class="doc-list"><li><a class="doc-item-title" href="format-convert.html">格式转换</a><p>图片、音频、模型互转：页签分「图片 / 音频 / 模型」，选中文件后只列出这个文件真能转的目标格式；支持 PMX → GLB、.blend、OBJ、STL 等，产物留在应用目录并可分享导出。</p></li><li><a class="doc-item-title" href="bedrock-pack-to-java.html">基岩材质包转 Java</a><p>把基岩版 .mcpack / .zip 解包目录离线转成 Java 版材质包：贴图无损转换、动画拆帧、语言与声音处理，并附降级清单；与「Java 材质包转基岩」共用同一页面（按入口自动选方向）。</p></li><li><a class="doc-item-title" href="java-pack-to-bedrock.html">Java 材质包转基岩</a><p>把 Java 版材质包（.zip 或已解包目录）离线转成基岩 .mcpack：改名表反查、动画帧重排成竖条、lang 与声音反写，并附降级清单；入口卡片为「Java 材质包转基岩」。</p></li></ul><h2 id="visual">图像与视频<span class="count">5</span></h2>
 <p class="sub-desc">GIF、剪辑标识、剪辑、修图与风景增强</p>
-<ul class="doc-list"><li><a class="doc-item-title" href="gif-workbench.html">GIF 工具</a><p>GIF 工作台五合一：视频 → GIF（MP4/MKV/WebM/MOV 等。</p></li><li><a class="doc-item-title" href="brand-scrub.html">剪辑标识清除</a><p>把剪映 / 快影 / 必剪写进视频元数据的标识抹掉，让平台读不到「剪辑软件同款」线索。</p></li><li><a class="doc-item-title" href="opencut.html">视频剪辑</a><p>OpenCut 离线剪辑器：多轨时间轴、文字描边阴影、出入场动画、导出 MP4。</p></li><li><a class="doc-item-title" href="landscape-enhance.html">风景增强</a><p>一张风景照自动精修：多尺度感知 → 逐 tile 修改计划 → 执行（白平衡 / 去雾 / Base-Detail 提亮 / CLAHE / OKLab 提饱和 / 显著度调制清晰度 / 锐化 / 影调锚定）。</p></li><li><a class="doc-item-title" href="photocraft.html">PhotoCraft 修图</a><p>Rust + egui + wgpu 写的完整修图软件：图层、选区、画笔、调色、曲线、滤镜，原生渲染，全离线。</p></li></ul><h2 id="audio">音频与文本<span class="count">4</span></h2>
-<p class="sub-desc">音乐播放器、串词工具箱与颜色代码</p>
-<ul class="doc-list"><li><a class="doc-item-title" href="music-player.html">音乐播放器</a><p>MSCD 静态站点 + 原生播放桥：网页负责搜索、歌单、队列与歌词，出声与锁屏控制在原生 MusicService。</p></li><li><a class="doc-item-title" href="local-player.html">本地播放器</a><p>KGM / KGMA / VPR 与普通音频统一播，无损且全程不落盘：KGM 走本机 HTTP 流服务边解密边吐字节；普通格式直接把可读路径交给系统解码器。</p></li><li><a class="doc-item-title" href="phrase-toolbox.html">串词工具箱</a><p>纯本地串词工具箱：内置大量串词与谐音表，可新增/编辑/隐藏，批量勾选后复制或分享（复制时可一键把词换成谐音写法）；还能把勾选的串词渲染成图片表情包存相册并拉起分享；支持从 txt / 剪贴板导入自定义串词与谐音表。</p></li><li><a class="doc-item-title" href="color-code.html">颜色代码</a><p>Minecraft 颜色与格式代码速查 + 实时预览：16 个基础色（§0~§f）、格式代码（§k §l §m §n §o §r）、基岩版 §g（Minecoin 金）、Java 1.16+ 真彩色（§x§R§R§G§G…</p></li></ul>
+<ul class="doc-list"><li><a class="doc-item-title" href="gif-workbench.html">GIF 工具</a><p>GIF 工作台：视频 → GIF、拆帧 PNG、多图合成、图片旋转，以及材质动画贴图（GIF / 视频 → 垂直拼接 PNG + .mcmeta）。</p></li><li><a class="doc-item-title" href="brand-scrub.html">剪辑标识清除</a><p>抹掉剪映 / 快影 / 必剪 等写进视频元数据的标识，不转码、画面与音频一个字节不动：只改 MP4 的元数据盒，产物另存到相册，原件不改。</p></li><li><a class="doc-item-title" href="opencut.html">视频剪辑</a><p>OpenCut 离线剪辑器（内嵌网页）：多轨时间轴、文字描边阴影、出入场动画、导出视频/图片/纯音频。</p></li><li><a class="doc-item-title" href="landscape-enhance.html">风景增强</a><p>一张风景照自动精修：先做多尺度感知与逐块修改计划，再按场景自适应做白平衡、去雾、提亮、局部对比、OKLab 提饱和、清晰度与锐化，全程本机计算、不联网不上传；另有三种风格与可选的日照金山、相机水印、三联对比图。</p></li><li><a class="doc-item-title" href="photocraft.html">PhotoCraft 修图</a><p>Rust 引擎的完整修图软件：图层、选区、画笔、调色、曲线、滤镜，原生渲染，全离线；应用内含入口壳与能力检查，实际编辑界面由内置引擎提供。</p></li></ul><h2 id="audio">音频播放<span class="count">2</span></h2>
+<p class="sub-desc">在线音乐播放器与本地无损播放器</p>
+<ul class="doc-list"><li><a class="doc-item-title" href="music-player.html">音乐播放器</a><p>内嵌网页音乐播放器（Meting 兼容音源）：搜索与播放、后台与锁屏续播、软件内可拖动悬浮条，可选系统悬浮条；支持自定义音源地址、导入音源脚本与下载当前歌曲。</p></li><li><a class="doc-item-title" href="local-player.html">本地播放器</a><p>播放 KGM / KGMA / VPR 与常见音频：KGM 类在内存流里解密不落盘；带 EQ、低音增强、虚拟环绕、响度增强与「卤蛋臻享母带-V」音效曲线；支持 Shizuku 全盘扫描 KGM 与路径诊断。</p></li></ul><h2 id="text">文本与代码<span class="count">2</span></h2>
+<p class="sub-desc">串词工具箱与颜色 / 格式代码</p>
+<ul class="doc-list"><li><a class="doc-item-title" href="phrase-toolbox.html">串词工具箱</a><p>点卡片复制串词、随机来一条，支持谐音替换、谐音表、新增、导入 txt、收藏与最近记录、批量复制/分享，以及把串词存成表情包；云端开关 phrase_on=0 时入口与页面会下架。</p></li><li><a class="doc-item-title" href="color-code.html">颜色代码</a><p>Java 与基岩版的颜色/格式代码速查：实时预览上色文字，点行复制 § 代码或 &amp; 代码；附格式代码、自选真彩色（Java 1.16+ / 基岩部分场景）与使用小贴士。</p></li></ul>
 </article>
 
     </main>
@@ -246,7 +249,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#convert">格式与材质包</a><a href="#visual">图像与视频</a><a href="#audio">音频与文本</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#convert">格式与材质包</a><a href="#visual">图像与视频</a><a href="#audio">音频播放</a><a href="#text">文本与代码</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

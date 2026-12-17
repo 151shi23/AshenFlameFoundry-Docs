@@ -625,24 +625,32 @@ def build_tool_page(t):
     sid, stitle, sdesc = SLUG_TO_SUB[t["slug"]]
     rel = f"local/{cat['id']}/{t['slug']}.html"
     prefix = "../../"
-    toc = [("steps", "操作步骤"), ("outputs", "输出与产物"), ("tips", "实用技巧"),
-           ("errors", "常见报错"), ("related", "相关功能")]
-    # 只保留非空小节
-    if not t.get("tips"):
-        toc = [x for x in toc if x[0] != "tips"]
-    if not t.get("outputs"):
-        toc = [x for x in toc if x[0] != "outputs"]
+    toc = [("steps", "操作步骤")]
+    if t.get("requires"):
+        toc.insert(0, ("requires", "前提条件"))
+    if t.get("options"):
+        toc.append(("options", "选项说明"))
+    toc += [("outputs", "输出与产物"), ("tips", "实用技巧"), ("errors", "常见报错"), ("related", "相关功能")]
+    toc = [x for x in toc if x[0] not in ("outputs", "tips") or t.get(x[0])]
 
     steps = "".join(f"<li>{mdcode(x)}</li>" for x in t["steps"])
-    outputs = "".join(f"<li>{mdcode(x)}</li>" for x in t["outputs"])
-    tips = "".join(f"<li>{mdcode(x)}</li>" for x in t["tips"])
-    errs = "".join(f'<tr><td class="q">{mdcode(q)}</td><td>{mdcode(a)}</td></tr>' for q, a in t["errors"])
+    outputs = "".join(f"<li>{mdcode(x)}</li>" for x in t.get("outputs") or [])
+    tips = "".join(f"<li>{mdcode(x)}</li>" for x in t.get("tips") or [])
+    errs = "".join(f'<tr><td class="q">{mdcode(q)}</td><td>{mdcode(a)}</td></tr>' for q, a in t.get("errors") or [])
     related = [x for x in TOOLS if x["cat"] == t["cat"] and x["slug"] != t["slug"]][:5]
 
     def section(anchor, title, inner):
         return f'<h2 id="{anchor}">{title}</h2>\n{inner}'
 
-    parts = [section("steps", "操作步骤", f'<ol class="steps">{steps}</ol>')]
+    parts = []
+    if t.get("requires"):
+        req = "".join(f"<li>{mdcode(x)}</li>" for x in t["requires"])
+        parts.append(section("requires", "前提条件", f'<ul class="req-list">{req}</ul>'))
+    parts.append(section("steps", "操作步骤", f'<ol class="steps">{steps}</ol>'))
+    if t.get("options"):
+        rows = "".join(f'<tr><td class="q">{mdcode(k)}</td><td>{mdcode(v)}</td></tr>' for k, v in t["options"])
+        parts.append(section("options", "选项说明",
+                             f'<table class="err-table opt-table"><thead><tr><th>选项</th><th>说明</th></tr></thead><tbody>{rows}</tbody></table>'))
     if outputs:
         parts.append(section("outputs", "输出与产物", f"<ul>{outputs}</ul>"))
     if tips:
@@ -679,7 +687,8 @@ def build_tool_page(t):
         "keywords": [t["name"], t["key"], cat["name"], stitle, "使用教程"],
         "breadcrumb": dict({"@context": "https://schema.org"}, **breadcrumb_ld(rel)),
     }
-    page_shell(rel, t["name"], f'{t["name"]}：{strip_tags(mdcode(t["summary"]))[:120]}', body, toc=toc, active=rel, jsonld=jsonld, edit_source="content.py")
+    page_shell(rel, t["name"], f'{t["name"]}：{strip_tags(mdcode(t["summary"]))[:120]}', body,
+               toc=toc, active=rel, jsonld=jsonld, edit_source=f"catalog/{t['cat']}.py")
 
 
 # ── 在线工具 ───────────────────────────────────────────────────────

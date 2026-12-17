@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>通用资源提取 · AshenFlame Foundry 文档</title>
-<meta name="description" content="通用资源提取：扫描 APK、压缩包、PSD、GLB、BBModel、PMX、OBJ 等容器，列出内部资源清单，支持先预览再按条目导出到「下载/通用资源提取」。解算全部在 ue 包内完成（纯 Java），全程离线。">
+<meta name="description" content="通用资源提取：APK、压缩包、PSD、GLB、BBModel、PMX、OBJ 等容器先扫描出清单，再挑条目预览、选择性导出到「下载/容器名/」；全程离线。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/universal-extract.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="通用资源提取">
-<meta property="og:description" content="通用资源提取：扫描 APK、压缩包、PSD、GLB、BBModel、PMX、OBJ 等容器，列出内部资源清单，支持先预览再按条目导出到「下载/通用资源提取」。解算全部在 ue 包内完成（纯 Java），全程离线。">
+<meta property="og:description" content="通用资源提取：APK、压缩包、PSD、GLB、BBModel、PMX、OBJ 等容器先扫描出清单，再挑条目预览、选择性导出到「下载/容器名/」；全程离线。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/universal-extract.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "通用资源提取", "description": "扫描 APK、压缩包、PSD、GLB、BBModel、PMX、OBJ 等容器，列出内部资源清单，支持先预览再按条目导出到「下载/通用资源提取」。解算全部在 ue 包内完成（纯 Java），全程离线。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/universal-extract.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "模型与 3D 创作 / 建模与转换", "keywords": ["通用资源提取", "uniextract", "模型与 3D 创作", "建模与转换", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "模型与 3D 创作", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html"}, {"@type": "ListItem", "position": 4, "name": "建模与转换", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html#build"}, {"@type": "ListItem", "position": 5, "name": "通用资源提取", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/universal-extract.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "通用资源提取", "description": "APK、压缩包、PSD、GLB、BBModel、PMX、OBJ 等容器先扫描出清单，再挑条目预览、选择性导出到「下载/容器名/」；全程离线。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/universal-extract.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "模型与 3D 创作 / 建模与转换", "keywords": ["通用资源提取", "uniextract", "模型与 3D 创作", "建模与转换", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "模型与 3D 创作", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html"}, {"@type": "ListItem", "position": 4, "name": "建模与转换", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html#build"}, {"@type": "ListItem", "position": 5, "name": "通用资源提取", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/universal-extract.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -225,19 +226,19 @@
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>通用资源提取</h1>
-<p class="lead">扫描 APK、压缩包、PSD、GLB、BBModel、PMX、OBJ 等容器，列出内部资源清单，支持先预览再按条目导出到「下载/通用资源提取」。解算全部在 ue 包内完成（纯 Java），全程离线。</p>
+<p class="lead">APK、压缩包、PSD、GLB、BBModel、PMX、OBJ 等容器先扫描出清单，再挑条目预览、选择性导出到「下载/容器名/」；全程离线。</p>
 <div class="doc-meta">
   <span><a href="index.html">模型与 3D 创作</a> › <a href="index.html#build">建模与转换</a></span>
-  <span class="meta-tag">本地工具 · 纯离线</span>
+  <span class="meta-tag">本地工具 · 离线</span>
   <code>uniextract</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「通用资源提取」。</div></div>
 <h2 id="steps">操作步骤</h2>
-<ol class="steps"><li>点选择文件，挑一个容器或模型文件（也可直接填路径）。</li><li>等待扫描完成，得到按分类/格式组织的条目清单；可用搜索框按名称、分类、格式过滤。</li><li>勾选一个条目点预览查看图片/文本/模型信息；勾选要导出的条目（可多选）后点导出。</li><li>导出产物写入 <code>下载/通用资源提取/</code>，结果区显示落盘位置。</li></ol><h2 id="outputs">输出与产物</h2>
-<ul><li>导出条目：<code>内部存储/Download/通用资源提取/</code>。</li><li>扫描清单、预览与日志均在页面内显示。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>先预览再导出可以避免一次导出上百个无用文件。</li><li>源文件是较大 APK/压缩包时扫描稍慢，属正常解压/索引过程。</li></ul><h2 id="errors">常见报错</h2>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">扫描失败 / 无法打开文件</td><td>文件损坏或格式不在支持列表内。确认扩展名与来源；大文件先复制到 Download 再选。</td></tr><tr><td class="q">提示「先选择文件」「先勾选一个条目」「先勾选要导出的条目」</td><td>按页面顺序操作即可：扫描完成后先勾选，再点预览或导出。</td></tr><tr><td class="q">无法写入 / 无法创建目录</td><td>存储空间不足或未授权。Android 10+ 通过媒体库写入下载目录；旧系统需存储权限。清理空间后重试。</td></tr><tr><td class="q">复制失败</td><td>系统剪贴板不可用或被占用，重新点复制即可。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
-<ul class="doc-list compact"><li><a href="3d-preview.html">3D 预览</a><span>离线 3D 预览 OBJ 与 MTL，不用安装额外软件。</span></li><li><a href="ar-place.html">AR 实景摆放</a><span>摄像头预览铺底，透明 WebGL 层叠加 three.js 模型，把 Minecraft 作品摆在现实桌面上看比例。</span></li><li><a href="png-to-model.html">图片转模型</a><span>把纯色背景或全透明背景的像素图逐像素转成 Blockbench 的 .bbmodel。</span></li><li><a href="skin-studio.html">角色皮肤工作室</a><span>内嵌 SkinCrafter（基于 eheikes/mc-skin-editor 的 Apache-2.0 内核）：2D 像素笔…</span></li><li><a href="blueprint.html">蓝图中心</a><span>导入 Java / 基岩的建筑结构文件，直接在手机上三维预览、查看尺寸与方块构成，不用先装进存档。</span></li></ul>
+<ol class="steps"><li>点「选择文件（APK / ZIP / PSD / 模型…）」选文件，或在输入框直接填本机路径后点「打开这个路径」。</li><li>扫描完成后「扫描结果」显示识别出的类型、分类、大小、条目数与嵌套容器提示；清单区可按名称/分类/格式搜索，也可按分类筛选，支持「全选」「全不选」。</li><li>勾选条目后点「预览第一个勾选条目」查看缩略图或文本（MC 皮肤等无缩略图的类型会说明「这类资源没有可直接显示的缩略图，导出后可到电脑上打开」）。</li><li>点「导出勾选条目」把选中的资源导出到下载目录；完成后提示「已导出到下载目录」与条目数、位置。</li><li>「清理临时缓存」可删除解包/预览产生的临时文件（页面会显示当前缓存大小与清理结果）。</li></ol><h2 id="outputs">输出与产物</h2>
+<ul><li>导出目录：<code>内部存储/Download/<容器名>/</code>（只导出勾选的条目，保留容器内相对目录结构）；页面显示「位置：Download/…（N 个文件）」。</li><li>临时文件在应用缓存中，可用「清理临时缓存」清除。</li></ul><h2 id="tips">实用技巧</h2>
+<ul><li>大容器（几百 MB 的 APK/GLB）扫描需要时间，清理缓存后第一次扫描会重新解包。</li><li>先搜索或按分类缩小范围再勾选，避免一次导出成千上万个文件。</li><li>P3D 工程、<code>.ysm</code>、<code>.bbmodel</code> 等也可先在这里看内部结构再决定用哪个专用工具。</li></ul><h2 id="errors">常见报错</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「该功能已关闭」</td><td>云控关闭了本功能入口，等配置恢复后使用。</td></tr><tr><td class="q">「无法打开文件」/「复制失败：…」/「扫描失败：…」</td><td>文件损坏、URI 失效或空间不足。重新选择文件；大文件确认剩余空间足够。</td></tr><tr><td class="q">「先勾选要导出的条目」/「先勾选一个条目」</td><td>清单里没有勾选任何条目。先勾选再点预览或导出。</td></tr><tr><td class="q">「没有可提取的条目」/「没有匹配的条目，换个关键词或分类试试」</td><td>容器里没有可识别资源，或筛选条件太窄。清空搜索/切回「全部」分类。</td></tr><tr><td class="q">「无法写入 …」/「无法创建目录 …」/「导出失败：…」</td><td>下载目录不可写或重名冲突。清理空间后重试。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<ul class="doc-list compact"><li><a href="3d-preview.html">3D 预览</a><span>离线打开导出的 OBJ 与 MTL：单指旋转、双指缩放，自动读取同目录贴图。</span></li><li><a href="ar-place.html">AR 实景摆放</a><span>用摄像头把作品摆在桌面上看比例：底层是相机预览。</span></li><li><a href="png-to-model.html">图片转模型</a><span>把像素图（PNG）转成自包含的 .bbmodel：前景像素变成立方体。</span></li><li><a href="skin-studio.html">角色皮肤工作室</a><span>内嵌的皮肤编辑器：2D 像素笔刷 + 3D 实时预览，支持 64×64 / 128×128、粗细模型与镜像绘制。</span></li><li><a href="blueprint.html">蓝图中心</a><span>内嵌网页版蓝图中心：导入 Java / 基岩的建筑文件（.schematic、.litematic、.mcstructure 等…</span></li></ul>
 </article>
 
     </main>
@@ -245,7 +246,7 @@
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/model.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E9%80%9A%E7%94%A8%E8%B5%84%E6%BA%90%E6%8F%90%E5%8F%96&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/model/universal-extract.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>

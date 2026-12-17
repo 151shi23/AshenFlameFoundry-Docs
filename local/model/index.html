@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -228,11 +229,11 @@
 <p class="lead">预览、建模转换、皮肤、蓝图、动作捕捉、渲染，共 14 个功能。</p>
 <h2 id="preview">预览与陈列<span class="count">3</span></h2>
 <p class="sub-desc">在手机上直接看模型、摆进实景、管蓝图</p>
-<ul class="doc-list"><li><a class="doc-item-title" href="3d-preview.html">3D 预览</a><p>离线 3D 预览 OBJ 与 MTL，不用安装额外软件。</p></li><li><a class="doc-item-title" href="ar-place.html">AR 实景摆放</a><p>摄像头预览铺底，透明 WebGL 层叠加 three.js 模型，把 Minecraft 作品摆在现实桌面上看比例。</p></li><li><a class="doc-item-title" href="blueprint.html">蓝图中心</a><p>导入 Java / 基岩的建筑结构文件，直接在手机上三维预览、查看尺寸与方块构成，不用先装进存档。</p></li></ul><h2 id="build">建模与转换<span class="count">5</span></h2>
+<ul class="doc-list"><li><a class="doc-item-title" href="3d-preview.html">3D 预览</a><p>离线打开导出的 OBJ 与 MTL：单指旋转、双指缩放，自动读取同目录贴图；也可以直接选 .obj 文件，或选 ZIP 解包后预览。</p></li><li><a class="doc-item-title" href="ar-place.html">AR 实景摆放</a><p>用摄像头把作品摆在桌面上看比例：底层是相机预览，上层是透明 WebGL 视图渲染模型，不依赖 ARCore，可拖动、缩放、旋转，并把模型与实景合成一张渲染图存进相册。</p></li><li><a class="doc-item-title" href="blueprint.html">蓝图中心</a><p>内嵌网页版蓝图中心：导入 Java / 基岩的建筑文件（.schematic、.litematic、.mcstructure 等），在手机上转着看三维预览、尺寸与方块构成，不用先装进存档；报告与结构文件可保存到下载目录。</p></li></ul><h2 id="build">建模与转换<span class="count">5</span></h2>
 <p class="sub-desc">图片转模型、模型 / 皮肤 / 资源提取</p>
-<ul class="doc-list"><li><a class="doc-item-title" href="png-to-model.html">图片转模型</a><p>把纯色背景或全透明背景的像素图逐像素转成 Blockbench 的 .bbmodel，同时产出 .obj / .mtl / .png（OBJ 引用同名贴图）。</p></li><li><a class="doc-item-title" href="bb-to-obj.html">bb 模型转 OBJ</a><p>把内置的离线 Blockbench 内核当成转换引擎：在 WebView 的 iframe 里加载模型、取回产物，再落盘为 OBJ / MTL / 贴图。</p></li><li><a class="doc-item-title" href="skin-studio.html">角色皮肤工作室</a><p>内嵌 SkinCrafter（基于 eheikes/mc-skin-editor 的 Apache-2.0 内核）：2D 像素笔刷 + 3D 实时预览。</p></li><li><a class="doc-item-title" href="universal-extract.html">通用资源提取</a><p>扫描 APK、压缩包、PSD、GLB、BBModel、PMX、OBJ 等容器，列出内部资源清单，支持先预览再按条目导出到「下载/通用资源提取」。</p></li><li><a class="doc-item-title" href="ysm-decrypt.html">YSM 解密</a><p>把 Yes Steve Model 的 .ysm 模型解密并还原成可在 Blockbench 里继续编辑的工程。</p></li></ul><h2 id="anim">动画与渲染<span class="count">6</span></h2>
+<ul class="doc-list"><li><a class="doc-item-title" href="png-to-model.html">图片转模型</a><p>把像素图（PNG）转成自包含的 .bbmodel：前景像素变成立方体，同色相邻像素自动合并避免方块过多，UV 与像素一一对应，贴图原样内嵌；保存时同时写出 .obj / .mtl / .png。</p></li><li><a class="doc-item-title" href="bb-to-obj.html">bb 模型转 OBJ</a><p>调用内置的离线 Blockbench 内核，把 .bbmodel 转成 .obj + .mtl + 全部贴图；支持含网格的模型，内核界面无需你操作，全程离线。</p></li><li><a class="doc-item-title" href="skin-studio.html">角色皮肤工作室</a><p>内嵌的皮肤编辑器：2D 像素笔刷 + 3D 实时预览，支持 64×64 / 128×128、粗细模型与镜像绘制；保存时经原生桥写进「下载/MinewaysMobile/皮肤/」，也可从游戏导入已有皮肤。</p></li><li><a class="doc-item-title" href="universal-extract.html">通用资源提取</a><p>APK、压缩包、PSD、GLB、BBModel、PMX、OBJ 等容器先扫描出清单，再挑条目预览、选择性导出到「下载/容器名/」；全程离线。</p></li><li><a class="doc-item-title" href="ysm-decrypt.html">YSM 解密</a><p>用 YSM 解析内核（仅 arm64-v8a）解密 .ysm 模型，还原成可编辑的工程文件（含贴图等），可打包 zip 或分享；云控 ysm_on 可关闭。</p></li></ul><h2 id="anim">动画与渲染<span class="count">6</span></h2>
 <p class="sub-desc">动作捕捉、动画制作、粒子与离线渲染</p>
-<ul class="doc-list"><li><a class="doc-item-title" href="mocap.html">动作捕捉</a><p>手机相机实时采集人体动作，本地解算成 Minecraft 五骨骼 .animation.json：相机 → MediaPipe Pose（heavy 优先）→ 33 点归一化关键点 → 内存帧 + CSV。</p></li><li><a class="doc-item-title" href="ai-animation.html">AI 动画助手</a><p>用自然语言描述动画逻辑（主打 logo 场景），由你自配的 OpenAI 兼容接口生成 Blockbench / 基岩版动画 JSON、Snowstorm 粒子 JSON 或 Molang 表达式。</p></li><li><a class="doc-item-title" href="mineimator.html">Mine-imator 动画</a><p>内置 Mine-imator 动画工作室（Qt/原生引擎）：建模、摆动作、设置关键帧并渲染出片，全离线运行。</p></li><li><a class="doc-item-title" href="blender-render.html">Blender 渲染</a><p>在手机本地跑完整 Blender：通过 Shizuku 提权安装 glibc sysroot 与官方 Blender（运行时下载。</p></li><li><a class="doc-item-title" href="snowstorm.html">粒子编辑器</a><p>内置 JannisX11 的 Snowstorm（Minecraft 基岩版粒子编辑器，GPL-3.0）离线汉化版，镜像在 assets/snowstorm，全离线运行不联网。</p></li><li><a class="doc-item-title" href="blockbench.html">Blockbench</a><p>内置 Blockbench 模型编辑器。</p></li></ul>
+<ul class="doc-list"><li><a class="doc-item-title" href="mocap.html">动作捕捉</a><p>把手机画面里的人变成 Blockbench / 基岩版动画：相机 33 关节点实时解算成五骨骼 .animation.json，也可用 CSV 解算、编辑或预览 JSON。</p></li><li><a class="doc-item-title" href="ai-animation.html">AI 动画助手</a><p>用自然语言描述动画逻辑，调用你自己填的 OpenAI 兼容对话接口生成产物：Blockbench / 基岩版动画 JSON、Snowstorm 粒子 JSON 或纯 Molang 表达式。</p></li><li><a class="doc-item-title" href="mineimator.html">Mine-imator 动画</a><p>内置 Mine-imator 动画工作室（libmineimator.so + Qt5 原生引擎自绘界面）：建模、摆动作、渲染出片，全离线。</p></li><li><a class="doc-item-title" href="blender-render.html">Blender 渲染</a><p>在手机本地跑完整 Blender：官方 glibc 引擎 + 官方 Linux 版 Blender，运行时下载安装（不进 APK），需要 Shizuku 提权。</p></li><li><a class="doc-item-title" href="snowstorm.html">粒子编辑器</a><p>内嵌汉化版 Snowstorm 粒子编辑器（离线）：编辑基岩版粒子 JSON、实时预览，产物保存到「下载/MinewaysMobile/粒子」。</p></li><li><a class="doc-item-title" href="blockbench.html">Blockbench</a><p>把网页版 Blockbench 打包在本地离线运行，并内置保存助手、MinewaysFS 文件桥、插件管理面板、标签页会话恢复与本地作品库：导出文件一律写进「下载/MinewaysMobile」。</p></li></ul>
 </article>
 
     </main>

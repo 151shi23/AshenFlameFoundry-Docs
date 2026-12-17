@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>离线种子地图 · AshenFlame Foundry 文档</title>
-<meta name="description" content="离线种子地图：输入种子、Java 版本与维度，用 cubiomes 原生内核离线生成群系地图；可查结构、要塞、出生点、史莱姆区块，点地图任意位置查该处群系，长按把该点设为地图中心。">
+<meta name="description" content="离线种子地图：用 cubiomes 原生内核离线计算 Java 版群系地图，并查结构、要塞、出生点、最近群系与史莱姆区块；点地图查群系，长按把它设为地图中心。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/seed-map.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="离线种子地图">
-<meta property="og:description" content="离线种子地图：输入种子、Java 版本与维度，用 cubiomes 原生内核离线生成群系地图；可查结构、要塞、出生点、史莱姆区块，点地图任意位置查该处群系，长按把该点设为地图中心。">
+<meta property="og:description" content="离线种子地图：用 cubiomes 原生内核离线计算 Java 版群系地图，并查结构、要塞、出生点、最近群系与史莱姆区块；点地图查群系，长按把它设为地图中心。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/seed-map.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "离线种子地图", "description": "输入种子、Java 版本与维度，用 cubiomes 原生内核离线生成群系地图；可查结构、要塞、出生点、史莱姆区块，点地图任意位置查该处群系，长按把该点设为地图中心。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/seed-map.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "存档与世界 / 地图与生成", "keywords": ["离线种子地图", "seedmap", "存档与世界", "地图与生成", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "存档与世界", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html"}, {"@type": "ListItem", "position": 4, "name": "地图与生成", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html#map"}, {"@type": "ListItem", "position": 5, "name": "离线种子地图", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/seed-map.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "离线种子地图", "description": "用 cubiomes 原生内核离线计算 Java 版群系地图，并查结构、要塞、出生点、最近群系与史莱姆区块；点地图查群系，长按把它设为地图中心。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/seed-map.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "存档与世界 / 地图与生成", "keywords": ["离线种子地图", "seedmap", "存档与世界", "地图与生成", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "存档与世界", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html"}, {"@type": "ListItem", "position": 4, "name": "地图与生成", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html#map"}, {"@type": "ListItem", "position": 5, "name": "离线种子地图", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/seed-map.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -222,22 +223,23 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/world/index.html">存档与世界</a><span class="sep" aria-hidden="true">/</span><a href="../../local/world/index.html#map">地图与生成</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">离线种子地图</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>离线种子地图</h1>
-<p class="lead">输入种子、Java 版本与维度，用 cubiomes 原生内核离线生成群系地图；可查结构、要塞、出生点、史莱姆区块，点地图任意位置查该处群系，长按把该点设为地图中心。</p>
+<p class="lead">用 cubiomes 原生内核离线计算 Java 版群系地图，并查结构、要塞、出生点、最近群系与史莱姆区块；点地图查群系，长按把它设为地图中心。</p>
 <div class="doc-meta">
   <span><a href="index.html">存档与世界</a> › <a href="index.html#map">地图与生成</a></span>
   <span class="meta-tag">本地工具 · cubiomes 内核</span>
   <code>seedmap</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「离线种子地图」。</div></div>
-<h2 id="steps">操作步骤</h2>
-<ol class="steps"><li>填写世界种子（支持数字与常见写法），选择「版本（Java 版生成规则）」和维度。</li><li>点生成地图按钮得到群系图；地图生成后可在图上点选查看坐标处的群系。</li><li>切换查询对象（结构 / 要塞 / 出生点 / 史莱姆区块）查看结果；长按地图任意位置可将该点设为地图中心。</li><li>查询结构显示「±4000 方块内没找到」时，说明当前版本/区域确实没有该结构，换版本或换种子即可。</li></ol><h2 id="outputs">输出与产物</h2>
-<ul><li>全部结果都在页面内展示，不联网、不写文件。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>不同版本群系分布差别很大，查不到常见结构时优先换版本。</li><li>1.18+ 的出生点还和地表高度相关，页面显示的是 cubiomes 的估算值，不一定与实际出生点完全一致。</li></ul><h2 id="errors">常见报错</h2>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">提示「native 库没加载成功」</td><td>当前安装包缺少该 ABI 的 cubiomes 原生库（仅支持 arm64）。请安装完整 arm64 安装包；页面也会在生成器创建失败时给出错误。</td></tr><tr><td class="q">生成失败：种子/版本组合算不出来</td><td>换个更常见的版本再试；极少数种子在该版本规则下无法计算。</td></tr><tr><td class="q">查询结构一直提示没找到</td><td>工具只在中心约 ±4000 方块范围内搜索；扩大范围目前不支持，可把地图中心移到更可能的区域再查，或确认版本是否真的生成该类结构。</td></tr><tr><td class="q">出生点算不出来</td><td>换版本重试；1.18+ 出生点与地形高度有关，结果仅供参考。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
-<ul class="doc-list compact"><li><a href="save-to-model.html">存档转模型</a><span>把 Java 版 Minecraft 存档（含自动解密的网易存档）离线导出成带贴图的 OBJ / MTL 三维模型。</span></li><li><a href="bedrock-to-java.html">基岩版存档转 Java</a><span>用内置的 Chunker 内核离线把基岩版世界（level.dat + db/）转换成 Java 版世界（level.dat +…</span></li><li><a href="netease-decrypt.html">网易存档解密</a><span>专门处理网易版《我的世界》的加密存档：扫描本机存档（普通读取或 Shizuku 提权）。</span></li><li><a href="real-world.html">真实世界生成</a><span>内置 Arnis 原项目交叉编译的内核（libarnis.so）：从真实世界地图数据取瓦片。</span></li><li><a href="file-repair.html">文件修复</a><span>自动识别并修复 Prisma3D 工程包（2.0 / 3.0）、通用 ZIP、图片、音频与 Blockbench（BB）导出物。</span></li></ul>
+<h2 id="requires">前提条件</h2>
+<ul class="req-list"><li>仅 64 位 ARM：依赖 <code>libcubiomes</code> 原生库，加载失败会提示「native 库没加载成功」。</li></ul><h2 id="steps">操作步骤</h2>
+<ol class="steps"><li>填写「种子」（数字或文字均可，文字按游戏规则换算成数字）、选「版本（Java 版生成规则）」、「维度」（主世界 / 下界 / 末地）、「地图分辨率」（每像素 16 方块 = 1 区块视野大，或每像素 4 方块精细）、「中心 X / Z」，需要时勾「显示史莱姆区块（主世界 · 每像素 16 方块时）」。</li><li>点「生成地图」。状态区显示「正在计算 … 采样点…」，完成后显示地图与摘要「地图已生成：版本 … · 每像素 N 方块 · 覆盖范围 X …」。</li><li>在地图上点一下查该处群系与坐标（状态区显示区块与史莱姆区块信息）；长按把该点设为地图中心并提示「已设为地图中心，点「生成地图」刷新」。</li><li>「找结构（±4000 方块）」：在当前中心周围搜索结构，结果按距离排序最多列 40 个，并说明「地图上的圆圈就是它们的位置（颜色对应结构类型）」；找不到会提示 ±4000 方块内没找到。</li><li>「找要塞」：只在主世界可用，搜索 ±6000 方块，列出要塞坐标（通常在 1400~2700 格外）；其他维度会提示「要塞只在主世界」。</li><li>「出生点」：显示 cubiomes 估算的出生点坐标，并提示 1.18+ 的出生点还跟地表高度有关，结果仅供参考。</li><li>「查找最近群系」：输入群系名后以 4 方块精度在半径 6000 方块内扫描，找到后给出坐标，并提示把中心 X/Z 填成这组坐标再生成地图。</li><li>「复制种子」把当前种子复制到剪贴板并提示「种子已复制」。</li></ol><h2 id="outputs">输出与产物</h2>
+<ul><li>所有结果都在页面内展示，不写文件；地图与查询依赖本地计算，不需要联网。</li></ul><h2 id="tips">实用技巧</h2>
+<ul><li>不同 Java 版本的群系分布差别很大，查不到常见结构时优先换版本。</li><li>结构只在当前地图中心附近搜索：想查别处，先把中心 X/Z 改过去（或长按地图设中心）再点生成。</li><li>想细看建筑周围：分辨率选「每像素 4 方块」并缩小范围。</li></ul><h2 id="errors">常见报错</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「native 库没加载成功」/「生成器创建失败」</td><td>安装包缺少该 ABI 的 cubiomes 原生库或加载失败。重新安装完整 arm64 包后再试。</td></tr><tr><td class="q">「生成失败：种子/版本组合算不出来，换个版本试试。」</td><td>该种子在该版本规则下无法计算，换版本或换种子。</td></tr><tr><td class="q">「±4000 方块内没找到（这个版本可能没有这些结构，或该区域确实没有）。」</td><td>把地图中心移到更可能的区域再查，或确认所选版本确实生成该类结构。</td></tr><tr><td class="q">「±6000 方块内没有要塞（记录里一共只有 3 环，可能都在更远处）。」</td><td>要塞只在主世界生成三个环；把中心移到 1400~2700 格外再查。</td></tr><tr><td class="q">「出生点算不出来，换个版本试试。」</td><td>换版本重试；1.18+ 出生点受地表高度影响，页面结果是 cubiomes 估算值。</td></tr><tr><td class="q">「半径 6000 方块内没找到「群系名」…」</td><td>换个更常见的群系，或换版本再查。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<ul class="doc-list compact"><li><a href="save-to-model.html">存档转模型</a><span>把 Java 版存档（含自动解密的网易存档）离线导出成带贴图的 OBJ / MTL 模型。</span></li><li><a href="bedrock-to-java.html">存档格式转换</a><span>内置 Chunker 内核，离线互转 Java 版与基岩版存档。</span></li><li><a href="netease-decrypt.html">网易存档解密</a><span>扫描本机网易版《我的世界》存档（普通读取或 Shizuku 提权）。</span></li><li><a href="real-world.html">真实世界生成</a><span>内置交叉编译的 Arnis 内核（libarnis.so）：用真实地图数据（OSM 建筑 / 道路 / 水系 + 高程瓦片）在手…</span></li><li><a href="file-repair.html">文件修复</a><span>自动识别并修复 P3D 工程包（2.0 / 3.0）、通用 ZIP、图片、音频、JSON、OBJ / MTL 与 Blockbe…</span></li></ul>
 </article>
 
     </main>
@@ -245,13 +247,13 @@
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/world.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E7%A6%BB%E7%BA%BF%E7%A7%8D%E5%AD%90%E5%9C%B0%E5%9B%BE&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/world/seed-map.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

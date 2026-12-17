@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>角色皮肤工作室 · AshenFlame Foundry 文档</title>
-<meta name="description" content="角色皮肤工作室：内嵌 SkinCrafter（基于 eheikes/mc-skin-editor 的 Apache-2.0 内核）：2D 像素笔刷 + 3D 实时预览，直接在模型上涂色，支持图层显隐、镜像绘制、64×32 / 64×64 / 128×128">
+<meta name="description" content="角色皮肤工作室：内嵌的皮肤编辑器：2D 像素笔刷 + 3D 实时预览，支持 64×64 / 128×128、粗细模型与镜像绘制；保存时经原生桥写进「下载/MinewaysMobile/皮肤/」，也可从游戏导入已有皮肤。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/skin-studio.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="角色皮肤工作室">
-<meta property="og:description" content="角色皮肤工作室：内嵌 SkinCrafter（基于 eheikes/mc-skin-editor 的 Apache-2.0 内核）：2D 像素笔刷 + 3D 实时预览，直接在模型上涂色，支持图层显隐、镜像绘制、64×32 / 64×64 / 128×128">
+<meta property="og:description" content="角色皮肤工作室：内嵌的皮肤编辑器：2D 像素笔刷 + 3D 实时预览，支持 64×64 / 128×128、粗细模型与镜像绘制；保存时经原生桥写进「下载/MinewaysMobile/皮肤/」，也可从游戏导入已有皮肤。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/skin-studio.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "角色皮肤工作室", "description": "内嵌 SkinCrafter（基于 eheikes/mc-skin-editor 的 Apache-2.0 内核）：2D 像素笔刷 + 3D 实时预览，直接在模型上涂色，支持图层显隐、镜像绘制、64×32 / 64×64 / 128×128 三种皮肤尺寸。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/skin-studio.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "模型与 3D 创作 / 建模与转换", "keywords": ["角色皮肤工作室", "skinstudio", "模型与 3D 创作", "建模与转换", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "模型与 3D 创作", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html"}, {"@type": "ListItem", "position": 4, "name": "建模与转换", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html#build"}, {"@type": "ListItem", "position": 5, "name": "角色皮肤工作室", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/skin-studio.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "角色皮肤工作室", "description": "内嵌的皮肤编辑器：2D 像素笔刷 + 3D 实时预览，支持 64×64 / 128×128、粗细模型与镜像绘制；保存时经原生桥写进「下载/MinewaysMobile/皮肤/」，也可从游戏导入已有皮肤。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/skin-studio.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "模型与 3D 创作 / 建模与转换", "keywords": ["角色皮肤工作室", "skinstudio", "模型与 3D 创作", "建模与转换", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "模型与 3D 创作", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html"}, {"@type": "ListItem", "position": 4, "name": "建模与转换", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html#build"}, {"@type": "ListItem", "position": 5, "name": "角色皮肤工作室", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/skin-studio.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -225,19 +226,19 @@
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>角色皮肤工作室</h1>
-<p class="lead">内嵌 SkinCrafter（基于 eheikes/mc-skin-editor 的 Apache-2.0 内核）：2D 像素笔刷 + 3D 实时预览，直接在模型上涂色，支持图层显隐、镜像绘制、64×32 / 64×64 / 128×128 三种皮肤尺寸。</p>
+<p class="lead">内嵌的皮肤编辑器：2D 像素笔刷 + 3D 实时预览，支持 64×64 / 128×128、粗细模型与镜像绘制；保存时经原生桥写进「下载/MinewaysMobile/皮肤/」，也可从游戏导入已有皮肤。</p>
 <div class="doc-meta">
   <span><a href="index.html">模型与 3D 创作</a> › <a href="index.html#build">建模与转换</a></span>
-  <span class="meta-tag">本地工具 · 需 WebView</span>
+  <span class="meta-tag">本地工具 · 内嵌网页编辑器</span>
   <code>skinstudio</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「角色皮肤工作室」。</div></div>
 <h2 id="steps">操作步骤</h2>
-<ol class="steps"><li>等待编辑器加载完成后，选择皮肤规格（64×32 / 64×64 / 128×128）并选择新建、导入或从已保存皮肤开始。</li><li>用 2D 像素笔刷或直接在 3D 模型上涂色，可切换图层可见性、开启镜像绘制以对称画左右肢体。</li><li>改完后点保存，输入名称或选择保存位置；页面会提示「已保存」与具体位置。</li></ol><h2 id="outputs">输出与产物</h2>
-<ul><li>保存的皮肤图片（PNG）与编辑器状态；页面提示具体保存位置。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>64×64 与 128×128 是现代皮肤（含手臂与第二层），64×32 为旧版经典皮肤。</li><li>扫描不到游戏内的皮肤时（Android 11+ 挡 Android/data），直接用编辑器里的「导入」按钮从相册或下载目录选图。</li></ul><h2 id="errors">常见报错</h2>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">编辑器加载失败 / 白屏</td><td>WebView 资源加载异常。彻底退出后重新进入；若仍失败，检查系统 WebView 是否更新。编辑器数据在本地，不会因为重进丢失已保存的皮肤。</td></tr><tr><td class="q">没扫到游戏里的皮肤文件</td><td>Android 11+ 无法扫描 Android/data。改用编辑器「导入」按钮从相册或下载目录选皮肤图。</td></tr><tr><td class="q">读皮肤失败 / 保存皮肤失败</td><td>图片损坏或存储权限/目录不可写。换一张合法的 64×64 皮肤 PNG；保存时选「下载」位置。</td></tr><tr><td class="q">拉起文件选择器失败</td><td>系统文件选择器组件异常，重启设备或换用系统相册导入。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
-<ul class="doc-list compact"><li><a href="3d-preview.html">3D 预览</a><span>离线 3D 预览 OBJ 与 MTL，不用安装额外软件。</span></li><li><a href="ar-place.html">AR 实景摆放</a><span>摄像头预览铺底，透明 WebGL 层叠加 three.js 模型，把 Minecraft 作品摆在现实桌面上看比例。</span></li><li><a href="png-to-model.html">图片转模型</a><span>把纯色背景或全透明背景的像素图逐像素转成 Blockbench 的 .bbmodel。</span></li><li><a href="blueprint.html">蓝图中心</a><span>导入 Java / 基岩的建筑结构文件，直接在手机上三维预览、查看尺寸与方块构成，不用先装进存档。</span></li><li><a href="bb-to-obj.html">bb 模型转 OBJ</a><span>把内置的离线 Blockbench 内核当成转换引擎：在 WebView 的 iframe 里加载模型、取回产物。</span></li></ul>
+<ol class="steps"><li>进入后加载内嵌编辑器（显示「正在启动编辑器…」，失败会提示「编辑器加载失败：…」）。在编辑器里用笔刷、调色板绘制，右侧 3D 预览实时显示效果；支持导入相册或下载目录里的 PNG 皮肤（可用尺寸 64×32 / 64×64 / 128×128）。</li><li>右上角菜单「从游戏导入」：应用扫描游戏皮肤目录里的 PNG 并弹列表（最多 40 张，显示文件名与大小），选一张送入编辑器；扫不到会提示「没扫到游戏里的皮肤文件（Android 11+ 会挡住 Android/data）。用编辑器里的「导入」按钮从相册或下载目录选一张就行。」。</li><li>右上角菜单「保存位置」会提示保存目录与游戏内导入路径（设置 → 外观 → 拥有 → 从文件导入）。</li><li>在编辑器里点保存，皮肤会经原生桥写入下载目录并弹出「已保存：Download/MinewaysMobile/皮肤/文件名.png」；尺寸不对时提示「这张图的尺寸不是 64×32 / 64×64 / 128×128，用不了」。</li></ol><h2 id="outputs">输出与产物</h2>
+<ul><li>皮肤 PNG：<code>内部存储/Download/MinewaysMobile/皮肤/</code>（重名自动加后缀，不覆盖上一次成品）；Android 8/9 写应用外部目录并在提示里给出路径。</li></ul><h2 id="tips">实用技巧</h2>
+<ul><li>想改自己的皮肤：先在游戏里导出/从文件管理器找到皮肤 PNG，用编辑器里的「导入」选它；Android 11+ 用「从游戏导入」可能扫不到（系统挡住 Android/data）。</li><li>改完在游戏里：设置 → 外观 → 拥有 → 从文件导入，选下载目录里的 PNG。</li><li>绘制时开启镜像可以保证左右对称；3D 预览会即时反映粗细模型选择。</li></ul><h2 id="errors">常见报错</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「没扫到游戏里的皮肤文件（Android 11+ 会挡住 Android/data）。…」</td><td>改用编辑器内的「导入」按钮，从相册或下载目录选一张 PNG 皮肤。</td></tr><tr><td class="q">「这张图的尺寸不是 64×32 / 64×64 / 128×128，用不了」</td><td>换符合标准尺寸的皮肤 PNG。非标准尺寸会破坏 UV 对应。</td></tr><tr><td class="q">「读这张图失败：…」/「读皮肤失败」</td><td>文件损坏或读取权限异常；换一张图片重试。</td></tr><tr><td class="q">「保存失败：…」/「空文件」</td><td>存储空间不足或写入失败；清理空间后重新点保存。</td></tr><tr><td class="q">「编辑器加载失败：…」</td><td>系统 WebView 异常或资源缺失。更新系统 WebView 后重新进入；仍有问题反馈该提示。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<ul class="doc-list compact"><li><a href="3d-preview.html">3D 预览</a><span>离线打开导出的 OBJ 与 MTL：单指旋转、双指缩放，自动读取同目录贴图。</span></li><li><a href="ar-place.html">AR 实景摆放</a><span>用摄像头把作品摆在桌面上看比例：底层是相机预览。</span></li><li><a href="png-to-model.html">图片转模型</a><span>把像素图（PNG）转成自包含的 .bbmodel：前景像素变成立方体。</span></li><li><a href="blueprint.html">蓝图中心</a><span>内嵌网页版蓝图中心：导入 Java / 基岩的建筑文件（.schematic、.litematic、.mcstructure 等…</span></li><li><a href="bb-to-obj.html">bb 模型转 OBJ</a><span>调用内置的离线 Blockbench 内核，把 .bbmodel 转成 .obj + .mtl + 全部贴图。</span></li></ul>
 </article>
 
     </main>
@@ -245,7 +246,7 @@
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/model.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E8%A7%92%E8%89%B2%E7%9A%AE%E8%82%A4%E5%B7%A5%E4%BD%9C%E5%AE%A4&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/model/skin-studio.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>P3D 工程工具 · AshenFlame Foundry 文档</title>
-<meta name="description" content="P3D 工程工具：处理 Prisma3D 工程包：识别版本与内容、修复被改过的头部、解包到 Download，并导出内部数据结构报告；还能把工程转 OBJ、转 Blockbench（静态 / 骨骼 / 骨骼轴心归零）以及把 3.0 工程转成 2.0。">
+<meta name="description" content="P3D 工程工具：处理 Prisma3D 工程包（.prisma）：识别版本与内容、修复 3.0 的 60 4B 改头、解包、导出数据结构报告、3.0 转 2.0、转 OBJ、转 Blockbench（静态 / 骨骼 / 骨骼轴心归零）。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/p3d-tools.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="P3D 工程工具">
-<meta property="og:description" content="P3D 工程工具：处理 Prisma3D 工程包：识别版本与内容、修复被改过的头部、解包到 Download，并导出内部数据结构报告；还能把工程转 OBJ、转 Blockbench（静态 / 骨骼 / 骨骼轴心归零）以及把 3.0 工程转成 2.0。">
+<meta property="og:description" content="P3D 工程工具：处理 Prisma3D 工程包（.prisma）：识别版本与内容、修复 3.0 的 60 4B 改头、解包、导出数据结构报告、3.0 转 2.0、转 OBJ、转 Blockbench（静态 / 骨骼 / 骨骼轴心归零）。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/p3d-tools.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "P3D 工程工具", "description": "处理 Prisma3D 工程包：识别版本与内容、修复被改过的头部、解包到 Download，并导出内部数据结构报告；还能把工程转 OBJ、转 Blockbench（静态 / 骨骼 / 骨骼轴心归零）以及把 3.0 工程转成 2.0。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/p3d-tools.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "存档与世界 / 工程与修复", "keywords": ["P3D 工程工具", "p3d", "存档与世界", "工程与修复", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "存档与世界", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html"}, {"@type": "ListItem", "position": 4, "name": "工程与修复", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html#engineer"}, {"@type": "ListItem", "position": 5, "name": "P3D 工程工具", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/p3d-tools.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "P3D 工程工具", "description": "处理 Prisma3D 工程包（.prisma）：识别版本与内容、修复 3.0 的 60 4B 改头、解包、导出数据结构报告、3.0 转 2.0、转 OBJ、转 Blockbench（静态 / 骨骼 / 骨骼轴心归零）。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/p3d-tools.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "存档与世界 / 工程与修复", "keywords": ["P3D 工程工具", "p3d", "存档与世界", "工程与修复", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "存档与世界", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html"}, {"@type": "ListItem", "position": 4, "name": "工程与修复", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html#engineer"}, {"@type": "ListItem", "position": 5, "name": "P3D 工程工具", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/p3d-tools.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -225,7 +226,7 @@
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>P3D 工程工具</h1>
-<p class="lead">处理 Prisma3D 工程包：识别版本与内容、修复被改过的头部、解包到 Download，并导出内部数据结构报告；还能把工程转 OBJ、转 Blockbench（静态 / 骨骼 / 骨骼轴心归零）以及把 3.0 工程转成 2.0。</p>
+<p class="lead">处理 Prisma3D 工程包（.prisma）：识别版本与内容、修复 3.0 的 60 4B 改头、解包、导出数据结构报告、3.0 转 2.0、转 OBJ、转 Blockbench（静态 / 骨骼 / 骨骼轴心归零）。</p>
 <div class="doc-meta">
   <span><a href="index.html">存档与世界</a> › <a href="index.html#engineer">工程与修复</a></span>
   <span class="meta-tag">本地工具 · Prisma3D</span>
@@ -233,11 +234,11 @@
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「P3D 工程工具」。</div></div>
 <h2 id="steps">操作步骤</h2>
-<ol class="steps"><li>选择 Prisma3D 工程文件（2.0 是标准 ZIP 单体，3.0 是改头 ZIP + 按 UUID 拆分的模块）。</li><li>先做「识别」：页面给出包版本、条目与结构概况。</li><li>按目的选动作：修头部、解包（按原目录导出包含 res/ 贴图）到 <code>Download/P3D/</code>、导出数据报告（跨版本字段核对用）、3.0 → 2.0 转换、转 OBJ，或转 Blockbench（静态版 / 骨骼版 / 骨骼版轴心归零）。</li><li>完成后到 <code>Download/P3D/</code> 取文件；转换后的 .bbmodel 自带内嵌贴图，可直接用 Blockbench 打开。</li></ol><h2 id="outputs">输出与产物</h2>
-<ul><li>解包 / 转换产物：<code>内部存储/Download/P3D/</code>。</li><li>数据报告为文本，可复制或导出。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>2.0 与 3.0 都能直接转 OBJ 与 Blockbench；只有 3.0 的包才需要转 2.0。</li><li>Blockbench 打开骨骼版时若整体偏移异常，改用「骨骼版·轴心归零」；蒙皮已按导出姿态烘焙，头发四肢会贴回身体。</li></ul><h2 id="errors">常见报错</h2>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">识别失败 / 解析失败</td><td>文件可能不是 Prisma3D 工程包，或头部与数据都损坏。先试「文件修复」里的强制修复，或确认来源文件完整。</td></tr><tr><td class="q">写入失败（检查存储空间）</td><td>下载目录不可写或空间不足。清理存储后重试；也可先解包到应用可写目录再想办法导出。</td></tr><tr><td class="q">点 3.0 → 2.0 没反应或提示不需要</td><td>只有 3.0 工程包需要转 2.0；2.0 工程本来就能直接打开和转换。</td></tr><tr><td class="q">转 Blockbench 后骨骼动画丢失</td><td>该工具只导出模型与骨骼树，不搬蒙皮权重与动画 clip；这是内核能力边界，不是失败。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
-<ul class="doc-list compact"><li><a href="save-to-model.html">存档转模型</a><span>把 Java 版 Minecraft 存档（含自动解密的网易存档）离线导出成带贴图的 OBJ / MTL 三维模型。</span></li><li><a href="bedrock-to-java.html">基岩版存档转 Java</a><span>用内置的 Chunker 内核离线把基岩版世界（level.dat + db/）转换成 Java 版世界（level.dat +…</span></li><li><a href="netease-decrypt.html">网易存档解密</a><span>专门处理网易版《我的世界》的加密存档：扫描本机存档（普通读取或 Shizuku 提权）。</span></li><li><a href="real-world.html">真实世界生成</a><span>内置 Arnis 原项目交叉编译的内核（libarnis.so）：从真实世界地图数据取瓦片。</span></li><li><a href="file-repair.html">文件修复</a><span>自动识别并修复 Prisma3D 工程包（2.0 / 3.0）、通用 ZIP、图片、音频与 Blockbench（BB）导出物。</span></li></ul>
+<ol class="steps"><li>点「选择 .prisma 工程包」选文件（单文件上限 256MB）。读取后识别结果区显示「已识别：… 个条目」与版本信息；不是可识别包时提示「这个文件不是可识别的 P3D 工程包：…」。</li><li>按目的点下方按钮（每个按钮都会进后台任务并写进度/结果，处理在本地完成）：</li><li>「转 OBJ 模型（含贴图）」：把工程里全部网格合成 <code>model.obj</code>（附 <code>model.mtl</code> 与贴图），写到 <code>Download/P3D/obj/</code>；包里没有可识别工程数据时会提示「包里没有可识别的工程数据（2.0 要有 .proj，3.0 要有 project.proj + *.pobject）」。</li><li>「修复头部另存」：把 3.0 的 60 4B 头改成标准 50 4B ZIP，产物写到 <code>Download/P3D/</code>，可直接用 MT 管理器或电脑解压看贴图和数据。</li><li>「解包到 Download」：按原目录结构把全部条目导出到 <code>Download/P3D/<工程名>/</code>（含 <code>res/</code> 贴图），显示条目数与失败数。</li><li>「导出数据报告」：把工程内部 MessagePack 结构树导成 txt，写到 <code>Download/P3D/report/</code>，用于跨版本字段核对；解析失败会写明原因。</li><li>「转 2.0 工程包」：只有 3.0 工程需要，2.0 工程会提示「只有 3.0 的工程包需要转 2.0（2.0 工程 3.0 本来就能直接打开）」。</li><li>转 Blockbench 有三个出口，都输出自包含 <code>.bbmodel</code>（贴图内嵌）到 <code>Download/P3D/bb/</code>：「转 Blockbench 静态版」把世界位置烘进顶点、没有组变换，最不容易出问题；「转 Blockbench 骨骼版」每个部件一条可摆姿势的组骨、关节位置写进组轴心；「骨骼版·轴心归零」骨骼树一样但组轴心全为零，某些 Blockbench 版本把 origin 当位移导致整包偏移时用它。蒙皮网格已按导出姿态烘焙（头发四肢贴回身体），不搬蒙皮权重与动画 clip；灯光转成 locator 记号。</li></ol><h2 id="outputs">输出与产物</h2>
+<ul><li><code>内部存储/Download/P3D/</code>：修复版、解包目录、2.0 转换包；<code>Download/P3D/obj/</code>：OBJ + MTL + 贴图；<code>Download/P3D/bb/</code>：<code>.bbmodel</code>；<code>Download/P3D/report/</code>：数据报告 txt。</li><li>每个动作完成后页面会弹出结果提示（如「完成，去 Download/P3D/ 取文件」「OBJ 已导出：… → Download/P3D/obj/」「Blockbench 文件已写到 Download/P3D/bb/」）。</li></ul><h2 id="tips">实用技巧</h2>
+<ul><li>2.0 和 3.0 都能直接转 OBJ 与 Blockbench；只有 3.0 需要转 2.0。</li><li>Blockbench 打开骨骼版整体偏移时，换成「骨骼版·轴心归零」导出。</li><li>修复 3.0 头部只改头部标记、不动内容数据，产出物可当普通 ZIP 排查内部结构。</li></ul><h2 id="errors">常见报错</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「这个文件不是可识别的 P3D 工程包：…」</td><td>文件不是 Prisma3D 工程包，或头部与数据都损坏。可先用「文件修复」的强制修复，或确认来源文件完整。</td></tr><tr><td class="q">「文件太大（上限 256MB）」</td><td>单文件超过 256MB 被拒。压缩包内若有大贴图可先手动解包再处理。</td></tr><tr><td class="q">「写入失败（检查存储空间）」</td><td>下载目录不可写或存储空间不足。清理空间后重试。</td></tr><tr><td class="q">「包里没有可识别的工程数据（2.0 要有 .proj，3.0 要有 project.proj + *.pobject）」</td><td>包结构不完整或不是有效工程。先解包看内部文件，必要时用「文件修复」。</td></tr><tr><td class="q">转 Blockbench 后没有动画</td><td>该工具只导出模型与骨骼树，不搬蒙皮权重与动画 clip，这是内核能力边界。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<ul class="doc-list compact"><li><a href="save-to-model.html">存档转模型</a><span>把 Java 版存档（含自动解密的网易存档）离线导出成带贴图的 OBJ / MTL 模型。</span></li><li><a href="bedrock-to-java.html">存档格式转换</a><span>内置 Chunker 内核，离线互转 Java 版与基岩版存档。</span></li><li><a href="netease-decrypt.html">网易存档解密</a><span>扫描本机网易版《我的世界》存档（普通读取或 Shizuku 提权）。</span></li><li><a href="real-world.html">真实世界生成</a><span>内置交叉编译的 Arnis 内核（libarnis.so）：用真实地图数据（OSM 建筑 / 道路 / 水系 + 高程瓦片）在手…</span></li><li><a href="file-repair.html">文件修复</a><span>自动识别并修复 P3D 工程包（2.0 / 3.0）、通用 ZIP、图片、音频、JSON、OBJ / MTL 与 Blockbe…</span></li></ul>
 </article>
 
     </main>
@@ -245,7 +246,7 @@
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/world.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20P3D%20%E5%B7%A5%E7%A8%8B%E5%B7%A5%E5%85%B7&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/world/p3d-tools.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>

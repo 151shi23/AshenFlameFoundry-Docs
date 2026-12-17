@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>稀疏文件制作器 · AshenFlame Foundry 文档</title>
-<meta name="description" content="稀疏文件制作器：填文件名与大小，生成一个声明大小等于输入值、磁盘实际占用几乎为 0 字节的稀疏文件（Linux ftruncate 只改 inode size，不分配数据块）。页面会实测并如实标注该存储是否支持稀疏，可复制/分享/删除。">
+<meta name="description" content="稀疏文件制作器：填文件名与大小，生成一个「声明大小 = 输入值、磁盘实际占用 0 字节」的稀疏文件：只改文件头的长度字段，不写任何数据。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/sparse-file.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="稀疏文件制作器">
-<meta property="og:description" content="稀疏文件制作器：填文件名与大小，生成一个声明大小等于输入值、磁盘实际占用几乎为 0 字节的稀疏文件（Linux ftruncate 只改 inode size，不分配数据块）。页面会实测并如实标注该存储是否支持稀疏，可复制/分享/删除。">
+<meta property="og:description" content="稀疏文件制作器：填文件名与大小，生成一个「声明大小 = 输入值、磁盘实际占用 0 字节」的稀疏文件：只改文件头的长度字段，不写任何数据。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/sparse-file.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "稀疏文件制作器", "description": "填文件名与大小，生成一个声明大小等于输入值、磁盘实际占用几乎为 0 字节的稀疏文件（Linux ftruncate 只改 inode size，不分配数据块）。页面会实测并如实标注该存储是否支持稀疏，可复制/分享/删除。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/sparse-file.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "系统工具与进阶玩法 / 文件与存储", "keywords": ["稀疏文件制作器", "sparse", "系统工具与进阶玩法", "文件与存储", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "系统工具与进阶玩法", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html"}, {"@type": "ListItem", "position": 4, "name": "文件与存储", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html#files"}, {"@type": "ListItem", "position": 5, "name": "稀疏文件制作器", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/sparse-file.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "稀疏文件制作器", "description": "填文件名与大小，生成一个「声明大小 = 输入值、磁盘实际占用 0 字节」的稀疏文件：只改文件头的长度字段，不写任何数据。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/sparse-file.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "系统工具与进阶玩法 / 文件与存储", "keywords": ["稀疏文件制作器", "sparse", "系统工具与进阶玩法", "文件与存储", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "系统工具与进阶玩法", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html"}, {"@type": "ListItem", "position": 4, "name": "文件与存储", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html#files"}, {"@type": "ListItem", "position": 5, "name": "稀疏文件制作器", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/sparse-file.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -225,19 +226,19 @@
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>稀疏文件制作器</h1>
-<p class="lead">填文件名与大小，生成一个声明大小等于输入值、磁盘实际占用几乎为 0 字节的稀疏文件（Linux ftruncate 只改 inode size，不分配数据块）。页面会实测并如实标注该存储是否支持稀疏，可复制/分享/删除。</p>
+<p class="lead">填文件名与大小，生成一个「声明大小 = 输入值、磁盘实际占用 0 字节」的稀疏文件：只改文件头的长度字段，不写任何数据。</p>
 <div class="doc-meta">
   <span><a href="index.html">系统工具与进阶玩法</a> › <a href="index.html#files">文件与存储</a></span>
-  <span class="meta-tag">本地工具 · 需要支持稀疏的文件系统</span>
+  <span class="meta-tag">本地工具 · 云端可下架</span>
   <code>sparse</code>
 </div>
-<div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「稀疏文件制作器」（云控 sparse_on=0 时整页下架）。</div></div>
+<div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「稀疏文件制作器」。云控 <code>sparse_on=0</code> 时入口与页面整体下架。</div></div>
 <h2 id="steps">操作步骤</h2>
-<ol class="steps"><li>填文件名、扩展名与大小，选保存位置（下载目录或应用目录）。</li><li>点生成；页面显示「已生成」以及文件系统是否真的支持稀疏（st_blocks 实测）。</li><li>生成后可复制路径、分享或删除。</li></ol><h2 id="outputs">输出与产物</h2>
-<ul><li>稀疏文件：<code>内部存储/Download/MinewaysMobile/稀疏文件/</code>（下载目录）或 <code>Android/data/com.mineways/files/sparse/</code>（应用目录）。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>别往文件里写数据：写一个字节就会真占一个块，稀疏立刻消失。</li><li>外置 SD 卡多为 exFAT/FAT32，不支持稀疏，会真的占满磁盘，页面会照实标出；请选内部存储。</li><li>分享给别人后对方一旦保存/复制，就会按声明大小展开成真实文件。</li></ul><h2 id="errors">常见报错</h2>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">提示「该存储不支持稀疏」</td><td>当前保存位置所在的文件系统不支持稀疏（常见于外置 SD/exFAT/FAT32）。改选内部存储的下载目录或应用目录。</td></tr><tr><td class="q">「请先填文件名」「建不了目录」</td><td>补全文件名；确认保存位置可写、剩余空间足够。</td></tr><tr><td class="q">「系统不允许在下载目录创建文件」</td><td>Android 10+ 对公共下载目录有限制或未授权。改用「应用目录」保存。</td></tr><tr><td class="q">生成稀疏文件失败</td><td>文件系统拒绝 ftruncate（exFAT/FAT32 或只读挂载）。换内部存储目录重试。</td></tr><tr><td class="q">删除失败 / 分享失败</td><td>文件被其他应用占用或没有接收应用。关闭占用程序后重试；分享失败可直接复制路径。</td></tr><tr><td class="q">复制失败</td><td>系统剪贴板不可用，重新点复制。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
-<ul class="doc-list compact"><li><a href="vault.html">文件保险箱</a><span>口令 + 密钥双因子加密任意单文件 ⇄ 加密容器（.寂密）：Argon2id 派生主密钥、AES-256-GCM 双层分块加密。</span></li><li><a href="magicloader.html">基岩版启动器</a><span>托管 Minecraft 基岩版（com.mojang.minecraftpe），加载 MagicLoader 渲染引擎与光影包。</span></li><li><a href="log-diagnosis.html">日志诊断</a><span>选一个日志包或单个日志文件。</span></li><li><a href="security-guard.html">安全守护</a><span>检测「没人碰屏幕但界面自己在动」的远程操控/自动点击器：一屏四段（状态 / 检测 / 处置 / 溯源日志），缺授权才提示。</span></li><li><a href="astrbot.html">AstrBot 机器人</a><span>在手机内一键部署 AstrBot（电脑最新版）+ QQ 桥：二级导航分「总览 / 连接 / 运维」——总览做状态与部署前环境自检。</span></li></ul>
+<ol class="steps"><li>在「文件参数」填「文件名（不含后缀）」、「后缀名（可留空）」和「大小」（配单位，上限由云控 <code>sparse_max_gb</code> 决定，默认 2TB）。</li><li>选「保存位置」：「下载目录（可见）」写 <code>内部存储/Download/MinewaysMobile/稀疏文件/</code>，或「应用目录」写应用专属目录（Android 10 以下只能写应用目录，页面会说明）。</li><li>点「生成稀疏文件」。结果区显示生成结果：位置、声明大小、实际占用（通常 0 字节）、是否真正稀疏（是 · 省下 100% 空间 / 否 · 换到支持稀疏的存储再试）。</li><li>结果下方可「复制路径」「分享」或「删除」；删除失败会提示可能被其他应用占用。</li></ol><h2 id="outputs">输出与产物</h2>
+<ul><li>稀疏文件：<code>内部存储/Download/MinewaysMobile/稀疏文件/</code>（或应用外部目录 <code>files/稀疏文件/</code>，视「保存位置」而定）。</li></ul><h2 id="tips">实用技巧</h2>
+<ul><li>实际占用看的是磁盘块（st_blocks），不是文件头里写的长度。</li><li>别往里面写数据：写一个字节就会真占一个块，稀疏立刻消失。</li><li>外置 SD 卡多是 exFAT/FAT32，不支持稀疏，会真的占满磁盘——页面会照实标出「该存储不支持稀疏」。</li><li>分享给别人后，对方一旦保存/复制，就会按声明大小展开成真实文件。</li></ul><h2 id="errors">常见报错</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「这个功能已被云端关闭」</td><td>云控关闭了稀疏文件制作器。等配置恢复后可重新进入。</td></tr><tr><td class="q">「请先填文件名」/「请输入大小」/「大小只能是数字」/「大小必须大于 0」</td><td>按提示补全文件名与大于 0 的数字大小。</td></tr><tr><td class="q">「太大了，上限 …」</td><td>输入超过云控上限（默认 2TB）。改小数值，或等云控调整上限。</td></tr><tr><td class="q">「系统不允许在下载目录创建文件」/「建不了目录：…」/「打不开刚创建的文件」</td><td>下载目录不可写或权限被限制。换「应用目录」或清理空间后重试。</td></tr><tr><td class="q">「生成稀疏文件失败：…」/「生成失败：…」</td><td>存储不支持或写入被拒。换内部存储再试。</td></tr><tr><td class="q">「删不掉，可能已被其他应用占用」</td><td>文件被其他应用占用。关闭占用应用后再删，或到文件管理器手动删除。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<ul class="doc-list compact"><li><a href="vault.html">文件保险箱</a><span>用口令 + 本机密钥双因子加密任意文件为 .寂密 容器，或把 .寂密 解密回明文。</span></li><li><a href="magicloader.html">基岩版启动器</a><span>托管 Minecraft 基岩版（com.mojang.minecraftpe）作为独立游戏进程启动。</span></li><li><a href="log-diagnosis.html">日志诊断</a><span>把日志包（zip）或单个 .log / .txt 扔进来：自动识别来源（MC / 安卓 / Windows / Linux / …</span></li><li><a href="security-guard.html">安全守护</a><span>检测「没人碰屏幕但界面自己在动」：远程操控 / 自动点击器一露头就进入 Lockdown，先只切断嫌疑应用自己的联网。</span></li><li><a href="astrbot.html">AstrBot 机器人</a><span>在手机内一键部署并运行 AstrBot（电脑最新版）+ QQ 桥（NapCat / SnowLuma 两条桥共用同一个 Linu…</span></li></ul>
 </article>
 
     </main>
@@ -245,7 +246,7 @@
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/system.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E7%A8%80%E7%96%8F%E6%96%87%E4%BB%B6%E5%88%B6%E4%BD%9C%E5%99%A8&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/system/sparse-file.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>

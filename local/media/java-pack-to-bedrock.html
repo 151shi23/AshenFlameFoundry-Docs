@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Java 材质包转基岩 · AshenFlame Foundry 文档</title>
-<meta name="description" content="Java 材质包转基岩：把 Java 版材质包离线转成基岩 .mcpack：改名表反查、动画帧重排成竖条、lang 与声音反写，附降级清单。入口会自动带上 java2bedrock 方向参数。">
+<meta name="description" content="Java 材质包转基岩：把 Java 版材质包（.zip 或已解包目录）离线转成基岩 .mcpack：改名表反查、动画帧重排成竖条、lang 与声音反写，并附降级清单；入口卡片为「Java 材质包转基岩」。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/java-pack-to-bedrock.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="Java 材质包转基岩">
-<meta property="og:description" content="Java 材质包转基岩：把 Java 版材质包离线转成基岩 .mcpack：改名表反查、动画帧重排成竖条、lang 与声音反写，附降级清单。入口会自动带上 java2bedrock 方向参数。">
+<meta property="og:description" content="Java 材质包转基岩：把 Java 版材质包（.zip 或已解包目录）离线转成基岩 .mcpack：改名表反查、动画帧重排成竖条、lang 与声音反写，并附降级清单；入口卡片为「Java 材质包转基岩」。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/java-pack-to-bedrock.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Java 材质包转基岩", "description": "把 Java 版材质包离线转成基岩 .mcpack：改名表反查、动画帧重排成竖条、lang 与声音反写，附降级清单。入口会自动带上 java2bedrock 方向参数。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/java-pack-to-bedrock.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "素材、转换与影音 / 格式与材质包", "keywords": ["Java 材质包转基岩", "packj2b", "素材、转换与影音", "格式与材质包", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "素材、转换与影音", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/index.html"}, {"@type": "ListItem", "position": 4, "name": "格式与材质包", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/index.html#convert"}, {"@type": "ListItem", "position": 5, "name": "Java 材质包转基岩", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/java-pack-to-bedrock.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Java 材质包转基岩", "description": "把 Java 版材质包（.zip 或已解包目录）离线转成基岩 .mcpack：改名表反查、动画帧重排成竖条、lang 与声音反写，并附降级清单；入口卡片为「Java 材质包转基岩」。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/java-pack-to-bedrock.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "素材、转换与影音 / 格式与材质包", "keywords": ["Java 材质包转基岩", "packj2b", "素材、转换与影音", "格式与材质包", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "素材、转换与影音", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/index.html"}, {"@type": "ListItem", "position": 4, "name": "格式与材质包", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/index.html#convert"}, {"@type": "ListItem", "position": 5, "name": "Java 材质包转基岩", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/java-pack-to-bedrock.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -225,7 +226,7 @@
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>Java 材质包转基岩</h1>
-<p class="lead">把 Java 版材质包离线转成基岩 .mcpack：改名表反查、动画帧重排成竖条、lang 与声音反写，附降级清单。入口会自动带上 java2bedrock 方向参数。</p>
+<p class="lead">把 Java 版材质包（<code>.zip</code> 或已解包目录）离线转成基岩 <code>.mcpack</code>：改名表反查、动画帧重排成竖条、lang 与声音反写，并附降级清单；入口卡片为「Java 材质包转基岩」。</p>
 <div class="doc-meta">
   <span><a href="index.html">素材、转换与影音</a> › <a href="index.html#convert">格式与材质包</a></span>
   <span class="meta-tag">本地工具 · 离线</span>
@@ -233,11 +234,11 @@
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「Java 材质包转基岩」。</div></div>
 <h2 id="steps">操作步骤</h2>
-<ol class="steps"><li>点选择文件或目录，挑一个 Java 材质包（.zip 或已解包目录）。</li><li>页面显示条目统计与映射自检，点转换。</li><li>转换完成后得到 .mcpack，在文件管理器里点一下即可导入基岩版。</li></ol><h2 id="outputs">输出与产物</h2>
-<ul><li>转换产物：.mcpack（写入下载目录；写失败时保留在缓存并提示路径）。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>Java 版动画贴图（.mcmeta 竖条）会被重排为基岩格式；条数/高度不符合规范的动画可能降级为静态。</li><li>有些 Java 专属渲染特性基岩不支持，转换报告会注明降级项。</li></ul><h2 id="errors">常见报错</h2>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">提示「不像是材质包的根目录」</td><td>所选目录缺少 pack.mcmeta、pack.assets、textures 或 assets 等材质包标志。选到材质包根目录或直接选 zip。</td></tr><tr><td class="q">这个文件管理器不支持选目录</td><td>换「选文件」方式选择 .zip；或使用能返回真实路径的文件管理器，用「复制路径」最稳。</td></tr><tr><td class="q">还没选文件 / 先选一个 Java 材质包</td><td>先选 zip 或目录再点转换。</td></tr><tr><td class="q">转换失败</td><td>查看结果区原因并复制诊断；确认材质包内含 assets/minecraft 结构，且不是加密或特殊格式的包。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
-<ul class="doc-list compact"><li><a href="format-convert.html">格式转换</a><span>图片、音频、模型三类互转：图片走平台解码（WebP/AVIF/HEIC 等。</span></li><li><a href="bedrock-pack-to-java.html">基岩材质包转 Java</a><span>把基岩版材质包（.mcpack / .zip）离线转成 Java 版资源包：贴图无损转换、动画帧重排、语言文件与声音定义映射。</span></li><li><a href="gif-workbench.html">GIF 工具</a><span>GIF 工作台五合一：视频 → GIF（MP4/MKV/WebM/MOV 等。</span></li><li><a href="brand-scrub.html">剪辑标识清除</a><span>把剪映 / 快影 / 必剪写进视频元数据的标识抹掉，让平台读不到「剪辑软件同款」线索。</span></li><li><a href="opencut.html">视频剪辑</a><span>OpenCut 离线剪辑器：多轨时间轴、文字描边阴影、出入场动画、导出 MP4。</span></li></ul>
+<ol class="steps"><li>页面为「Java → 基岩」模式。点「选择文件」选 Java 材质包 <code>.zip</code>（或「已解包目录」选解包后的文件夹，或「粘贴路径」填路径）。</li><li>读入后信息区显示条目统计与「映射表自检（Java→基岩）：…」。就绪后提示「就绪。点「开始转换」输出 .mcpack 到 Download/材质包转换/」。</li><li>点「开始转换」，完成后在下载目录得到 <code>.mcpack</code>；提示里会说明：这个文件已经是 <code>.mcpack</code>，在文件管理器里点一下就会导入基岩版，或在游戏「设置 → 全局资源 → 导入」里选它。</li><li>需要了解哪些内容无法还原时点「看降级清单」；「复制诊断」可复制自检与转换信息。</li></ol><h2 id="outputs">输出与产物</h2>
+<ul><li>转换产物：<code>内部存储/Download/材质包转换/<原名>_bedrock.mcpack</code>。</li><li>写进 Download 失败时留在缓存 <code>packconv_out</code>，页面显示该路径。</li></ul><h2 id="tips">实用技巧</h2>
+<ul><li>Java 包解压后直接选目录也可以；目录和压缩包二选一。</li><li>动画帧会重排成基岩需要的竖条，lang 与声音反写；无法处理的部分会列进降级清单。</li><li>转换前先确认包内有 <code>pack.mcmeta</code> / <code>assets</code> 等标准结构。</li></ul><h2 id="errors">常见报错</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「这个文件不是材质包（要 .mcpack 或 .zip）：…」</td><td>选错文件。Java 材质包通常是 <code>.zip</code> 或已解包目录。</td></tr><tr><td class="q">「这个目录里没有 pack.mcmeta / pack.assets / textures / assets，不像是材质包的根目录：…」</td><td>目录层级不对，选到材质包根目录再试。</td></tr><tr><td class="q">「这个包读不出内容：…」/「包太大（…）」/「读入失败：…」</td><td>包损坏或超过 320MB。换包或先解包后再选目录。</td></tr><tr><td class="q">「这是单个 json 文件，不是材质包包体」</td><td>选到了包内单个文件。改选整个 zip 或根目录。</td></tr><tr><td class="q">「先选一个 Java 材质包（.zip 或已解包目录）」/「正在转换，等一下」</td><td>未选文件或上一次转换未结束。等完成再操作。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<ul class="doc-list compact"><li><a href="format-convert.html">格式转换</a><span>图片、音频、模型互转：页签分「图片 / 音频 / 模型」，选中文件后只列出这个文件真能转的目标格式。</span></li><li><a href="bedrock-pack-to-java.html">基岩材质包转 Java</a><span>把基岩版 .mcpack / .zip 解包目录离线转成 Java 版材质包：贴图无损转换、动画拆帧、语言与声音处理。</span></li><li><a href="gif-workbench.html">GIF 工具</a><span>GIF 工作台：视频 → GIF、拆帧 PNG、多图合成、图片旋转。</span></li><li><a href="brand-scrub.html">剪辑标识清除</a><span>抹掉剪映 / 快影 / 必剪 等写进视频元数据的标识。</span></li><li><a href="opencut.html">视频剪辑</a><span>OpenCut 离线剪辑器（内嵌网页）：多轨时间轴、文字描边阴影、出入场动画、导出视频/图片/纯音频。</span></li></ul>
 </article>
 
     </main>
@@ -245,7 +246,7 @@
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/media.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20Java%20%E6%9D%90%E8%B4%A8%E5%8C%85%E8%BD%AC%E5%9F%BA%E5%B2%A9&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/media/java-pack-to-bedrock.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>

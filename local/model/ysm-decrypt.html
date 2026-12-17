@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>YSM 解密 · AshenFlame Foundry 文档</title>
-<meta name="description" content="YSM 解密：把 Yes Steve Model 的 .ysm 模型解密并还原成可在 Blockbench 里继续编辑的工程。内核来自 OpenYSM/YSMParser（MIT，C++/JNI）；界面只做三步：选文件 → 解密 → 打包分享。解析产物包">
+<meta name="description" content="YSM 解密：用 YSM 解析内核（仅 arm64-v8a）解密 .ysm 模型，还原成可编辑的工程文件（含贴图等），可打包 zip 或分享；云控 ysm_on 可关闭。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/ysm-decrypt.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="YSM 解密">
-<meta property="og:description" content="YSM 解密：把 Yes Steve Model 的 .ysm 模型解密并还原成可在 Blockbench 里继续编辑的工程。内核来自 OpenYSM/YSMParser（MIT，C++/JNI）；界面只做三步：选文件 → 解密 → 打包分享。解析产物包">
+<meta property="og:description" content="YSM 解密：用 YSM 解析内核（仅 arm64-v8a）解密 .ysm 模型，还原成可编辑的工程文件（含贴图等），可打包 zip 或分享；云控 ysm_on 可关闭。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/ysm-decrypt.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "YSM 解密", "description": "把 Yes Steve Model 的 .ysm 模型解密并还原成可在 Blockbench 里继续编辑的工程。内核来自 OpenYSM/YSMParser（MIT，C++/JNI）；界面只做三步：选文件 → 解密 → 打包分享。解析产物包含 models / animations / controller / textures / sounds / lang / avatar / ysm.json。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/ysm-decrypt.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "模型与 3D 创作 / 建模与转换", "keywords": ["YSM 解密", "ysm", "模型与 3D 创作", "建模与转换", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "模型与 3D 创作", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html"}, {"@type": "ListItem", "position": 4, "name": "建模与转换", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html#build"}, {"@type": "ListItem", "position": 5, "name": "YSM 解密", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/ysm-decrypt.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "YSM 解密", "description": "用 YSM 解析内核（仅 arm64-v8a）解密 .ysm 模型，还原成可编辑的工程文件（含贴图等），可打包 zip 或分享；云控 ysm_on 可关闭。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/ysm-decrypt.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "模型与 3D 创作 / 建模与转换", "keywords": ["YSM 解密", "ysm", "模型与 3D 创作", "建模与转换", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "模型与 3D 创作", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html"}, {"@type": "ListItem", "position": 4, "name": "建模与转换", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html#build"}, {"@type": "ListItem", "position": 5, "name": "YSM 解密", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/ysm-decrypt.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -222,22 +223,23 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html">模型与 3D 创作</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html#build">建模与转换</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">YSM 解密</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>YSM 解密</h1>
-<p class="lead">把 Yes Steve Model 的 .ysm 模型解密并还原成可在 Blockbench 里继续编辑的工程。内核来自 OpenYSM/YSMParser（MIT，C++/JNI）；界面只做三步：选文件 → 解密 → 打包分享。解析产物包含 models / animations / controller / textures / sounds / lang / avatar / ysm.json。</p>
+<p class="lead">用 YSM 解析内核（仅 arm64-v8a）解密 <code>.ysm</code> 模型，还原成可编辑的工程文件（含贴图等），可打包 zip 或分享；云控 <code>ysm_on</code> 可关闭。</p>
 <div class="doc-meta">
   <span><a href="index.html">模型与 3D 创作</a> › <a href="index.html#build">建模与转换</a></span>
-  <span class="meta-tag">本地工具 · 仅 arm64</span>
+  <span class="meta-tag">本地工具 · 需 arm64</span>
   <code>ysm</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「YSM 解密」。</div></div>
-<h2 id="steps">操作步骤</h2>
-<ol class="steps"><li>点选文件，选择要解密的 .ysm 模型包。</li><li>应用读取版本并调用内核解密，生成完整工程目录。</li><li>解密完成后点打包分享，把工程目录打成一个 ZIP 发送到其他应用，或从应用目录取出。</li></ol><h2 id="outputs">输出与产物</h2>
-<ul><li>解密工程：<code>Android/data/com.mineways/files/ysm/</code>，包含 models、animations、controller、textures、sounds、lang、avatar 与 ysm.json；打包 ZIP 可从页面分享。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>解密出的工程可直接用「Blockbench」打开查看/编辑模型与动画。</li><li>仅 arm64-v8a 设备支持；其他架构会在进入时提示。</li></ul><h2 id="errors">常见报错</h2>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">提示「当前设备不支持（仅 arm64-v8a）」</td><td>安装包缺少对应 ABI 的 YSM 原生库。请使用 64 位 ARM 设备与完整安装包。</td></tr><tr><td class="q">YSM 版本未识别 / 读取版本失败</td><td>文件不是受支持的 .ysm 版本或文件头损坏。确认文件来源并用文件管理器核对扩展名与大小。</td></tr><tr><td class="q">解密失败</td><td>内核拒绝解析该文件（损坏或非 YSM）。可先用「文件修复」检查，或换一个模型包测试是否文件本身的问题。</td></tr><tr><td class="q">打包失败 / 分享失败</td><td>输出目录不可写或没有可接收分享的应用。检查空间后重试，或到 ysm/ 目录手动取出。</td></tr><tr><td class="q">建不了输出目录 / 缓存目录</td><td>应用存储目录不可写。清理空间并重启应用后再试。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
-<ul class="doc-list compact"><li><a href="3d-preview.html">3D 预览</a><span>离线 3D 预览 OBJ 与 MTL，不用安装额外软件。</span></li><li><a href="ar-place.html">AR 实景摆放</a><span>摄像头预览铺底，透明 WebGL 层叠加 three.js 模型，把 Minecraft 作品摆在现实桌面上看比例。</span></li><li><a href="png-to-model.html">图片转模型</a><span>把纯色背景或全透明背景的像素图逐像素转成 Blockbench 的 .bbmodel。</span></li><li><a href="skin-studio.html">角色皮肤工作室</a><span>内嵌 SkinCrafter（基于 eheikes/mc-skin-editor 的 Apache-2.0 内核）：2D 像素笔…</span></li><li><a href="blueprint.html">蓝图中心</a><span>导入 Java / 基岩的建筑结构文件，直接在手机上三维预览、查看尺寸与方块构成，不用先装进存档。</span></li></ul>
+<h2 id="requires">前提条件</h2>
+<ul class="req-list"><li>仅 64 位 ARM（arm64-v8a）：其他架构会提示「当前设备不支持（仅 arm64-v8a）」。</li></ul><h2 id="steps">操作步骤</h2>
+<ol class="steps"><li>进入时准备内核（「正在准备 YSM 解析内核…」），就绪后显示工具栏「工具箱 / YSM 解密」与文件状态「未选择」。</li><li>点「选择 .ysm」选文件（「正在读取…」）；完成后识别版本并显示，未识别会提示「YSM 版本未识别」或「读取版本失败：…」。</li><li>点「解密」。进度显示「正在解密…」，完成后显示「完成 N 个文件 / 大小」，产物写到应用目录 <code>files/ysm/</code>。</li><li>需要带走时点「打包 zip」生成压缩包（「已打包 …」），再点「分享」发送；打包/分享失败会给出原因。</li></ol><h2 id="outputs">输出与产物</h2>
+<ul><li>解密产物：<code>Android/data/com.mineways/files/ysm/</code>（工程目录结构）；打包 zip 与缓存也在应用目录内，用「分享」取出。</li></ul><h2 id="tips">实用技巧</h2>
+<ul><li>解密后的工程可以交给 Blockbench 打开继续编辑（模型/动画/贴图格式取决于 YSM 版本）。</li><li>原 <code>.ysm</code> 文件不会被修改；解密只在工作副本上进行。</li><li>云控 <code>ysm_on=0</code> 时进入页面会直接提示「YSM 解密已被云端关闭」。</li></ul><h2 id="errors">常见报错</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「YSM 解密已被云端关闭」</td><td>云控开关 <code>ysm_on=0</code>。等配置恢复后再用。</td></tr><tr><td class="q">「当前设备不支持（仅 arm64-v8a）」</td><td>设备不是 arm64。换 64 位 ARM 设备并使用完整安装包。</td></tr><tr><td class="q">「YSM 版本未识别」/「读取版本失败：…」</td><td>文件不是有效的 <code>.ysm</code> 或版本不受支持。换一个已知可用的文件确认。</td></tr><tr><td class="q">「解密失败」/「读取失败：…」</td><td>文件损坏或读取失败。重新选择文件；源文件需完好。</td></tr><tr><td class="q">「打包失败：…」/「分享失败：…」</td><td>存储空间不足或无接收应用。清理空间后重试。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<ul class="doc-list compact"><li><a href="3d-preview.html">3D 预览</a><span>离线打开导出的 OBJ 与 MTL：单指旋转、双指缩放，自动读取同目录贴图。</span></li><li><a href="ar-place.html">AR 实景摆放</a><span>用摄像头把作品摆在桌面上看比例：底层是相机预览。</span></li><li><a href="png-to-model.html">图片转模型</a><span>把像素图（PNG）转成自包含的 .bbmodel：前景像素变成立方体。</span></li><li><a href="skin-studio.html">角色皮肤工作室</a><span>内嵌的皮肤编辑器：2D 像素笔刷 + 3D 实时预览，支持 64×64 / 128×128、粗细模型与镜像绘制。</span></li><li><a href="blueprint.html">蓝图中心</a><span>内嵌网页版蓝图中心：导入 Java / 基岩的建筑文件（.schematic、.litematic、.mcstructure 等…</span></li></ul>
 </article>
 
     </main>
@@ -245,13 +247,13 @@
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/model.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20YSM%20%E8%A7%A3%E5%AF%86&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/model/ysm-decrypt.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

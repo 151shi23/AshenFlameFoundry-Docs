@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -224,20 +225,20 @@
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#check">检查结果</a></div></details>
 <article class="doc">
 <h1>基岩转 Java：从基岩存档到模型</h1>
-<p class="lead">基岩版世界不能被 Mineways 内核直接导出，需要先用 Chunker 内核转成 Java 版。完整字段见 <a href="../local/world/bedrock-to-java.html">基岩版存档转 Java</a>。</p>
+<p class="lead">基岩版世界不能被 Mineways 内核直接导出，需要先用 Chunker 内核转成 Java 版。完整说明见 <a href="../local/world/bedrock-to-java.html">存档格式转换</a>。</p>
 
 <h2 id="steps">操作步骤</h2>
 <ol class="steps">
   <li>首页进入「基岩 → Java 转换」，点「选择要转换的存档目录」，选到含 <code>level.dat</code> 与 <code>db/</code> 的存档根目录。</li>
-  <li>「目标格式」选择 Java 版目标，点「开始转换」。</li>
-  <li>进度到 100% 后点「去导出模型」，应用会把 <code>converted/world</code> 带入「存档转模型」并切到导出页。</li>
+  <li>在「2 · 目标格式」的「转换为」下拉框选 Java 版目标，点「开始转换」；结果区先显示准备提示，随后进度条按百分比推进。</li>
+  <li>转换成功后结果区出现「去导出模型」「打开输出目录」两个按钮。点「去导出模型」，应用会把 <code>converted/world</code> 带入「存档转模型」并切到导出页，提示「已带入转换结果，可以直接导出 OBJ」。</li>
   <li>后续同 <a href="../start/flow-model.html">存档转模型</a>：框范围、导出 OBJ。</li>
 </ol>
 
 <h2 id="check">检查结果</h2>
 <ul>
-  <li>转换结果在 <code>files/converted/world/</code>，应含 <code>level.dat</code> 与 <code>region/</code>。</li>
-  <li>切到导出页后如果仍提示没有 <code>region/</code>，说明目标格式不是 Java 版，按 <a href="../errors/save-convert.html">存档转换报错</a> 排查。</li>
+  <li>转换结果在 <code>Android/data/com.mineways/files/converted/world/</code>，应含 <code>level.dat</code> 与 <code>region/</code>；同名输出目录会被覆盖，需要保留请先自行复制。</li>
+  <li>点「去导出模型」时若提示「输出世界还不存在，请先完成一次转换」，说明 <code>converted/world/level.dat</code> 还不存在；先确认转换成功，或按 <a href="../errors/save-convert.html">存档转换报错</a> 排查。</li>
 </ul>
 </article>
     </main>

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>格式转换 · AshenFlame Foundry 文档</title>
-<meta name="description" content="格式转换：图片、音频、模型三类互转：图片走平台解码（WebP/AVIF/HEIC 等，stb 兜底 BMP/TGA/PSD/HDR/GIF 首帧）；音频走 MediaCodec 转 WAV / M4A(AAC) / OGG(Opus)；模型用 Ass">
+<meta name="description" content="格式转换：图片、音频、模型互转：页签分「图片 / 音频 / 模型」，选中文件后只列出这个文件真能转的目标格式；支持 PMX → GLB、.blend、OBJ、STL 等，产物留在应用目录并可分享导出。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/format-convert.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="格式转换">
-<meta property="og:description" content="格式转换：图片、音频、模型三类互转：图片走平台解码（WebP/AVIF/HEIC 等，stb 兜底 BMP/TGA/PSD/HDR/GIF 首帧）；音频走 MediaCodec 转 WAV / M4A(AAC) / OGG(Opus)；模型用 Ass">
+<meta property="og:description" content="格式转换：图片、音频、模型互转：页签分「图片 / 音频 / 模型」，选中文件后只列出这个文件真能转的目标格式；支持 PMX → GLB、.blend、OBJ、STL 等，产物留在应用目录并可分享导出。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/format-convert.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "格式转换", "description": "图片、音频、模型三类互转：图片走平台解码（WebP/AVIF/HEIC 等，stb 兜底 BMP/TGA/PSD/HDR/GIF 首帧）；音频走 MediaCodec 转 WAV / M4A(AAC) / OGG(Opus)；模型用 Assimp 互转（obj/glb/gltf/stl/ply/dae/3ds/fbx…），并支持 PMX → GLB 与 .blend 相关输出（需 Blender 引擎）。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/format-convert.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "素材、转换与影音 / 格式与材质包", "keywords": ["格式转换", "fmtconv", "素材、转换与影音", "格式与材质包", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "素材、转换与影音", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/index.html"}, {"@type": "ListItem", "position": 4, "name": "格式与材质包", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/index.html#convert"}, {"@type": "ListItem", "position": 5, "name": "格式转换", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/format-convert.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "格式转换", "description": "图片、音频、模型互转：页签分「图片 / 音频 / 模型」，选中文件后只列出这个文件真能转的目标格式；支持 PMX → GLB、.blend、OBJ、STL 等，产物留在应用目录并可分享导出。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/format-convert.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "素材、转换与影音 / 格式与材质包", "keywords": ["格式转换", "fmtconv", "素材、转换与影音", "格式与材质包", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "素材、转换与影音", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/index.html"}, {"@type": "ListItem", "position": 4, "name": "格式与材质包", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/index.html#convert"}, {"@type": "ListItem", "position": 5, "name": "格式转换", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/format-convert.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -222,22 +223,23 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/media/index.html">素材、转换与影音</a><span class="sep" aria-hidden="true">/</span><a href="../../local/media/index.html#convert">格式与材质包</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">格式转换</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>格式转换</h1>
-<p class="lead">图片、音频、模型三类互转：图片走平台解码（WebP/AVIF/HEIC 等，stb 兜底 BMP/TGA/PSD/HDR/GIF 首帧）；音频走 MediaCodec 转 WAV / M4A(AAC) / OGG(Opus)；模型用 Assimp 互转（obj/glb/gltf/stl/ply/dae/3ds/fbx…），并支持 PMX → GLB 与 .blend 相关输出（需 Blender 引擎）。</p>
+<p class="lead">图片、音频、模型互转：页签分「图片 / 音频 / 模型」，选中文件后只列出这个文件真能转的目标格式；支持 PMX → GLB、.blend、OBJ、STL 等，产物留在应用目录并可分享导出。</p>
 <div class="doc-meta">
   <span><a href="index.html">素材、转换与影音</a> › <a href="index.html#convert">格式与材质包</a></span>
-  <span class="meta-tag">本地工具 · 图片/音频/模型</span>
+  <span class="meta-tag">本地工具 · 多引擎</span>
   <code>fmtconv</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「格式转换」。</div></div>
-<h2 id="steps">操作步骤</h2>
-<ol class="steps"><li>点选择文件，挑一个图片、音频或模型文件；页面自动识别类型。</li><li>目标格式下拉只列出该文件当前真正能转的格式，选一个。</li><li>点开始转换；完成后结果区显示产物路径与说明，可「分享 / 导出」。</li></ol><h2 id="outputs">输出与产物</h2>
-<ul><li>原始产物：<code>Android/data/com.mineways/files/convert/</code>；可通过分享/导出保存到别处。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>PMX 模型请把 .pmx 与贴图一起打成 zip，转换时才能带上纹理生成 GLB。</li><li>转换任务接入任务中心，可切后台；取消在任务中心或返回页面重新发起。</li></ul><h2 id="errors">常见报错</h2>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">提示「格式转换已被云端关闭」</td><td>云控开关关闭了本功能。等配置恢复或改用其他工具（如材质包转换）处理。</td></tr><tr><td class="q">目标格式里显示「不支持」/ 列表为空</td><td>该文件类型或编码当前没有可用转换目标。换源格式（例如先把 HEIC 另存为 PNG）或换输出类型。</td></tr><tr><td class="q">读文件失败 / 建不了输出目录</td><td>文件损坏、URI 失效或存储空间不足。重新选择文件、清理空间后重试。</td></tr><tr><td class="q">压缩包处理失败</td><td>PMX 压缩包结构不对或缺少 .pmx 主文件。确认 zip 中包含 .pmx。</td></tr><tr><td class="q">提示 Blender 引擎只接 .blend 输出</td><td>部分模型目标（如 USD）只支持 .blend 出口；请到「Blender 渲染」页的工程工具里导出，或在格式列表里改选 Assimp 可转的格式。</td></tr><tr><td class="q">转换失败（看说明）</td><td>展开结果区查看内核原因，常见为资源缺失/格式特殊；点分享/导出把诊断发出来便于排查。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
-<ul class="doc-list compact"><li><a href="bedrock-pack-to-java.html">基岩材质包转 Java</a><span>把基岩版材质包（.mcpack / .zip）离线转成 Java 版资源包：贴图无损转换、动画帧重排、语言文件与声音定义映射。</span></li><li><a href="java-pack-to-bedrock.html">Java 材质包转基岩</a><span>把 Java 版材质包离线转成基岩 .mcpack：改名表反查、动画帧重排成竖条、lang 与声音反写，附降级清单。</span></li><li><a href="gif-workbench.html">GIF 工具</a><span>GIF 工作台五合一：视频 → GIF（MP4/MKV/WebM/MOV 等。</span></li><li><a href="brand-scrub.html">剪辑标识清除</a><span>把剪映 / 快影 / 必剪写进视频元数据的标识抹掉，让平台读不到「剪辑软件同款」线索。</span></li><li><a href="opencut.html">视频剪辑</a><span>OpenCut 离线剪辑器：多轨时间轴、文字描边阴影、出入场动画、导出 MP4。</span></li></ul>
+<h2 id="requires">前提条件</h2>
+<ul class="req-list"><li>部分目标格式依赖外部引擎（如 ffmpeg / Blender 组件），列表里会标「不支持 / 现在不可用」，点「去装组件」按提示安装后再用。</li><li>云控 <code>fmtconv_on=0</code> 时页面会提示「格式转换已被云端关闭」。</li></ul><h2 id="steps">操作步骤</h2>
+<ol class="steps"><li>在顶部切换「图片 / 音频 / 模型」页签。</li><li>点「选择文件」选源文件（PMX 的贴图请和 <code>.pmx</code> 一起打成 zip）；「说明」区会显示该文件的可用目标格式与限制，可点「收起」。</li><li>在「目标格式」里点选一项（选文件后这里只列这个文件真能转的）；若该项显示「现在不可用」，点旁边的「去装组件」或按提示安装组件。</li><li>点「开始转换」。状态显示「正在转换…」与任务标题「格式转换 · 文件名」，完成后显示已生成的产物与校验结果；失败会写明原因与「产物校验没通过」明细。</li><li>结果区可点「分享 / 导出」发送产物，或按页面显示的目录去取文件。</li></ol><h2 id="outputs">输出与产物</h2>
+<ul><li>产物目录：<code>Android/data/com.mineways/files/convert/</code>（页面会显示「产物目录：Android/data/…」；Android 8/9 等特殊情况写入应用内部 <code>files/convert</code>）。</li><li>结果区显示产物文件名、大小与校验结论（图片 / 音频 / GLB / FBX / OBJ 等会检查文件头与内容）。</li></ul><h2 id="tips">实用技巧</h2>
+<ul><li>同一源文件可换目标格式重复转换；每次转换前清掉同名旧产物，结果文件以当前命名为准。</li><li>PMX 模型需要把贴图与 <code>.pmx</code> 打成一个 zip 再选，否则贴图缺失。</li><li>Blender 引擎当前只接 <code>.blend</code> 输出；USD 导出请用「Blender 渲染」页里的工程工具。</li></ul><h2 id="errors">常见报错</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「格式转换已被云端关闭」</td><td>云控关闭了本工具，等配置恢复后再用。</td></tr><tr><td class="q">「没有可用的文件选择器：…」/「读文件失败：…」</td><td>系统文件选择器不可用或 URI 失效。重启应用或换文件重选。</td></tr><tr><td class="q">「贴图请和 .pmx 一起打成 zip」</td><td>选的是单个 <code>.pmx</code> 且带外部贴图。把 <code>.pmx</code> 与贴图打成一个 zip 后再选。</td></tr><tr><td class="q">「这条 PMX 转换通道已被云端关闭」</td><td>PMX 相关通道受云控管理，当前被关闭；等恢复后再试。</td></tr><tr><td class="q">「Blender 引擎当前只接 .blend 输出（USD 请用 Blender 渲染页的工程工具导出）。」</td><td>改用 <code>.blend</code> 目标，或到「Blender 渲染」页的工程工具里处理。</td></tr><tr><td class="q">「转换失败：…」/「产物校验没通过：…」/「没有产出文件」</td><td>看校验明细：常见为源文件损坏、缺少组件、或该文件实际不是目标格式所能容纳的类型。换源文件或安装组件后再试。</td></tr><tr><td class="q">「建不了输出目录」/「共享失败：…」</td><td>存储空间不足或分享无接收应用。清理空间后重试。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<ul class="doc-list compact"><li><a href="bedrock-pack-to-java.html">基岩材质包转 Java</a><span>把基岩版 .mcpack / .zip 解包目录离线转成 Java 版材质包：贴图无损转换、动画拆帧、语言与声音处理。</span></li><li><a href="java-pack-to-bedrock.html">Java 材质包转基岩</a><span>把 Java 版材质包（.zip 或已解包目录）离线转成基岩 .mcpack：改名表反查、动画帧重排成竖条、lang 与声音反写。</span></li><li><a href="gif-workbench.html">GIF 工具</a><span>GIF 工作台：视频 → GIF、拆帧 PNG、多图合成、图片旋转。</span></li><li><a href="brand-scrub.html">剪辑标识清除</a><span>抹掉剪映 / 快影 / 必剪 等写进视频元数据的标识。</span></li><li><a href="opencut.html">视频剪辑</a><span>OpenCut 离线剪辑器（内嵌网页）：多轨时间轴、文字描边阴影、出入场动画、导出视频/图片/纯音频。</span></li></ul>
 </article>
 
     </main>
@@ -245,13 +247,13 @@
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/media.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E6%A0%BC%E5%BC%8F%E8%BD%AC%E6%8D%A2&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/media/format-convert.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>真实世界生成 · AshenFlame Foundry 文档</title>
-<meta name="description" content="真实世界生成：内置 Arnis 原项目交叉编译的内核（libarnis.so）：从真实世界地图数据取瓦片，在手机本地生成一个 Minecraft（Java 版）存档。只用命令行核心，不需要桌面环境；支持选择世界名、兼容旧版等参数。">
+<meta name="description" content="真实世界生成：内置交叉编译的 Arnis 内核（libarnis.so）：用真实地图数据（OSM 建筑 / 道路 / 水系 + 高程瓦片）在手机本地生成 Java 版 Minecraft 存档，输出到「下载/真实世界地图/世界名」。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/real-world.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="真实世界生成">
-<meta property="og:description" content="真实世界生成：内置 Arnis 原项目交叉编译的内核（libarnis.so）：从真实世界地图数据取瓦片，在手机本地生成一个 Minecraft（Java 版）存档。只用命令行核心，不需要桌面环境；支持选择世界名、兼容旧版等参数。">
+<meta property="og:description" content="真实世界生成：内置交叉编译的 Arnis 内核（libarnis.so）：用真实地图数据（OSM 建筑 / 道路 / 水系 + 高程瓦片）在手机本地生成 Java 版 Minecraft 存档，输出到「下载/真实世界地图/世界名」。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/real-world.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "真实世界生成", "description": "内置 Arnis 原项目交叉编译的内核（libarnis.so）：从真实世界地图数据取瓦片，在手机本地生成一个 Minecraft（Java 版）存档。只用命令行核心，不需要桌面环境；支持选择世界名、兼容旧版等参数。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/real-world.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "存档与世界 / 地图与生成", "keywords": ["真实世界生成", "realworld", "存档与世界", "地图与生成", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "存档与世界", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html"}, {"@type": "ListItem", "position": 4, "name": "地图与生成", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html#map"}, {"@type": "ListItem", "position": 5, "name": "真实世界生成", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/real-world.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "真实世界生成", "description": "内置交叉编译的 Arnis 内核（libarnis.so）：用真实地图数据（OSM 建筑 / 道路 / 水系 + 高程瓦片）在手机本地生成 Java 版 Minecraft 存档，输出到「下载/真实世界地图/世界名」。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/real-world.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "存档与世界 / 地图与生成", "keywords": ["真实世界生成", "realworld", "存档与世界", "地图与生成", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "存档与世界", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html"}, {"@type": "ListItem", "position": 4, "name": "地图与生成", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html#map"}, {"@type": "ListItem", "position": 5, "name": "真实世界生成", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/real-world.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf is-active" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -222,22 +223,24 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/world/index.html">存档与世界</a><span class="sep" aria-hidden="true">/</span><a href="../../local/world/index.html#map">地图与生成</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">真实世界生成</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#options">选项说明</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>真实世界生成</h1>
-<p class="lead">内置 Arnis 原项目交叉编译的内核（libarnis.so）：从真实世界地图数据取瓦片，在手机本地生成一个 Minecraft（Java 版）存档。只用命令行核心，不需要桌面环境；支持选择世界名、兼容旧版等参数。</p>
+<p class="lead">内置交叉编译的 Arnis 内核（libarnis.so）：用真实地图数据（OSM 建筑 / 道路 / 水系 + 高程瓦片）在手机本地生成 Java 版 Minecraft 存档，输出到「下载/真实世界地图/世界名」。</p>
 <div class="doc-meta">
   <span><a href="index.html">存档与世界</a> › <a href="index.html#map">地图与生成</a></span>
-  <span class="meta-tag">本地工具 · 需 arm64</span>
+  <span class="meta-tag">本地工具 · 需 arm64 · 需联网取数</span>
   <code>realworld</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「真实世界生成」。</div></div>
-<h2 id="steps">操作步骤</h2>
-<ol class="steps"><li>进入页面后填写/选择要生成区域与世界名等参数（不同版本界面按内核参数组织），确认输出位置提示。</li><li>如果需要任何 Java 版本、任何地图工具都能打开，勾选「兼容旧版」（兼容模式会做版本对齐，但生成时间更长、存档更大）。</li><li>点开始生成。首次需要先下载地图瓦片，界面会显示取数/生成进度；生成过程中保持网络可用。</li><li>完成后产物保存在「下载/真实世界地图/」，可在页面中查看落点；若同名世界已存在，本次是在旧世界上继续扩展，想全新生成请换一个世界名。</li></ol><h2 id="outputs">输出与产物</h2>
-<ul><li>生成的世界：<code>内部存储/Download/真实世界地图/</code> 下的世界文件夹。</li><li>生成的 level.dat 会尽力对齐到 1.21.1 声明；若某字段跳过对齐，页面会显示原因但不影响使用。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>范围越大瓦片越多、耗时越长，建议先小范围试跑。</li><li>用不匹配的旧版本打开新存档会看到大片虚空，这是版本差异，不是生成失败；勾选兼容旧版重新生成即可。</li></ul><h2 id="errors">常见报错</h2>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">提示「内置内核缺失 / 本机 CPU 架构不受支持（需要 arm64）」</td><td>本功能只带 arm64-v8a 原生内核。请使用 64 位 ARM 设备与完整 arm64 安装包，模拟器或 32 位设备无法运行。</td></tr><tr><td class="q">提示所有 Overpass 镜像都取数失败</td><td>网络无法访问地图数据源。换镜像、切换网络或开启加速后再试；已生成部分不会损坏，重试即可。</td></tr><tr><td class="q">生成失败（退出码非零）</td><td>先看页面给出的内核输出。常见原因：无输出目录（重试）、同名世界冲突（换世界名）、内核无执行权限或系统 noexec 限制（安装完整包）。</td></tr><tr><td class="q">同名世界注意 / 兼容模式覆盖</td><td>同名文件夹已存在时，兼容模式会把新内容覆盖或混入旧内容；想保留旧世界请换一个世界名。</td></tr><tr><td class="q">生成完成但旧版本打开是虚空</td><td>当前存档按新版本区块生成、版本声明已对齐；旧版本客户端不认识新方块/区块。勾「兼容旧版」重新生成。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
-<ul class="doc-list compact"><li><a href="save-to-model.html">存档转模型</a><span>把 Java 版 Minecraft 存档（含自动解密的网易存档）离线导出成带贴图的 OBJ / MTL 三维模型。</span></li><li><a href="bedrock-to-java.html">基岩版存档转 Java</a><span>用内置的 Chunker 内核离线把基岩版世界（level.dat + db/）转换成 Java 版世界（level.dat +…</span></li><li><a href="netease-decrypt.html">网易存档解密</a><span>专门处理网易版《我的世界》的加密存档：扫描本机存档（普通读取或 Shizuku 提权）。</span></li><li><a href="file-repair.html">文件修复</a><span>自动识别并修复 Prisma3D 工程包（2.0 / 3.0）、通用 ZIP、图片、音频与 Blockbench（BB）导出物。</span></li><li><a href="p3d-tools.html">P3D 工程工具</a><span>处理 Prisma3D 工程包：识别版本与内容、修复被改过的头部、解包到 Download，并导出内部数据结构报告。</span></li></ul>
+<h2 id="requires">前提条件</h2>
+<ul class="req-list"><li>仅 64 位 ARM 设备：内核为原生命令行，缺失或被 noexec 拦截时页面会直接报错。</li><li>取地图数据需要网络；首次生成要先下载瓦片。</li></ul><h2 id="steps">操作步骤</h2>
+<ol class="steps"><li>在页面填写「中心纬度」「中心经度」「范围（米）」「世界名」「缩放」「地面高度（方块 y）」。留空时用内置默认值：纬度 39.9052、经度 116.3989、范围 300 米、世界名「真实世界」、缩放 1.0、地面高度 -62。</li><li>也可以点内置城市快捷项（天安门 / 上海外滩 / 广州塔）一键填入中心坐标与范围。</li><li>点开「高级设置（数据源 · 缩放 · 地面） ▾」可按需修改：Overpass 镜像地址、OSM 瓦片归档地址（可留空）、叠加 Overture 建筑数据（中国大陆更全，走 AWS）、高程只走 AWS 地形瓦片、以及「兼容旧版」开关。</li><li>确认「兼容旧版」：默认勾选（兼容模式，地形落在原版高度 Y≈-62，任何 Java 版本都能打开，同名文件夹会被覆盖/混入旧内容）；不勾是 One World 拼世界模式（建筑放在扩展高度 Y≈-1550，需 Java 1.21.4+，同名世界继续往里扩）。</li><li>点「开始生成」。状态区依次显示「准备中…」「正在取数据并生成…（首次要先下瓦片，稍等）」，下方日志实时输出内核日志；过程中不要退出页面，重复点击会提示「正在生成，等这次跑完再试」。</li><li>完成后状态显示「完成 → 下载/真实世界地图/世界名」，日志给出检查结果（<code>level.dat</code> 与区块文件数）；兼容模式会把 <code>level.dat</code> 版本声明对齐到 1.21.1，日志里说明对齐结果。把整个文件夹放进 <code>.minecraft/saves</code> 即可进游戏。</li></ol><h2 id="options">选项说明</h2>
+<div class="table-wrap"><table class="err-table opt-table"><thead><tr><th>选项</th><th>说明</th></tr></thead><tbody><tr><td class="q">范围（米）</td><td>输入需在 50～8000 米之间（代码校验 meters>0 且 ≤8000）；纬度需在 ±85 之内。</td></tr><tr><td class="q">缩放</td><td>传给内核的 <code>--scale</code>，默认 1.0；越大建筑越细、耗时越长。</td></tr><tr><td class="q">地面高度（方块 y）</td><td>传给内核的 <code>--ground-level</code>，默认 -62。</td></tr><tr><td class="q">兼容旧版</td><td>默认开。关掉走 One World：输出目录变成存档总目录，世界落在其中的「世界名」文件夹，可多次扩写同一世界。</td></tr><tr><td class="q">数据源</td><td>默认建筑/道路/水系来自 OSM，可换 Overpass 镜像；OSM 瓦片归档可填自定义地址；可叠加 Overture 建筑数据、高程只走 AWS 地形瓦片。</td></tr></tbody></table></div><h2 id="outputs">输出与产物</h2>
+<ul><li>生成的世界：<code>内部存储/Download/真实世界地图/<世界名>/</code>（含 <code>level.dat</code> 与区块文件）。</li><li>兼容模式：<code>level.dat</code> 版本声明对齐到 1.21.1（与内核写区块的版本一致）；对齐失败只记日志，不影响使用。</li></ul><h2 id="tips">实用技巧</h2>
+<ul><li>第一次先小范围（如 300～500 米）试跑，确认流程通了再放大。</li><li>同一「世界名」再次生成：兼容模式会覆盖/混进旧内容，One World 模式会往同名世界继续扩——想全新生成就换个世界名。</li><li>One World 模式下加载时弹「数据包」提示是拼世界自带的数据包，允许即可；用不匹配的旧版本或做版本转换会看到大片虚空，这是扩展高度导致的，不是生成坏了。</li><li>日志里会打印内核路径、系统页大小 KB 与可执行位，跑不起来时先看这三项。</li></ul><h2 id="errors">常见报错</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「内置内核缺失：本机 CPU 架构不受支持（需要 arm64）」</td><td>当前设备不是 arm64 或安装包缺少 <code>libarnis.so</code>。换 64 位 ARM 设备并安装完整包。</td></tr><tr><td class="q">「内核没有执行权限、被系统 noexec 限制拦下 …」</td><td>系统禁止应用私有目录执行原生文件。错误信息里会带系统页大小；需要系统允许执行，或换设备环境。</td></tr><tr><td class="q">「内核与本机不兼容（本机需 arm64；若系统页为 16KB 而内核按 4KB 链接也会这样 …）」</td><td>内核 ABI 或页大小与设备不一致。换 4KB 页的 arm64 设备或更新适配版本。</td></tr><tr><td class="q">「所有 Overpass 镜像都取数失败：换镜像或开加速器」/「取数超时：范围调小，或换个 Overpass 镜像」</td><td>网络取不到 OSM 数据。在高级设置里换 Overpass 镜像、切网络或开加速；把范围调小再试。</td></tr><tr><td class="q">「本次设置与同名存档不一致（缩放 / 地面高度 / 地形模式必须沿用第一次）：换「世界名」可开新世界」</td><td>One World 模式下继续扩写同一世界时参数必须与第一次一致。换世界名新建，或把缩放/地面/模式改回第一次的值。</td></tr><tr><td class="q">「同名文件夹已存在且不是 One World 存档：换个「世界名」，或删掉那个文件夹」</td><td>目标文件夹里已有旧模式存档，与 One World 冲突。换名或删除旧文件夹。</td></tr><tr><td class="q">「失败（退出码 N）」/「⚠ 只写出了 level.dat，没有区块文件 / 输出目录里没有 level.dat」</td><td>看日志里的内核输出：取数失败或范围太小。换镜像、开加速、扩大一点范围后重试。</td></tr><tr><td class="q">「无法创建输出目录」/「中心经纬度或范围填得不对」</td><td>下载目录不可写、空间不足，或经纬度/范围不是有效数字、超出允许范围（范围 50～8000 米、纬度 ±85）。修正后重试。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<ul class="doc-list compact"><li><a href="save-to-model.html">存档转模型</a><span>把 Java 版存档（含自动解密的网易存档）离线导出成带贴图的 OBJ / MTL 模型。</span></li><li><a href="bedrock-to-java.html">存档格式转换</a><span>内置 Chunker 内核，离线互转 Java 版与基岩版存档。</span></li><li><a href="netease-decrypt.html">网易存档解密</a><span>扫描本机网易版《我的世界》存档（普通读取或 Shizuku 提权）。</span></li><li><a href="file-repair.html">文件修复</a><span>自动识别并修复 P3D 工程包（2.0 / 3.0）、通用 ZIP、图片、音频、JSON、OBJ / MTL 与 Blockbe…</span></li><li><a href="p3d-tools.html">P3D 工程工具</a><span>处理 Prisma3D 工程包（.prisma）：识别版本与内容、修复 3.0 的 60 4B 改头、解包、导出数据结构报告、3…</span></li></ul>
 </article>
 
     </main>
@@ -245,13 +248,13 @@
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/world.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E7%9C%9F%E5%AE%9E%E4%B8%96%E7%95%8C%E7%94%9F%E6%88%90&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/world/real-world.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#options">选项说明</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

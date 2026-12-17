@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -238,16 +239,17 @@
 ├─ build.py          # 零依赖生成器：结构 + 内容 → 静态站
 ├─ structure.py      # 目录结构：大分类 / 小分类 / 子分类 / 页面顺序
 ├─ pages.py          # 静态文档页正文（开始使用、贡献指南等）
-├─ content.py        # 50 个本地功能条目与全局报错
+├─ content.py        # 合并 catalog/* 的 50 个功能条目 + 全局报错
+├─ catalog/          # 按大分类拆分的功能条目：world / model / media / play / system / about.py
 ├─ data/web_tools.json  # 从源码提取的 132 个在线站点与分类
-├─ assets/           # style.css / app.js / logo.svg / favicon.svg
+├─ assets/           # style.css / app.js / logo.png / favicon-32.png …
 ├─ local/ online/ errors/ start/ contribute/   # 生成的页面，勿手改
 └─ search.json / sitemap.xml / robots.txt / llms.txt</code></pre>
 
 <h2 id="edit">修改一篇文档</h2>
 <ol class="steps">
   <li><strong>Fork 并克隆</strong>：<code>git clone https://github.com/&lt;你的用户名&gt;/AshenFlameFoundry-Docs.git</code>。</li>
-  <li><strong>改内容</strong>：本地功能改 <code>content.py</code> 里对应字典的 <code>summary / steps / outputs / tips / errors</code>；全局报错改 <code>GLOBAL_ERRORS</code>；静态页面改 <code>pages.py</code>。</li>
+  <li><strong>改内容</strong>：本地功能改 <code>catalog/&lt;分类&gt;.py</code> 里对应字典的 <code>summary / entry / requires / steps / options / outputs / tips / errors</code>；全局报错改 <code>content.py</code> 的 <code>GLOBAL_ERRORS</code>；静态页面改 <code>pages.py</code>。</li>
   <li><strong>重新生成</strong>：在仓库根目录执行 <code>python build.py</code>。</li>
   <li><strong>本地预览</strong>：<code>python -m http.server 8000</code> 后打开 <code>http://localhost:8000/</code>。</li>
   <li><strong>提 PR</strong>：说明改了哪些功能、依据的源码位置或复现步骤。</li>

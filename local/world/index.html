@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -228,11 +229,11 @@
 <p class="lead">存档导出、版本互转、网易解密、地图与工程包修复，共 8 个功能。</p>
 <h2 id="import">存档导入与转换<span class="count">3</span></h2>
 <p class="sub-desc">把 Java / 基岩 / 网易存档读进来并互相转换</p>
-<ul class="doc-list"><li><a class="doc-item-title" href="save-to-model.html">存档转模型</a><p>把 Java 版 Minecraft 存档（含自动解密的网易存档）离线导出成带贴图的 OBJ / MTL 三维模型。</p></li><li><a class="doc-item-title" href="bedrock-to-java.html">基岩版存档转 Java</a><p>用内置的 Chunker 内核离线把基岩版世界（level.dat + db/）转换成 Java 版世界（level.dat + region/）。</p></li><li><a class="doc-item-title" href="netease-decrypt.html">网易存档解密</a><p>专门处理网易版《我的世界》的加密存档：扫描本机存档（普通读取或 Shizuku 提权），识别加密状态，在副本上自动解密并导出到「下载/MinewaysMobile/网易存档」，再交给「存档转模型」转 OBJ。</p></li></ul><h2 id="map">地图与生成<span class="count">3</span></h2>
+<ul class="doc-list"><li><a class="doc-item-title" href="save-to-model.html">存档转模型</a><p>把 Java 版存档（含自动解密的网易存档）离线导出成带贴图的 OBJ / MTL 模型。</p></li><li><a class="doc-item-title" href="bedrock-to-java.html">存档格式转换</a><p>内置 Chunker 内核，离线互转 Java 版与基岩版存档。</p></li><li><a class="doc-item-title" href="netease-decrypt.html">网易存档解密</a><p>扫描本机网易版《我的世界》存档（普通读取或 Shizuku 提权），在副本上自动解密并导出到「下载/MinewaysMobile/网易存档」，原存档不会被修改。</p></li></ul><h2 id="map">地图与生成<span class="count">3</span></h2>
 <p class="sub-desc">真实世界、离线种子地图与像素地图</p>
-<ul class="doc-list"><li><a class="doc-item-title" href="real-world.html">真实世界生成</a><p>内置 Arnis 原项目交叉编译的内核（libarnis.so）：从真实世界地图数据取瓦片，在手机本地生成一个 Minecraft（Java 版）存档。</p></li><li><a class="doc-item-title" href="seed-map.html">离线种子地图</a><p>输入种子、Java 版本与维度，用 cubiomes 原生内核离线生成群系地图；可查结构、要塞、出生点、史莱姆区块，点地图任意位置查该处群系，长按把该点设为地图中心。</p></li><li><a class="doc-item-title" href="pixelmap.html">像素地图存档</a><p>原生接入像素地图开放平台（goto.pixelmap.cc）的只读接口：搜索玩家公开地图，查看详情后在作者授权允许下载时，直接把地图包下载到「下载/像素地图」，不用离开应用。</p></li></ul><h2 id="engineer">工程与修复<span class="count">2</span></h2>
+<ul class="doc-list"><li><a class="doc-item-title" href="real-world.html">真实世界生成</a><p>内置交叉编译的 Arnis 内核（libarnis.so）：用真实地图数据（OSM 建筑 / 道路 / 水系 + 高程瓦片）在手机本地生成 Java 版 Minecraft 存档，输出到「下载/真实世界地图/世界名」。</p></li><li><a class="doc-item-title" href="seed-map.html">离线种子地图</a><p>用 cubiomes 原生内核离线计算 Java 版群系地图，并查结构、要塞、出生点、最近群系与史莱姆区块；点地图查群系，长按把它设为地图中心。</p></li><li><a class="doc-item-title" href="pixelmap.html">像素地图存档</a><p>原生接入像素地图开放平台（goto.pixelmap.cc）的只读接口：搜索玩家公开地图、看详情，在作者开放直接下载时把地图包保存到「下载/像素地图」。</p></li></ul><h2 id="engineer">工程与修复<span class="count">2</span></h2>
 <p class="sub-desc">P3D 工程包与损坏文件的处理</p>
-<ul class="doc-list"><li><a class="doc-item-title" href="p3d-tools.html">P3D 工程工具</a><p>处理 Prisma3D 工程包：识别版本与内容、修复被改过的头部、解包到 Download，并导出内部数据结构报告。</p></li><li><a class="doc-item-title" href="file-repair.html">文件修复</a><p>自动识别并修复 Prisma3D 工程包（2.0 / 3.0）、通用 ZIP、图片、音频与 Blockbench（BB）导出物。</p></li></ul>
+<ul class="doc-list"><li><a class="doc-item-title" href="p3d-tools.html">P3D 工程工具</a><p>处理 Prisma3D 工程包（.prisma）：识别版本与内容、修复 3.0 的 60 4B 改头、解包、导出数据结构报告、3.0 转 2.0、转 OBJ、转 Blockbench（静态 / 骨骼 / 骨骼轴心归零）。</p></li><li><a class="doc-item-title" href="file-repair.html">文件修复</a><p>自动识别并修复 P3D 工程包（2.0 / 3.0）、通用 ZIP、图片、音频、JSON、OBJ / MTL 与 Blockbench 导出物。</p></li></ul>
 </article>
 
     </main>

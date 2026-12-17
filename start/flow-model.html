@@ -71,7 +71,7 @@
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
 <a class="nav-link nav-leaf" href="../local/world/save-to-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../local/world/bedrock-to-java.html">基岩版存档转 Java</a>
+<a class="nav-link nav-leaf" href="../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf" href="../local/world/netease-decrypt.html">网易存档解密</a>
 <div class="nav-sub">地图与生成</div>
 <a class="nav-link nav-leaf" href="../local/world/real-world.html">真实世界生成</a>
@@ -113,9 +113,10 @@
 <a class="nav-link nav-leaf" href="../local/media/opencut.html">视频剪辑</a>
 <a class="nav-link nav-leaf" href="../local/media/landscape-enhance.html">风景增强</a>
 <a class="nav-link nav-leaf" href="../local/media/photocraft.html">PhotoCraft 修图</a>
-<div class="nav-sub">音频与文本</div>
+<div class="nav-sub">音频播放</div>
 <a class="nav-link nav-leaf" href="../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf" href="../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
 <a class="nav-link nav-leaf" href="../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf" href="../local/media/color-code.html">颜色代码</a>
 </div></details>
@@ -224,19 +225,19 @@
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#check">检查结果</a><a href="#next">下一步</a></div></details>
 <article class="doc">
 <h1>存档转模型：从存档到 OBJ</h1>
-<p class="lead">适合 Java 版存档（含自动解密的网易存档）。完整字段说明见 <a href="../local/world/save-to-model.html">存档转模型</a>。</p>
+<p class="lead">适合 Java 版存档（含自动解密的网易存档）。每个按钮与字段的完整说明见 <a href="../local/world/save-to-model.html">存档转模型</a>。</p>
 
 <h2 id="steps">操作步骤</h2>
 <ol class="steps">
   <li><strong>选存档</strong>：首页进入「存档导出」，点「选择存档目录」，选到含 <code>level.dat</code> 的那一层。</li>
   <li><strong>框范围</strong>：填起点 / 终点坐标，或把 3 个 / 6 个数直接粘进任意一格；留空按 -64 / 319 / 64。</li>
   <li><strong>调选项</strong>：默认即可；需要分组、材质、维度、旋转时点「导出选项」。</li>
-  <li><strong>导出</strong>：点「开始导出 OBJ」，完成后到 <code>Download/MinewaysMobile/</code> 取 ZIP，或点「预览模型」直接看。</li>
+  <li><strong>导出</strong>：点「开始导出 OBJ」，完成后到 <code>Download/MinewaysMobile/</code> 取 ZIP，或点「预览模型（自动贴图）」直接看。</li>
 </ol>
 
 <h2 id="check">检查结果</h2>
 <ul>
-  <li>结果区会显示导出方块数、文件数与产物路径；可复制或分享完整报告。</li>
+  <li>结果区会显示完整报告（环境信息、参数、原生核心输出；成功时还会有「已导出 ZIP：路径（N 个文件，大小）」一行）；可点「复制结果」「分享结果」。</li>
   <li>ZIP 在 <code>Download/MinewaysMobile/</code>；原始 OBJ / MTL / tex 在应用目录 <code>files/exports/</code>。</li>
   <li>导出 0 个方块：先看 <a href="../errors/export-obj.html">导出 OBJ 报错</a>。</li>
 </ul>

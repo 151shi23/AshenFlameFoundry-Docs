@@ -28,8 +28,10 @@ LOCAL_SUBS = {
          ["format-convert", "bedrock-pack-to-java", "java-pack-to-bedrock"]),
         ("visual", "图像与视频", "GIF、剪辑标识、剪辑、修图与风景增强",
          ["gif-workbench", "brand-scrub", "opencut", "landscape-enhance", "photocraft"]),
-        ("audio", "音频与文本", "音乐播放器、串词工具箱与颜色代码",
-         ["music-player", "local-player", "phrase-toolbox", "color-code"]),
+        ("audio", "音频播放", "在线音乐播放器与本地无损播放器",
+         ["music-player", "local-player"]),
+        ("text", "文本与代码", "串词工具箱与颜色 / 格式代码",
+         ["phrase-toolbox", "color-code"]),
     ],
     "play": [
         ("official", "官方资源与商店", "资源广场与开源商店",
@@ -115,7 +117,7 @@ CONTRIBUTE_GROUPS = [
 # 大分类简介（首页与分区索引使用）
 SECTION_DESC = {
     "start": "安装、界面、权限与三条推荐上手路径。",
-    "local": "50 个本机功能，按 6 个小分类、15 个子分类组织，每项一页。",
+    "local": "50 个本机功能，按 6 个小分类、16 个子分类组织，每项一页。",
     "online": "132 个在线站点，分 3 组、11 类，附原始链接。",
     "errors": "按现象查原因：9 个分组覆盖常见报错与处理办法。",
     "contribute": "如何修改文档、写作规范、署名口径与许可。",

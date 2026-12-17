@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>快速开始 · AshenFlame Foundry 官方文档</title>
+<meta name="description" content="安装、更新闸门、界面结构、权限与 Shizuku、文件位置地图，以及从存档到模型 / 基岩转 Java 的上手路径。">
+<link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/getting-started.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AshenFlame Foundry 官方文档">
+<meta property="og:title" content="快速开始">
+<meta property="og:description" content="安装、更新闸门、界面结构、权限与 Shizuku、文件位置地图，以及从存档到模型 / 基岩转 Java 的上手路径。">
+<meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/getting-started.html">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "快速开始", "description": "AshenFlame Foundry 的安装、界面结构、权限、文件位置与推荐上手路径。", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "151shi23"}, "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/getting-started.html", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "快速开始", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/getting-started.html"}]}}</script>
+</head>
+<body>
+<header class="site-header">
+  <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="index.html">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.4 6.1 6.1 2.4-6.1 2.4L12 19.5l-2.4-6.1L3.5 11l6.1-2.4z"/></svg></span>
+    <span class="brand-text">AshenFlame Foundry<small>官方使用文档 · v5.61+</small></span>
+  </a>
+  <span class="header-spacer"></span>
+  <div class="search-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" placeholder="搜索功能、报错、工具…" aria-label="搜索文档" data-search autocomplete="off">
+    <div class="search-results" data-search-results hidden></div>
+  </div>
+  <a class="header-link hide-sm" href="https://github.com/151shi23" target="_blank" rel="noopener">GitHub</a>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="切换主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+</header>
+<div class="mobile-backdrop" data-nav-toggle></div>
+<div class="shell">
+<aside class="sidebar" aria-label="文档导航">
+<nav><div class="side-group"><div class="side-title">开始</div>
+<a href="index.html">文档首页</a>
+<a href="getting-started.html" class="active">快速开始</a>
+<a href="troubleshooting.html">报错与故障排查</a>
+<a href="contribute.html">贡献指南</a>
+</div>
+<div class="side-group"><div class="side-title">本地功能</div>
+<a href="tools/index.html">全部本地功能</a>
+<details class="side-group" style="margin-bottom:6px">
+<summary>存档与世界 <span style="font-weight:500">8</span></summary>
+<div class="sub">
+<a href="tools/save-to-model.html">存档转模型</a>
+<a href="tools/bedrock-to-java.html">基岩版存档转 Java</a>
+<a href="tools/netease-decrypt.html">网易存档解密</a>
+<a href="tools/real-world.html">真实世界生成</a>
+<a href="tools/file-repair.html">文件修复</a>
+<a href="tools/p3d-tools.html">P3D 工程工具</a>
+<a href="tools/seed-map.html">离线种子地图</a>
+<a href="tools/pixelmap.html">像素地图存档</a>
+</div></details>
+<details class="side-group" style="margin-bottom:6px">
+<summary>模型与 3D 创作 <span style="font-weight:500">14</span></summary>
+<div class="sub">
+<a href="tools/3d-preview.html">3D 预览</a>
+<a href="tools/ar-place.html">AR 实景摆放</a>
+<a href="tools/png-to-model.html">图片转模型</a>
+<a href="tools/skin-studio.html">角色皮肤工作室</a>
+<a href="tools/blueprint.html">蓝图中心</a>
+<a href="tools/bb-to-obj.html">bb 模型转 OBJ</a>
+<a href="tools/snowstorm.html">粒子编辑器</a>
+<a href="tools/blockbench.html">Blockbench</a>
+<a href="tools/ysm-decrypt.html">YSM 解密</a>
+<a href="tools/mocap.html">动作捕捉</a>
+<a href="tools/universal-extract.html">通用资源提取</a>
+<a href="tools/ai-animation.html">AI 动画助手</a>
+<a href="tools/blender-render.html">Blender 渲染</a>
+<a href="tools/mineimator.html">Mine-imator 动画</a>
+</div></details>
+<details class="side-group" style="margin-bottom:6px">
+<summary>素材、转换与影音 <span style="font-weight:500">12</span></summary>
+<div class="sub">
+<a href="tools/format-convert.html">格式转换</a>
+<a href="tools/bedrock-pack-to-java.html">基岩材质包转 Java</a>
+<a href="tools/java-pack-to-bedrock.html">Java 材质包转基岩</a>
+<a href="tools/gif-workbench.html">GIF 工具</a>
+<a href="tools/brand-scrub.html">剪辑标识清除</a>
+<a href="tools/opencut.html">视频剪辑</a>
+<a href="tools/landscape-enhance.html">风景增强</a>
+<a href="tools/photocraft.html">PhotoCraft 修图</a>
+<a href="tools/phrase-toolbox.html">串词工具箱</a>
+<a href="tools/color-code.html">颜色代码</a>
+<a href="tools/music-player.html">音乐播放器</a>
+<a href="tools/local-player.html">本地播放器</a>
+</div></details>
+<details class="side-group" style="margin-bottom:6px">
+<summary>资源、社区与娱乐 <span style="font-weight:500">5</span></summary>
+<div class="sub">
+<a href="tools/cloud-train.html">云间列车</a>
+<a href="tools/rhine-lab.html">莱茵生命终端</a>
+<a href="tools/mini-game.html">寂零快跑</a>
+<a href="tools/plaza.html">资源广场</a>
+<a href="tools/komi-store.html">开源商店</a>
+</div></details>
+<details class="side-group" style="margin-bottom:6px">
+<summary>系统工具与进阶玩法 <span style="font-weight:500">9</span></summary>
+<div class="sub">
+<a href="tools/storage-center.html">存储中心</a>
+<a href="tools/vault.html">文件保险箱</a>
+<a href="tools/sparse-file.html">稀疏文件制作器</a>
+<a href="tools/magicloader.html">基岩版启动器</a>
+<a href="tools/log-diagnosis.html">日志诊断</a>
+<a href="tools/security-guard.html">安全守护</a>
+<a href="tools/astrbot.html">AstrBot 机器人</a>
+<a href="tools/gjgjx.html">搞机工具箱</a>
+<a href="tools/prism.html">棱镜玩机</a>
+</div></details>
+<details class="side-group" style="margin-bottom:6px">
+<summary>关于页快捷入口 <span style="font-weight:500">2</span></summary>
+<div class="sub">
+<a href="tools/job-center.html">任务中心</a>
+<a href="tools/inbox.html">消息中心</a>
+</div></details>
+</div>
+<div class="side-group"><div class="side-title">在线工具</div>
+<a href="online/index.html">在线工具总览</a>
+<a href="online/w_sinc.html">Sincerity 工具箱</a>
+<a href="online/w_stock.html">视频 / 图片素材</a>
+<a href="online/w_skin.html">皮肤 / 头像</a>
+<a href="online/w_model.html">模型 / 粒子 / 3D</a>
+<a href="online/w_tex.html">材质 / 资源包</a>
+<a href="online/w_build.html">建筑 / 规划</a>
+<a href="online/w_cmd.html">命令 / 数据</a>
+<a href="online/w_art.html">像素 / 美术</a>
+<a href="online/w_music.html">音乐 / 音符盒</a>
+<a href="online/w_comm.html">社区 / 下载</a>
+<a href="online/w_serv.html">服务器 / 实用</a>
+</div></nav></aside>
+<div class="main-wrap">
+  <main class="main" id="content">
+
+<div class="breadcrumb"><a href="index.html">首页</a><span aria-hidden="true">/</span><span>快速开始</span></div>
+<h1>快速开始</h1>
+<p class="lead">用五分钟了解 AshenFlame Foundry 的安装方式、界面结构、权限与产物位置。更具体到每个功能的操作，请到 <a href="tools/index.html">本地功能手册</a> 查阅对应条目。</p>
+
+<h2 id="install">安装与版本</h2>
+<ul>
+  <li><b>系统要求</b>：Android 8.0（API 26）及以上，64 位 ARM 设备（<code>arm64-v8a</code>）。部分功能（真实世界生成、YSM 解密、Blender 渲染、PhotoCraft 修图、Mine-imator 工作室）依赖 arm64 原生库，其他架构会被明确拦下提示。</li>
+  <li><b>安装与覆盖</b>：后续版本沿用同一签名证书，可直接覆盖安装；安装包较大（约 218MB），请预留足够空间。首次启动若弹出引导窗口，按提示阅读后关闭。</li>
+  <li><b>更新闸门</b>：启动时读取更新信息。<code>更新 全部</code> 表示提示更新、可不安装；带有强更 / 最低 / 停止等关键词时才会拦截。网络不通会退回读取仓库里的 <code>policy.json</code>。被提示更新时可直接关闭继续使用旧版，也可点链接下载新版（支持断点续传）。</li>
+  <li><b>版本号</b>：当前文档对应 v5.61+；关于页「关于本应用」会显示实际版本号与内置 / 收录数量。</li>
+</ul>
+
+<h2 id="ui">界面结构</h2>
+<ul>
+  <li><b>底部五个页签</b>：全部 / 免费 / 白名单功能 / 关于 / 资源。本地工具与在线工具混排在「全部」里，按「本地工具」和 11 个网页分类分区展示。</li>
+  <li><b>搜索</b>：顶部搜索框可按名称、说明、分类搜索功能（如「导出」「种子」「转换」）。</li>
+  <li><b>关于页</b>：顶部身份卡（应用名、版本与数量）→ 二级菜单「概览 / 社区 / 诊断 / 鸣谢」→ 概览中的「快捷入口」。任务中心、消息中心、存储中心<b>只从这里进入</b>，首页工具表不重复摆放。</li>
+  <li><b>关于页其余分组</b>：社区（说明与社区、开发者、贡献者、友链）、诊断（诊断与日志、云端配置）、鸣谢（开源项目鸣谢、各收录站点，长清单默认折叠可展开）。</li>
+  <li><b>主题</b>：支持深浅色、皮肤与强调色；所有页面配色跟随当前主题自动适配。</li>
+</ul>
+
+<h2 id="entry-rules">入口规则与云控</h2>
+<ul>
+  <li><b>本地功能</b>：共 50 个条目（含关于页的存储中心）。大部分从首页工具卡进入；任务中心 / 消息中心 / 存储中心唯一入口在「关于 → 快捷入口」。</li>
+  <li><b>在线工具</b>：132 个站点，分 11 类，点击后在内置浏览器打开，需要联网。</li>
+  <li><b>云端开关</b>：每个大功能可由云端布尔开关控制上架 / 下架（例如 <code>jobcenter_on</code>、<code>inbox_on</code>、<code>storage_on</code>、<code>plaza_on</code>、<code>phrase_on</code>、<code>sparse_on</code>、<code>magicloader_on</code>、<code>gjgjx_on</code>、<code>prism_on</code>、<code>komi_on</code>、<code>ysm_on</code>、<code>fmtconv_on</code>、<code>uniextract_on</code>、<code>plaza_on</code> 等）。开关为 0 时入口整条消失，直接打开页面也会提示「已被云端关闭」。</li>
+  <li><b>云端文案与顺序</b>：功能的标题、说明、排序与分组可被配置覆盖；配置有问题时关于页的「云端配置」面板会标出。</li>
+</ul>
+
+<h2 id="permissions">权限与 Shizuku</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>权限 / 能力</th><th>用在哪</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>相机</td><td>AR 实景摆放、动作捕捉</td><td>仅本地采集画面/人体关键点，不上传。</td></tr>
+<tr><td>通知</td><td>任务中心进度、消息中心、音乐后台</td><td>Android 13+ 会请求通知权限；拒绝后任务仍执行，只是没有进度通知。</td></tr>
+<tr><td>悬浮窗（显示在其他应用上层）</td><td>音乐播放器悬浮条</td><td>可选；不授权可选「只放声音」。</td></tr>
+<tr><td>Shizuku</td><td>网易存档提权扫描、AstrBot 部署、Blender 渲染、本地播放器全盘扫描、棱镜玩机一键锁屏 / 写设置、安全守护自愈</td><td>需自行安装并启动 Shizuku（无线调试或 ADB 启动服务），首次使用时在弹窗中授权。</td></tr>
+<tr><td>所有文件访问 / 读存储</td><td>串词工具箱导入 txt / 扫谐音表、部分扫描与下载</td><td>Android 11+ 可用系统选择器或剪贴板替代；Android 8/9 写公共下载目录需存储权限。</td></tr>
+<tr><td>安装未知应用</td><td>开源商店、基岩版启动器等下载安装场景</td><td>按系统提示跳转设置允许。</td></tr>
+<tr><td>无障碍 / 通知监听</td><td>安全守护</td><td>用来检测异常自动操作；按页面缺项提示逐个授权。</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="file-map">文件位置地图</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>位置</th><th>里面有什么</th><th>怎么取</th></tr></thead>
+<tbody>
+<tr><td><code>内部存储/Download/MinewaysMobile/</code></td><td>导出 ZIP、网易存档导出、真实世界地图、稀疏文件、像素地图、通用资源提取导出等</td><td>文件管理器直接可见</td></tr>
+<tr><td><code>Download/P3D/</code>、<code>Download/文件保险箱/</code></td><td>P3D 解包与转换产物、保险箱加密容器与解密明文</td><td>文件管理器直接可见</td></tr>
+<tr><td><code>Android/data/com.mineways/files/exports/</code></td><td>OBJ / MTL / tex 原始导出产物</td><td>Android 11+ 用应用内「预览模型」或分享；或看存储中心</td></tr>
+<tr><td><code>.../files/convert/</code>、<code>converted/world/</code></td><td>格式转换产物、基岩 ↔ Java 转换出的世界</td><td>转换页「打开输出目录」或「去导出模型」</td></tr>
+<tr><td><code>.../files/repair/</code>、<code>scrub/</code>、<code>mocap/</code>、<code>ysm/</code>、<code>logan/</code>、<code>komi/</code></td><td>对应工具的产物或报告</td><td>各工具页面的「分享 / 导出」按钮</td></tr>
+<tr><td><code>.../files/logs/</code></td><td>AppLog 日志与最近错误（<code>last-error.txt</code>）</td><td>关于 → 诊断与日志 →「日志记录」</td></tr>
+<tr><td><code>.../files/logs/../jobs/jobs.json</code></td><td>任务中心历史</td><td>任务中心 / 消息中心页面查看</td></tr>
+</tbody>
+</table></div>
+<p>不确定谁占了空间？直接到「关于 → 快捷入口 → 存储中心」看分类占用并清理缓存（不会动导出产物与下载文件）。</p>
+
+<h2 id="flows">三条推荐上手路径</h2>
+<h3>路径一：Java 存档 → 3D 模型</h3>
+<ol class="steps">
+  <li><strong>选存档</strong>：首页进入「存档导出」→ 点「选择存档目录」选到含 <code>level.dat</code> 的那一层。</li>
+  <li><strong>框范围</strong>：填起点 / 终点坐标（或直接粘贴坐标，支持 3 个 / 6 个数一组），留空按 -64 / 319 / 64。</li>
+  <li><strong>调选项</strong>：通常保持默认；需要分组、材质、维度、旋转等点「导出选项」。</li>
+  <li><strong>导出</strong>：点「开始导出 OBJ」→ 完成后到 Download/MinewaysMobile/ 拿 ZIP，或点「预览模型（自动贴图）」直接看。</li>
+</ol>
+<h3>路径二：基岩版存档 → Java → 模型</h3>
+<ol class="steps">
+  <li>首页进入「基岩 → Java 转换」→ 选含 <code>level.dat</code> 与 <code>db/</code> 的存档根目录。</li>
+  <li>目标格式选 Java 版目标 → 点「开始转换」→ 等进度到 100%。</li>
+  <li>点「去导出模型」会带入 converted/world 并切到导出页，后续同路径一。</li>
+</ol>
+<h3>路径三：网易版存档</h3>
+<ol class="steps">
+  <li>首页进入「网易存档解密」→ 扫描（被系统隔离时用 Shizuku 提权扫描，或手动指定存档文件夹）。</li>
+  <li>选择存档并「解密并导出到下载目录」。</li>
+  <li>导出结果会自动成为当前世界，回「存档转模型」即可转 OBJ；若仍提示没 region/，重新选择下载目录里的导出副本。</li>
+</ol>
+
+<h2 id="concepts">本地与在线功能</h2>
+<ul>
+  <li><b>本地功能</b>：在设备上离线运行，包括原生内核（Mineways / Chunker / arnis / Assimp / cubiomes 等）、纯 Java 算法与内置 Web 应用。除网络功能（开源商店、资源广场、像素地图、AI 助手、音乐）外不依赖网络。</li>
+  <li><b>在线工具</b>：由第三方站点或官方工具站提供，通过内置浏览器打开。链接与分类见 <a href="online/index.html">在线工具总览</a>。</li>
+  <li><b>白名单功能</b>：视频剪辑（OpenCut）与本地播放器在「白名单功能」页签中展示，属于工具箱的独立档位。</li>
+  <li><b>任务中心</b>：导出、格式转换、材质包转换、P3D、GIF 等长任务统一进后台队列，切后台不中断，进度与结果可在「关于 → 快捷入口 → 任务中心」查看；取消是协作式的，需要任务到检查点才会退出。</li>
+</ul>
+
+<h2 id="get-help">遇到问题怎么反馈</h2>
+<ul>
+  <li>先查本页与 <a href="troubleshooting.html">报错与故障排查</a>，再查对应功能页末尾的「常见报错与解决」。</li>
+  <li>应用内路径：<code>关于 → 诊断与日志 → 日志记录</code>，可复制或分享全量日志；崩溃会在下次启动弹出并可一键复制。</li>
+  <li>导出 / 转换失败：结果区提供可长按选中的完整报告，直接复制或点「分享结果」；失败记录也会落在本地报错文件。</li>
+  <li>反馈渠道：到 <a href="https://github.com/151shi23/AshenFlameFoundry/issues" target="_blank" rel="noopener">AshenFlameFoundry Issues</a> 贴日志与复现步骤；文档错误请提给 <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues" target="_blank" rel="noopener">文档仓库</a>。</li>
+</ul>
+
+  </main>
+  <aside class="page-toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#install">安装与版本</a><a href="#ui">界面结构</a><a href="#entry-rules">入口规则与云控</a><a href="#permissions">权限与 Shizuku</a><a href="#file-map">文件位置地图</a><a href="#flows">三条推荐上手路径</a><a href="#concepts">本地与在线功能</a><a href="#get-help">遇到问题怎么反馈</a></aside>
+</div>
+</div>
+<footer class="site-footer">
+  <div class="foot-row">
+    <div>AshenFlame Foundry 官方文档 · 主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI</div>
+    <div><a href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener">文档仓库</a> · <a href="contribute.html">参与贡献</a> · <a href="llms.txt">llms.txt</a> · <a href="sitemap.xml">站点地图</a></div>
+  </div>
+</footer>
+<script>window.__BASE__ = "";</script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

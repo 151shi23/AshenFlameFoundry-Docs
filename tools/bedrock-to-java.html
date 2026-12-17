@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>基岩版存档转 Java · AshenFlame Foundry 官方文档</title>
+<meta name="description" content="基岩版存档转 Java：用内置的 Chunker 内核离线把基岩版世界（level.dat + db/）转换成 Java 版世界（level.dat + region/）。转换在应用私有目录进行，原始存档只读不动，全程无需联网。">
+<link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/tools/bedrock-to-java.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AshenFlame Foundry 官方文档">
+<meta property="og:title" content="基岩版存档转 Java">
+<meta property="og:description" content="基岩版存档转 Java：用内置的 Chunker 内核离线把基岩版世界（level.dat + db/）转换成 Java 版世界（level.dat + region/）。转换在应用私有目录进行，原始存档只读不动，全程无需联网。">
+<meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/tools/bedrock-to-java.html">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "基岩版存档转 Java", "description": "用内置的 Chunker 内核离线把基岩版世界（level.dat + db/）转换成 Java 版世界（level.dat + region/）。转换在应用私有目录进行，原始存档只读不动，全程无需联网。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/tools/bedrock-to-java.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "存档与世界", "keywords": ["基岩版存档转 Java", "tools", "存档与世界", "教程", "使用说明"], "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/tools/index.html"}, {"@type": "ListItem", "position": 3, "name": "存档与世界", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/tools/index.html#world"}, {"@type": "ListItem", "position": 4, "name": "基岩版存档转 Java", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/tools/bedrock-to-java.html"}]}}</script>
+</head>
+<body>
+<header class="site-header">
+  <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.4 6.1 6.1 2.4-6.1 2.4L12 19.5l-2.4-6.1L3.5 11l6.1-2.4z"/></svg></span>
+    <span class="brand-text">AshenFlame Foundry<small>官方使用文档 · v5.61+</small></span>
+  </a>
+  <span class="header-spacer"></span>
+  <div class="search-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" placeholder="搜索功能、报错、工具…" aria-label="搜索文档" data-search autocomplete="off">
+    <div class="search-results" data-search-results hidden></div>
+  </div>
+  <a class="header-link hide-sm" href="https://github.com/151shi23" target="_blank" rel="noopener">GitHub</a>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="切换主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+</header>
+<div class="mobile-backdrop" data-nav-toggle></div>
+<div class="shell">
+<aside class="sidebar" aria-label="文档导航">
+<nav><div class="side-group"><div class="side-title">开始</div>
+<a href="../index.html">文档首页</a>
+<a href="../getting-started.html">快速开始</a>
+<a href="../troubleshooting.html">报错与故障排查</a>
+<a href="../contribute.html">贡献指南</a>
+</div>
+<div class="side-group"><div class="side-title">本地功能</div>
+<a href="../tools/index.html">全部本地功能</a>
+<details class="side-group" open style="margin-bottom:6px">
+<summary>存档与世界 <span style="font-weight:500">8</span></summary>
+<div class="sub">
+<a href="../tools/save-to-model.html">存档转模型</a>
+<a href="../tools/bedrock-to-java.html" class="active">基岩版存档转 Java</a>
+<a href="../tools/netease-decrypt.html">网易存档解密</a>
+<a href="../tools/real-world.html">真实世界生成</a>
+<a href="../tools/file-repair.html">文件修复</a>
+<a href="../tools/p3d-tools.html">P3D 工程工具</a>
+<a href="../tools/seed-map.html">离线种子地图</a>
+<a href="../tools/pixelmap.html">像素地图存档</a>
+</div></details>
+<details class="side-group" style="margin-bottom:6px">
+<summary>模型与 3D 创作 <span style="font-weight:500">14</span></summary>
+<div class="sub">
+<a href="../tools/3d-preview.html">3D 预览</a>
+<a href="../tools/ar-place.html">AR 实景摆放</a>
+<a href="../tools/png-to-model.html">图片转模型</a>
+<a href="../tools/skin-studio.html">角色皮肤工作室</a>
+<a href="../tools/blueprint.html">蓝图中心</a>
+<a href="../tools/bb-to-obj.html">bb 模型转 OBJ</a>
+<a href="../tools/snowstorm.html">粒子编辑器</a>
+<a href="../tools/blockbench.html">Blockbench</a>
+<a href="../tools/ysm-decrypt.html">YSM 解密</a>
+<a href="../tools/mocap.html">动作捕捉</a>
+<a href="../tools/universal-extract.html">通用资源提取</a>
+<a href="../tools/ai-animation.html">AI 动画助手</a>
+<a href="../tools/blender-render.html">Blender 渲染</a>
+<a href="../tools/mineimator.html">Mine-imator 动画</a>
+</div></details>
+<details class="side-group" style="margin-bottom:6px">
+<summary>素材、转换与影音 <span style="font-weight:500">12</span></summary>
+<div class="sub">
+<a href="../tools/format-convert.html">格式转换</a>
+<a href="../tools/bedrock-pack-to-java.html">基岩材质包转 Java</a>
+<a href="../tools/java-pack-to-bedrock.html">Java 材质包转基岩</a>
+<a href="../tools/gif-workbench.html">GIF 工具</a>
+<a href="../tools/brand-scrub.html">剪辑标识清除</a>
+<a href="../tools/opencut.html">视频剪辑</a>
+<a href="../tools/landscape-enhance.html">风景增强</a>
+<a href="../tools/photocraft.html">PhotoCraft 修图</a>
+<a href="../tools/phrase-toolbox.html">串词工具箱</a>
+<a href="../tools/color-code.html">颜色代码</a>
+<a href="../tools/music-player.html">音乐播放器</a>
+<a href="../tools/local-player.html">本地播放器</a>
+</div></details>
+<details class="side-group" style="margin-bottom:6px">
+<summary>资源、社区与娱乐 <span style="font-weight:500">5</span></summary>
+<div class="sub">
+<a href="../tools/cloud-train.html">云间列车</a>
+<a href="../tools/rhine-lab.html">莱茵生命终端</a>
+<a href="../tools/mini-game.html">寂零快跑</a>
+<a href="../tools/plaza.html">资源广场</a>
+<a href="../tools/komi-store.html">开源商店</a>
+</div></details>
+<details class="side-group" style="margin-bottom:6px">
+<summary>系统工具与进阶玩法 <span style="font-weight:500">9</span></summary>
+<div class="sub">
+<a href="../tools/storage-center.html">存储中心</a>
+<a href="../tools/vault.html">文件保险箱</a>
+<a href="../tools/sparse-file.html">稀疏文件制作器</a>
+<a href="../tools/magicloader.html">基岩版启动器</a>
+<a href="../tools/log-diagnosis.html">日志诊断</a>
+<a href="../tools/security-guard.html">安全守护</a>
+<a href="../tools/astrbot.html">AstrBot 机器人</a>
+<a href="../tools/gjgjx.html">搞机工具箱</a>
+<a href="../tools/prism.html">棱镜玩机</a>
+</div></details>
+<details class="side-group" style="margin-bottom:6px">
+<summary>关于页快捷入口 <span style="font-weight:500">2</span></summary>
+<div class="sub">
+<a href="../tools/job-center.html">任务中心</a>
+<a href="../tools/inbox.html">消息中心</a>
+</div></details>
+</div>
+<div class="side-group"><div class="side-title">在线工具</div>
+<a href="../online/index.html">在线工具总览</a>
+<a href="../online/w_sinc.html">Sincerity 工具箱</a>
+<a href="../online/w_stock.html">视频 / 图片素材</a>
+<a href="../online/w_skin.html">皮肤 / 头像</a>
+<a href="../online/w_model.html">模型 / 粒子 / 3D</a>
+<a href="../online/w_tex.html">材质 / 资源包</a>
+<a href="../online/w_build.html">建筑 / 规划</a>
+<a href="../online/w_cmd.html">命令 / 数据</a>
+<a href="../online/w_art.html">像素 / 美术</a>
+<a href="../online/w_music.html">音乐 / 音符盒</a>
+<a href="../online/w_comm.html">社区 / 下载</a>
+<a href="../online/w_serv.html">服务器 / 实用</a>
+</div></nav></aside>
+<div class="main-wrap">
+  <main class="main" id="content">
+
+<div class="breadcrumb"><a href="../index.html">首页</a><span aria-hidden="true">/</span><a href="../tools/index.html">本地功能手册</a><span aria-hidden="true">/</span><a href="../tools/index.html#world">存档与世界</a><span aria-hidden="true">/</span><span>基岩版存档转 Java</span></div>
+<div class="meta-row">
+  <span class="badge accent">存档与世界</span>
+  <span class="badge">本地工具 · Chunker 内核</span>
+  <span class="badge">key: tools</span>
+  <span class="badge ok">本地离线优先</span>
+</div>
+<h1>基岩版存档转 Java</h1>
+<p class="lead">用内置的 Chunker 内核离线把基岩版世界（level.dat + db/）转换成 Java 版世界（level.dat + region/）。转换在应用私有目录进行，原始存档只读不动，全程无需联网。</p>
+
+<h2 id="overview">功能定位</h2>
+<p>用内置的 Chunker 内核离线把基岩版世界（level.dat + db/）转换成 Java 版世界（level.dat + region/）。转换在应用私有目录进行，原始存档只读不动，全程无需联网。</p>
+<p>所在分类：<a href="../tools/index.html#world">存档与世界</a> —— 存档导出、版本互转、网易解密、地图与工程包修复。</p>
+
+<h2 id="entry">入口</h2>
+<div class="callout tip"><div class="c-title">从哪里打开</div><p>首页 → 全部 / 免费 →「基岩 → Java 转换」，或搜索该名称；也可在「存档转模型」页点「基岩版？去转换」。</p></div>
+
+<h2 id="usage">使用步骤</h2>
+<ol class="steps"><li>点「选择要转换的存档目录」，在系统文件选择器里选到含 level.dat 的存档根目录（基岩版特征是有 db/ 目录）。应用会把存档复制到独立工作目录，检测到网易加密会自动解密副本。</li><li>确认「目标格式」下拉。列表由 Chunker 内核实际支持的输出格式生成，默认选中第一项；基岩版存档请选择 Java 版目标（界面会说明方向）。</li><li>点「开始转换」。进度条与百分比实时推进，可随时点「取消转换」中止。</li><li>转换成功后结果区显示内核返回的信息，并出现「去导出模型」「打开输出目录」两个按钮：前者把转换结果带入「存档转模型」页，后者用系统应用打开输出目录。</li></ol>
+
+<h2 id="outputs">输出与产物</h2>
+<ul><li>转换结果：<code>Android/data/com.mineways/files/converted/world/</code>（含 level.dat、region/、data/ 等 Java 版结构）。</li><li>结果文本可长按选中复制；失败时同页给出原因，转换任务会出现在任务中心历史里。</li></ul>
+
+<h2 id="tips">实用技巧</h2>
+<ul><li>转换前建议留出足够存储空间；大型世界转换耗时较长，切后台不会中断。</li><li>转换完成后直接点「去导出模型」，即可在同一流程里接着框选、导出 OBJ，不需要手动重新选存档。</li><li>Java → 基岩是同一页的反向用法：选 Java 存档（region/），目标格式选基岩版即可。</li></ul>
+
+<h2 id="errors">常见报错与解决</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead>
+<tbody><tr><td class="q">提示「所选存档无效（缺少 level.dat）」</td><td>选择的目录不是世界根目录。请进入存档文件夹，选到含 level.dat（以及 db/ 或 region/）的那一层。</td></tr><tr><td class="q">下拉框没有可选目标格式 / 无法加载目标格式</td><td>Chunker 内核资源加载失败，通常是安装包不完整或设备架构不支持。请重新安装完整 arm64 安装包，或重启应用后再试。</td></tr><tr><td class="q">转换失败 / 长时间停在 0%</td><td>先看结果区给出的具体原因；常见为存档损坏、空间不足或输入不是有效存档。可缩小问题：换一个已知正常的存档试一次，确认是存档问题还是环境问题。失败报告可在任务中心查看并复制。</td></tr><tr><td class="q">转换完导出模型时提示没有 region/</td><td>说明转换目标不是 Java 版，或转换没有真正完成。回到本页复用转换结果，或重新转换并确认成功后再点「去导出模型」。</td></tr><tr><td class="q">转换被取消后按钮灰着</td><td>等待当前步结束后会自动恢复「开始转换」；若界面异常，退出重进本页即可。</td></tr></tbody>
+</table></div>
+<p style="font-size:12.5px;color:var(--text-3)">没找到你的报错？看 <a href="../troubleshooting.html">全局报错与故障排查</a>，或按 <a href="../getting-started.html#get-help">反馈方法</a> 带上日志反馈。</p>
+
+<h2 id="related">相关功能</h2>
+<div class="grid cols-2">
+<a class="tool-card" href="../tools/save-to-model.html"><span class="tc-title">存档转模型</span><span class="tc-desc">把 Java 版 Minecraft 存档（含自动解密的网易存档）离线导出成带贴图的 OBJ / MTL 三维模型。内核是原生 Mineways C++ 代码，面剔除、坐标、贴图全部在…</span><span class="tc-key">export · 本地工具 · 核心功能</span></a><a class="tool-card" href="../tools/netease-decrypt.html"><span class="tc-title">网易存档解密</span><span class="tc-desc">专门处理网易版《我的世界》的加密存档：扫描本机存档（普通读取或 Shizuku 提权），识别加密状态，在副本上自动解密并导出到「下载/MinewaysMobile/网易存档」，再交给「…</span><span class="tc-key">world · 本地工具 · 自动扫描/提权</span></a><a class="tool-card" href="../tools/real-world.html"><span class="tc-title">真实世界生成</span><span class="tc-desc">内置 Arnis 原项目交叉编译的内核（libarnis.so）：从真实世界地图数据取瓦片，在手机本地生成一个 Minecraft（Java 版）存档。只用命令行核心，不需要桌面环境；…</span><span class="tc-key">realworld · 本地工具 · 需 arm64</span></a><a class="tool-card" href="../tools/file-repair.html"><span class="tc-title">文件修复</span><span class="tc-desc">自动识别并修复 Prisma3D 工程包（2.0 / 3.0）、通用 ZIP、图片、音频与 Blockbench（BB）导出物。流程是选文件 → 自动识别 → 开始修复 → 输出报告与…</span><span class="tc-key">repair · 本地工具 · 多格式</span></a>
+</div>
+
+<nav class="prev-next" aria-label="上一项 / 下一项">
+<a href="save-to-model.html"><span>上一项</span>存档转模型</a>
+<a href="netease-decrypt.html" style="text-align:right"><span>下一项</span>网易存档解密</a>
+</nav>
+
+  </main>
+  <aside class="page-toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#overview">功能定位</a><a href="#entry">入口</a><a href="#usage">使用步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错与解决</a><a href="#related">相关功能</a></aside>
+</div>
+</div>
+<footer class="site-footer">
+  <div class="foot-row">
+    <div>AshenFlame Foundry 官方文档 · 主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI</div>
+    <div><a href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener">文档仓库</a> · <a href="../contribute.html">参与贡献</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">站点地图</a></div>
+  </div>
+</footer>
+<script>window.__BASE__ = "../";</script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

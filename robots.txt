@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://151shi23.github.io/AshenFlameFoundry-Docs/sitemap.xml

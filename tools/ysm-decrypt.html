@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YSM 解密 · AshenFlame Foundry 官方文档</title>
+<meta name="description" content="YSM 解密：把 Yes Steve Model 的 .ysm 模型解密并还原成可在 Blockbench 里继续编辑的工程。内核来自 OpenYSM/YSMParser（MIT，C++/JNI）；界面只做三步：选文件 → 解密 → ">
+<link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/tools/ysm-decrypt.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AshenFlame Foundry 官方文档">
+<meta property="og:title" content="YSM 解密">
+<meta property="og:description" content="YSM 解密：把 Yes Steve Model 的 .ysm 模型解密并还原成可在 Blockbench 里继续编辑的工程。内核来自 OpenYSM/YSMParser（MIT，C++/JNI）；界面只做三步：选文件 → 解密 → ">
+<meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/tools/ysm-decrypt.html">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "YSM 解密", "description": "把 Yes Steve Model 的 .ysm 模型解密并还原成可在 Blockbench 里继续编辑的工程。内核来自 OpenYSM/YSMParser（MIT，C++/JNI）；界面只做三步：选文件 → 解密 → 打包分享。解析产物包含 models / animations / controller / textures / sounds / lang / avatar / ysm.json。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/tools/ysm-decrypt.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "模型与 3D 创作", "keywords": ["YSM 解密", "ysm", "模型与 3D 创作", "教程", "使用说明"], "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/tools/index.html"}, {"@type": "ListItem", "position": 3, "name": "模型与 3D 创作", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/tools/index.html#model"}, {"@type": "ListItem", "position": 4, "name": "YSM 解密", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/tools/ysm-decrypt.html"}]}}</script>
+</head>
+<body>
+<header class="site-header">
+  <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.4 6.1 6.1 2.4-6.1 2.4L12 19.5l-2.4-6.1L3.5 11l6.1-2.4z"/></svg></span>
+    <span class="brand-text">AshenFlame Foundry<small>官方使用文档 · v5.61+</small></span>
+  </a>
+  <span class="header-spacer"></span>
+  <div class="search-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" placeholder="搜索功能、报错、工具…" aria-label="搜索文档" data-search autocomplete="off">
+    <div class="search-results" data-search-results hidden></div>
+  </div>
+  <a class="header-link hide-sm" href="https://github.com/151shi23" target="_blank" rel="noopener">GitHub</a>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="切换主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+</header>
+<div class="mobile-backdrop" data-nav-toggle></div>
+<div class="shell">
+<aside class="sidebar" aria-label="文档导航">
+<nav><div class="side-group"><div class="side-title">开始</div>
+<a href="../index.html">文档首页</a>
+<a href="../getting-started.html">快速开始</a>
+<a href="../troubleshooting.html">报错与故障排查</a>
+<a href="../contribute.html">贡献指南</a>
+</div>
+<div class="side-group"><div class="side-title">本地功能</div>
+<a href="../tools/index.html">全部本地功能</a>
+<details class="side-group" style="margin-bottom:6px">
+<summary>存档与世界 <span style="font-weight:500">8</span></summary>
+<div class="sub">
+<a href="../tools/save-to-model.html">存档转模型</a>
+<a href="../tools/bedrock-to-java.html">基岩版存档转 Java</a>
+<a href="../tools/netease-decrypt.html">网易存档解密</a>
+<a href="../tools/real-world.html">真实世界生成</a>
+<a href="../tools/file-repair.html">文件修复</a>
+<a href="../tools/p3d-tools.html">P3D 工程工具</a>
+<a href="../tools/seed-map.html">离线种子地图</a>
+<a href="../tools/pixelmap.html">像素地图存档</a>
+</div></details>
+<details class="side-group" open style="margin-bottom:6px">
+<summary>模型与 3D 创作 <span style="font-weight:500">14</span></summary>
+<div class="sub">
+<a href="../tools/3d-preview.html">3D 预览</a>
+<a href="../tools/ar-place.html">AR 实景摆放</a>
+<a href="../tools/png-to-model.html">图片转模型</a>
+<a href="../tools/skin-studio.html">角色皮肤工作室</a>
+<a href="../tools/blueprint.html">蓝图中心</a>
+<a href="../tools/bb-to-obj.html">bb 模型转 OBJ</a>
+<a href="../tools/snowstorm.html">粒子编辑器</a>
+<a href="../tools/blockbench.html">Blockbench</a>
+<a href="../tools/ysm-decrypt.html" class="active">YSM 解密</a>
+<a href="../tools/mocap.html">动作捕捉</a>
+<a href="../tools/universal-extract.html">通用资源提取</a>
+<a href="../tools/ai-animation.html">AI 动画助手</a>
+<a href="../tools/blender-render.html">Blender 渲染</a>
+<a href="../tools/mineimator.html">Mine-imator 动画</a>
+</div></details>
+<details class="side-group" style="margin-bottom:6px">
+<summary>素材、转换与影音 <span style="font-weight:500">12</span></summary>
+<div class="sub">
+<a href="../tools/format-convert.html">格式转换</a>
+<a href="../tools/bedrock-pack-to-java.html">基岩材质包转 Java</a>
+<a href="../tools/java-pack-to-bedrock.html">Java 材质包转基岩</a>
+<a href="../tools/gif-workbench.html">GIF 工具</a>
+<a href="../tools/brand-scrub.html">剪辑标识清除</a>
+<a href="../tools/opencut.html">视频剪辑</a>
+<a href="../tools/landscape-enhance.html">风景增强</a>
+<a href="../tools/photocraft.html">PhotoCraft 修图</a>
+<a href="../tools/phrase-toolbox.html">串词工具箱</a>
+<a href="../tools/color-code.html">颜色代码</a>
+<a href="../tools/music-player.html">音乐播放器</a>
+<a href="../tools/local-player.html">本地播放器</a>
+</div></details>
+<details class="side-group" style="margin-bottom:6px">
+<summary>资源、社区与娱乐 <span style="font-weight:500">5</span></summary>
+<div class="sub">
+<a href="../tools/cloud-train.html">云间列车</a>
+<a href="../tools/rhine-lab.html">莱茵生命终端</a>
+<a href="../tools/mini-game.html">寂零快跑</a>
+<a href="../tools/plaza.html">资源广场</a>
+<a href="../tools/komi-store.html">开源商店</a>
+</div></details>
+<details class="side-group" style="margin-bottom:6px">
+<summary>系统工具与进阶玩法 <span style="font-weight:500">9</span></summary>
+<div class="sub">
+<a href="../tools/storage-center.html">存储中心</a>
+<a href="../tools/vault.html">文件保险箱</a>
+<a href="../tools/sparse-file.html">稀疏文件制作器</a>
+<a href="../tools/magicloader.html">基岩版启动器</a>
+<a href="../tools/log-diagnosis.html">日志诊断</a>
+<a href="../tools/security-guard.html">安全守护</a>
+<a href="../tools/astrbot.html">AstrBot 机器人</a>
+<a href="../tools/gjgjx.html">搞机工具箱</a>
+<a href="../tools/prism.html">棱镜玩机</a>
+</div></details>
+<details class="side-group" style="margin-bottom:6px">
+<summary>关于页快捷入口 <span style="font-weight:500">2</span></summary>
+<div class="sub">
+<a href="../tools/job-center.html">任务中心</a>
+<a href="../tools/inbox.html">消息中心</a>
+</div></details>
+</div>
+<div class="side-group"><div class="side-title">在线工具</div>
+<a href="../online/index.html">在线工具总览</a>
+<a href="../online/w_sinc.html">Sincerity 工具箱</a>
+<a href="../online/w_stock.html">视频 / 图片素材</a>
+<a href="../online/w_skin.html">皮肤 / 头像</a>
+<a href="../online/w_model.html">模型 / 粒子 / 3D</a>
+<a href="../online/w_tex.html">材质 / 资源包</a>
+<a href="../online/w_build.html">建筑 / 规划</a>
+<a href="../online/w_cmd.html">命令 / 数据</a>
+<a href="../online/w_art.html">像素 / 美术</a>
+<a href="../online/w_music.html">音乐 / 音符盒</a>
+<a href="../online/w_comm.html">社区 / 下载</a>
+<a href="../online/w_serv.html">服务器 / 实用</a>
+</div></nav></aside>
+<div class="main-wrap">
+  <main class="main" id="content">
+
+<div class="breadcrumb"><a href="../index.html">首页</a><span aria-hidden="true">/</span><a href="../tools/index.html">本地功能手册</a><span aria-hidden="true">/</span><a href="../tools/index.html#model">模型与 3D 创作</a><span aria-hidden="true">/</span><span>YSM 解密</span></div>
+<div class="meta-row">
+  <span class="badge accent">模型与 3D 创作</span>
+  <span class="badge">本地工具 · 仅 arm64</span>
+  <span class="badge">key: ysm</span>
+  <span class="badge ok">本地离线优先</span>
+</div>
+<h1>YSM 解密</h1>
+<p class="lead">把 Yes Steve Model 的 .ysm 模型解密并还原成可在 Blockbench 里继续编辑的工程。内核来自 OpenYSM/YSMParser（MIT，C++/JNI）；界面只做三步：选文件 → 解密 → 打包分享。解析产物包含 models / animations / controller / textures / sounds / lang / avatar / ysm.json。</p>
+
+<h2 id="overview">功能定位</h2>
+<p>把 Yes Steve Model 的 .ysm 模型解密并还原成可在 Blockbench 里继续编辑的工程。内核来自 OpenYSM/YSMParser（MIT，C++/JNI）；界面只做三步：选文件 → 解密 → 打包分享。解析产物包含 models / animations / controller / textures / sounds / lang / avatar / ysm.json。</p>
+<p>所在分类：<a href="../tools/index.html#model">模型与 3D 创作</a> —— 预览、建模转换、皮肤、蓝图、动作捕捉、渲染。</p>
+
+<h2 id="entry">入口</h2>
+<div class="callout tip"><div class="c-title">从哪里打开</div><p>首页 → 全部 / 免费 →「YSM 解密」。</p></div>
+
+<h2 id="usage">使用步骤</h2>
+<ol class="steps"><li>点选文件，选择要解密的 .ysm 模型包。</li><li>应用读取版本并调用内核解密，生成完整工程目录。</li><li>解密完成后点打包分享，把工程目录打成一个 ZIP 发送到其他应用，或从应用目录取出。</li></ol>
+
+<h2 id="outputs">输出与产物</h2>
+<ul><li>解密工程：<code>Android/data/com.mineways/files/ysm/</code>，包含 models、animations、controller、textures、sounds、lang、avatar 与 ysm.json；打包 ZIP 可从页面分享。</li></ul>
+
+<h2 id="tips">实用技巧</h2>
+<ul><li>解密出的工程可直接用「Blockbench」打开查看/编辑模型与动画。</li><li>仅 arm64-v8a 设备支持；其他架构会在进入时提示。</li></ul>
+
+<h2 id="errors">常见报错与解决</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead>
+<tbody><tr><td class="q">提示「当前设备不支持（仅 arm64-v8a）」</td><td>安装包缺少对应 ABI 的 YSM 原生库。请使用 64 位 ARM 设备与完整安装包。</td></tr><tr><td class="q">YSM 版本未识别 / 读取版本失败</td><td>文件不是受支持的 .ysm 版本或文件头损坏。确认文件来源并用文件管理器核对扩展名与大小。</td></tr><tr><td class="q">解密失败</td><td>内核拒绝解析该文件（损坏或非 YSM）。可先用「文件修复」检查，或换一个模型包测试是否文件本身的问题。</td></tr><tr><td class="q">打包失败 / 分享失败</td><td>输出目录不可写或没有可接收分享的应用。检查空间后重试，或到 ysm/ 目录手动取出。</td></tr><tr><td class="q">建不了输出目录 / 缓存目录</td><td>应用存储目录不可写。清理空间并重启应用后再试。</td></tr></tbody>
+</table></div>
+<p style="font-size:12.5px;color:var(--text-3)">没找到你的报错？看 <a href="../troubleshooting.html">全局报错与故障排查</a>，或按 <a href="../getting-started.html#get-help">反馈方法</a> 带上日志反馈。</p>
+
+<h2 id="related">相关功能</h2>
+<div class="grid cols-2">
+<a class="tool-card" href="../tools/3d-preview.html"><span class="tc-title">3D 预览</span><span class="tc-desc">离线 3D 预览 OBJ 与 MTL，不用安装额外软件。内核是内置的 three.js（OBJLoader / MTLLoader / OrbitControls），完全放在 asse…</span><span class="tc-key">preview · 本地工具 · three.js 离线</span></a><a class="tool-card" href="../tools/ar-place.html"><span class="tc-title">AR 实景摆放</span><span class="tc-desc">摄像头预览铺底，透明 WebGL 层叠加 three.js 模型，把 Minecraft 作品摆在现实桌面上看比例。离线可用、不依赖 ARCore，兼容所有带摄像头的机型；支持 SAF…</span><span class="tc-key">arplace · 本地工具 · 无需 ARCore</span></a><a class="tool-card" href="../tools/png-to-model.html"><span class="tc-title">图片转模型</span><span class="tc-desc">把纯色背景或全透明背景的像素图逐像素转成 Blockbench 的 .bbmodel，同时产出 .obj / .mtl / .png（OBJ 引用同名贴图）。转换核心是纯算法的 Pix…</span><span class="tc-key">png2model · 本地工具 · 像素画转模型</span></a><a class="tool-card" href="../tools/skin-studio.html"><span class="tc-title">角色皮肤工作室</span><span class="tc-desc">内嵌 SkinCrafter（基于 eheikes/mc-skin-editor 的 Apache-2.0 内核）：2D 像素笔刷 + 3D 实时预览，直接在模型上涂色，支持图层显隐、…</span><span class="tc-key">skinstudio · 本地工具 · 需 WebView</span></a>
+</div>
+
+<nav class="prev-next" aria-label="上一项 / 下一项">
+<a href="blockbench.html"><span>上一项</span>Blockbench</a>
+<a href="mocap.html" style="text-align:right"><span>下一项</span>动作捕捉</a>
+</nav>
+
+  </main>
+  <aside class="page-toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#overview">功能定位</a><a href="#entry">入口</a><a href="#usage">使用步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错与解决</a><a href="#related">相关功能</a></aside>
+</div>
+</div>
+<footer class="site-footer">
+  <div class="foot-row">
+    <div>AshenFlame Foundry 官方文档 · 主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI</div>
+    <div><a href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener">文档仓库</a> · <a href="../contribute.html">参与贡献</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">站点地图</a></div>
+  </div>
+</footer>
+<script>window.__BASE__ = "../";</script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

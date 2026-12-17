@@ -1,0 +1,985 @@
+{
+ "web": [
+  [
+   "Sincerity 工具箱",
+   "网站 sincerity：下界坐标、刻换算、种子查找、皮肤渲染等 11 个在线工具",
+   "http://110.42.53.159:4321/",
+   "free web",
+   "w_sinc"
+  ],
+  [
+   "MC 图标素材库",
+   "图标与素材站，做包装和红石显示板能用",
+   "https://mcicons.ccleaf.com",
+   "free web",
+   "w_sinc"
+  ],
+  [
+   "MC 立体字生成",
+   "在线做 3D 立体标题字，封面和 LOGO 好使",
+   "https://3dt.easecation.net",
+   "free web",
+   "w_sinc"
+  ],
+  [
+   "MC 音效库",
+   "原版音效在线试听与下载，做短片配音用",
+   "https://o.xbottle.top/mcsounds",
+   "free web",
+   "w_sinc"
+  ],
+  [
+   "MC 短片资源 · 模型",
+   "语雀分享页：短片用的模型与素材",
+   "https://www.yuque.com/mhmzh/shares/files",
+   "free web",
+   "w_sinc"
+  ],
+  [
+   "手绘抖动生成",
+   "像素手绘的抖动 / 混色效果工具（外网）",
+   "https://internet-janitor.itch.io/",
+   "free web",
+   "w_sinc"
+  ],
+  [
+   "建筑调色（blockcolors）",
+   "按方块真实颜色挑建筑配色，做建筑和材质参考",
+   "https://blockcolors.app",
+   "free web",
+   "w_sinc"
+  ],
+  [
+   "咕噜素材网",
+   "字体与设计素材下载，做封面和头像用",
+   "https://www.gulusc.com",
+   "free web",
+   "w_sinc"
+  ],
+  [
+   "自定义纸模",
+   "像素模型出图纸，打印就能折（外网）",
+   "https://www.pixelpapercraft.com/",
+   "free web",
+   "w_sinc"
+  ],
+  [
+   "anime.js 动效",
+   "网页动效引擎，看演示学动画节奏（外网）",
+   "https://animejs.com",
+   "free web",
+   "w_sinc"
+  ],
+  [
+   "文字动画生成器",
+   "Space Type Generator：打字与文字动效（外网）",
+   "https://spacetypegenerator.com",
+   "free web",
+   "w_sinc"
+  ],
+  [
+   "Sketchfab 3D 模型",
+   "海量 3D / AR 模型，可下载（外网）",
+   "https://sketchfab.com",
+   "free web",
+   "w_sinc"
+  ],
+  [
+   "Sketchfab 手绘模型",
+   "只筛可下载的手绘风模型，按点赞排（外网）",
+   "https://sketchfab.com/search?features=downloadable&q=tag%3Ahandpainted&sort_by=-likeCount&type=models",
+   "free web",
+   "w_sinc"
+  ],
+  [
+   "MC 壁纸站",
+   "minepix：Minecraft 壁纸下载",
+   "https://www.minepix.app",
+   "free web",
+   "w_sinc"
+  ],
+  [
+   "MC 头像生成器",
+   "mccag：在线生成 MC 风格头像",
+   "https://mccag.cn",
+   "free web",
+   "w_sinc"
+  ],
+  [
+   "真实城市地图生成",
+   "arnismc：真实地图一键生成城市存档",
+   "https://arnismc.com/",
+   "free web",
+   "w_sinc"
+  ],
+  [
+   "Pixabay",
+   "免版权图库 + 视频 + 音效，什么都能兜一点（外网）",
+   "https://pixabay.com/",
+   "free web",
+   "w_stock"
+  ],
+  [
+   "Pexels",
+   "免版权高清视频和照片，下载不用注册（外网）",
+   "https://www.pexels.com/",
+   "free web",
+   "w_stock"
+  ],
+  [
+   "视频 520 · 模板",
+   "国内视频素材站：短视频模板、背景视频",
+   "https://shipin520.com/shipin-mb/",
+   "free web",
+   "w_stock"
+  ],
+  [
+   "Dareful",
+   "4K / HD 免版权实拍素材，可商用（外网）",
+   "https://dareful.com/",
+   "free web",
+   "w_stock"
+  ],
+  [
+   "Videezy",
+   "视频素材加 AE 模板，分免费和 Pro（外网）",
+   "https://www.videezy.com/",
+   "free web",
+   "w_stock"
+  ],
+  [
+   "Coverr",
+   "实拍空镜视频，片头转场当背景好用（外网）",
+   "https://coverr.co/",
+   "free web",
+   "w_stock"
+  ],
+  [
+   "爱给网",
+   "国内综合素材：音效、配乐、视频、3D、图片",
+   "https://aigei.com/",
+   "free web",
+   "w_stock"
+  ],
+  [
+   "光厂（VJ 网）",
+   "国内视频素材站：片头、AE 模板、背景视频，部分要付费",
+   "https://guangchang.com/",
+   "free web",
+   "w_stock"
+  ],
+  [
+   "Mineskin.org",
+   "皮肤上传，拿到链接能直接贴进启动器",
+   "https://mineskin.org/",
+   "free web",
+   "w_skin"
+  ],
+  [
+   "Laby.net",
+   "查玩家皮肤、披风和历史名字",
+   "https://laby.net/",
+   "free web",
+   "w_skin"
+  ],
+  [
+   "MinecraftSkins.net",
+   "另一家皮肤库，可以直接下 PNG",
+   "https://www.minecraftskins.net/",
+   "free web",
+   "w_skin"
+  ],
+  [
+   "Mineskin.pro",
+   "3D 皮肤编辑器，能调光照，界面是中文",
+   "https://mineskin.pro/",
+   "free web",
+   "w_skin"
+  ],
+  [
+   "TDoGMC Studio",
+   "国内皮肤编辑器，工程能存云端",
+   "https://studio.tdogmc.cn/",
+   "free web",
+   "w_skin"
+  ],
+  [
+   "McFun 皮肤编辑器",
+   "3D 上涂色，也能切到 2D 展开图改",
+   "https://www.mcshuo.com/tools/skin-editor",
+   "free web",
+   "w_skin"
+  ],
+  [
+   "LittleSkin 皮肤站",
+   "国内皮肤站，能存自己的皮肤",
+   "https://littleskin.cn/",
+   "free web",
+   "w_skin"
+  ],
+  [
+   "MCSkinSearch",
+   "搜皮肤，下下来就是 64×64 的 PNG",
+   "https://mcskinsearch.com/",
+   "free web",
+   "w_skin"
+  ],
+  [
+   "SkinMC 皮肤站",
+   "在皮肤库里翻别人的皮肤",
+   "https://skinmc.net/",
+   "free web",
+   "w_skin"
+  ],
+  [
+   "MinecraftSkins 编辑器",
+   "SkinDex 皮肤库，带在线编辑器",
+   "https://www.minecraftskins.com/skin-editor/",
+   "free web",
+   "w_skin"
+  ],
+  [
+   "MCTools.gg 皮肤",
+   "皮肤、披风、旗帜都能画",
+   "https://mctools.gg/skin-editor",
+   "free web",
+   "w_skin"
+  ],
+  [
+   "mc-tools.net 皮肤",
+   "直接在 3D 模型上涂色",
+   "https://mc-tools.net/skin-editor",
+   "free web",
+   "w_skin"
+  ],
+  [
+   "Mojavatar 3D 头像",
+   "把皮肤做成 3D 头像",
+   "https://nogard.dev/tools/mojavatar-maker",
+   "free web",
+   "w_skin"
+  ],
+  [
+   "Q 版皮肤生成器",
+   "迷你 Q 版 2D 皮肤",
+   "https://nogard.dev/tools/minecraft-chibi-skin-maker",
+   "free web",
+   "w_skin"
+  ],
+  [
+   "NameMC",
+   "查皮肤和披风",
+   "https://namemc.com",
+   "free web",
+   "w_skin"
+  ],
+  [
+   "MC-Heads 头像",
+   "给个头像图片链接",
+   "https://mc-heads.net",
+   "free web",
+   "w_skin"
+  ],
+  [
+   "Crafatar 头像",
+   "头像渲染，能指定尺寸和叠加层",
+   "https://crafatar.com",
+   "free web",
+   "w_skin"
+  ],
+  [
+   "Minotar 头像",
+   "一行网址就是头像",
+   "https://minotar.net",
+   "free web",
+   "w_skin"
+  ],
+  [
+   "Planet Minecraft 皮肤",
+   "老牌皮肤编辑器，网页直接用",
+   "https://www.planetminecraft.com/skin-editor/",
+   "free web",
+   "w_skin"
+  ],
+  [
+   "Blockbench 官网",
+   "桌面版下载，做模型材质的正主",
+   "https://blockbench.net/",
+   "free web",
+   "w_model"
+  ],
+  [
+   "Blockbench 在线版",
+   "官方网页版，方块建模和动画",
+   "https://web.blockbench.net",
+   "free web",
+   "w_model"
+  ],
+  [
+   "Blockbench 中文站",
+   "教程、下载、插件说明",
+   "https://www.blockbench.com.cn/",
+   "free web",
+   "w_model"
+  ],
+  [
+   "Snowstorm 粒子",
+   "官方网页版粒子编辑器",
+   "https://snowstorm.app",
+   "free web",
+   "w_model"
+  ],
+  [
+   "MC 资源浏览器",
+   "翻原版贴图、模型、音效，能下载",
+   "https://mcasset.cloud",
+   "free web",
+   "w_model"
+  ],
+  [
+   "MCProfiles 工具集",
+   "3D 皮肤、渲染、旗帜、命令生成",
+   "https://mcprofiles.me/tools",
+   "free web",
+   "w_model"
+  ],
+  [
+   "MCTools.gg",
+   "整套在线工具，皮肤旗帜资源包都有",
+   "https://mctools.gg/",
+   "free web",
+   "w_model"
+  ],
+  [
+   "Fabric 官网",
+   "装模组用的加载器，下载和文档都在这",
+   "https://fabricmc.net/",
+   "free web",
+   "w_tex"
+  ],
+  [
+   "NeoForge 官网",
+   "1.20.2 之后主流的新加载器",
+   "https://neoforged.net/",
+   "free web",
+   "w_tex"
+  ],
+  [
+   "Quilt 官网",
+   "Fabric 的衍生加载器，多数 Fabric 模组能直接用",
+   "https://quiltmc.org/",
+   "free web",
+   "w_tex"
+  ],
+  [
+   "Iris 光影",
+   "光影加载器，配 Sodium 一起用",
+   "https://irisshaders.dev/",
+   "free web",
+   "w_tex"
+  ],
+  [
+   "Modrinth 光影",
+   "光影包下载，按版本和加载器筛",
+   "https://modrinth.com/shaders",
+   "free web",
+   "w_tex"
+  ],
+  [
+   "材质工坊 mcsmi",
+   "AI 生成材质包，支持 1.8 到 1.21",
+   "https://mcsmi.com/",
+   "free web",
+   "w_tex"
+  ],
+  [
+   "CreateTextures",
+   "在线做材质包、皮肤、图腾",
+   "https://createtextures.com/",
+   "free web",
+   "w_tex"
+  ],
+  [
+   "Vanilla Tweaks",
+   "勾选式生成原版优化资源包和数据包",
+   "https://vanillatweaks.net",
+   "free web",
+   "w_tex"
+  ],
+  [
+   "MC Toolbox",
+   "130 多个工具，命令、合成、皮肤、包编辑",
+   "https://mctoolbox.net/zh-cn",
+   "free web",
+   "w_tex"
+  ],
+  [
+   "MC ToolHub",
+   "65 个工具，命令、NBT、结构、资源包",
+   "https://mctoolhub.com/",
+   "free web",
+   "w_tex"
+  ],
+  [
+   "Modrinth",
+   "模组、资源包、光影、插件",
+   "https://modrinth.com",
+   "free web",
+   "w_tex"
+  ],
+  [
+   "9Minecraft",
+   "材质、地图、模组下载",
+   "https://www.9minecraft.net/",
+   "free web",
+   "w_tex"
+  ],
+  [
+   "MCPEDL",
+   "基岩版模组、地图、材质",
+   "https://mcpedl.com",
+   "free web",
+   "w_tex"
+  ],
+  [
+   "CurseForge",
+   "模组、材质、地图，量最大",
+   "https://www.curseforge.com/minecraft",
+   "free web",
+   "w_tex"
+  ],
+  [
+   "MCSeedMap",
+   "种子地图，基岩版也能对得上",
+   "https://mcseedmap.net/",
+   "free web",
+   "w_build"
+  ],
+  [
+   "SeedMap.org",
+   "另一个种子地图，标记更全",
+   "https://seedmap.org/",
+   "free web",
+   "w_build"
+  ],
+  [
+   "Chunkbase 种子地图",
+   "查群系、结构、史莱姆区块",
+   "https://www.chunkbase.com/apps/seed-map",
+   "free web",
+   "w_build"
+  ],
+  [
+   "方块配色板",
+   "按方块实际颜色挑建筑配色",
+   "https://blockcolors.app",
+   "free web",
+   "w_build"
+  ],
+  [
+   "BlockPalettes",
+   "看别人的建筑配色，直接照着配",
+   "https://www.blockpalettes.com/",
+   "free web",
+   "w_build"
+  ],
+  [
+   "像素圆生成器",
+   "像素圆、椭圆、球体的建造参考",
+   "https://donatstudios.com/PixelCircleGenerator",
+   "free web",
+   "w_build"
+  ],
+  [
+   "旗帜设计器",
+   "在线画旗帜图案",
+   "https://www.needcoolshoes.com/banner",
+   "free web",
+   "w_build"
+  ],
+  [
+   "TextCraft 标题字",
+   "做 Minecraft 风格的标题和 LOGO",
+   "https://textcraft.net/",
+   "free web",
+   "w_build"
+  ],
+  [
+   "Minecraft Tools",
+   "附魔、药水、燃料、信标这些计算器",
+   "https://minecraft.tools",
+   "free web",
+   "w_build"
+  ],
+  [
+   "Misode 工具集",
+   "战利品表、进度、世界生成的数据包生成器",
+   "https://misode.github.io/",
+   "free web",
+   "w_cmd"
+  ],
+  [
+   "bedrock.dev",
+   "基岩版文档，命令和组件都在这",
+   "https://bedrock.dev/",
+   "free web",
+   "w_cmd"
+  ],
+  [
+   "基岩版附加包教程",
+   "行为包、资源包怎么写，例子能直接抄",
+   "https://wiki.bedrock.dev/",
+   "free web",
+   "w_cmd"
+  ],
+  [
+   "Modrinth 数据包",
+   "数据包下载，不装模组也能换玩法",
+   "https://modrinth.com/datapacks",
+   "free web",
+   "w_cmd"
+  ],
+  [
+   "MCStacker 命令生成",
+   "give、summon、setblock 图形化生成",
+   "https://mcstacker.net",
+   "free web",
+   "w_cmd"
+  ],
+  [
+   "Minecraft JSON 生成",
+   "模型、方块、配方的 JSON 生成器",
+   "https://minecraftjson.com/",
+   "free web",
+   "w_cmd"
+  ],
+  [
+   "Item IDs 速查",
+   "方块和物品 ID、配方查询",
+   "https://minecraftitemids.com",
+   "free web",
+   "w_cmd"
+  ],
+  [
+   "MC 百科",
+   "中文资料最全的模组和方块百科",
+   "https://www.mcmod.cn",
+   "free web",
+   "w_cmd"
+  ],
+  [
+   "MC 百科工具",
+   "计算器、合成表这类小工具",
+   "https://www.mcmod.cn/tools/",
+   "free web",
+   "w_cmd"
+  ],
+  [
+   "中文 Minecraft Wiki",
+   "方块、机制、教程都在这",
+   "https://zh.minecraft.wiki",
+   "free web",
+   "w_cmd"
+  ],
+  [
+   "DigMinecraft",
+   "图文教程，配合成和附魔工具",
+   "https://www.digminecraft.com/",
+   "free web",
+   "w_cmd"
+  ],
+  [
+   "红石电路模拟",
+   "在线搭逻辑电路（Falstad）",
+   "https://www.falstad.com/circuit/",
+   "free web",
+   "w_cmd"
+  ],
+  [
+   "中文指令生成器",
+   "give、tp、物品，图形化生成",
+   "https://www.guoping123.com/wdsjzl/wap",
+   "free web",
+   "w_cmd"
+  ],
+  [
+   "中文指令大全",
+   "指令表，每条都有说明",
+   "https://www.minecraftzw.com/31270.html",
+   "free web",
+   "w_cmd"
+  ],
+  [
+   "中文 Wiki 命令页",
+   "每个命令的参数和用法",
+   "https://zh.minecraft.wiki/w/%E5%91%BD%E4%BB%A4",
+   "free web",
+   "w_cmd"
+  ],
+  [
+   "中文 Wiki 命令方块",
+   "命令方块怎么用，有教程",
+   "https://zh.minecraft.wiki/w/%E5%91%BD%E4%BB%A4%E6%96%B9%E5%9D%97",
+   "free web",
+   "w_cmd"
+  ],
+  [
+   "基岩版官方命令文档",
+   "微软官方，基岩版全部命令",
+   "https://learn.microsoft.com/en-us/minecraft/creator/commands/commands",
+   "free web",
+   "w_cmd"
+  ],
+  [
+   "国际 Wiki 命令页",
+   "英文索引，能查版本差异",
+   "https://minecraft.wiki/w/Commands",
+   "free web",
+   "w_cmd"
+  ],
+  [
+   "颜色代码表",
+   "Java 和基岩的颜色、格式代码",
+   "https://minecraftitemids.com/color-codes",
+   "free web",
+   "w_cmd"
+  ],
+  [
+   "颜色代码生成",
+   "选颜色就出代码，能预览",
+   "https://minecraft.tools/en/color-code.php",
+   "free web",
+   "w_cmd"
+  ],
+  [
+   "give 生成器",
+   "生成 /give，能带 NBT",
+   "https://www.gamergeeks.net/apps/minecraft/give-command-generator",
+   "free web",
+   "w_cmd"
+  ],
+  [
+   "Piskel",
+   "在线像素画，画材质和皮肤都行",
+   "https://piskelapp.com/",
+   "free web",
+   "w_art"
+  ],
+  [
+   "图片转像素画",
+   "传图，出像素画和拼豆图纸",
+   "https://i2tools.com/",
+   "free web",
+   "w_art"
+  ],
+  [
+   "我嘞个豆",
+   "传图转像素画，做地图画或贴图参考",
+   "https://www.ohmybead.cn/",
+   "free web",
+   "w_art"
+  ],
+  [
+   "Lospec 配色板",
+   "像素画配色板，能直接取色",
+   "https://lospec.com/palette-list",
+   "free web",
+   "w_art"
+  ],
+  [
+   "Pixilart",
+   "在线画像素画，贴图图标都行",
+   "https://www.pixilart.com",
+   "free web",
+   "w_art"
+  ],
+  [
+   "MC 像素画",
+   "像素画、地图画、3D 雕塑、红石音乐",
+   "https://www.mcpixelart.com/",
+   "free web",
+   "w_art"
+  ],
+  [
+   "MinecraftArt",
+   "图片转方块，出地图画和原理图",
+   "https://www.minecraftart.net/",
+   "free web",
+   "w_art"
+  ],
+  [
+   "MapartCraft",
+   "地图画生成，出原理图和 map.dat",
+   "https://rebane2001.com/mapartcraft/",
+   "free web",
+   "w_art"
+  ],
+  [
+   "苦力怕论坛",
+   "国内社区，基岩版资源和教程",
+   "https://klpbbs.com",
+   "free web",
+   "w_comm"
+  ],
+  [
+   "MineBBS",
+   "国内社区，基岩版模组和地图",
+   "https://www.minebbs.com",
+   "free web",
+   "w_comm"
+  ],
+  [
+   "我的世界中文网",
+   "资讯、教程、工具合集",
+   "https://www.mczfw.com/",
+   "free web",
+   "w_comm"
+  ],
+  [
+   "网易我的世界",
+   "国内官网，资源和公告",
+   "https://mc.163.com",
+   "free web",
+   "w_comm"
+  ],
+  [
+   "Minecraft 官网",
+   "官方中文站",
+   "https://www.minecraft.net/zh-hans",
+   "free web",
+   "w_comm"
+  ],
+  [
+   "OptiFine 官网",
+   "Java 版优化和光影前置",
+   "https://optifine.net/",
+   "free web",
+   "w_comm"
+  ],
+  [
+   "McFun 社区",
+   "社区，皮肤、教程、工具",
+   "https://www.mcshuo.com/",
+   "free web",
+   "w_comm"
+  ],
+  [
+   "MinecraftMaps",
+   "建筑和冒险地图下载",
+   "https://www.minecraftmaps.com/",
+   "free web",
+   "w_comm"
+  ],
+  [
+   "Note Block Studio",
+   "音符盒音乐编辑器，认 .nbs",
+   "https://noteblock.studio/",
+   "free web",
+   "w_music"
+  ],
+  [
+   "OpenNBS 官网",
+   "开源音符盒播放器",
+   "https://opennbs.org/",
+   "free web",
+   "w_music"
+  ],
+  [
+   "Online Sequencer",
+   "在线编曲，导 MIDI 做红石音乐",
+   "https://onlinesequencer.net/",
+   "free web",
+   "w_music"
+  ],
+  [
+   "MidiShow MIDI",
+   "中文 MIDI 下载站，红石音乐素材",
+   "https://www.midishow.com/",
+   "free web",
+   "w_music"
+  ],
+  [
+   "PaperMC",
+   "Paper 服务端下载，联机开服常用它",
+   "https://papermc.io/",
+   "free web",
+   "w_serv"
+  ],
+  [
+   "GeyserMC",
+   "让基岩版连上 Java 服，互通插件",
+   "https://geysermc.org/",
+   "free web",
+   "w_serv"
+  ],
+  [
+   "ViaVersion",
+   "让高版本客户端进低版本服务器",
+   "https://viaversion.com/",
+   "free web",
+   "w_serv"
+  ],
+  [
+   "Server.pro",
+   "免费开服，网页里点几下就起来",
+   "https://server.pro/",
+   "free web",
+   "w_serv"
+  ],
+  [
+   "MinecraftServers.org",
+   "服务器列表，按版本和玩法筛",
+   "https://minecraftservers.org/",
+   "free web",
+   "w_serv"
+  ],
+  [
+   "mclo.gs",
+   "贴日志出诊断，报错看不懂就丢这",
+   "https://mclo.gs/",
+   "free web",
+   "w_serv"
+  ],
+  [
+   "mcsrvstat 状态",
+   "输入地址查服务器在线状态和人数",
+   "https://mcsrvstat.us",
+   "free web",
+   "w_serv"
+  ],
+  [
+   "Minecraft-MP",
+   "服务器列表，找服和开服信息",
+   "https://minecraft-mp.com",
+   "free web",
+   "w_serv"
+  ],
+  [
+   "Hangar 插件站",
+   "PaperMC 官方插件站",
+   "https://hangar.papermc.io/",
+   "free web",
+   "w_serv"
+  ],
+  [
+   "mcstatus.io",
+   "Java 和基岩服务器状态",
+   "https://mcstatus.io/",
+   "free web",
+   "w_serv"
+  ],
+  [
+   "MC-Status",
+   "中文的服务器 Ping 查询",
+   "https://www.mc-status.com/",
+   "free web",
+   "w_serv"
+  ],
+  [
+   "MineChecker",
+   "状态、在线人数、延迟",
+   "https://minechecker.com/",
+   "free web",
+   "w_serv"
+  ],
+  [
+   "MinecraftStatus",
+   "服务器状态，带历史记录",
+   "https://minecraftserverstatus.com/",
+   "free web",
+   "w_serv"
+  ],
+  [
+   "MCStatus.org",
+   "服务器玩家数曲线",
+   "https://mcstatus.org/",
+   "free web",
+   "w_serv"
+  ],
+  [
+   "Aternos 免费开服",
+   "免费开服面板，手机能管",
+   "https://aternos.org/",
+   "free web",
+   "w_serv"
+  ],
+  [
+   "Minehut 免费开服",
+   "免费的 Java 服务器",
+   "https://minehut.com/",
+   "free web",
+   "w_serv"
+  ],
+  [
+   "exaroton 按小时开服",
+   "按小时计费，手机管理",
+   "https://exaroton.com/",
+   "free web",
+   "w_serv"
+  ],
+  [
+   "SpigotMC 插件站",
+   "服务端插件站（浏览器可开）",
+   "https://www.spigotmc.org/",
+   "free web",
+   "w_serv"
+  ]
+ ],
+ "cats": [
+  [
+   "w_sinc",
+   "Sincerity 工具箱",
+   "自制工具站 + 素材、字体、音效、模型、壁纸、生成器"
+  ],
+  [
+   "w_stock",
+   "视频 / 图片素材",
+   "免版权视频、照片、音效，剪短片时补素材"
+  ],
+  [
+   "w_skin",
+   "皮肤 / 头像",
+   "皮肤编辑器、皮肤库、头像渲染"
+  ],
+  [
+   "w_model",
+   "模型 / 粒子 / 3D",
+   "方块建模、粒子、原版资源浏览"
+  ],
+  [
+   "w_tex",
+   "材质 / 资源包",
+   "材质包生成、资源与模组平台"
+  ],
+  [
+   "w_build",
+   "建筑 / 规划",
+   "种子地图、配色、圆和旗帜、标题字"
+  ],
+  [
+   "w_cmd",
+   "命令 / 数据",
+   "命令生成、JSON、ID 速查、维基"
+  ],
+  [
+   "w_art",
+   "像素 / 美术",
+   "地图画、图片转方块、像素编辑器"
+  ],
+  [
+   "w_music",
+   "音乐 / 音符盒",
+   "音符盒、红石音乐、MIDI 素材"
+  ],
+  [
+   "w_comm",
+   "社区 / 下载",
+   "中文社区、资源站、官网"
+  ],
+  [
+   "w_serv",
+   "服务器 / 实用",
+   "状态查询、服务器列表、插件站"
+  ]
+ ]
+}

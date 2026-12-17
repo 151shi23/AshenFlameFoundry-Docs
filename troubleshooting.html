@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>报错与故障排查 · AshenFlame Foundry 官方文档</title>
+<meta name="description" content="AshenFlame Foundry 全局报错速查：安装、存档、导出、转换、权限、Shizuku、存储、网络与音视频问题。">
+<link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/troubleshooting.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AshenFlame Foundry 官方文档">
+<meta property="og:title" content="报错与故障排查">
+<meta property="og:description" content="AshenFlame Foundry 全局报错速查：安装、存档、导出、转换、权限、Shizuku、存储、网络与音视频问题。">
+<meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/troubleshooting.html">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-CN", "mainEntity": [{"@type": "Question", "name": "安装时提示「解析包错误」「应用未安装」", "acceptedAnswer": {"@type": "Answer", "text": "安装包下载不完整或签名不一致。请重新下载最新完整 APK；本应用后续版本保持同一签名，可直接覆盖安装；CPU 架构仅支持 64 位 ARM（部分功能还要 arm64）。"}}, {"@type": "Question", "name": "打开后一直停在更新闸门 / 提示强制更新", "acceptedAnswer": {"@type": "Answer", "text": "启动闸门读取 Release 正文的关键词规则：首行 `更新 全部` 为提示更新（可不装），出现强更/最低/停止等词会拦截。网络不通时会回退读取仓库 policy.json；仍失败则按放行逻辑处理。若被提示更新，可直接关闭继续使用或点链接下载新版。"}}, {"@type": "Question", "name": "点更新后下载失败或很慢", "acceptedAnswer": {"@type": "Answer", "text": "Release 资产较大，建议在 Wi‑Fi 下下载；GitHub 直连不稳时换网络或稍后重试。下载链接支持断点续传。"}}, {"@type": "Question", "name": "打开某页面白屏 / 闪退", "acceptedAnswer": {"@type": "Answer", "text": "优先彻底退出后重进；进「关于 → 诊断与日志」看 AppLog 或「日志记录」里最近错误。若是某个 WebView 工具，尝试更新系统 WebView。应用崩溃会记录到 logs/last-error.txt，下次启动可弹出并一键复制。"}}, {"@type": "Question", "name": "选目录后提示「这层目录里没有 level.dat（不是存档根目录）」", "acceptedAnswer": {"@type": "Answer", "text": "选到了存档的上级或内部子目录。请进入世界文件夹，选到同时含 level.dat 与 region/（Java）或 db/（基岩）的那一层。"}}, {"@type": "Question", "name": "页面提示检测到 db/，是基岩版存档", "acceptedAnswer": {"@type": "Answer", "text": "基岩版世界不能被 Mineways 内核直接导出 OBJ。请先到「基岩 → Java 转换」选该存档转为 Java 版，再用转出的世界（含 region/）导出。"}}, {"@type": "Question", "name": "网易存档提示加密 / 解密未完成", "acceptedAnswer": {"@type": "Answer", "text": "用「网易存档解密」页重新扫描并解密到「下载/MinewaysMobile/网易存档」，再选导出的副本；普通存档不会触发解密。"}}, {"@type": "Question", "name": "系统选择器看不到 Android/data 里的存档", "acceptedAnswer": {"@type": "Answer", "text": "Android 11+ 限制访问 Android/data。改用 Shizuku 提权扫描（网易存档页）或先把存档复制到 Download 等可见目录再选。"}}, {"@type": "Question", "name": "导出结果 0 个方块 / ERR files=0 / world too old", "acceptedAnswer": {"@type": "Answer", "text": "确认是 Java 版世界（有 region/）、维度选项正确、坐标框覆盖建筑；基岩版需先转 Java。检查 Y 范围与 X/Z 起点终点顺序。"}}, {"@type": "Question", "name": "地图是空的 / 只有一半", "acceptedAnswer": {"@type": "Answer", "text": "坐标范围太小或偏了；把起点/终点扩到建筑包围盒外沿。粘贴 6 个坐标时会自动逐轴排序，但仍要确认填的是同一对角。"}}, {"@type": "Question", "name": "材质不对 / 有贴图但 GUI 里看不到", "acceptedAnswer": {"@type": "Answer", "text": "检查「导出选项 → 材质与纹理」：整幅大图 / 单独纹理模式、自定义材质包是否选对并成功合成；重新导出前旧产物已被清掉，不会混入旧贴图。"}}, {"@type": "Question", "name": "导出的 ZIP 在文件管理器里找不到", "acceptedAnswer": {"@type": "Answer", "text": "到 Download/MinewaysMobile/ 查看（Android 11+ 公共下载目录）；应用内「导出目录」是 Android/data/com.mineways/files/exports/，可用「预览模型」或分享取出。"}}, {"@type": "Question", "name": "失败弹窗 / 想反馈问题", "acceptedAnswer": {"@type": "Answer", "text": "导出失败会写入本地报错文件并给出可长按选中的报告；点复制/分享把整段发给开发者。报告包含应用版本、系统/设备、参数与原生诊断。"}}, {"@type": "Question", "name": "导出很慢或内存不足", "acceptedAnswer": {"@type": "Answer", "text": "缩小坐标范围、开启面数简化、关闭不必要的选项（如肥大块/掏空）；超大模型建议分区导出。"}}, {"@type": "Question", "name": "取消导出后按钮仍不可用", "acceptedAnswer": {"@type": "Answer", "text": "等当前内核调用返回检查点后会自动恢复（任务中心会显示已取消）；仍异常则退出重进重导一次。"}}, {"@type": "Question", "name": "转换失败或一直 0%", "acceptedAnswer": {"@type": "Answer", "text": "看结果区具体原因：常见为缺 level.dat、存档损坏、空间不足或下错了方向。换一个正常存档对比测试；转换是后台任务，可切后台等待。"}}, {"@type": "Question", "name": "转换完成但导出模型说没有 region/", "acceptedAnswer": {"@type": "Answer", "text": "只有转成 Java 版目标才会出现 region/。点「去导出模型」会在输出目录存在 level.dat 后带入导出页；不行就手动到 converted/world 重新选。"}}, {"@type": "Question", "name": "转换后游戏里打不开 / 方块错乱", "acceptedAnswer": {"@type": "Answer", "text": "两端游戏版本差异或模组内容不兼容；升级目标版本的游戏客户端，或只转原版世界。"}}, {"@type": "Question", "name": "转换太慢 / 占内存", "acceptedAnswer": {"@type": "Answer", "text": "大型世界区块多，转码耗时正常；关闭其他后台应用，保留足够存储空间。"}}, {"@type": "Question", "name": "Shizuku 工具提示未授权 / 服务未运行", "acceptedAnswer": {"@type": "Answer", "text": "先安装并启动 Shizuku（无线调试或 ADB 启动服务），再回到应用点授权；被拒后可在 Shizuku 应用里重新给本应用授权。"}}, {"@type": "Question", "name": "提权扫描找不到网易存档", "acceptedAnswer": {"@type": "Answer", "text": "先确认 Shizuku 正在运行；仍找不到就用「手动指定存档文件夹」选到含 level.dat 的层级。"}}, {"@type": "Question", "name": "相机 / 麦克风 / 通知 / 悬浮窗没权限", "acceptedAnswer": {"@type": "Answer", "text": "到系统设置 → 应用 → 本应用里手动开启权限；Android 13+ 通知权限影响任务中心进度通知与音乐后台通知；悬浮条需要「显示在其他应用上层」。"}}, {"@type": "Question", "name": "存储权限提示", "acceptedAnswer": {"@type": "Answer", "text": "Android 10+ 写公共下载走 MediaStore 一般无需权限；Android 8/9 写下载需要存储权限，未授权时部分功能会退回应用私有目录。"}}, {"@type": "Question", "name": "下载/导出产物到底在哪", "acceptedAnswer": {"@type": "Answer", "text": "优先看结果区/提示的完整路径：公共产物在 Download/MinewaysMobile/（或对应子目录）；应用私有产物在 Android/data/com.mineways/files/ 下 exports / convert / converted / repair / scrub / mocap / ysm / logan 等，用分享按钮取出。"}}, {"@type": "Question", "name": "Android/data 文件管理器进不去", "acceptedAnswer": {"@type": "Answer", "text": "系统限制。用应用内分享/导出，或到「关于 → 快捷入口 → 存储中心」查看各类占用与路径说明。"}}, {"@type": "Question", "name": "占用空间越来越大", "acceptedAnswer": {"@type": "Answer", "text": "到「关于 → 快捷入口 → 存储中心」清缓存（图片、音频、临时转换、预览缓存）；导出产物与下载文件需要自行决定是否删除。"}}, {"@type": "Question", "name": "缓存清理按钮点了没反应 / 显示缓存干净", "acceptedAnswer": {"@type": "Answer", "text": "缓存已经为空；看「产物与数据」里 exports、converted、下载/真实世界地图等目录。"}}, {"@type": "Question", "name": "开源商店加载失败 / 限流", "acceptedAnswer": {"@type": "Answer", "text": "GitHub 公开 API 有匿名限流。稍后重试或换网络；已加载数据有本地缓存。"}}, {"@type": "Question", "name": "真实世界生成取数失败", "acceptedAnswer": {"@type": "Answer", "text": "地图瓦片/Overpass 镜像不可达。换镜像、切网络或开加速后重试。"}}, {"@type": "Question", "name": "在线资源/公告/更新检查失败", "acceptedAnswer": {"@type": "Answer", "text": "应用对更新与公告都有本地/静态兜底（policy.json、缓存公告）；失败时按旧缓存显示。网络恢复后自然刷新。"}}, {"@type": "Question", "name": "云控把某个功能下架了", "acceptedAnswer": {"@type": "Answer", "text": "功能入口与页面同时受云控布尔开关（如 jobcenter_on / inbox_on / storage_on / sparse_on / plaza_on / phrase_on 等）控制；开关为 0 时入口消失并提示已关闭，等配置恢复即可。"}}, {"@type": "Question", "name": "本地播放器 KGM 播不了 / 扫不到", "acceptedAnswer": {"@type": "Answer", "text": "KGM 深藏在应用私有目录，普通权限读不到：给 Shizuku 授权后重扫全盘，或粘贴完整路径直接播放；确认文件未被加密损坏。"}}, {"@type": "Question", "name": "母带-V / 音效调不了", "acceptedAnswer": {"@type": "Answer", "text": "母带-V 接管后需先关闭它再调 EQ/低音/环绕/响度；部分机型的「低音/环绕/响度」本身不支持（会明确提示）。"}}, {"@type": "Question", "name": "GIF 转换失败", "acceptedAnswer": {"@type": "Answer", "text": "源视频编码不常见或起止/帧率设置不合理；换 MP4 常见编码、减少帧数、确认空间充足。"}}, {"@type": "Question", "name": "Blender / PhotoCraft / 真实世界 / YSM 提示架构不支持", "acceptedAnswer": {"@type": "Answer", "text": "这些功能依赖 arm64 原生库，仅 64 位 ARM 设备可用；确认安装包完整（arm64-v8a）。"}}, {"@type": "Question", "name": "Blender 提示没装环境 / 渲染失败", "acceptedAnswer": {"@type": "Answer", "text": "先授权 Shizuku → 安装环境 → 选工程；单文件缺贴图请改用工程文件夹导入，并用自检验证环境。"}}, {"@type": "Question", "name": "想反馈 bug 需要带什么", "acceptedAnswer": {"@type": "Answer", "text": "到「关于 → 诊断与日志」取全量日志（AppLog.bundle）并复制/分享；如遇崩溃，logs/last-error.txt 会记录最近异常；导出/转换失败可直接分享失败报告。"}}, {"@type": "Question", "name": "日志文件太大 / 想自己看", "acceptedAnswer": {"@type": "Answer", "text": "日志保存在 Android/data/com.mineways/files/logs/；应用内「日志记录」可按选中复制。"}}, {"@type": "Question", "name": "任务失败但页面没弹窗", "acceptedAnswer": {"@type": "Answer", "text": "失败原因在任务中心对应历史条目（结果为「导出失败：…」或错误文本），到「任务中心」或「消息中心」查看并复制。"}}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="index.html">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.4 6.1 6.1 2.4-6.1 2.4L12 19.5l-2.4-6.1L3.5 11l6.1-2.4z"/></svg></span>
+    <span class="brand-text">AshenFlame Foundry<small>官方使用文档 · v5.61+</small></span>
+  </a>
+  <span class="header-spacer"></span>
+  <div class="search-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" placeholder="搜索功能、报错、工具…" aria-label="搜索文档" data-search autocomplete="off">
+    <div class="search-results" data-search-results hidden></div>
+  </div>
+  <a class="header-link hide-sm" href="https://github.com/151shi23" target="_blank" rel="noopener">GitHub</a>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="切换主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+</header>
+<div class="mobile-backdrop" data-nav-toggle></div>
+<div class="shell">
+<aside class="sidebar" aria-label="文档导航">
+<nav><div class="side-group"><div class="side-title">开始</div>
+<a href="index.html">文档首页</a>
+<a href="getting-started.html">快速开始</a>
+<a href="troubleshooting.html" class="active">报错与故障排查</a>
+<a href="contribute.html">贡献指南</a>
+</div>
+<div class="side-group"><div class="side-title">本地功能</div>
+<a href="tools/index.html">全部本地功能</a>
+<details class="side-group" style="margin-bottom:6px">
+<summary>存档与世界 <span style="font-weight:500">8</span></summary>
+<div class="sub">
+<a href="tools/save-to-model.html">存档转模型</a>
+<a href="tools/bedrock-to-java.html">基岩版存档转 Java</a>
+<a href="tools/netease-decrypt.html">网易存档解密</a>
+<a href="tools/real-world.html">真实世界生成</a>
+<a href="tools/file-repair.html">文件修复</a>
+<a href="tools/p3d-tools.html">P3D 工程工具</a>
+<a href="tools/seed-map.html">离线种子地图</a>
+<a href="tools/pixelmap.html">像素地图存档</a>
+</div></details>
+<details class="side-group" style="margin-bottom:6px">
+<summary>模型与 3D 创作 <span style="font-weight:500">14</span></summary>
+<div class="sub">
+<a href="tools/3d-preview.html">3D 预览</a>
+<a href="tools/ar-place.html">AR 实景摆放</a>
+<a href="tools/png-to-model.html">图片转模型</a>
+<a href="tools/skin-studio.html">角色皮肤工作室</a>
+<a href="tools/blueprint.html">蓝图中心</a>
+<a href="tools/bb-to-obj.html">bb 模型转 OBJ</a>
+<a href="tools/snowstorm.html">粒子编辑器</a>
+<a href="tools/blockbench.html">Blockbench</a>
+<a href="tools/ysm-decrypt.html">YSM 解密</a>
+<a href="tools/mocap.html">动作捕捉</a>
+<a href="tools/universal-extract.html">通用资源提取</a>
+<a href="tools/ai-animation.html">AI 动画助手</a>
+<a href="tools/blender-render.html">Blender 渲染</a>
+<a href="tools/mineimator.html">Mine-imator 动画</a>
+</div></details>
+<details class="side-group" style="margin-bottom:6px">
+<summary>素材、转换与影音 <span style="font-weight:500">12</span></summary>
+<div class="sub">
+<a href="tools/format-convert.html">格式转换</a>
+<a href="tools/bedrock-pack-to-java.html">基岩材质包转 Java</a>
+<a href="tools/java-pack-to-bedrock.html">Java 材质包转基岩</a>
+<a href="tools/gif-workbench.html">GIF 工具</a>
+<a href="tools/brand-scrub.html">剪辑标识清除</a>
+<a href="tools/opencut.html">视频剪辑</a>
+<a href="tools/landscape-enhance.html">风景增强</a>
+<a href="tools/photocraft.html">PhotoCraft 修图</a>
+<a href="tools/phrase-toolbox.html">串词工具箱</a>
+<a href="tools/color-code.html">颜色代码</a>
+<a href="tools/music-player.html">音乐播放器</a>
+<a href="tools/local-player.html">本地播放器</a>
+</div></details>
+<details class="side-group" style="margin-bottom:6px">
+<summary>资源、社区与娱乐 <span style="font-weight:500">5</span></summary>
+<div class="sub">
+<a href="tools/cloud-train.html">云间列车</a>
+<a href="tools/rhine-lab.html">莱茵生命终端</a>
+<a href="tools/mini-game.html">寂零快跑</a>
+<a href="tools/plaza.html">资源广场</a>
+<a href="tools/komi-store.html">开源商店</a>
+</div></details>
+<details class="side-group" style="margin-bottom:6px">
+<summary>系统工具与进阶玩法 <span style="font-weight:500">9</span></summary>
+<div class="sub">
+<a href="tools/storage-center.html">存储中心</a>
+<a href="tools/vault.html">文件保险箱</a>
+<a href="tools/sparse-file.html">稀疏文件制作器</a>
+<a href="tools/magicloader.html">基岩版启动器</a>
+<a href="tools/log-diagnosis.html">日志诊断</a>
+<a href="tools/security-guard.html">安全守护</a>
+<a href="tools/astrbot.html">AstrBot 机器人</a>
+<a href="tools/gjgjx.html">搞机工具箱</a>
+<a href="tools/prism.html">棱镜玩机</a>
+</div></details>
+<details class="side-group" style="margin-bottom:6px">
+<summary>关于页快捷入口 <span style="font-weight:500">2</span></summary>
+<div class="sub">
+<a href="tools/job-center.html">任务中心</a>
+<a href="tools/inbox.html">消息中心</a>
+</div></details>
+</div>
+<div class="side-group"><div class="side-title">在线工具</div>
+<a href="online/index.html">在线工具总览</a>
+<a href="online/w_sinc.html">Sincerity 工具箱</a>
+<a href="online/w_stock.html">视频 / 图片素材</a>
+<a href="online/w_skin.html">皮肤 / 头像</a>
+<a href="online/w_model.html">模型 / 粒子 / 3D</a>
+<a href="online/w_tex.html">材质 / 资源包</a>
+<a href="online/w_build.html">建筑 / 规划</a>
+<a href="online/w_cmd.html">命令 / 数据</a>
+<a href="online/w_art.html">像素 / 美术</a>
+<a href="online/w_music.html">音乐 / 音符盒</a>
+<a href="online/w_comm.html">社区 / 下载</a>
+<a href="online/w_serv.html">服务器 / 实用</a>
+</div></nav></aside>
+<div class="main-wrap">
+  <main class="main" id="content">
+<div class="breadcrumb"><a href="index.html">首页</a><span aria-hidden="true">/</span><span>报错与故障排查</span></div>
+<h1>报错与故障排查</h1>
+<p class="lead">先按你看到的现象定位：安装、存档识别、导出 OBJ、存档转换、权限与 Shizuku、存储、网络、音视频渲染、日志回报。每个功能更具体的报错，在对应功能页末尾的「常见报错与解决」里。</p>
+<div class="callout tip"><div class="c-title">反馈问题时带上三样</div><p>① 具体操作步骤；② 结果区完整文本（可点「复制结果 / 分享结果」）；③ 关于 → 诊断与日志 → 日志记录（全量日志）。有这三样，多数问题能一次定位。</p></div>
+<h2 id="g0">安装与启动</h2>
+<div class="table-wrap"><table><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">安装时提示「解析包错误」「应用未安装」</td><td>安装包下载不完整或签名不一致。请重新下载最新完整 APK；本应用后续版本保持同一签名，可直接覆盖安装；CPU 架构仅支持 64 位 ARM（部分功能还要 arm64）。</td></tr><tr><td class="q">打开后一直停在更新闸门 / 提示强制更新</td><td>启动闸门读取 Release 正文的关键词规则：首行 `更新 全部` 为提示更新（可不装），出现强更/最低/停止等词会拦截。网络不通时会回退读取仓库 policy.json；仍失败则按放行逻辑处理。若被提示更新，可直接关闭继续使用或点链接下载新版。</td></tr><tr><td class="q">点更新后下载失败或很慢</td><td>Release 资产较大，建议在 Wi‑Fi 下下载；GitHub 直连不稳时换网络或稍后重试。下载链接支持断点续传。</td></tr><tr><td class="q">打开某页面白屏 / 闪退</td><td>优先彻底退出后重进；进「关于 → 诊断与日志」看 AppLog 或「日志记录」里最近错误。若是某个 WebView 工具，尝试更新系统 WebView。应用崩溃会记录到 logs/last-error.txt，下次启动可弹出并一键复制。</td></tr></tbody></table></div>
+<h2 id="g1">存档识别与加载</h2>
+<div class="table-wrap"><table><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">选目录后提示「这层目录里没有 level.dat（不是存档根目录）」</td><td>选到了存档的上级或内部子目录。请进入世界文件夹，选到同时含 level.dat 与 region/（Java）或 db/（基岩）的那一层。</td></tr><tr><td class="q">页面提示检测到 db/，是基岩版存档</td><td>基岩版世界不能被 Mineways 内核直接导出 OBJ。请先到「基岩 → Java 转换」选该存档转为 Java 版，再用转出的世界（含 region/）导出。</td></tr><tr><td class="q">网易存档提示加密 / 解密未完成</td><td>用「网易存档解密」页重新扫描并解密到「下载/MinewaysMobile/网易存档」，再选导出的副本；普通存档不会触发解密。</td></tr><tr><td class="q">系统选择器看不到 Android/data 里的存档</td><td>Android 11+ 限制访问 Android/data。改用 Shizuku 提权扫描（网易存档页）或先把存档复制到 Download 等可见目录再选。</td></tr></tbody></table></div>
+<h2 id="g2">导出 OBJ / 模型</h2>
+<div class="table-wrap"><table><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">导出结果 0 个方块 / ERR files=0 / world too old</td><td>确认是 Java 版世界（有 region/）、维度选项正确、坐标框覆盖建筑；基岩版需先转 Java。检查 Y 范围与 X/Z 起点终点顺序。</td></tr><tr><td class="q">地图是空的 / 只有一半</td><td>坐标范围太小或偏了；把起点/终点扩到建筑包围盒外沿。粘贴 6 个坐标时会自动逐轴排序，但仍要确认填的是同一对角。</td></tr><tr><td class="q">材质不对 / 有贴图但 GUI 里看不到</td><td>检查「导出选项 → 材质与纹理」：整幅大图 / 单独纹理模式、自定义材质包是否选对并成功合成；重新导出前旧产物已被清掉，不会混入旧贴图。</td></tr><tr><td class="q">导出的 ZIP 在文件管理器里找不到</td><td>到 Download/MinewaysMobile/ 查看（Android 11+ 公共下载目录）；应用内「导出目录」是 Android/data/com.mineways/files/exports/，可用「预览模型」或分享取出。</td></tr><tr><td class="q">失败弹窗 / 想反馈问题</td><td>导出失败会写入本地报错文件并给出可长按选中的报告；点复制/分享把整段发给开发者。报告包含应用版本、系统/设备、参数与原生诊断。</td></tr><tr><td class="q">导出很慢或内存不足</td><td>缩小坐标范围、开启面数简化、关闭不必要的选项（如肥大块/掏空）；超大模型建议分区导出。</td></tr><tr><td class="q">取消导出后按钮仍不可用</td><td>等当前内核调用返回检查点后会自动恢复（任务中心会显示已取消）；仍异常则退出重进重导一次。</td></tr></tbody></table></div>
+<h2 id="g3">存档转换（基岩 ⇄ Java）</h2>
+<div class="table-wrap"><table><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">转换失败或一直 0%</td><td>看结果区具体原因：常见为缺 level.dat、存档损坏、空间不足或下错了方向。换一个正常存档对比测试；转换是后台任务，可切后台等待。</td></tr><tr><td class="q">转换完成但导出模型说没有 region/</td><td>只有转成 Java 版目标才会出现 region/。点「去导出模型」会在输出目录存在 level.dat 后带入导出页；不行就手动到 converted/world 重新选。</td></tr><tr><td class="q">转换后游戏里打不开 / 方块错乱</td><td>两端游戏版本差异或模组内容不兼容；升级目标版本的游戏客户端，或只转原版世界。</td></tr><tr><td class="q">转换太慢 / 占内存</td><td>大型世界区块多，转码耗时正常；关闭其他后台应用，保留足够存储空间。</td></tr></tbody></table></div>
+<h2 id="g4">权限与 Shizuku</h2>
+<div class="table-wrap"><table><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">Shizuku 工具提示未授权 / 服务未运行</td><td>先安装并启动 Shizuku（无线调试或 ADB 启动服务），再回到应用点授权；被拒后可在 Shizuku 应用里重新给本应用授权。</td></tr><tr><td class="q">提权扫描找不到网易存档</td><td>先确认 Shizuku 正在运行；仍找不到就用「手动指定存档文件夹」选到含 level.dat 的层级。</td></tr><tr><td class="q">相机 / 麦克风 / 通知 / 悬浮窗没权限</td><td>到系统设置 → 应用 → 本应用里手动开启权限；Android 13+ 通知权限影响任务中心进度通知与音乐后台通知；悬浮条需要「显示在其他应用上层」。</td></tr><tr><td class="q">存储权限提示</td><td>Android 10+ 写公共下载走 MediaStore 一般无需权限；Android 8/9 写下载需要存储权限，未授权时部分功能会退回应用私有目录。</td></tr></tbody></table></div>
+<h2 id="g5">文件与存储</h2>
+<div class="table-wrap"><table><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">下载/导出产物到底在哪</td><td>优先看结果区/提示的完整路径：公共产物在 Download/MinewaysMobile/（或对应子目录）；应用私有产物在 Android/data/com.mineways/files/ 下 exports / convert / converted / repair / scrub / mocap / ysm / logan 等，用分享按钮取出。</td></tr><tr><td class="q">Android/data 文件管理器进不去</td><td>系统限制。用应用内分享/导出，或到「关于 → 快捷入口 → 存储中心」查看各类占用与路径说明。</td></tr><tr><td class="q">占用空间越来越大</td><td>到「关于 → 快捷入口 → 存储中心」清缓存（图片、音频、临时转换、预览缓存）；导出产物与下载文件需要自行决定是否删除。</td></tr><tr><td class="q">缓存清理按钮点了没反应 / 显示缓存干净</td><td>缓存已经为空；看「产物与数据」里 exports、converted、下载/真实世界地图等目录。</td></tr></tbody></table></div>
+<h2 id="g6">网络与在线功能</h2>
+<div class="table-wrap"><table><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">开源商店加载失败 / 限流</td><td>GitHub 公开 API 有匿名限流。稍后重试或换网络；已加载数据有本地缓存。</td></tr><tr><td class="q">真实世界生成取数失败</td><td>地图瓦片/Overpass 镜像不可达。换镜像、切网络或开加速后重试。</td></tr><tr><td class="q">在线资源/公告/更新检查失败</td><td>应用对更新与公告都有本地/静态兜底（policy.json、缓存公告）；失败时按旧缓存显示。网络恢复后自然刷新。</td></tr><tr><td class="q">云控把某个功能下架了</td><td>功能入口与页面同时受云控布尔开关（如 jobcenter_on / inbox_on / storage_on / sparse_on / plaza_on / phrase_on 等）控制；开关为 0 时入口消失并提示已关闭，等配置恢复即可。</td></tr></tbody></table></div>
+<h2 id="g7">音频、视频与渲染</h2>
+<div class="table-wrap"><table><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">本地播放器 KGM 播不了 / 扫不到</td><td>KGM 深藏在应用私有目录，普通权限读不到：给 Shizuku 授权后重扫全盘，或粘贴完整路径直接播放；确认文件未被加密损坏。</td></tr><tr><td class="q">母带-V / 音效调不了</td><td>母带-V 接管后需先关闭它再调 EQ/低音/环绕/响度；部分机型的「低音/环绕/响度」本身不支持（会明确提示）。</td></tr><tr><td class="q">GIF 转换失败</td><td>源视频编码不常见或起止/帧率设置不合理；换 MP4 常见编码、减少帧数、确认空间充足。</td></tr><tr><td class="q">Blender / PhotoCraft / 真实世界 / YSM 提示架构不支持</td><td>这些功能依赖 arm64 原生库，仅 64 位 ARM 设备可用；确认安装包完整（arm64-v8a）。</td></tr><tr><td class="q">Blender 提示没装环境 / 渲染失败</td><td>先授权 Shizuku → 安装环境 → 选工程；单文件缺贴图请改用工程文件夹导入，并用自检验证环境。</td></tr></tbody></table></div>
+<h2 id="g8">日志与问题回报</h2>
+<div class="table-wrap"><table><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">想反馈 bug 需要带什么</td><td>到「关于 → 诊断与日志」取全量日志（AppLog.bundle）并复制/分享；如遇崩溃，logs/last-error.txt 会记录最近异常；导出/转换失败可直接分享失败报告。</td></tr><tr><td class="q">日志文件太大 / 想自己看</td><td>日志保存在 Android/data/com.mineways/files/logs/；应用内「日志记录」可按选中复制。</td></tr><tr><td class="q">任务失败但页面没弹窗</td><td>失败原因在任务中心对应历史条目（结果为「导出失败：…」或错误文本），到「任务中心」或「消息中心」查看并复制。</td></tr></tbody></table></div>
+<h2 id="per-tool">按功能查报错</h2><p>下面每个功能页都附带该功能源码中出现过的提示与对应处理：</p><div class="grid cols-2">
+<a class="tool-card" href="tools/save-to-model.html"><span class="tc-title">存档转模型</span><span class="tc-desc">把 Java 版 Minecraft 存档（含自动解密的网易存档）离线导出成带贴图的 OBJ / MTL 三维模型。内核是原生 Mineways C++ 代码，面剔除、坐标、贴图全部在…</span><span class="tc-key">export · 本地工具 · 核心功能</span></a><a class="tool-card" href="tools/bedrock-to-java.html"><span class="tc-title">基岩版存档转 Java</span><span class="tc-desc">用内置的 Chunker 内核离线把基岩版世界（level.dat + db/）转换成 Java 版世界（level.dat + region/）。转换在应用私有目录进行，原始存档只读…</span><span class="tc-key">tools · 本地工具 · Chunker 内核</span></a><a class="tool-card" href="tools/netease-decrypt.html"><span class="tc-title">网易存档解密</span><span class="tc-desc">专门处理网易版《我的世界》的加密存档：扫描本机存档（普通读取或 Shizuku 提权），识别加密状态，在副本上自动解密并导出到「下载/MinewaysMobile/网易存档」，再交给「…</span><span class="tc-key">world · 本地工具 · 自动扫描/提权</span></a><a class="tool-card" href="tools/real-world.html"><span class="tc-title">真实世界生成</span><span class="tc-desc">内置 Arnis 原项目交叉编译的内核（libarnis.so）：从真实世界地图数据取瓦片，在手机本地生成一个 Minecraft（Java 版）存档。只用命令行核心，不需要桌面环境；…</span><span class="tc-key">realworld · 本地工具 · 需 arm64</span></a><a class="tool-card" href="tools/file-repair.html"><span class="tc-title">文件修复</span><span class="tc-desc">自动识别并修复 Prisma3D 工程包（2.0 / 3.0）、通用 ZIP、图片、音频与 Blockbench（BB）导出物。流程是选文件 → 自动识别 → 开始修复 → 输出报告与…</span><span class="tc-key">repair · 本地工具 · 多格式</span></a><a class="tool-card" href="tools/p3d-tools.html"><span class="tc-title">P3D 工程工具</span><span class="tc-desc">处理 Prisma3D 工程包：识别版本与内容、修复被改过的头部、解包到 Download，并导出内部数据结构报告；还能把工程转 OBJ、转 Blockbench（静态 / 骨骼 / …</span><span class="tc-key">p3d · 本地工具 · Prisma3D</span></a><a class="tool-card" href="tools/seed-map.html"><span class="tc-title">离线种子地图</span><span class="tc-desc">输入种子、Java 版本与维度，用 cubiomes 原生内核离线生成群系地图；可查结构、要塞、出生点、史莱姆区块，点地图任意位置查该处群系，长按把该点设为地图中心。…</span><span class="tc-key">seedmap · 本地工具 · cubiomes 内核</span></a><a class="tool-card" href="tools/pixelmap.html"><span class="tc-title">像素地图存档</span><span class="tc-desc">原生接入像素地图开放平台（goto.pixelmap.cc）的只读接口：搜索玩家公开地图，查看详情后在作者授权允许下载时，直接把地图包下载到「下载/像素地图」，不用离开应用。…</span><span class="tc-key">pixelmap · 本地工具 · 在线搜索下载</span></a><a class="tool-card" href="tools/3d-preview.html"><span class="tc-title">3D 预览</span><span class="tc-desc">离线 3D 预览 OBJ 与 MTL，不用安装额外软件。内核是内置的 three.js（OBJLoader / MTLLoader / OrbitControls），完全放在 asse…</span><span class="tc-key">preview · 本地工具 · three.js 离线</span></a><a class="tool-card" href="tools/ar-place.html"><span class="tc-title">AR 实景摆放</span><span class="tc-desc">摄像头预览铺底，透明 WebGL 层叠加 three.js 模型，把 Minecraft 作品摆在现实桌面上看比例。离线可用、不依赖 ARCore，兼容所有带摄像头的机型；支持 SAF…</span><span class="tc-key">arplace · 本地工具 · 无需 ARCore</span></a><a class="tool-card" href="tools/png-to-model.html"><span class="tc-title">图片转模型</span><span class="tc-desc">把纯色背景或全透明背景的像素图逐像素转成 Blockbench 的 .bbmodel，同时产出 .obj / .mtl / .png（OBJ 引用同名贴图）。转换核心是纯算法的 Pix…</span><span class="tc-key">png2model · 本地工具 · 像素画转模型</span></a><a class="tool-card" href="tools/skin-studio.html"><span class="tc-title">角色皮肤工作室</span><span class="tc-desc">内嵌 SkinCrafter（基于 eheikes/mc-skin-editor 的 Apache-2.0 内核）：2D 像素笔刷 + 3D 实时预览，直接在模型上涂色，支持图层显隐、…</span><span class="tc-key">skinstudio · 本地工具 · 需 WebView</span></a><a class="tool-card" href="tools/blueprint.html"><span class="tc-title">蓝图中心</span><span class="tc-desc">导入 Java / 基岩的建筑结构文件，直接在手机上三维预览、查看尺寸与方块构成，不用先装进存档。内核为内嵌 Web 前端（Vite + Svelte 5 + three.js），自行…</span><span class="tc-key">blueprint · 本地工具 · 体素 3D 预览</span></a><a class="tool-card" href="tools/bb-to-obj.html"><span class="tc-title">bb 模型转 OBJ</span><span class="tc-desc">把内置的离线 Blockbench 内核当成转换引擎：在 WebView 的 iframe 里加载模型、取回产物，再落盘为 OBJ / MTL / 贴图。转换无需联网，界面只负责选文件…</span><span class="tc-key">bb2obj · 本地工具 · 内置 Blockbench 内核</span></a><a class="tool-card" href="tools/snowstorm.html"><span class="tc-title">粒子编辑器</span><span class="tc-desc">内置 JannisX11 的 Snowstorm（Minecraft 基岩版粒子编辑器，GPL-3.0）离线汉化版，镜像在 assets/snowstorm，全离线运行不联网；导出入口…</span><span class="tc-key">particle · 本地工具 · Snowstorm 离线版</span></a><a class="tool-card" href="tools/blockbench.html"><span class="tc-title">Blockbench</span><span class="tc-desc">内置 Blockbench 模型编辑器。支持 offline（加载打包进 assets 的离线版，无网也能建模）与 online（加载官方 web.blockbench.net，需网络…</span><span class="tc-key">blockbench · 本地工具 · 在线/离线双模式</span></a><a class="tool-card" href="tools/ysm-decrypt.html"><span class="tc-title">YSM 解密</span><span class="tc-desc">把 Yes Steve Model 的 .ysm 模型解密并还原成可在 Blockbench 里继续编辑的工程。内核来自 OpenYSM/YSMParser（MIT，C++/JNI）；…</span><span class="tc-key">ysm · 本地工具 · 仅 arm64</span></a><a class="tool-card" href="tools/mocap.html"><span class="tc-title">动作捕捉</span><span class="tc-desc">手机相机实时采集人体动作，本地解算成 Minecraft 五骨骼 .animation.json：相机 → MediaPipe Pose（heavy 优先）→ 33 点归一化关键点 →…</span><span class="tc-key">mocap · 本地工具 · 相机/CSV</span></a><a class="tool-card" href="tools/universal-extract.html"><span class="tc-title">通用资源提取</span><span class="tc-desc">扫描 APK、压缩包、PSD、GLB、BBModel、PMX、OBJ 等容器，列出内部资源清单，支持先预览再按条目导出到「下载/通用资源提取」。解算全部在 ue 包内完成（纯 Java…</span><span class="tc-key">uniextract · 本地工具 · 纯离线</span></a><a class="tool-card" href="tools/ai-animation.html"><span class="tc-title">AI 动画助手</span><span class="tc-desc">用自然语言描述动画逻辑（主打 logo 场景），由你自配的 OpenAI 兼容接口生成 Blockbench / 基岩版动画 JSON、Snowstorm 粒子 JSON 或 Mola…</span><span class="tc-key">ai · 本地工具 · 自备 API Key</span></a><a class="tool-card" href="tools/blender-render.html"><span class="tc-title">Blender 渲染</span><span class="tc-desc">在手机本地跑完整 Blender：通过 Shizuku 提权安装 glibc sysroot 与官方 Blender（运行时下载，不打进 APK），选择 .blend 工程或整个工程文…</span><span class="tc-key">blender · 本地工具 · Shizuku + 运行时</span></a><a class="tool-card" href="tools/mineimator.html"><span class="tc-title">Mine-imator 动画</span><span class="tc-desc">内置 Mine-imator 动画工作室（Qt/原生引擎）：建模、摆动作、设置关键帧并渲染出片，全离线运行。不支持的 CPU 架构会在进入时提示，不会闪退。…</span><span class="tc-key">mineimator · 本地工具 · 内置工作室</span></a><a class="tool-card" href="tools/format-convert.html"><span class="tc-title">格式转换</span><span class="tc-desc">图片、音频、模型三类互转：图片走平台解码（WebP/AVIF/HEIC 等，stb 兜底 BMP/TGA/PSD/HDR/GIF 首帧）；音频走 MediaCodec 转 WAV / …</span><span class="tc-key">fmtconv · 本地工具 · 图片/音频/模型</span></a><a class="tool-card" href="tools/bedrock-pack-to-java.html"><span class="tc-title">基岩材质包转 Java</span><span class="tc-desc">把基岩版材质包（.mcpack / .zip）离线转成 Java 版资源包：贴图无损转换、动画帧重排、语言文件与声音定义映射，并附降级清单。内核为 libpackcore.so（957…</span><span class="tc-key">packconv · 本地工具 · 离线</span></a><a class="tool-card" href="tools/java-pack-to-bedrock.html"><span class="tc-title">Java 材质包转基岩</span><span class="tc-desc">把 Java 版材质包离线转成基岩 .mcpack：改名表反查、动画帧重排成竖条、lang 与声音反写，附降级清单。入口会自动带上 java2bedrock 方向参数。…</span><span class="tc-key">packj2b · 本地工具 · 离线</span></a><a class="tool-card" href="tools/gif-workbench.html"><span class="tc-title">GIF 工具</span><span class="tc-desc">GIF 工作台五合一：视频 → GIF（MP4/MKV/WebM/MOV 等，可设起止时间、帧率、宽度）、拆帧（GIF/视频逐帧导出 PNG，最多 96 帧）、多图合成 GIF、单图旋…</span><span class="tc-key">gif · 本地工具 · 五合一</span></a><a class="tool-card" href="tools/brand-scrub.html"><span class="tc-title">剪辑标识清除</span><span class="tc-desc">把剪映 / 快影 / 必剪写进视频元数据的标识抹掉，让平台读不到「剪辑软件同款」线索。盒子级清洗：只改写元数据盒，画面与音频一个字节都不动，文件长度与绝对偏移保持不变。支持一次添加多个…</span><span class="tc-key">scrub · 本地工具 · 不转码</span></a><a class="tool-card" href="tools/opencut.html"><span class="tc-title">视频剪辑</span><span class="tc-desc">OpenCut 离线剪辑器：多轨时间轴、文字描边阴影、出入场动画、导出 MP4。页面本体是 Next.js 静态产物（assets/opencut，约 38MB），首次使用需要下载/解…</span><span class="tc-key">opencut · 本地工具 · 白名单功能</span></a><a class="tool-card" href="tools/landscape-enhance.html"><span class="tc-title">风景增强</span><span class="tc-desc">一张风景照自动精修：多尺度感知 → 逐 tile 修改计划 → 执行（白平衡 / 去雾 / Base-Detail 提亮 / CLAHE / OKLab 提饱和 / 显著度调制清晰度 …</span><span class="tc-key">landscape · 本地工具 · 纯 Java 离线</span></a><a class="tool-card" href="tools/photocraft.html"><span class="tc-title">PhotoCraft 修图</span><span class="tc-desc">Rust + egui + wgpu 写的完整修图软件：图层、选区、画笔、调色、曲线、滤镜，原生渲染，全离线。整个界面与引擎静态链接在 libphotocraft_android.so…</span><span class="tc-key">photocraft · 本地工具 · Rust 引擎 · 仅 arm64</span></a><a class="tool-card" href="tools/phrase-toolbox.html"><span class="tc-title">串词工具箱</span><span class="tc-desc">纯本地串词工具箱：内置大量串词与谐音表，可新增/编辑/隐藏，批量勾选后复制或分享（复制时可一键把词换成谐音写法）；还能把勾选的串词渲染成图片表情包存相册并拉起分享；支持从 txt / …</span><span class="tc-key">phrase · 本地工具</span></a><a class="tool-card" href="tools/color-code.html"><span class="tc-title">颜色代码</span><span class="tc-desc">Minecraft 颜色与格式代码速查 + 实时预览：16 个基础色（§0~§f）、格式代码（§k §l §m §n §o §r）、基岩版 §g（Minecoin 金）、Java 1.…</span><span class="tc-key">colorcode · 本地工具 · 完全离线</span></a><a class="tool-card" href="tools/music-player.html"><span class="tc-title">音乐播放器</span><span class="tc-desc">MSCD 静态站点 + 原生播放桥：网页负责搜索、歌单、队列与歌词，出声与锁屏控制在原生 MusicService。支持多个音源轮换、自定义 https 音源、本机导入、悬浮播放条（可…</span><span class="tc-key">music · 本地工具 · 需网络</span></a><a class="tool-card" href="tools/local-player.html"><span class="tc-title">本地播放器</span><span class="tc-desc">KGM / KGMA / VPR 与普通音频统一播，无损且全程不落盘：KGM 走本机 HTTP 流服务边解密边吐字节；普通格式直接把可读路径交给系统解码器。带 EQ、低音、环绕、响度，…</span><span class="tc-key">localplayer · 本地工具 · 白名单功能</span></a><a class="tool-card" href="tools/cloud-train.html"><span class="tc-title">云间列车</span><span class="tc-desc">落日、云海与穿云而过的列车：零依赖单文件 WebGL2 实时动画（assets/cloudtrain），可调速度、云量、染色、曝光，并把渲染视频保存到设备。页面走虚拟 HTTPS 源，…</span><span class="tc-key">cloudtrain · 本地工具 · WebGL 演示</span></a><a class="tool-card" href="tools/rhine-lab.html"><span class="tc-title">莱茵生命终端</span><span class="tc-desc">明日方舟莱茵生命终端的 3D 复刻展示：档案阵列与结构查看，全部离线打包（assets/rhinelab，MIT 项目 RhineLabUI），无需联网。…</span><span class="tc-key">rhinelab · 本地工具 · 离线展示</span></a><a class="tool-card" href="tools/mini-game.html"><span class="tc-title">寂零快跑</span><span class="tc-desc">内置小游戏《寂零快跑》，用于导出等进度时打发时间。本体是纯静态 HTML5（canvas + 9 个 JS 模块 + 素材，位于 assets/minigame），走虚拟 HTTPS …</span><span class="tc-key">game · 本地工具 · 内置小游戏</span></a><a class="tool-card" href="tools/plaza.html"><span class="tc-title">资源广场</span><span class="tc-desc">官方精选地图、人物模型、纹理包与通用资源聚合页：浏览、预览、下载到设备并交由其他工具打开。云端可用 plaza_on 开关整页下架，也保留旧版界面入口（可切换）。…</span><span class="tc-key">plaza · 本地工具 · 官方资源</span></a><a class="tool-card" href="tools/komi-store.html"><span class="tc-title">开源商店</span><span class="tc-desc">GitHub 开源安卓应用商店：热门、最近更新、搜索、已浏览，按机型/架构选包下载安装。数据来自 GitHub 公开 API，仅收录开源项目；引擎为纯 Java 的 KomiCore，…</span><span class="tc-key">komi · 本地工具 · 需网络</span></a><a class="tool-card" href="tools/storage-center.html"><span class="tc-title">存储中心</span><span class="tc-desc">统一查看本机占用：缓存（内部 + 外部缓存目录）与产物数据（应用外部目录、内部 files 子目录、公共下载/MinewaysMobile）分别统计，按目录列出大小与文件数。一键清理缓…</span><span class="tc-key">storage · 统一层功能 · 关于页入口</span></a><a class="tool-card" href="tools/vault.html"><span class="tc-title">文件保险箱</span><span class="tc-desc">口令 + 密钥双因子加密任意单文件 ⇄ 加密容器（.寂密）：Argon2id 派生主密钥、AES-256-GCM 双层分块加密，文件头/元数据/每个数据块都带认证，改一个字节都打不开。…</span><span class="tc-key">vault · 本地工具 · 密码学离线</span></a><a class="tool-card" href="tools/sparse-file.html"><span class="tc-title">稀疏文件制作器</span><span class="tc-desc">填文件名与大小，生成一个声明大小等于输入值、磁盘实际占用几乎为 0 字节的稀疏文件（Linux ftruncate 只改 inode size，不分配数据块）。页面会实测并如实标注该存…</span><span class="tc-key">sparse · 本地工具 · 需要支持稀疏的文件系统</span></a><a class="tool-card" href="tools/magicloader.html"><span class="tc-title">基岩版启动器</span><span class="tc-desc">托管 Minecraft 基岩版（com.mojang.minecraftpe），加载 MagicLoader 渲染引擎与光影包。支持导入光影 ZIP/自动发现外部目录、选择后下次启动…</span><span class="tc-key">magicloader · 本地工具 · 需 Android 10+</span></a><a class="tool-card" href="tools/log-diagnosis.html"><span class="tc-title">日志诊断</span><span class="tc-desc">选一个日志包或单个日志文件，引擎自动识别来源（MC 启动器/游戏、JVM 崩溃、logcat、tombstone、Windows 事件/蓝屏/CBS/DXDiag、Linux sysl…</span><span class="tc-key">logan · 本地工具 · 全程离线</span></a><a class="tool-card" href="tools/security-guard.html"><span class="tc-title">安全守护</span><span class="tc-desc">检测「没人碰屏幕但界面自己在动」的远程操控/自动点击器：一屏四段（状态 / 检测 / 处置 / 溯源日志），缺授权才提示；发现异常按策略进入 Lockdown，先只掐嫌疑应用自己的联网…</span><span class="tc-key">guard · 本地工具 · 需多项权限</span></a><a class="tool-card" href="tools/astrbot.html"><span class="tc-title">AstrBot 机器人</span><span class="tc-desc">在手机内一键部署 AstrBot（电脑最新版）+ QQ 桥：二级导航分「总览 / 连接 / 运维」——总览做状态与部署前环境自检；连接负责桥、QQ 扫码与跳浏览器打开 WebUI；运维…</span><span class="tc-key">astrbot · 本地工具 · Shizuku 部署</span></a><a class="tool-card" href="tools/gjgjx.html"><span class="tc-title">搞机工具箱</span><span class="tc-desc">ADB 图形化玩机：设备信息、应用管理、安装推送、显示控制、终端。离线网页版打包在 assets/gjgjx，配合原生 USB 桥把浏览器的 WebUSB 调用映射到安卓端（无 Web…</span><span class="tc-key">gjgjx · 本地工具 · 离线网页 + USB 桥</span></a><a class="tool-card" href="tools/prism.html"><span class="tc-title">棱镜玩机</span><span class="tc-desc">按本机系统自动裁剪的玩机工具箱：小米/澎湃OS、vivo/iQOO OriginOS、OPPO/一加/真我 ColorOS 专属表与通用表，用户可手动切换。所有功能都是「读现值 → 写…</span><span class="tc-key">prism · 本地工具 · 多品牌 ROM</span></a><a class="tool-card" href="tools/job-center.html"><span class="tc-title">任务中心</span><span class="tc-desc">统一后台任务队列：导出、格式转换、材质包转换、P3D、GIF 等长任务都在这里排队，提供进度、通知、取消、历史记录；进程被杀重启后未完成任务标记为「已中断」并可重试（仅登记了工厂的任务…</span><span class="tc-key">jobs · 统一层功能 · 关于页入口</span></a><a class="tool-card" href="tools/inbox.html"><span class="tc-title">消息中心</span><span class="tc-desc">把更新、任务动态、公告聚合在一页：更新区显示 UpdateState 状态/目标与上次检查时间及发布页入口；任务动态显示任务中心前 12 条及状态/结果；公告显示前 12 条、已读/未…</span><span class="tc-key">inbox · 统一层功能 · 关于页入口</span></a>
+</div>
+  </main>
+  <aside class="page-toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#g0">安装与启动</a><a href="#g1">存档识别与加载</a><a href="#g2">导出 OBJ / 模型</a><a href="#g3">存档转换（基岩 ⇄ Java）</a><a href="#g4">权限与 Shizuku</a><a href="#g5">文件与存储</a><a href="#g6">网络与在线功能</a><a href="#g7">音频、视频与渲染</a><a href="#g8">日志与问题回报</a><a href="#per-tool">按功能查报错</a></aside>
+</div>
+</div>
+<footer class="site-footer">
+  <div class="foot-row">
+    <div>AshenFlame Foundry 官方文档 · 主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI</div>
+    <div><a href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener">文档仓库</a> · <a href="contribute.html">参与贡献</a> · <a href="llms.txt">llms.txt</a> · <a href="sitemap.xml">站点地图</a></div>
+  </div>
+</footer>
+<script>window.__BASE__ = "";</script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文档首页 · AshenFlame Foundry 官方文档</title>
+<meta name="description" content="AshenFlame Foundry 官方使用文档：逐个介绍本机功能与在线工具怎么用、产物落在哪、报错怎么解。">
+<link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/index.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AshenFlame Foundry 官方文档">
+<meta property="og:title" content="文档首页">
+<meta property="og:description" content="AshenFlame Foundry 官方使用文档：逐个介绍本机功能与在线工具怎么用、产物落在哪、报错怎么解。">
+<meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/index.html">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "AshenFlame Foundry 官方文档", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/", "inLanguage": "zh-CN", "description": "AshenFlame Foundry 工具箱官方使用文档，覆盖每个本地功能与在线工具的使用、产物与报错处理。", "author": {"@type": "Person", "name": "151shi23"}}</script>
+</head>
+<body>
+<header class="site-header">
+  <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="index.html">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.4 6.1 6.1 2.4-6.1 2.4L12 19.5l-2.4-6.1L3.5 11l6.1-2.4z"/></svg></span>
+    <span class="brand-text">AshenFlame Foundry<small>官方使用文档 · v5.61+</small></span>
+  </a>
+  <span class="header-spacer"></span>
+  <div class="search-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" placeholder="搜索功能、报错、工具…" aria-label="搜索文档" data-search autocomplete="off">
+    <div class="search-results" data-search-results hidden></div>
+  </div>
+  <a class="header-link hide-sm" href="https://github.com/151shi23" target="_blank" rel="noopener">GitHub</a>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="切换主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+</header>
+<div class="mobile-backdrop" data-nav-toggle></div>
+<div class="shell">
+<aside class="sidebar" aria-label="文档导航">
+<nav><div class="side-group"><div class="side-title">开始</div>
+<a href="index.html" class="active">文档首页</a>
+<a href="getting-started.html">快速开始</a>
+<a href="troubleshooting.html">报错与故障排查</a>
+<a href="contribute.html">贡献指南</a>
+</div>
+<div class="side-group"><div class="side-title">本地功能</div>
+<a href="tools/index.html">全部本地功能</a>
+<details class="side-group" style="margin-bottom:6px">
+<summary>存档与世界 <span style="font-weight:500">8</span></summary>
+<div class="sub">
+<a href="tools/save-to-model.html">存档转模型</a>
+<a href="tools/bedrock-to-java.html">基岩版存档转 Java</a>
+<a href="tools/netease-decrypt.html">网易存档解密</a>
+<a href="tools/real-world.html">真实世界生成</a>
+<a href="tools/file-repair.html">文件修复</a>
+<a href="tools/p3d-tools.html">P3D 工程工具</a>
+<a href="tools/seed-map.html">离线种子地图</a>
+<a href="tools/pixelmap.html">像素地图存档</a>
+</div></details>
+<details class="side-group" style="margin-bottom:6px">
+<summary>模型与 3D 创作 <span style="font-weight:500">14</span></summary>
+<div class="sub">
+<a href="tools/3d-preview.html">3D 预览</a>
+<a href="tools/ar-place.html">AR 实景摆放</a>
+<a href="tools/png-to-model.html">图片转模型</a>
+<a href="tools/skin-studio.html">角色皮肤工作室</a>
+<a href="tools/blueprint.html">蓝图中心</a>
+<a href="tools/bb-to-obj.html">bb 模型转 OBJ</a>
+<a href="tools/snowstorm.html">粒子编辑器</a>
+<a href="tools/blockbench.html">Blockbench</a>
+<a href="tools/ysm-decrypt.html">YSM 解密</a>
+<a href="tools/mocap.html">动作捕捉</a>
+<a href="tools/universal-extract.html">通用资源提取</a>
+<a href="tools/ai-animation.html">AI 动画助手</a>
+<a href="tools/blender-render.html">Blender 渲染</a>
+<a href="tools/mineimator.html">Mine-imator 动画</a>
+</div></details>
+<details class="side-group" style="margin-bottom:6px">
+<summary>素材、转换与影音 <span style="font-weight:500">12</span></summary>
+<div class="sub">
+<a href="tools/format-convert.html">格式转换</a>
+<a href="tools/bedrock-pack-to-java.html">基岩材质包转 Java</a>
+<a href="tools/java-pack-to-bedrock.html">Java 材质包转基岩</a>
+<a href="tools/gif-workbench.html">GIF 工具</a>
+<a href="tools/brand-scrub.html">剪辑标识清除</a>
+<a href="tools/opencut.html">视频剪辑</a>
+<a href="tools/landscape-enhance.html">风景增强</a>
+<a href="tools/photocraft.html">PhotoCraft 修图</a>
+<a href="tools/phrase-toolbox.html">串词工具箱</a>
+<a href="tools/color-code.html">颜色代码</a>
+<a href="tools/music-player.html">音乐播放器</a>
+<a href="tools/local-player.html">本地播放器</a>
+</div></details>
+<details class="side-group" style="margin-bottom:6px">
+<summary>资源、社区与娱乐 <span style="font-weight:500">5</span></summary>
+<div class="sub">
+<a href="tools/cloud-train.html">云间列车</a>
+<a href="tools/rhine-lab.html">莱茵生命终端</a>
+<a href="tools/mini-game.html">寂零快跑</a>
+<a href="tools/plaza.html">资源广场</a>
+<a href="tools/komi-store.html">开源商店</a>
+</div></details>
+<details class="side-group" style="margin-bottom:6px">
+<summary>系统工具与进阶玩法 <span style="font-weight:500">9</span></summary>
+<div class="sub">
+<a href="tools/storage-center.html">存储中心</a>
+<a href="tools/vault.html">文件保险箱</a>
+<a href="tools/sparse-file.html">稀疏文件制作器</a>
+<a href="tools/magicloader.html">基岩版启动器</a>
+<a href="tools/log-diagnosis.html">日志诊断</a>
+<a href="tools/security-guard.html">安全守护</a>
+<a href="tools/astrbot.html">AstrBot 机器人</a>
+<a href="tools/gjgjx.html">搞机工具箱</a>
+<a href="tools/prism.html">棱镜玩机</a>
+</div></details>
+<details class="side-group" style="margin-bottom:6px">
+<summary>关于页快捷入口 <span style="font-weight:500">2</span></summary>
+<div class="sub">
+<a href="tools/job-center.html">任务中心</a>
+<a href="tools/inbox.html">消息中心</a>
+</div></details>
+</div>
+<div class="side-group"><div class="side-title">在线工具</div>
+<a href="online/index.html">在线工具总览</a>
+<a href="online/w_sinc.html">Sincerity 工具箱</a>
+<a href="online/w_stock.html">视频 / 图片素材</a>
+<a href="online/w_skin.html">皮肤 / 头像</a>
+<a href="online/w_model.html">模型 / 粒子 / 3D</a>
+<a href="online/w_tex.html">材质 / 资源包</a>
+<a href="online/w_build.html">建筑 / 规划</a>
+<a href="online/w_cmd.html">命令 / 数据</a>
+<a href="online/w_art.html">像素 / 美术</a>
+<a href="online/w_music.html">音乐 / 音符盒</a>
+<a href="online/w_comm.html">社区 / 下载</a>
+<a href="online/w_serv.html">服务器 / 实用</a>
+</div></nav></aside>
+<div class="main-wrap">
+  <main class="main" id="content">
+
+<section class="hero">
+  <div class="eyebrow">Official Documentation · v5.61+</div>
+  <h1>每一个功能，都有据可查。</h1>
+  <p class="lead">这是 AshenFlame Foundry（烬火工具箱）的官方使用文档：按源码逐个梳理本机功能与在线工具怎么用、产物落在哪、碰到报错怎么解。面向普通用户、贡献者与自动化抓取，全部页面为静态语义化 HTML。</p>
+  <div class="hero-actions">
+    <a class="btn primary" href="getting-started.html">从快速开始读起</a>
+    <a class="btn ghost" href="tools/index.html">浏览 50 个本地功能</a>
+    <a class="btn ghost" href="troubleshooting.html">报错与故障排查</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>50</b><span>本地功能条目</span></div>
+    <div class="stat"><b>132</b><span>在线工具站点</span></div>
+    <div class="stat"><b>6</b><span>功能大分类</span></div>
+    <div class="stat"><b>39+</b><span>全局报错速查</span></div>
+    <div class="stat"><b>0</b><span>需要登录的文档</span></div>
+  </div>
+</section>
+
+<h2 id="start">从哪里开始</h2>
+<div class="grid cols-3">
+  <a class="tool-card" href="getting-started.html">
+    <span class="tc-title">快速开始</span>
+    <span class="tc-desc">安装、更新闸门、界面结构、权限申请、文件位置地图，以及从存档到模型 / 基岩转 Java 的推荐路径。</span>
+    <span class="tc-key">5 分钟上手</span>
+  </a>
+  <a class="tool-card" href="tools/index.html">
+    <span class="tc-title">本地功能手册</span>
+    <span class="tc-desc">50 个本机功能，按 6 个大分类组织：功能定位、入口、使用步骤、产物位置、技巧与报错。</span>
+    <span class="tc-key">逐项详解</span>
+  </a>
+  <a class="tool-card" href="troubleshooting.html">
+    <span class="tc-title">报错与故障排查</span>
+    <span class="tc-desc">安装、存档识别、OBJ 导出、基岩转 Java、权限、Shizuku、存储、网络、音视频与日志回报的全局对照表。</span>
+    <span class="tc-key">遇到问题先查这里</span>
+  </a>
+</div>
+
+<h2 id="categories">功能大分类</h2>
+<div class="grid cols-3">
+<div class="card">
+  <h3>存档与世界</h3>
+  <p style="color:var(--text-2);font-size:13.5px">存档导出、版本互转、网易解密、地图与工程包修复</p>
+  <p style="margin:0;font-size:12.5px;color:var(--text-3)">8 个功能 · <a href="tools/index.html#world">查看全部</a></p>
+</div><div class="card">
+  <h3>模型与 3D 创作</h3>
+  <p style="color:var(--text-2);font-size:13.5px">预览、建模转换、皮肤、蓝图、动作捕捉、渲染</p>
+  <p style="margin:0;font-size:12.5px;color:var(--text-3)">14 个功能 · <a href="tools/index.html#model">查看全部</a></p>
+</div><div class="card">
+  <h3>素材、转换与影音</h3>
+  <p style="color:var(--text-2);font-size:13.5px">格式转换、材质包、GIF、去标识、剪辑、修图、音频</p>
+  <p style="margin:0;font-size:12.5px;color:var(--text-3)">12 个功能 · <a href="tools/index.html#media">查看全部</a></p>
+</div><div class="card">
+  <h3>资源、社区与娱乐</h3>
+  <p style="color:var(--text-2);font-size:13.5px">资源广场、开源商店、云间列车、小游戏与展示项目</p>
+  <p style="margin:0;font-size:12.5px;color:var(--text-3)">5 个功能 · <a href="tools/index.html#play">查看全部</a></p>
+</div><div class="card">
+  <h3>系统工具与进阶玩法</h3>
+  <p style="color:var(--text-2);font-size:13.5px">存储中心、保险箱、启动器、日志诊断、安全守护、玩机</p>
+  <p style="margin:0;font-size:12.5px;color:var(--text-3)">9 个功能 · <a href="tools/index.html#system">查看全部</a></p>
+</div><div class="card">
+  <h3>关于页快捷入口</h3>
+  <p style="color:var(--text-2);font-size:13.5px">任务中心、消息中心与存储中心，入口唯一在「关于 → 快捷入口」</p>
+  <p style="margin:0;font-size:12.5px;color:var(--text-3)">2 个功能 · <a href="tools/index.html#about">查看全部</a></p>
+</div>
+</div>
+
+<h2 id="local-highlights">常用功能直达</h2>
+<div class="grid cols-2">
+<a class="tool-card" href="tools/save-to-model.html"><span class="tc-title">存档转模型</span><span class="tc-desc">把 Java 版 Minecraft 存档（含自动解密的网易存档）离线导出成带贴图的 OBJ / MTL 三维模型。内核是原生 Mineways C++ 代码，面剔除、坐标、贴图全部在…</span><span class="tc-key">export · 本地工具 · 核心功能</span></a><a class="tool-card" href="tools/bedrock-to-java.html"><span class="tc-title">基岩版存档转 Java</span><span class="tc-desc">用内置的 Chunker 内核离线把基岩版世界（level.dat + db/）转换成 Java 版世界（level.dat + region/）。转换在应用私有目录进行，原始存档只读…</span><span class="tc-key">tools · 本地工具 · Chunker 内核</span></a><a class="tool-card" href="tools/netease-decrypt.html"><span class="tc-title">网易存档解密</span><span class="tc-desc">专门处理网易版《我的世界》的加密存档：扫描本机存档（普通读取或 Shizuku 提权），识别加密状态，在副本上自动解密并导出到「下载/MinewaysMobile/网易存档」，再交给「…</span><span class="tc-key">world · 本地工具 · 自动扫描/提权</span></a><a class="tool-card" href="tools/real-world.html"><span class="tc-title">真实世界生成</span><span class="tc-desc">内置 Arnis 原项目交叉编译的内核（libarnis.so）：从真实世界地图数据取瓦片，在手机本地生成一个 Minecraft（Java 版）存档。只用命令行核心，不需要桌面环境；…</span><span class="tc-key">realworld · 本地工具 · 需 arm64</span></a><a class="tool-card" href="tools/file-repair.html"><span class="tc-title">文件修复</span><span class="tc-desc">自动识别并修复 Prisma3D 工程包（2.0 / 3.0）、通用 ZIP、图片、音频与 Blockbench（BB）导出物。流程是选文件 → 自动识别 → 开始修复 → 输出报告与…</span><span class="tc-key">repair · 本地工具 · 多格式</span></a><a class="tool-card" href="tools/p3d-tools.html"><span class="tc-title">P3D 工程工具</span><span class="tc-desc">处理 Prisma3D 工程包：识别版本与内容、修复被改过的头部、解包到 Download，并导出内部数据结构报告；还能把工程转 OBJ、转 Blockbench（静态 / 骨骼 / …</span><span class="tc-key">p3d · 本地工具 · Prisma3D</span></a><a class="tool-card" href="tools/seed-map.html"><span class="tc-title">离线种子地图</span><span class="tc-desc">输入种子、Java 版本与维度，用 cubiomes 原生内核离线生成群系地图；可查结构、要塞、出生点、史莱姆区块，点地图任意位置查该处群系，长按把该点设为地图中心。…</span><span class="tc-key">seedmap · 本地工具 · cubiomes 内核</span></a><a class="tool-card" href="tools/pixelmap.html"><span class="tc-title">像素地图存档</span><span class="tc-desc">原生接入像素地图开放平台（goto.pixelmap.cc）的只读接口：搜索玩家公开地图，查看详情后在作者授权允许下载时，直接把地图包下载到「下载/像素地图」，不用离开应用。…</span><span class="tc-key">pixelmap · 本地工具 · 在线搜索下载</span></a>
+</div>
+<p style="margin-top:12px"><a href="tools/index.html">查看全部 50 个本地功能 →</a></p>
+
+<h2 id="online">在线工具</h2>
+<p>工具箱同时收录 132 个在线站点，按 11 类整理在应用内浏览器中打开；完整清单与分类说明见 <a href="online/index.html">在线工具总览</a>。</p>
+<div class="grid cols-3">
+<a class="tool-card" href="online/w_sinc.html"><span class="tc-title">Sincerity 工具箱</span><span class="tc-desc">自制工具站 + 素材、字体、音效、模型、壁纸、生成器</span><span class="tc-key">16 个站点 · w_sinc</span></a><a class="tool-card" href="online/w_stock.html"><span class="tc-title">视频 / 图片素材</span><span class="tc-desc">免版权视频、照片、音效，剪短片时补素材</span><span class="tc-key">8 个站点 · w_stock</span></a><a class="tool-card" href="online/w_skin.html"><span class="tc-title">皮肤 / 头像</span><span class="tc-desc">皮肤编辑器、皮肤库、头像渲染</span><span class="tc-key">19 个站点 · w_skin</span></a><a class="tool-card" href="online/w_model.html"><span class="tc-title">模型 / 粒子 / 3D</span><span class="tc-desc">方块建模、粒子、原版资源浏览</span><span class="tc-key">7 个站点 · w_model</span></a><a class="tool-card" href="online/w_tex.html"><span class="tc-title">材质 / 资源包</span><span class="tc-desc">材质包生成、资源与模组平台</span><span class="tc-key">14 个站点 · w_tex</span></a><a class="tool-card" href="online/w_build.html"><span class="tc-title">建筑 / 规划</span><span class="tc-desc">种子地图、配色、圆和旗帜、标题字</span><span class="tc-key">9 个站点 · w_build</span></a>
+</div>
+
+<h2 id="for-ai">给 AI 与爬虫</h2>
+<div class="callout tip">
+  <div class="c-title">结构化、可抓取</div>
+  <p>本站每个功能都有独立 URL、语义化标题层级（h1 → h2 → h3）、<code>TechArticle</code> 与 <code>BreadcrumbList</code> 结构化数据、<code>meta description</code>；另提供 <a href="llms.txt">llms.txt</a>（全站索引）、<a href="sitemap.xml">sitemap.xml</a> 与 <a href="search.json">search.json</a>，正文不依赖 JavaScript 渲染。</p>
+</div>
+
+<h2 id="contributors">署名</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>角色</th><th>名字</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>主开发</td><td><a href="https://github.com/151shi23" target="_blank" rel="noopener">151shi23</a></td><td>个人移植开发工具，不属于任何团队与组织；移植（桌面版 Mineways → 安卓）与全部实现均由开发者本人主导。</td></tr>
+<tr><td>贡献者</td><td><a href="https://github.com/151shi23/AshenFlameFoundry" target="_blank" rel="noopener">AshenFlame·赤犹</a></td><td>测试反馈：找出导出选项失效、3D 预览、0 方块、玻璃漏导、维度错误、选择器三态等多个问题并给出可复现现象与日志。</td></tr>
+<tr><td>贡献者</td><td><a href="https://github.com/ZEROJILING" target="_blank" rel="noopener">AshenFlame·ZERO寂零</a></td><td>功能取舍与优先级、方向提案，不少工具入口与改进建议最初来自他的提案。</td></tr>
+<tr><td>贡献者</td><td><a href="https://github.com/151shi23/AshenFlameFoundry/pulls" target="_blank" rel="noopener">WINDQI</a></td><td>浅色主题、Google Sans 字体、设计令牌与连续曲率圆角（PR #1）。</td></tr>
+</tbody>
+</table></div>
+<p>发现文档与实际行为不一致？欢迎到 <a href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener">文档仓库</a> 提 Issue 或 PR，流程见 <a href="contribute.html">贡献指南</a>。</p>
+
+  </main>
+  
+</div>
+</div>
+<footer class="site-footer">
+  <div class="foot-row">
+    <div>AshenFlame Foundry 官方文档 · 主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI</div>
+    <div><a href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener">文档仓库</a> · <a href="contribute.html">参与贡献</a> · <a href="llms.txt">llms.txt</a> · <a href="sitemap.xml">站点地图</a></div>
+  </div>
+</footer>
+<script>window.__BASE__ = "";</script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

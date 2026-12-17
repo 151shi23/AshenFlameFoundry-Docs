@@ -1,9 +1,21 @@
-# AshenFlame Foundry 官方文档
+# AshenFlame Foundry 文档
 
-AshenFlame Foundry（烬火工具箱）官方使用文档站点。覆盖 50 个本地功能与 132 个在线工具，按源码整理：怎么用、产物在哪、报错怎么解。
+AshenFlame Foundry（烬火工具箱）官方文档站点。覆盖 50 个本地功能与 132 个在线工具，按源码整理：怎么用、产物在哪、报错怎么解。
 
 - 在线阅读：https://151shi23.github.io/AshenFlameFoundry-Docs/
 - 应用仓库：https://github.com/151shi23/AshenFlameFoundry
+
+## 文档结构
+
+| 大分类 | 内容 |
+|---|---|
+| 开始使用 | 安装与更新、界面与导航、权限与兼容、数据与文件位置、三条上手流程 |
+| 本地功能手册 | 50 个功能，6 个小分类、15 个子分类 |
+| 在线工具 | 132 个站点，3 组 11 类 |
+| 报错排查 | 9 个分组，按现象查原因 |
+| 参与贡献 | 贡献指南、写作规范、署名与许可 |
+
+目录层级（大分类 → 小分类 → 子分类 → 页面）定义在 `structure.py`。
 
 ## 本地生成
 
@@ -12,23 +24,11 @@ python build.py          # 重新生成全部 HTML / search.json / sitemap.xml /
 python -m http.server 8000
 ```
 
-零第三方依赖，需要 Python 3.9+。内容源在 `content.py`，在线工具清单在 `data/web_tools.json`。**不要直接改生成的 HTML**，改内容源后重新跑 `build.py`。
-
-## 结构
-
-| 路径 | 说明 |
-|---|---|
-| `content.py` | 分类、50 个本地功能条目、全局报错 |
-| `data/web_tools.json` | 从应用源码提取的在线站点与分类 |
-| `build.py` | 零依赖静态站点生成器 |
-| `assets/` | 设计令牌、样式与渐进增强脚本 |
-| `tools/*.html` | 每个本地功能的独立文档页 |
-| `online/*.html` | 在线工具分类与站点清单 |
-| `llms.txt` / `sitemap.xml` / `robots.txt` / `search.json` | AI 抓取与站内搜索索引 |
+零第三方依赖，需要 Python 3.9+。**不要直接改生成的 HTML**，改 `content.py` / `pages.py` / `structure.py` 后重新生成。
 
 ## 贡献
 
-欢迎提 Issue / PR 修正错误、补充报错处理或为新增功能写页面，规范见 [贡献指南](https://151shi23.github.io/AshenFlameFoundry-Docs/contribute.html) 与 `CONTRIBUTING.md`。
+欢迎提 Issue / PR 修正错误、补充报错处理或为新增功能写页面，规范见 [https://151shi23.github.io/AshenFlameFoundry-Docs/contribute/index.html](https://151shi23.github.io/AshenFlameFoundry-Docs/contribute/index.html) 与 `CONTRIBUTING.md`。
 
 ## 署名
 

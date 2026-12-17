@@ -1,38 +1,51 @@
-/* 渐进增强：主题切换 / 移动端导航 / 搜索 / 复制 / TOC 高亮。无脚本时内容完整可读。 */
+/* 渐进增强：深浅色切换 / 移动端目录 / 搜索 / 复制 / TOC 高亮。无脚本时正文完整可读。 */
 (function () {
   'use strict';
   var root = document.documentElement;
+  var BASE = window.__BASE__ || '';
   var KEY = 'aff-docs-theme';
+  var SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  var MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
+  var MENU = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+  var CLOSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
+  function isDarkNow(t) {
+    return t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
   function applyTheme(t) {
     if (t === 'light' || t === 'dark') root.setAttribute('data-theme', t);
     else root.removeAttribute('data-theme');
     var btn = document.querySelector('[data-theme-toggle]');
     if (btn) {
-      var dark = t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var dark = isDarkNow(t);
       btn.setAttribute('aria-label', dark ? '切换到浅色' : '切换到深色');
-      btn.innerHTML = dark
-        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
-        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
+      btn.innerHTML = dark ? SUN : MOON;
     }
   }
   try { applyTheme(localStorage.getItem(KEY)); } catch (e) { applyTheme(null); }
 
+  var navToggle = document.querySelector('.nav-toggle');
+  function setNav(open) {
+    document.body.classList.toggle('nav-open', open);
+    if (navToggle) {
+      navToggle.innerHTML = open ? CLOSE : MENU;
+      navToggle.setAttribute('aria-label', open ? '关闭文档目录' : '打开文档目录');
+    }
+  }
+
   document.addEventListener('click', function (ev) {
-    var t = ev.target.closest && ev.target.closest('[data-theme-toggle]');
-    if (t) {
+    var el = ev.target;
+    if (!el.closest) return;
+    if (el.closest('[data-theme-toggle]')) {
       var cur = root.getAttribute('data-theme');
-      var isDark = cur === 'dark' || (!cur && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      var next = isDark ? 'light' : 'dark';
+      var next = isDarkNow(cur) ? 'light' : 'dark';
       try { localStorage.setItem(KEY, next); } catch (e) {}
       applyTheme(next);
       return;
     }
-    var nav = ev.target.closest && ev.target.closest('[data-nav-toggle]');
-    if (nav) { document.body.classList.toggle('nav-open'); return; }
-    if (document.body.classList.contains('nav-open') && !(ev.target.closest && ev.target.closest('.sidebar'))) {
-      document.body.classList.remove('nav-open');
-    }
+    if (el.closest('[data-nav-toggle]')) { setNav(!document.body.classList.contains('nav-open')); return; }
+    if (document.body.classList.contains('nav-open') && !el.closest('.sidebar')) setNav(false);
+    if (el.closest('.sidebar a')) setNav(false);
   });
 
   // 复制代码块
@@ -41,11 +54,8 @@
     btn.type = 'button';
     btn.textContent = '复制';
     btn.className = 'copy-btn';
-    btn.style.cssText = 'position:absolute;top:8px;right:8px;font:11px/1 inherit;padding:5px 8px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text-2);cursor:pointer;opacity:0;transition:opacity .15s';
     pre.style.position = 'relative';
     pre.appendChild(btn);
-    pre.addEventListener('mouseenter', function () { btn.style.opacity = '1'; });
-    pre.addEventListener('mouseleave', function () { btn.style.opacity = '0'; });
     btn.addEventListener('click', function () {
       var code = pre.querySelector('code');
       var text = code ? code.innerText : pre.innerText;
@@ -60,51 +70,81 @@
 
   // 搜索
   var input = document.querySelector('[data-search]');
-  var box = document.querySelector('[data-search-results]');
+  var panel = document.querySelector('[data-search-panel]');
   var index = null;
-  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
-  function render(results, q) {
-    if (!results.length) {
-      box.innerHTML = '<div class="search-empty">没有找到「' + esc(q) + '」。试试功能名、报错关键词，或看「报错大全」。</div>';
-      box.hidden = false;
+  var hits = [];
+  var cursor = -1;
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function hrefOf(u) { return BASE + u; }
+  function render(q) {
+    if (!hits.length) {
+      panel.innerHTML = '<div class="search-empty">没有找到「' + esc(q) + '」。试试功能名、报错关键词或页面标题。</div>';
+      panel.hidden = false;
       return;
     }
-    box.innerHTML = results.slice(0, 12).map(function (r) {
-      return '<a href="' + r.u + '"><span class="r-cat">' + esc(r.c) + '</span><span class="r-title">' + esc(r.t) + '</span></a>';
+    panel.innerHTML = hits.map(function (r, i) {
+      return '<a href="' + esc(hrefOf(r.u)) + '"' + (i === cursor ? ' class="sel"' : '') + '>' +
+        '<span class="r-title">' + esc(r.t) + '</span>' +
+        '<span class="r-path">' + esc(r.c || '') + '</span></a>';
     }).join('');
-    box.hidden = false;
+    panel.hidden = false;
   }
   function ensureIndex(cb) {
     if (index) { cb(); return; }
-    fetch((window.__BASE__ || '') + 'search.json').then(function (r) { return r.json(); }).then(function (j) { index = j; cb(); }).catch(function () { index = []; cb(); });
+    fetch(BASE + 'search.json').then(function (r) { return r.json(); }).then(function (j) { index = j; cb(); }).catch(function () { index = []; cb(); });
   }
-  if (input && box) {
-    input.addEventListener('input', function () {
-      var q = input.value.trim().toLowerCase();
-      if (!q) { box.hidden = true; return; }
-      ensureIndex(function () {
-        var terms = q.split(/\s+/).filter(Boolean);
-        var res = index.map(function (it) {
-          var hay = (it.t + ' ' + it.c + ' ' + it.k).toLowerCase();
-          var ok = terms.every(function (t) { return hay.indexOf(t) >= 0; });
-          if (!ok) return null;
-          var score = hay.indexOf(q) >= 0 ? 2 : 1;
-          if (it.t.toLowerCase().indexOf(q) >= 0) score += 2;
-          return { r: it, s: score };
-        }).filter(Boolean).sort(function (a, b) { return b.s - a.s; }).map(function (x) { return x.r; });
-        render(res, input.value.trim());
-      });
+  function runSearch() {
+    var q = input.value.trim().toLowerCase();
+    cursor = -1;
+    if (!q) { panel.hidden = true; return; }
+    ensureIndex(function () {
+      var terms = q.split(/\s+/).filter(Boolean);
+      hits = index.map(function (it) {
+        var hay = (it.t + ' ' + it.c + ' ' + it.k).toLowerCase();
+        var ok = terms.every(function (t) { return hay.indexOf(t) >= 0; });
+        if (!ok) return null;
+        var score = hay.indexOf(q) >= 0 ? 2 : 1;
+        if (it.t.toLowerCase().indexOf(q) >= 0) score += 3;
+        return { r: it, s: score };
+      }).filter(Boolean).sort(function (a, b) { return b.s - a.s; }).slice(0, 14).map(function (x) { return x.r; });
+      render(input.value.trim());
     });
+  }
+  if (input && panel) {
+    input.addEventListener('input', runSearch);
+    input.addEventListener('focus', function () { if (input.value.trim()) runSearch(); });
     input.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape') { box.hidden = true; input.blur(); }
+      if (ev.key === 'Escape') { panel.hidden = true; input.blur(); return; }
+      if (panel.hidden || !hits.length) return;
+      if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+        ev.preventDefault();
+        cursor = (cursor + (ev.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length;
+        render(input.value.trim());
+        var sel = panel.querySelector('a.sel');
+        if (sel) sel.scrollIntoView({ block: 'nearest' });
+      } else if (ev.key === 'Enter' && cursor >= 0) {
+        ev.preventDefault();
+        location.href = hrefOf(hits[cursor].u);
+      }
     });
     document.addEventListener('click', function (ev) {
-      if (!ev.target.closest || !ev.target.closest('.search-wrap')) box.hidden = true;
+      if (!ev.target.closest || !ev.target.closest('.search')) panel.hidden = true;
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === '/' && !/input|textarea|select/i.test((ev.target.tagName || '')) && !ev.metaKey && !ev.ctrlKey && !ev.altKey) {
+        ev.preventDefault();
+        input.focus();
+      }
+      if (ev.key === '/' && document.activeElement !== input) { ev.preventDefault(); input.focus(); }
     });
   }
 
   // TOC 高亮
-  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.page-toc a'));
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
   if (tocLinks.length && 'IntersectionObserver' in window) {
     var map = {};
     tocLinks.forEach(function (a) {
@@ -119,7 +159,7 @@
           map[en.target.id].classList.add('active');
         }
       });
-    }, { rootMargin: '-80px 0px -70% 0px' });
+    }, { rootMargin: '-72px 0px -70% 0px' });
     Object.keys(map).forEach(function (id) { io.observe(document.getElementById(id)); });
   }
 })();

@@ -13,6 +13,7 @@ import json
 import re
 import shutil
 from pathlib import Path
+from urllib.parse import quote
 
 from content import CATEGORIES, TOOLS, GLOBAL_ERRORS
 from pages import PAGES
@@ -35,23 +36,17 @@ CONTRIBUTORS = [
 
 # ── 主题图标（线性，24 网格） ──────────────────────────────────────
 ICON = {
-    "search": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>',
-    "menu": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
-    "close": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
-    "theme": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
+    "search": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>',
+    "menu": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+    "close": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    "theme": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
     "github": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.35.95.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>',
-    "ext": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h10v10M19 5L5 19"/></svg>',
+    "edit": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>',
 }
 
-LOGO_FLAME = (
-    '<path d="M12 2.6c.9 3.1 4.4 4.9 5.5 8.5.9 2.9-.4 5.9-2.8 7.5-.9.6-1.8 1-2.7 1'
-    's-1.8-.4-2.7-1c-2.4-1.6-3.7-4.6-2.8-7.5C7.6 7.5 11.1 5.7 12 2.6z" fill="currentColor"/>'
-    '<path d="M12 9.8c.5 1.7 2.4 2.9 2.4 5 0 1.7-1.1 2.9-2.4 2.9s-2.4-1.2-2.4-2.9c0-2.1 1.9-3.3 2.4-5z" fill="var(--accent)"/>'
-)
 
-
-def logo_mark(cls="brand-mark"):
-    return f'<span class="{cls}" aria-hidden="true"><svg viewBox="0 0 24 24">{LOGO_FLAME}</svg></span>'
+def logo_img(prefix, cls="brand-logo", size=28, alt="AshenFlame Foundry"):
+    return f'<img class="{cls}" src="{prefix}assets/logo.png" alt="{esc(alt)}" width="{size}" height="{size}">'
 
 
 # ── 数据 ───────────────────────────────────────────────────────────
@@ -346,16 +341,59 @@ def toc_html(toc):
     return f'<aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div>{links}</aside>'
 
 
-def page_shell(rel_path, title, desc, body, toc=None, active="", jsonld=None):
+def toc_mobile(toc):
+    if not toc:
+        return ""
+    links = "".join(f'<a href="#{i}">{esc(label)}</a>' for i, label in toc)
+    return (f'<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body">{links}</div></details>')
+
+
+TOP_NAV = [
+    ("开始使用", "start/index.html"),
+    ("本地功能", "local/index.html"),
+    ("在线工具", "online/index.html"),
+    ("报错排查", "errors/index.html"),
+    ("参与贡献", "contribute/index.html"),
+]
+
+
+def top_section(active):
+    if active == "index.html" or active.startswith("start/"):
+        return "start/index.html"
+    for _, p in TOP_NAV[1:]:
+        if active.startswith(p.split("/")[0] + "/"):
+            return p
+    return ""
+
+
+def toc_key(active):
+    if active == "index.html" or active.startswith("start/"):
+        return "start/index.html"
+    return top_section(active)
+
+
+def page_shell(rel_path, title, desc, body, toc=None, active="", jsonld=None, edit_source="build.py"):
     depth = rel_path.count("/")
     prefix = "../" * depth
     active = active or rel_path
-    full_title = f"{title} · {SITE_NAME}" if rel_path != "index.html" else f"{title} · {SITE_NAME}"
+    full_title = f"{title} · {SITE_NAME}"
     desc = strip_tags(desc) if desc else SITE_NAME
-    ld = ""
-    if jsonld:
-        ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>'
+    ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
+    body = re.sub(r'<table\b.*?</table>', lambda m: f'<div class="table-wrap">{m.group(0)}</div>', body, flags=re.S)
     t_html = toc_html(toc)
+    mobile_toc = toc_mobile(toc)
+    if mobile_toc and "<article" in body:
+        body = body.replace("<article", mobile_toc + "\n<article", 1)
+
+    nav_links = "".join(
+        f'<a class="topnav-link{" is-active" if key == toc_key(active) else ""}" href="{prefix}{key}">{esc(label)}</a>'
+        for label, key in TOP_NAV)
+
+    issue_title = quote(f"[文档] {title}")
+    issue_body = quote(f"页面：{abs_url(rel_path)}\n\n问题描述：\n")
+    edit_url = f'{REPO_URL}/edit/main/{edit_source}'
+    issue_url = f'{REPO_URL}/issues/new?title={issue_title}&body={issue_body}'
+
     doc = f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -370,8 +408,10 @@ def page_shell(rel_path, title, desc, body, toc=None, active="", jsonld=None):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{esc(abs_url(rel_path))}">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#131211" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="{prefix}assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="{prefix}assets/favicon-64.png">
+<link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png">
 <link rel="stylesheet" href="{prefix}assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="{prefix}llms.txt">
 {ld}
@@ -381,10 +421,11 @@ def page_shell(rel_path, title, desc, body, toc=None, active="", jsonld=None):
 <header class="topbar">
   <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开文档目录">{ICON['menu']}</button>
   <a class="brand" href="{prefix}index.html">
-    {logo_mark()}
+    {logo_img(prefix, "brand-logo", 26)}
     <span class="brand-name">AshenFlame Foundry</span>
-    <span class="brand-tag">文档</span>
+    <span class="brand-sub">文档</span>
   </a>
+  <nav class="topnav" aria-label="主导航">{nav_links}</nav>
   <div class="topbar-spacer"></div>
   <div class="search" role="search">
     {ICON['search']}
@@ -392,7 +433,7 @@ def page_shell(rel_path, title, desc, body, toc=None, active="", jsonld=None):
     <kbd class="search-kbd" aria-hidden="true">/</kbd>
     <div class="search-panel" data-search-panel hidden></div>
   </div>
-  <span class="ver" title="文档对应版本">{VERSION_LABEL}</span>
+  <button class="icon-btn search-toggle" type="button" data-search-toggle aria-label="搜索文档">{ICON['search']}</button>
   <a class="icon-btn" href="{REPO_URL}" target="_blank" rel="noopener" aria-label="GitHub 仓库">{ICON['github']}</a>
   <button class="icon-btn" type="button" data-theme-toggle aria-label="切换深浅色">{ICON['theme']}</button>
 </header>
@@ -400,6 +441,12 @@ def page_shell(rel_path, title, desc, body, toc=None, active="", jsonld=None):
 <div class="layout">
   <aside class="sidebar" id="sidebar" aria-label="文档目录">
     {sidebar_html(active, prefix)}
+    <div class="side-cta">
+      <div class="side-cta-title">参与改进</div>
+      <a href="{prefix}contribute/index.html">贡献指南</a>
+      <a href="{REPO_URL}/edit/main/assets/style.css" target="_blank" rel="noopener">修改此界面</a>
+      <a href="{REPO_URL}" target="_blank" rel="noopener">GitHub 仓库</a>
+    </div>
   </aside>
   <div class="content-col">
     <main class="content" id="content">
@@ -407,8 +454,12 @@ def page_shell(rel_path, title, desc, body, toc=None, active="", jsonld=None):
     </main>
     {prev_next_html(active, prefix)}
     <footer class="page-foot">
-      <span>主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI</span>
-      <span><a href="{REPO_URL}/issues" target="_blank" rel="noopener">纠错</a> · <a href="{prefix}contribute/index.html">参与贡献</a> · <a href="{prefix}llms.txt">llms.txt</a></span>
+      <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="{prefix}contribute/credits.html">署名与许可</a></div>
+      <div class="foot-actions">
+        <a href="{edit_url}" target="_blank" rel="noopener">{ICON['edit']}修改此页</a>
+        <a href="{REPO_URL}/edit/main/assets/style.css" target="_blank" rel="noopener">{ICON['edit']}修改此界面</a>
+        <a href="{issue_url}" target="_blank" rel="noopener">问题反馈</a>
+      </div>
     </footer>
   </div>
   {t_html}
@@ -426,22 +477,20 @@ def page_shell(rel_path, title, desc, body, toc=None, active="", jsonld=None):
 # ── 首页 ───────────────────────────────────────────────────────────
 
 def build_home():
-    prefix = ""
-    def _count(sec):
-        return len({x["path"] for x in flatten(sec)})
+    n_start = len({x["path"] for x in flatten(NAV[0])})
+    n_local = len({x["path"] for x in flatten(NAV[1])})
+    n_online = len({x["path"] for x in flatten(NAV[2])})
+    n_err = len({x["path"] for x in flatten(NAV[3])})
+    n_con = len({x["path"] for x in flatten(NAV[4])})
+    counts = {"start": n_start, "local": n_local, "online": n_online, "errors": n_err, "contribute": n_con}
 
-    n_start, n_local, n_online, n_err, n_con = (_count(NAV[i]) for i in range(5))
-
-    tiles = [
-        ("开始使用", "安装、界面、权限与三条上手路径", n_start, "start/install.html"),
-        ("本地功能手册", f"{len(TOOLS)} 个本机功能 · {len(CATEGORIES)} 小类 {sum(len(v) for v in SUBS_BY_CAT.values())} 子类", n_local, "local/index.html"),
-        ("在线工具", f"{len(WEB_SITES)} 个站点 · {len(WEB_CATS)} 类", n_online, "online/index.html"),
-        ("报错排查", f"{len(GLOBAL_ERRORS)} 个分组 · 按现象查原因", n_err, "errors/index.html"),
-        ("参与贡献", "贡献流程、写作规范、署名与许可", n_con, "contribute/index.html"),
-    ]
-    tiles_html = "".join(
-        f'<a class="tile" href="{href}"><span class="tile-k">{esc(t)}</span><span class="tile-d">{esc(d)}</span><span class="tile-n">{n} 篇</span></a>'
-        for t, d, n, href in tiles)
+    secs = []
+    for sec in NAV:
+        secs.append(
+            f'<a class="sec-row" href="{sec["path"]}">'
+            f'<div class="sec-main"><h2>{esc(sec["title"])}<span class="sec-meta">{counts[sec["id"]]} 篇</span></h2>'
+            f'<p>{esc(sec["desc"])}</p></div>'
+            f'<span class="sec-arrow" aria-hidden="true">→</span></a>')
 
     dirs = []
     for sec in NAV:
@@ -461,18 +510,20 @@ def build_home():
         dirs.append("".join(col))
 
     body = f"""
-<section class="home-hero">
-  <div class="home-mark">{logo_mark("hero-mark")}</div>
-  <p class="eyebrow">官方文档 · {VERSION_LABEL}</p>
+<section class="hero">
+  {logo_img("", "hero-logo", 52, "AshenFlame Foundry 图标")}
   <h1>AshenFlame Foundry 文档</h1>
   <p class="lead">烬火工具箱的官方使用文档。{len(TOOLS)} 个本地功能、{len(WEB_SITES)} 个在线工具，按源码逐个整理：入口在哪、怎么操作、产物落在哪、报错怎么处理。</p>
-  <div class="home-actions">
+  <div class="hero-actions">
     <a class="btn primary" href="start/install.html">开始安装</a>
     <a class="btn" href="local/index.html">本地功能手册</a>
     <a class="btn" href="errors/index.html">报错排查</a>
   </div>
 </section>
-<div class="tiles">{tiles_html}</div>
+
+<div class="home-index">
+{"".join(secs)}
+</div>
 
 <h2 id="directory">文档目录</h2>
 <div class="dir-grid">{"".join(dirs)}</div>
@@ -480,6 +531,7 @@ def build_home():
 <div class="home-note">
   <p><b>给 AI 与爬虫</b>：每个页面都有独立 URL、<code>TechArticle</code> 与 <code>BreadcrumbList</code> 结构化数据、语义化标题层级与 <code>meta description</code>，正文不依赖 JavaScript。另提供 <a href="llms.txt">llms.txt</a>、<a href="sitemap.xml">sitemap.xml</a> 与 <a href="search.json">search.json</a>。</p>
   <p><b>署名</b>：主开发 <a href="https://github.com/151shi23" target="_blank" rel="noopener">151shi23</a>（个人移植开发工具，不属于任何团队与组织）· 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI。详见 <a href="contribute/credits.html">署名与许可</a>。</p>
+  <p><b>参与改进</b>：欢迎直接到 GitHub <a href="{REPO_URL}/edit/main/assets/style.css" target="_blank" rel="noopener">修改此界面</a>、<a href="{REPO_URL}/edit/main/pages.py" target="_blank" rel="noopener">修改文档</a> 或 <a href="{REPO_URL}/issues/new" target="_blank" rel="noopener">提 Issue</a>。</p>
 </div>
 """
     jsonld = {
@@ -490,7 +542,7 @@ def build_home():
     }
     page_shell("index.html", "文档首页",
                f"AshenFlame Foundry 官方文档：{len(TOOLS)} 个本地功能与 {len(WEB_SITES)} 个在线工具的使用、产物与报错处理。",
-               body, active="index.html", jsonld=jsonld)
+               body, active="index.html", jsonld=jsonld, edit_source="build.py")
 
 
 # ── 静态页（pages.py） ─────────────────────────────────────────────
@@ -505,7 +557,7 @@ def build_static_pages():
             "url": abs_url(path), "author": {"@type": "Person", "name": "151shi23"},
             "breadcrumb": dict({"@context": "https://schema.org"}, **breadcrumb_ld(path)),
         }
-        page_shell(path, pg["title"], pg["desc"], body, toc=pg.get("toc"), active=path, jsonld=jsonld)
+        page_shell(path, pg["title"], pg["desc"], body, toc=pg.get("toc"), active=path, jsonld=jsonld, edit_source="pages.py")
 
 
 # ── 本地功能手册 ───────────────────────────────────────────────────
@@ -565,7 +617,7 @@ def build_category_page(cat):
     jsonld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": cat["name"],
               "url": abs_url(rel), "inLanguage": "zh-CN",
               "breadcrumb": dict({"@context": "https://schema.org"}, **breadcrumb_ld(rel))}
-    page_shell(rel, cat["name"], f"{cat['name']}：{cat['desc']}。", body, toc=toc, active=rel, jsonld=jsonld)
+    page_shell(rel, cat["name"], f"{cat['name']}：{cat['desc']}。", body, toc=toc, active=rel, jsonld=jsonld, edit_source="structure.py")
 
 
 def build_tool_page(t):
@@ -627,7 +679,7 @@ def build_tool_page(t):
         "keywords": [t["name"], t["key"], cat["name"], stitle, "使用教程"],
         "breadcrumb": dict({"@context": "https://schema.org"}, **breadcrumb_ld(rel)),
     }
-    page_shell(rel, t["name"], f'{t["name"]}：{strip_tags(mdcode(t["summary"]))[:120]}', body, toc=toc, active=rel, jsonld=jsonld)
+    page_shell(rel, t["name"], f'{t["name"]}：{strip_tags(mdcode(t["summary"]))[:120]}', body, toc=toc, active=rel, jsonld=jsonld, edit_source="content.py")
 
 
 # ── 在线工具 ───────────────────────────────────────────────────────
@@ -659,7 +711,7 @@ def build_online():
     page_shell("online/index.html", "在线工具",
                f"AshenFlame Foundry 收录的 {len(WEB_SITES)} 个在线工具，按 {len(WEB_CATS)} 类整理。",
                body, toc=[(g[0], g[1]) for g in WEB_GROUPS] + [("how", "使用方式")],
-               active="online/index.html",
+               active="online/index.html", edit_source="structure.py",
                jsonld={"@context": "https://schema.org", "@type": "CollectionPage", "name": "在线工具",
                        "url": abs_url("online/index.html"), "inLanguage": "zh-CN"})
 
@@ -682,7 +734,8 @@ def build_online():
                    jsonld={"@context": "https://schema.org", "@type": "ItemList", "name": c["name"], "inLanguage": "zh-CN",
                            "url": abs_url(rel),
                            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": s["title"], "url": s["url"]} for i, s in enumerate(sites)],
-                           "breadcrumb": dict({"@context": "https://schema.org"}, **breadcrumb_ld(rel))})
+                           "breadcrumb": dict({"@context": "https://schema.org"}, **breadcrumb_ld(rel))},
+                   edit_source="structure.py")
 
 
 # ── 报错排查 ───────────────────────────────────────────────────────
@@ -716,7 +769,7 @@ def build_errors():
                          for g in GLOBAL_ERRORS for q, a in g["items"]]}
     page_shell("errors/index.html", "报错排查", "按现象查原因：安装、存档、导出、转换、权限、存储、网络与音视频问题的处理办法。",
                body, toc=[(g[0], g[1]) for g in ERROR_GROUPS] + [("per-tool", "按功能查报错")],
-               active="errors/index.html", jsonld=ld)
+               active="errors/index.html", jsonld=ld, edit_source="content.py")
 
     for gid, gtitle, gdesc, leaves in ERR_SECTION:
         for slug, title, idx in leaves:
@@ -736,39 +789,33 @@ def build_errors():
                   "mainEntity": [{"@type": "Question", "name": strip_tags(mdcode(q)),
                                   "acceptedAnswer": {"@type": "Answer", "text": strip_tags(mdcode(a))}} for q, a in g["items"]],
                   "breadcrumb": dict({"@context": "https://schema.org"}, **breadcrumb_ld(rel))}
-            page_shell(rel, g["group"], f'{g["group"]}：{gdesc}。', body, active=rel, jsonld=ld)
+            page_shell(rel, g["group"], f'{g["group"]}：{gdesc}。', body, active=rel, jsonld=ld, edit_source="content.py")
 
 
 # ── 404 / 索引文件 / 仓库元信息 ────────────────────────────────────
 
 def build_404():
-    body = f"""
+    body = """
 <div class="notfound">
   <p class="eyebrow">404</p>
   <h1>这一页不存在</h1>
   <p class="lead">链接可能已经调整。从下面的入口继续：</p>
-  <div class="home-actions">
+  <div class="hero-actions">
     <a class="btn primary" href="index.html">文档首页</a>
     <a class="btn" href="local/index.html">本地功能手册</a>
     <a class="btn" href="errors/index.html">报错排查</a>
   </div>
 </div>
 """
-    page_shell("404.html", "页面不存在", "你要找的文档页面不存在。", body, active="404.html")
-    # 404 会在任意子路径下被访问：把相对资源改成站点绝对路径
+    page_shell("404.html", "页面不存在", "你要找的文档页面不存在。", body, active="404.html", edit_source="build.py")
+    # 404 会在任意子路径下被访问：用 <base> 把相对链接钉到站点根
     base = "/AshenFlameFoundry-Docs/"
-    p = ROOT / "404.html"
-    s = p.read_text(encoding="utf-8")
-    s = s.replace('href="assets/', f'href="{base}assets/').replace('src="assets/', f'src="{base}assets/')
-    s = s.replace('href="style.css', 'href="style.css')
-    s = s.replace('href="index.html"', f'href="{base}"')
-    s = s.replace('href="local/index.html"', f'href="{base}local/index.html"')
-    s = s.replace('href="errors/index.html"', f'href="{base}errors/index.html"')
-    s = s.replace('href="contribute/index.html"', f'href="{base}contribute/index.html"')
-    s = s.replace('href="llms.txt"', f'href="{base}llms.txt"')
-    s = s.replace('href="assets/favicon.svg"', f'href="{base}assets/favicon.svg"')
-    s = s.replace('window.__BASE__ = "";', f'window.__BASE__ = "{base}";')
-    p.write_text(s, encoding="utf-8")
+    p2 = ROOT / "404.html"
+    t = p2.read_text(encoding="utf-8")
+    t = t.replace('<meta name="viewport" content="width=device-width, initial-scale=1">',
+                  f'<meta name="viewport" content="width=device-width, initial-scale=1">\n<base href="{base}">', 1)
+    t = t.replace('window.__BASE__ = "";', f'window.__BASE__ = "{base}";')
+    p2.write_text(t, encoding="utf-8")
 
 
 def build_indexes():

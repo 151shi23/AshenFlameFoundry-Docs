@@ -25,11 +25,27 @@
   try { applyTheme(localStorage.getItem(KEY)); } catch (e) { applyTheme(null); }
 
   var navToggle = document.querySelector('.nav-toggle');
+  var searchToggle = document.querySelector('[data-search-toggle]');
+  var input = document.querySelector('[data-search]');
+  var panel = document.querySelector('[data-search-panel]');
+
   function setNav(open) {
+    if (open) setSearch(false);
     document.body.classList.toggle('nav-open', open);
     if (navToggle) {
       navToggle.innerHTML = open ? CLOSE : MENU;
       navToggle.setAttribute('aria-label', open ? '关闭文档目录' : '打开文档目录');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+  }
+  function setSearch(open) {
+    if (open) setNav(false);
+    document.body.classList.toggle('search-open', open);
+    if (open && input) {
+      if (panel && input.value.trim()) panel.hidden = false;
+      setTimeout(function () { input.focus(); }, 30);
+    } else if (!open && panel) {
+      panel.hidden = true;
     }
   }
 
@@ -43,9 +59,21 @@
       applyTheme(next);
       return;
     }
+    if (el.closest('[data-search-toggle]')) {
+      setSearch(!document.body.classList.contains('search-open'));
+      return;
+    }
     if (el.closest('[data-nav-toggle]')) { setNav(!document.body.classList.contains('nav-open')); return; }
+    if (el.closest('.sidebar a')) { setNav(false); return; }
     if (document.body.classList.contains('nav-open') && !el.closest('.sidebar')) setNav(false);
-    if (el.closest('.sidebar a')) setNav(false);
+    if (document.body.classList.contains('search-open') && !el.closest('.search')) setSearch(false);
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') {
+      if (document.body.classList.contains('nav-open')) setNav(false);
+      if (document.body.classList.contains('search-open')) setSearch(false);
+    }
   });
 
   // 复制代码块
@@ -69,8 +97,6 @@
   });
 
   // 搜索
-  var input = document.querySelector('[data-search]');
-  var panel = document.querySelector('[data-search-panel]');
   var index = null;
   var hits = [];
   var cursor = -1;
@@ -118,7 +144,7 @@
     input.addEventListener('input', runSearch);
     input.addEventListener('focus', function () { if (input.value.trim()) runSearch(); });
     input.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape') { panel.hidden = true; input.blur(); return; }
+      if (ev.key === 'Escape') { panel.hidden = true; input.blur(); if (document.body.classList.contains('search-open')) setSearch(false); return; }
       if (panel.hidden || !hits.length) return;
       if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
         ev.preventDefault();
@@ -132,7 +158,7 @@
       }
     });
     document.addEventListener('click', function (ev) {
-      if (!ev.target.closest || !ev.target.closest('.search')) panel.hidden = true;
+      if (!ev.target.closest || (!ev.target.closest('.search') && !ev.target.closest('[data-search-toggle]'))) panel.hidden = true;
     });
     document.addEventListener('keydown', function (ev) {
       if (ev.key === '/' && !/input|textarea|select/i.test((ev.target.tagName || '')) && !ev.metaKey && !ev.ctrlKey && !ev.altKey) {

@@ -12,8 +12,10 @@
 <meta property="og:description" content="AshenFlame Foundry 官方文档：50 个本地功能与 132 个在线工具的使用、产物与报错处理。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/index.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#131211" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "AshenFlame Foundry 文档", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/", "inLanguage": "zh-CN", "description": "AshenFlame Foundry 工具箱官方文档：本地功能与在线工具的使用步骤、产物位置与报错处理。", "author": {"@type": "Person", "name": "151shi23"}}</script>
@@ -21,22 +23,23 @@
 <body>
 <a class="skip" href="#content">跳到正文</a>
 <header class="topbar">
-  <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a class="brand" href="index.html">
-    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6c.9 3.1 4.4 4.9 5.5 8.5.9 2.9-.4 5.9-2.8 7.5-.9.6-1.8 1-2.7 1s-1.8-.4-2.7-1c-2.4-1.6-3.7-4.6-2.8-7.5C7.6 7.5 11.1 5.7 12 2.6z" fill="currentColor"/><path d="M12 9.8c.5 1.7 2.4 2.9 2.4 5 0 1.7-1.1 2.9-2.4 2.9s-2.4-1.2-2.4-2.9c0-2.1 1.9-3.3 2.4-5z" fill="var(--accent)"/></svg></span>
+    <img class="brand-logo" src="assets/logo.png" alt="AshenFlame Foundry" width="26" height="26">
     <span class="brand-name">AshenFlame Foundry</span>
-    <span class="brand-tag">文档</span>
+    <span class="brand-sub">文档</span>
   </a>
+  <nav class="topnav" aria-label="主导航"><a class="topnav-link is-active" href="start/index.html">开始使用</a><a class="topnav-link" href="local/index.html">本地功能</a><a class="topnav-link" href="online/index.html">在线工具</a><a class="topnav-link" href="errors/index.html">报错排查</a><a class="topnav-link" href="contribute/index.html">参与贡献</a></nav>
   <div class="topbar-spacer"></div>
   <div class="search" role="search">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
     <input type="search" placeholder="搜索文档" aria-label="搜索文档" data-search autocomplete="off" spellcheck="false">
     <kbd class="search-kbd" aria-hidden="true">/</kbd>
     <div class="search-panel" data-search-panel hidden></div>
   </div>
-  <span class="ver" title="文档对应版本">v5.61</span>
+  <button class="icon-btn search-toggle" type="button" data-search-toggle aria-label="搜索文档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
   <a class="icon-btn" href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.35.95.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
-  <button class="icon-btn" type="button" data-theme-toggle aria-label="切换深浅色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="切换深浅色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
 </header>
 <div class="backdrop" data-nav-toggle></div>
 <div class="layout">
@@ -208,22 +211,30 @@
 </div></details>
 </div>
 </nav>
+    <div class="side-cta">
+      <div class="side-cta-title">参与改进</div>
+      <a href="contribute/index.html">贡献指南</a>
+      <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener">修改此界面</a>
+      <a href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener">GitHub 仓库</a>
+    </div>
   </aside>
   <div class="content-col">
     <main class="content" id="content">
 
-<section class="home-hero">
-  <div class="home-mark"><span class="hero-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6c.9 3.1 4.4 4.9 5.5 8.5.9 2.9-.4 5.9-2.8 7.5-.9.6-1.8 1-2.7 1s-1.8-.4-2.7-1c-2.4-1.6-3.7-4.6-2.8-7.5C7.6 7.5 11.1 5.7 12 2.6z" fill="currentColor"/><path d="M12 9.8c.5 1.7 2.4 2.9 2.4 5 0 1.7-1.1 2.9-2.4 2.9s-2.4-1.2-2.4-2.9c0-2.1 1.9-3.3 2.4-5z" fill="var(--accent)"/></svg></span></div>
-  <p class="eyebrow">官方文档 · v5.61</p>
+<section class="hero">
+  <img class="hero-logo" src="assets/logo.png" alt="AshenFlame Foundry 图标" width="52" height="52">
   <h1>AshenFlame Foundry 文档</h1>
   <p class="lead">烬火工具箱的官方使用文档。50 个本地功能、132 个在线工具，按源码逐个整理：入口在哪、怎么操作、产物落在哪、报错怎么处理。</p>
-  <div class="home-actions">
+  <div class="hero-actions">
     <a class="btn primary" href="start/install.html">开始安装</a>
     <a class="btn" href="local/index.html">本地功能手册</a>
     <a class="btn" href="errors/index.html">报错排查</a>
   </div>
 </section>
-<div class="tiles"><a class="tile" href="start/install.html"><span class="tile-k">开始使用</span><span class="tile-d">安装、界面、权限与三条上手路径</span><span class="tile-n">8 篇</span></a><a class="tile" href="local/index.html"><span class="tile-k">本地功能手册</span><span class="tile-d">50 个本机功能 · 6 小类 15 子类</span><span class="tile-n">57 篇</span></a><a class="tile" href="online/index.html"><span class="tile-k">在线工具</span><span class="tile-d">132 个站点 · 11 类</span><span class="tile-n">12 篇</span></a><a class="tile" href="errors/index.html"><span class="tile-k">报错排查</span><span class="tile-d">9 个分组 · 按现象查原因</span><span class="tile-n">10 篇</span></a><a class="tile" href="contribute/index.html"><span class="tile-k">参与贡献</span><span class="tile-d">贡献流程、写作规范、署名与许可</span><span class="tile-n">3 篇</span></a></div>
+
+<div class="home-index">
+<a class="sec-row" href="index.html"><div class="sec-main"><h2>开始使用<span class="sec-meta">8 篇</span></h2><p>安装、界面、权限与三条推荐上手路径。</p></div><span class="sec-arrow" aria-hidden="true">→</span></a><a class="sec-row" href="local/index.html"><div class="sec-main"><h2>本地功能手册<span class="sec-meta">57 篇</span></h2><p>50 个本机功能，按 6 个小分类、15 个子分类组织，每项一页。</p></div><span class="sec-arrow" aria-hidden="true">→</span></a><a class="sec-row" href="online/index.html"><div class="sec-main"><h2>在线工具<span class="sec-meta">12 篇</span></h2><p>132 个在线站点，分 3 组、11 类，附原始链接。</p></div><span class="sec-arrow" aria-hidden="true">→</span></a><a class="sec-row" href="errors/index.html"><div class="sec-main"><h2>报错排查<span class="sec-meta">10 篇</span></h2><p>按现象查原因：9 个分组覆盖常见报错与处理办法。</p></div><span class="sec-arrow" aria-hidden="true">→</span></a><a class="sec-row" href="contribute/index.html"><div class="sec-main"><h2>参与贡献<span class="sec-meta">3 篇</span></h2><p>如何修改文档、写作规范、署名口径与许可。</p></div><span class="sec-arrow" aria-hidden="true">→</span></a>
+</div>
 
 <h2 id="directory">文档目录</h2>
 <div class="dir-grid"><div class="dir-col"><h3><a href="index.html">开始使用</a></h3><div class="dir-row"><span class="dir-label">基础</span><div class="dir-links"><a href="index.html">概览</a><a href="start/install.html">安装与更新</a><a href="start/ui.html">界面与导航</a></div></div><div class="dir-row"><span class="dir-label">配置</span><div class="dir-links"><a href="start/permissions.html">权限与兼容</a><a href="start/storage.html">数据与文件位置</a></div></div><div class="dir-row"><span class="dir-label">上手流程</span><div class="dir-links"><a href="start/flow-model.html">存档转模型</a><a href="start/flow-convert.html">基岩转 Java</a><a href="start/flow-netease.html">网易存档</a></div></div></div><div class="dir-col"><h3><a href="local/index.html">本地功能手册</a></h3><div class="dir-row"><a class="dir-strong" href="local/world/index.html">存档与世界</a><span class="dir-n">8</span></div><div class="dir-row"><a class="dir-strong" href="local/model/index.html">模型与 3D 创作</a><span class="dir-n">14</span></div><div class="dir-row"><a class="dir-strong" href="local/media/index.html">素材、转换与影音</a><span class="dir-n">12</span></div><div class="dir-row"><a class="dir-strong" href="local/play/index.html">资源、社区与娱乐</a><span class="dir-n">5</span></div><div class="dir-row"><a class="dir-strong" href="local/system/index.html">系统工具与进阶玩法</a><span class="dir-n">8</span></div><div class="dir-row"><a class="dir-strong" href="local/about/index.html">统一层入口</a><span class="dir-n">3</span></div></div><div class="dir-col"><h3><a href="online/index.html">在线工具</a></h3><div class="dir-row"><span class="dir-label">创作与素材</span><div class="dir-links"><a href="online/w_skin.html">皮肤 / 头像</a><a href="online/w_model.html">模型 / 粒子 / 3D</a><a href="online/w_tex.html">材质 / 资源包</a><a href="online/w_art.html">像素 / 美术</a><a href="online/w_music.html">音乐 / 音符盒</a></div></div><div class="dir-row"><span class="dir-label">查询与工具箱</span><div class="dir-links"><a href="online/w_sinc.html">Sincerity 工具箱</a><a href="online/w_build.html">建筑 / 规划</a><a href="online/w_cmd.html">命令 / 数据</a><a href="online/w_serv.html">服务器 / 实用</a></div></div><div class="dir-row"><span class="dir-label">素材与社区</span><div class="dir-links"><a href="online/w_stock.html">视频 / 图片素材</a><a href="online/w_comm.html">社区 / 下载</a></div></div></div><div class="dir-col"><h3><a href="errors/index.html">报错排查</a></h3><div class="dir-row"><span class="dir-label">启动与权限</span><div class="dir-links"><a href="errors/install.html">安装与启动</a><a href="errors/permission.html">权限与 Shizuku</a></div></div><div class="dir-row"><span class="dir-label">存档与导出</span><div class="dir-links"><a href="errors/save-load.html">存档识别与加载</a><a href="errors/export-obj.html">导出 OBJ 与模型</a><a href="errors/save-convert.html">存档转换（基岩 ⇄ Java）</a></div></div><div class="dir-row"><span class="dir-label">文件与媒体</span><div class="dir-links"><a href="errors/storage.html">文件与存储</a><a href="errors/network.html">网络与在线功能</a><a href="errors/media.html">音频、视频与渲染</a></div></div><div class="dir-row"><span class="dir-label">反馈</span><div class="dir-links"><a href="errors/logs.html">日志与问题回报</a></div></div></div><div class="dir-col"><h3><a href="contribute/index.html">参与贡献</a></h3><div class="dir-row"><span class="dir-label">文档贡献</span><div class="dir-links"><a href="contribute/index.html">贡献指南</a><a href="contribute/style.html">写作规范</a></div></div><div class="dir-row"><span class="dir-label">关于项目</span><div class="dir-links"><a href="contribute/credits.html">署名与许可</a></div></div></div></div>
@@ -231,13 +242,18 @@
 <div class="home-note">
   <p><b>给 AI 与爬虫</b>：每个页面都有独立 URL、<code>TechArticle</code> 与 <code>BreadcrumbList</code> 结构化数据、语义化标题层级与 <code>meta description</code>，正文不依赖 JavaScript。另提供 <a href="llms.txt">llms.txt</a>、<a href="sitemap.xml">sitemap.xml</a> 与 <a href="search.json">search.json</a>。</p>
   <p><b>署名</b>：主开发 <a href="https://github.com/151shi23" target="_blank" rel="noopener">151shi23</a>（个人移植开发工具，不属于任何团队与组织）· 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI。详见 <a href="contribute/credits.html">署名与许可</a>。</p>
+  <p><b>参与改进</b>：欢迎直接到 GitHub <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener">修改此界面</a>、<a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/pages.py" target="_blank" rel="noopener">修改文档</a> 或 <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new" target="_blank" rel="noopener">提 Issue</a>。</p>
 </div>
 
     </main>
     <nav class="pager" aria-label="上一页 / 下一页"><span></span><a class="pager-next" href="start/install.html"><span>下一页</span>安装与更新</a></nav>
     <footer class="page-foot">
-      <span>主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI</span>
-      <span><a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues" target="_blank" rel="noopener">纠错</a> · <a href="contribute/index.html">参与贡献</a> · <a href="llms.txt">llms.txt</a></span>
+      <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="contribute/credits.html">署名与许可</a></div>
+      <div class="foot-actions">
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/build.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E6%96%87%E6%A1%A3%E9%A6%96%E9%A1%B5&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/index.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
+      </div>
     </footer>
   </div>
   

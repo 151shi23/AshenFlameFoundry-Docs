@@ -12,8 +12,10 @@
 <meta property="og:description" content="风景增强：一张风景照自动精修：多尺度感知 → 逐 tile 修改计划 → 执行（白平衡 / 去雾 / Base-Detail 提亮 / CLAHE / OKLab 提饱和 / 显著度调制清晰度 / 锐化 / 影调锚定）。纯 Java 引擎，零 nat">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/landscape-enhance.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#131211" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "风景增强", "description": "一张风景照自动精修：多尺度感知 → 逐 tile 修改计划 → 执行（白平衡 / 去雾 / Base-Detail 提亮 / CLAHE / OKLab 提饱和 / 显著度调制清晰度 / 锐化 / 影调锚定）。纯 Java 引擎，零 native、全离线；支持单张保存与整批处理。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/landscape-enhance.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "素材、转换与影音 / 图像与视频", "keywords": ["风景增强", "landscape", "素材、转换与影音", "图像与视频", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "素材、转换与影音", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/index.html"}, {"@type": "ListItem", "position": 4, "name": "图像与视频", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/index.html#visual"}, {"@type": "ListItem", "position": 5, "name": "风景增强", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/landscape-enhance.html"}]}}</script>
@@ -21,22 +23,23 @@
 <body>
 <a class="skip" href="#content">跳到正文</a>
 <header class="topbar">
-  <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a class="brand" href="../../index.html">
-    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6c.9 3.1 4.4 4.9 5.5 8.5.9 2.9-.4 5.9-2.8 7.5-.9.6-1.8 1-2.7 1s-1.8-.4-2.7-1c-2.4-1.6-3.7-4.6-2.8-7.5C7.6 7.5 11.1 5.7 12 2.6z" fill="currentColor"/><path d="M12 9.8c.5 1.7 2.4 2.9 2.4 5 0 1.7-1.1 2.9-2.4 2.9s-2.4-1.2-2.4-2.9c0-2.1 1.9-3.3 2.4-5z" fill="var(--accent)"/></svg></span>
+    <img class="brand-logo" src="../../assets/logo.png" alt="AshenFlame Foundry" width="26" height="26">
     <span class="brand-name">AshenFlame Foundry</span>
-    <span class="brand-tag">文档</span>
+    <span class="brand-sub">文档</span>
   </a>
+  <nav class="topnav" aria-label="主导航"><a class="topnav-link" href="../../start/index.html">开始使用</a><a class="topnav-link is-active" href="../../local/index.html">本地功能</a><a class="topnav-link" href="../../online/index.html">在线工具</a><a class="topnav-link" href="../../errors/index.html">报错排查</a><a class="topnav-link" href="../../contribute/index.html">参与贡献</a></nav>
   <div class="topbar-spacer"></div>
   <div class="search" role="search">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
     <input type="search" placeholder="搜索文档" aria-label="搜索文档" data-search autocomplete="off" spellcheck="false">
     <kbd class="search-kbd" aria-hidden="true">/</kbd>
     <div class="search-panel" data-search-panel hidden></div>
   </div>
-  <span class="ver" title="文档对应版本">v5.61</span>
+  <button class="icon-btn search-toggle" type="button" data-search-toggle aria-label="搜索文档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
   <a class="icon-btn" href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.35.95.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
-  <button class="icon-btn" type="button" data-theme-toggle aria-label="切换深浅色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="切换深浅色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
 </header>
 <div class="backdrop" data-nav-toggle></div>
 <div class="layout">
@@ -208,11 +211,18 @@
 </div></details>
 </div>
 </nav>
+    <div class="side-cta">
+      <div class="side-cta-title">参与改进</div>
+      <a href="../../contribute/index.html">贡献指南</a>
+      <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener">修改此界面</a>
+      <a href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener">GitHub 仓库</a>
+    </div>
   </aside>
   <div class="content-col">
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/media/index.html">素材、转换与影音</a><span class="sep" aria-hidden="true">/</span><a href="../../local/media/index.html#visual">图像与视频</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">风景增强</span></nav>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>风景增强</h1>
 <p class="lead">一张风景照自动精修：多尺度感知 → 逐 tile 修改计划 → 执行（白平衡 / 去雾 / Base-Detail 提亮 / CLAHE / OKLab 提饱和 / 显著度调制清晰度 / 锐化 / 影调锚定）。纯 Java 引擎，零 native、全离线；支持单张保存与整批处理。</p>
@@ -226,15 +236,19 @@
 <ol class="steps"><li>选择一张照片或一批照片，按需调整风格（三种风格）、日照金山强度、输出尺寸与相关参数。</li><li>预览处理效果；单张可点「保存成品」，整批点「保存整批到相册」（会同时生成对比图与报告）。</li><li>等待处理完成，页面提示张数、总用时与保存位置。</li></ol><h2 id="outputs">输出与产物</h2>
 <ul><li>成品图与对比图保存到系统相册/存储（页面提示位置与用时）。</li></ul><h2 id="tips">实用技巧</h2>
 <ul><li>风景/户外照片收益最大；人像或极暗环境可能提亮过度，可换风格或调低强度。</li><li>整批处理耗时较长，建议分批进行。</li></ul><h2 id="errors">常见报错</h2>
-<table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">提示「先选一张照片」</td><td>还没选择输入图片。先点选图。</td></tr><tr><td class="q">无法创建临时目录 / JPEG 编码失败</td><td>缓存目录不可写或系统编码器异常。清理空间重启应用后重试。</td></tr><tr><td class="q">存入失败 / 保存成品失败</td><td>未授予存储权限（旧系统）或空间不足。授权并清理空间后重试；Android 10+ 走媒体库。</td></tr><tr><td class="q">处理很慢或卡死</td><td>图片分辨率过高。先降低输出尺寸或使用较简单风格。</td></tr></tbody></table><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">提示「先选一张照片」</td><td>还没选择输入图片。先点选图。</td></tr><tr><td class="q">无法创建临时目录 / JPEG 编码失败</td><td>缓存目录不可写或系统编码器异常。清理空间重启应用后重试。</td></tr><tr><td class="q">存入失败 / 保存成品失败</td><td>未授予存储权限（旧系统）或空间不足。授权并清理空间后重试；Android 10+ 走媒体库。</td></tr><tr><td class="q">处理很慢或卡死</td><td>图片分辨率过高。先降低输出尺寸或使用较简单风格。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
 <ul class="doc-list compact"><li><a href="format-convert.html">格式转换</a><span>图片、音频、模型三类互转：图片走平台解码（WebP/AVIF/HEIC 等。</span></li><li><a href="bedrock-pack-to-java.html">基岩材质包转 Java</a><span>把基岩版材质包（.mcpack / .zip）离线转成 Java 版资源包：贴图无损转换、动画帧重排、语言文件与声音定义映射。</span></li><li><a href="java-pack-to-bedrock.html">Java 材质包转基岩</a><span>把 Java 版材质包离线转成基岩 .mcpack：改名表反查、动画帧重排成竖条、lang 与声音反写，附降级清单。</span></li><li><a href="gif-workbench.html">GIF 工具</a><span>GIF 工作台五合一：视频 → GIF（MP4/MKV/WebM/MOV 等。</span></li><li><a href="brand-scrub.html">剪辑标识清除</a><span>把剪映 / 快影 / 必剪写进视频元数据的标识抹掉，让平台读不到「剪辑软件同款」线索。</span></li></ul>
 </article>
 
     </main>
     <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../../local/media/opencut.html"><span>上一页</span>视频剪辑</a><a class="pager-next" href="../../local/media/photocraft.html"><span>下一页</span>PhotoCraft 修图</a></nav>
     <footer class="page-foot">
-      <span>主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI</span>
-      <span><a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues" target="_blank" rel="noopener">纠错</a> · <a href="../../contribute/index.html">参与贡献</a> · <a href="../../llms.txt">llms.txt</a></span>
+      <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
+      <div class="foot-actions">
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E9%A3%8E%E6%99%AF%E5%A2%9E%E5%BC%BA&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/media/landscape-enhance.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
+      </div>
     </footer>
   </div>
   <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>

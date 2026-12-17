@@ -12,8 +12,10 @@
 <meta property="og:description" content="网易存档解密：专门处理网易版《我的世界》的加密存档：扫描本机存档（普通读取或 Shizuku 提权），识别加密状态，在副本上自动解密并导出到「下载/MinewaysMobile/网易存档」，再交给「存档转模型」转 OBJ。原存档不会被修改。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/netease-decrypt.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#131211" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "网易存档解密", "description": "专门处理网易版《我的世界》的加密存档：扫描本机存档（普通读取或 Shizuku 提权），识别加密状态，在副本上自动解密并导出到「下载/MinewaysMobile/网易存档」，再交给「存档转模型」转 OBJ。原存档不会被修改。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/netease-decrypt.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "存档与世界 / 存档导入与转换", "keywords": ["网易存档解密", "world", "存档与世界", "存档导入与转换", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "存档与世界", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html"}, {"@type": "ListItem", "position": 4, "name": "存档导入与转换", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html#import"}, {"@type": "ListItem", "position": 5, "name": "网易存档解密", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/netease-decrypt.html"}]}}</script>
@@ -21,22 +23,23 @@
 <body>
 <a class="skip" href="#content">跳到正文</a>
 <header class="topbar">
-  <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a class="brand" href="../../index.html">
-    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6c.9 3.1 4.4 4.9 5.5 8.5.9 2.9-.4 5.9-2.8 7.5-.9.6-1.8 1-2.7 1s-1.8-.4-2.7-1c-2.4-1.6-3.7-4.6-2.8-7.5C7.6 7.5 11.1 5.7 12 2.6z" fill="currentColor"/><path d="M12 9.8c.5 1.7 2.4 2.9 2.4 5 0 1.7-1.1 2.9-2.4 2.9s-2.4-1.2-2.4-2.9c0-2.1 1.9-3.3 2.4-5z" fill="var(--accent)"/></svg></span>
+    <img class="brand-logo" src="../../assets/logo.png" alt="AshenFlame Foundry" width="26" height="26">
     <span class="brand-name">AshenFlame Foundry</span>
-    <span class="brand-tag">文档</span>
+    <span class="brand-sub">文档</span>
   </a>
+  <nav class="topnav" aria-label="主导航"><a class="topnav-link" href="../../start/index.html">开始使用</a><a class="topnav-link is-active" href="../../local/index.html">本地功能</a><a class="topnav-link" href="../../online/index.html">在线工具</a><a class="topnav-link" href="../../errors/index.html">报错排查</a><a class="topnav-link" href="../../contribute/index.html">参与贡献</a></nav>
   <div class="topbar-spacer"></div>
   <div class="search" role="search">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
     <input type="search" placeholder="搜索文档" aria-label="搜索文档" data-search autocomplete="off" spellcheck="false">
     <kbd class="search-kbd" aria-hidden="true">/</kbd>
     <div class="search-panel" data-search-panel hidden></div>
   </div>
-  <span class="ver" title="文档对应版本">v5.61</span>
+  <button class="icon-btn search-toggle" type="button" data-search-toggle aria-label="搜索文档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
   <a class="icon-btn" href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.35.95.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
-  <button class="icon-btn" type="button" data-theme-toggle aria-label="切换深浅色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="切换深浅色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
 </header>
 <div class="backdrop" data-nav-toggle></div>
 <div class="layout">
@@ -208,11 +211,18 @@
 </div></details>
 </div>
 </nav>
+    <div class="side-cta">
+      <div class="side-cta-title">参与改进</div>
+      <a href="../../contribute/index.html">贡献指南</a>
+      <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener">修改此界面</a>
+      <a href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener">GitHub 仓库</a>
+    </div>
   </aside>
   <div class="content-col">
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/world/index.html">存档与世界</a><span class="sep" aria-hidden="true">/</span><a href="../../local/world/index.html#import">存档导入与转换</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">网易存档解密</span></nav>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>网易存档解密</h1>
 <p class="lead">专门处理网易版《我的世界》的加密存档：扫描本机存档（普通读取或 Shizuku 提权），识别加密状态，在副本上自动解密并导出到「下载/MinewaysMobile/网易存档」，再交给「存档转模型」转 OBJ。原存档不会被修改。</p>
@@ -226,15 +236,19 @@
 <ol class="steps"><li>点「扫描网易版存档」。Android 11+ 对 Android/data 有隔离时，改用「Shizuku 提权扫描（被系统隔离时用）」，首次会请求 Shizuku 授权。</li><li>选不到时点「手动指定存档文件夹」，在系统文件选择器里选到含 level.dat 的那一层，应用会直接对该目录的副本执行解密导出。</li><li>扫描完成后从列表里选择要导出的存档（列表显示名称、大小、是否网易加密、来源路径）。</li><li>点「解密并导出到下载目录」。完成后会显示落点，并把导出的世界设为当前世界，可直接切到「存档转模型」继续导出 OBJ。</li></ol><h2 id="outputs">输出与产物</h2>
 <ul><li>解密副本：<code>内部存储/Download/MinewaysMobile/网易存档/</code>。</li><li>页面状态区会逐步显示扫描/导出进度；导出成功后可点「打开下载目录」查看。</li></ul><h2 id="tips">实用技巧</h2>
 <ul><li>Shizuku 授权方式：安装并启动 Shizuku 后，通过无线调试或 ADB 启动服务，再回到本页授权；只做一次即可。</li><li>扫描到多个存档时，列表会标出「网易加密 / 未加密」，优先选加密项验证解密链路。</li></ul><h2 id="errors">常见报错</h2>
-<table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">没找到网易版存档</td><td>依次尝试：Shizuku 提权扫描；手动指定存档文件夹（选到含 level.dat 的层级）。Android 11+ 普通读取会被系统挡住 Android/data，属于预期现象。</td></tr><tr><td class="q">Shizuku 一直请求授权 / 扫描无反应</td><td>先确认 Shizuku 正在运行且已给本应用授权；授权弹窗被拒后可在 Shizuku 应用里重新授权，再回到本页点提权扫描。</td></tr><tr><td class="q">导出失败：无法写入或解密失败</td><td>检查是否给了存储权限以及「下载」剩余空间；确认源目录确实含 level.dat。若是普通（未加密）存档，直接走「存档转模型」选存档即可，不需要解密。</td></tr><tr><td class="q">打开下载目录没反应</td><td>部分系统不支持直接跳到 Downloads 界面，请手动打开文件管理器的 Download/MinewaysMobile/网易存档/。</td></tr><tr><td class="q">导出后回到导出页仍提示没有 region/</td><td>请确认当前世界选的是导出的那份副本；必要时在「存档转模型」重新点「选择存档目录」选到导出目录。</td></tr></tbody></table><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">没找到网易版存档</td><td>依次尝试：Shizuku 提权扫描；手动指定存档文件夹（选到含 level.dat 的层级）。Android 11+ 普通读取会被系统挡住 Android/data，属于预期现象。</td></tr><tr><td class="q">Shizuku 一直请求授权 / 扫描无反应</td><td>先确认 Shizuku 正在运行且已给本应用授权；授权弹窗被拒后可在 Shizuku 应用里重新授权，再回到本页点提权扫描。</td></tr><tr><td class="q">导出失败：无法写入或解密失败</td><td>检查是否给了存储权限以及「下载」剩余空间；确认源目录确实含 level.dat。若是普通（未加密）存档，直接走「存档转模型」选存档即可，不需要解密。</td></tr><tr><td class="q">打开下载目录没反应</td><td>部分系统不支持直接跳到 Downloads 界面，请手动打开文件管理器的 Download/MinewaysMobile/网易存档/。</td></tr><tr><td class="q">导出后回到导出页仍提示没有 region/</td><td>请确认当前世界选的是导出的那份副本；必要时在「存档转模型」重新点「选择存档目录」选到导出目录。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
 <ul class="doc-list compact"><li><a href="save-to-model.html">存档转模型</a><span>把 Java 版 Minecraft 存档（含自动解密的网易存档）离线导出成带贴图的 OBJ / MTL 三维模型。</span></li><li><a href="bedrock-to-java.html">基岩版存档转 Java</a><span>用内置的 Chunker 内核离线把基岩版世界（level.dat + db/）转换成 Java 版世界（level.dat +…</span></li><li><a href="real-world.html">真实世界生成</a><span>内置 Arnis 原项目交叉编译的内核（libarnis.so）：从真实世界地图数据取瓦片。</span></li><li><a href="file-repair.html">文件修复</a><span>自动识别并修复 Prisma3D 工程包（2.0 / 3.0）、通用 ZIP、图片、音频与 Blockbench（BB）导出物。</span></li><li><a href="p3d-tools.html">P3D 工程工具</a><span>处理 Prisma3D 工程包：识别版本与内容、修复被改过的头部、解包到 Download，并导出内部数据结构报告。</span></li></ul>
 </article>
 
     </main>
     <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../../local/world/bedrock-to-java.html"><span>上一页</span>基岩版存档转 Java</a><a class="pager-next" href="../../local/world/real-world.html"><span>下一页</span>真实世界生成</a></nav>
     <footer class="page-foot">
-      <span>主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI</span>
-      <span><a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues" target="_blank" rel="noopener">纠错</a> · <a href="../../contribute/index.html">参与贡献</a> · <a href="../../llms.txt">llms.txt</a></span>
+      <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
+      <div class="foot-actions">
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E7%BD%91%E6%98%93%E5%AD%98%E6%A1%A3%E8%A7%A3%E5%AF%86&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/world/netease-decrypt.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
+      </div>
     </footer>
   </div>
   <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>

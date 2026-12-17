@@ -349,7 +349,7 @@ def toc_mobile(toc):
 
 
 TOP_NAV = [
-    ("开始使用", "start/index.html"),
+    ("开始使用", "index.html"),
     ("本地功能", "local/index.html"),
     ("在线工具", "online/index.html"),
     ("报错排查", "errors/index.html"),
@@ -359,7 +359,7 @@ TOP_NAV = [
 
 def top_section(active):
     if active == "index.html" or active.startswith("start/"):
-        return "start/index.html"
+        return "index.html"
     for _, p in TOP_NAV[1:]:
         if active.startswith(p.split("/")[0] + "/"):
             return p
@@ -368,7 +368,7 @@ def top_section(active):
 
 def toc_key(active):
     if active == "index.html" or active.startswith("start/"):
-        return "start/index.html"
+        return "index.html"
     return top_section(active)
 
 

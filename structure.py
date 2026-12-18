@@ -96,8 +96,9 @@ START_GROUPS = [
         ("安装与更新", "start/install.html"),
         ("界面与导航", "start/ui.html"),
     ]),
-    ("start-setup", "配置", "权限、文件位置，一次配好", [
+    ("start-setup", "配置", "权限、Shizuku、文件位置，一次配好", [
         ("权限与 Shizuku", "start/permissions.html"),
+        ("Shizuku 从零安装", "start/t-shizuku.html"),
         ("数据与文件位置", "start/storage.html"),
     ]),
     ("start-flows", "跟着做", "三条最常见的使用路线，照着点就行", [
@@ -105,16 +106,17 @@ START_GROUPS = [
         ("基岩转 Java", "start/flow-convert.html"),
         ("网易存档", "start/flow-netease.html"),
     ]),
-    ("start-tutorials", "实用教程", "下载慢、GitHub 打不开、装不上、找不到文件……常见麻烦的解决步骤", [
+    ("start-trouble", "下载与安装", "下载慢、GitHub 打不开、装不上、更新提示", [
         ("下载慢 / 下载失败", "start/t-slow-download.html"),
         ("GitHub 访问不了", "start/t-github-access.html"),
         ("安装失败与解析包错误", "start/t-install-fail.html"),
+        ("更新提示与覆盖安装", "start/t-update.html"),
+    ]),
+    ("start-files", "文件与模型", "找不到文件、清空间、选存档、打开模型", [
         ("找不到导出的文件", "start/t-find-files.html"),
         ("手机空间不足怎么清", "start/t-free-space.html"),
         ("存档目录怎么选", "start/t-find-save.html"),
-        ("Shizuku 从零安装", "start/t-shizuku.html"),
         ("模型导出后怎么打开", "start/t-import-3d.html"),
-        ("更新提示与覆盖安装", "start/t-update.html"),
     ]),
     ("start-help", "词典与问答", "看不懂的词、最常见的疑问", [
         ("术语表", "start/glossary.html"),
@@ -129,8 +131,10 @@ ADVANCED_GROUPS = [
         ("资源条目与协议字段", "advanced/resource-schema.html"),
         ("推荐收录在线网站", "advanced/submit-site.html"),
     ]),
-    ("adv-release", "发版", "从改版本号到签名出包、写更新说明", [
+    ("adv-release", "发版", "从改版本号到构建、签名出包、写更新说明", [
         ("版本发布流程", "advanced/release.html"),
+        ("构建环境与编译", "advanced/build-env.html"),
+        ("签名与证书管理", "advanced/signing.html"),
     ]),
     ("adv-dev", "二次开发", "本地功能层、任务中心、统一 Kit 与主题令牌", [
         ("新增 / 下架本地功能", "advanced/local-feature.html"),

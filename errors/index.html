@@ -57,6 +57,7 @@
 <details class="nav-group"><summary><span class="sg-title">配置</span></summary>
 <div class="nav-group-body">
 <a class="nav-link" href="../start/permissions.html">权限与 Shizuku</a>
+<a class="nav-link" href="../start/t-shizuku.html">Shizuku 从零安装</a>
 <a class="nav-link" href="../start/storage.html">数据与文件位置</a>
 </div></details>
 <details class="nav-group"><summary><span class="sg-title">跟着做</span></summary>
@@ -65,17 +66,19 @@
 <a class="nav-link" href="../start/flow-convert.html">基岩转 Java</a>
 <a class="nav-link" href="../start/flow-netease.html">网易存档</a>
 </div></details>
-<details class="nav-group"><summary><span class="sg-title">实用教程</span></summary>
+<details class="nav-group"><summary><span class="sg-title">下载与安装</span></summary>
 <div class="nav-group-body">
 <a class="nav-link" href="../start/t-slow-download.html">下载慢 / 下载失败</a>
 <a class="nav-link" href="../start/t-github-access.html">GitHub 访问不了</a>
 <a class="nav-link" href="../start/t-install-fail.html">安装失败与解析包错误</a>
+<a class="nav-link" href="../start/t-update.html">更新提示与覆盖安装</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">文件与模型</span></summary>
+<div class="nav-group-body">
 <a class="nav-link" href="../start/t-find-files.html">找不到导出的文件</a>
 <a class="nav-link" href="../start/t-free-space.html">手机空间不足怎么清</a>
 <a class="nav-link" href="../start/t-find-save.html">存档目录怎么选</a>
-<a class="nav-link" href="../start/t-shizuku.html">Shizuku 从零安装</a>
 <a class="nav-link" href="../start/t-import-3d.html">模型导出后怎么打开</a>
-<a class="nav-link" href="../start/t-update.html">更新提示与覆盖安装</a>
 </div></details>
 <details class="nav-group"><summary><span class="sg-title">词典与问答</span></summary>
 <div class="nav-group-body">
@@ -162,7 +165,7 @@
 <a class="nav-link nav-leaf" href="../local/system/gjgjx.html">搞机工具箱</a>
 <a class="nav-link nav-leaf" href="../local/system/prism.html">棱镜玩机</a>
 </div></details>
-<details class="nav-group"><summary><span class="sg-title">统一层入口</span><span class="nav-count">3</span></summary>
+<details class="nav-group"><summary><span class="sg-title">统一功能（关于页）</span><span class="nav-count">3</span></summary>
 <div class="nav-group-body">
 <div class="nav-sub">统一层功能</div>
 <a class="nav-link nav-leaf" href="../local/about/job-center.html">任务中心</a>
@@ -204,6 +207,8 @@
 <details class="nav-group"><summary><span class="sg-title">发版</span></summary>
 <div class="nav-group-body">
 <a class="nav-link" href="../advanced/release.html">版本发布流程</a>
+<a class="nav-link" href="../advanced/build-env.html">构建环境与编译</a>
+<a class="nav-link" href="../advanced/signing.html">签名与证书管理</a>
 </div></details>
 <details class="nav-group"><summary><span class="sg-title">二次开发</span></summary>
 <div class="nav-group-body">
@@ -285,6 +290,7 @@
 <article class="doc">
 <h1>报错排查</h1>
 <p class="lead">先按看到的现象定位：启动与权限、存档与导出、文件与媒体。每个功能更具体的报错，也在该功能页末尾的「常见报错」里。</p>
+<div class="callout"><b>下载慢、GitHub 打不开、装不上、找不到文件？</b>这些不是报错，是常见麻烦，看实用教程：<a href="../start/t-slow-download.html">下载慢</a> · <a href="../start/t-github-access.html">GitHub 访问不了</a> · <a href="../start/t-install-fail.html">安装失败</a> · <a href="../start/t-find-files.html">找不到导出的文件</a>。</div>
 <div class="callout"><b>反馈问题时带上三样</b>：① 具体操作步骤；② 结果区完整文本（可点「复制结果 / 分享结果」）；③ 关于 → 诊断 → 日志记录（全量日志）。</div>
 <h2 id="startup">启动与权限</h2>
 <p class="sub-desc">安装、更新闸门、权限申请与 Shizuku</p>
@@ -297,7 +303,7 @@
 <ul class="doc-list compact"><li><a class="doc-item-title" href="logs.html">日志与问题回报</a></li></ul>
 <h2 id="per-tool">按功能查报错</h2>
 <p class="sub-desc">每项功能的源码提示与处理办法，见对应功能页。</p>
-<div class="subrows"><div class="subrow"><span class="subrow-name">存档与世界</span><div class="subrow-links"><a href="../local/world/save-to-model.html">存档转模型</a> · <a href="../local/world/bedrock-to-java.html">存档格式转换</a> · <a href="../local/world/netease-decrypt.html">网易存档解密</a> · <a href="../local/world/real-world.html">真实世界生成</a> · <a href="../local/world/file-repair.html">文件修复</a> · <a href="../local/world/p3d-tools.html">P3D 工程工具</a> · <a href="../local/world/seed-map.html">离线种子地图</a> · <a href="../local/world/pixelmap.html">像素地图存档</a></div></div><div class="subrow"><span class="subrow-name">模型与 3D 创作</span><div class="subrow-links"><a href="../local/model/3d-preview.html">3D 预览</a> · <a href="../local/model/ar-place.html">AR 实景摆放</a> · <a href="../local/model/png-to-model.html">图片转模型</a> · <a href="../local/model/skin-studio.html">角色皮肤工作室</a> · <a href="../local/model/blueprint.html">蓝图中心</a> · <a href="../local/model/bb-to-obj.html">bb 模型转 OBJ</a> · <a href="../local/model/snowstorm.html">粒子编辑器</a> · <a href="../local/model/blockbench.html">Blockbench</a> · <a href="../local/model/ysm-decrypt.html">YSM 解密</a> · <a href="../local/model/mocap.html">动作捕捉</a> · <a href="../local/model/universal-extract.html">通用资源提取</a> · <a href="../local/model/ai-animation.html">AI 动画助手</a> · <a href="../local/model/blender-render.html">Blender 渲染</a> · <a href="../local/model/mineimator.html">Mine-imator 动画</a></div></div><div class="subrow"><span class="subrow-name">素材、转换与影音</span><div class="subrow-links"><a href="../local/media/format-convert.html">格式转换</a> · <a href="../local/media/bedrock-pack-to-java.html">基岩材质包转 Java</a> · <a href="../local/media/java-pack-to-bedrock.html">Java 材质包转基岩</a> · <a href="../local/media/gif-workbench.html">GIF 工具</a> · <a href="../local/media/brand-scrub.html">剪辑标识清除</a> · <a href="../local/media/opencut.html">视频剪辑</a> · <a href="../local/media/landscape-enhance.html">风景增强</a> · <a href="../local/media/photocraft.html">PhotoCraft 修图</a> · <a href="../local/media/phrase-toolbox.html">串词工具箱</a> · <a href="../local/media/color-code.html">颜色代码</a> · <a href="../local/media/music-player.html">音乐播放器</a> · <a href="../local/media/local-player.html">本地播放器</a></div></div><div class="subrow"><span class="subrow-name">资源、社区与娱乐</span><div class="subrow-links"><a href="../local/play/cloud-train.html">云间列车</a> · <a href="../local/play/rhine-lab.html">莱茵生命终端</a> · <a href="../local/play/mini-game.html">寂零快跑</a> · <a href="../local/play/plaza.html">资源广场</a> · <a href="../local/play/komi-store.html">开源商店</a></div></div><div class="subrow"><span class="subrow-name">系统工具与进阶玩法</span><div class="subrow-links"><a href="../local/system/vault.html">文件保险箱</a> · <a href="../local/system/sparse-file.html">稀疏文件制作器</a> · <a href="../local/system/magicloader.html">基岩版启动器</a> · <a href="../local/system/log-diagnosis.html">日志诊断</a> · <a href="../local/system/security-guard.html">安全守护</a> · <a href="../local/system/astrbot.html">AstrBot 机器人</a> · <a href="../local/system/gjgjx.html">搞机工具箱</a> · <a href="../local/system/prism.html">棱镜玩机</a></div></div><div class="subrow"><span class="subrow-name">统一层入口</span><div class="subrow-links"><a href="../local/about/job-center.html">任务中心</a> · <a href="../local/about/inbox.html">消息中心</a> · <a href="../local/about/storage-center.html">存储中心</a></div></div></div>
+<div class="subrows"><div class="subrow"><span class="subrow-name">存档与世界</span><div class="subrow-links"><a href="../local/world/save-to-model.html">存档转模型</a> · <a href="../local/world/bedrock-to-java.html">存档格式转换</a> · <a href="../local/world/netease-decrypt.html">网易存档解密</a> · <a href="../local/world/real-world.html">真实世界生成</a> · <a href="../local/world/file-repair.html">文件修复</a> · <a href="../local/world/p3d-tools.html">P3D 工程工具</a> · <a href="../local/world/seed-map.html">离线种子地图</a> · <a href="../local/world/pixelmap.html">像素地图存档</a></div></div><div class="subrow"><span class="subrow-name">模型与 3D 创作</span><div class="subrow-links"><a href="../local/model/3d-preview.html">3D 预览</a> · <a href="../local/model/ar-place.html">AR 实景摆放</a> · <a href="../local/model/png-to-model.html">图片转模型</a> · <a href="../local/model/skin-studio.html">角色皮肤工作室</a> · <a href="../local/model/blueprint.html">蓝图中心</a> · <a href="../local/model/bb-to-obj.html">bb 模型转 OBJ</a> · <a href="../local/model/snowstorm.html">粒子编辑器</a> · <a href="../local/model/blockbench.html">Blockbench</a> · <a href="../local/model/ysm-decrypt.html">YSM 解密</a> · <a href="../local/model/mocap.html">动作捕捉</a> · <a href="../local/model/universal-extract.html">通用资源提取</a> · <a href="../local/model/ai-animation.html">AI 动画助手</a> · <a href="../local/model/blender-render.html">Blender 渲染</a> · <a href="../local/model/mineimator.html">Mine-imator 动画</a></div></div><div class="subrow"><span class="subrow-name">素材、转换与影音</span><div class="subrow-links"><a href="../local/media/format-convert.html">格式转换</a> · <a href="../local/media/bedrock-pack-to-java.html">基岩材质包转 Java</a> · <a href="../local/media/java-pack-to-bedrock.html">Java 材质包转基岩</a> · <a href="../local/media/gif-workbench.html">GIF 工具</a> · <a href="../local/media/brand-scrub.html">剪辑标识清除</a> · <a href="../local/media/opencut.html">视频剪辑</a> · <a href="../local/media/landscape-enhance.html">风景增强</a> · <a href="../local/media/photocraft.html">PhotoCraft 修图</a> · <a href="../local/media/phrase-toolbox.html">串词工具箱</a> · <a href="../local/media/color-code.html">颜色代码</a> · <a href="../local/media/music-player.html">音乐播放器</a> · <a href="../local/media/local-player.html">本地播放器</a></div></div><div class="subrow"><span class="subrow-name">资源、社区与娱乐</span><div class="subrow-links"><a href="../local/play/cloud-train.html">云间列车</a> · <a href="../local/play/rhine-lab.html">莱茵生命终端</a> · <a href="../local/play/mini-game.html">寂零快跑</a> · <a href="../local/play/plaza.html">资源广场</a> · <a href="../local/play/komi-store.html">开源商店</a></div></div><div class="subrow"><span class="subrow-name">系统工具与进阶玩法</span><div class="subrow-links"><a href="../local/system/vault.html">文件保险箱</a> · <a href="../local/system/sparse-file.html">稀疏文件制作器</a> · <a href="../local/system/magicloader.html">基岩版启动器</a> · <a href="../local/system/log-diagnosis.html">日志诊断</a> · <a href="../local/system/security-guard.html">安全守护</a> · <a href="../local/system/astrbot.html">AstrBot 机器人</a> · <a href="../local/system/gjgjx.html">搞机工具箱</a> · <a href="../local/system/prism.html">棱镜玩机</a></div></div><div class="subrow"><span class="subrow-name">统一功能（关于页）</span><div class="subrow-links"><a href="../local/about/job-center.html">任务中心</a> · <a href="../local/about/inbox.html">消息中心</a> · <a href="../local/about/storage-center.html">存储中心</a></div></div></div>
 </article>
 
     </main>

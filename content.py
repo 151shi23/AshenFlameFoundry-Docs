@@ -11,7 +11,7 @@ CATEGORIES = [
     {"id": "media", "name": "素材、转换与影音", "desc": "格式转换、材质包、GIF、去标识、剪辑、修图、音频"},
     {"id": "play", "name": "资源、社区与娱乐", "desc": "资源广场、开源商店、云间列车、小游戏与展示项目"},
     {"id": "system", "name": "系统工具与进阶玩法", "desc": "文件保险箱、稀疏文件、日志诊断、安全守护、启动器与玩机"},
-    {"id": "about", "name": "统一层入口", "desc": "任务中心、消息中心、存储中心：入口唯一在「关于 → 快捷入口」"},
+    {"id": "about", "name": "统一功能（关于页）", "desc": "任务中心、消息中心、存储中心：入口唯一在「关于 → 快捷入口」"},
 ]
 
 from catalog import world, model, media, play, system, about

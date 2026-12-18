@@ -20,8 +20,9 @@
 - [界面与导航](https://151shi23.github.io/AshenFlameFoundry-Docs/start/ui.html): AshenFlame Foundry 的首页页签、搜索、关于页二级菜单、入口规则与主题。
 
 ### 配置
-权限、文件位置，一次配好
+权限、Shizuku、文件位置，一次配好
 - [权限与 Shizuku](https://151shi23.github.io/AshenFlameFoundry-Docs/start/permissions.html): AshenFlame Foundry 需要哪些权限、用在哪里，以及 Shizuku 的安装与授权方式。
+- [Shizuku 从零安装](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-shizuku.html): 哪些功能需要 Shizuku、怎么安装、无线调试或 ADB 怎么启动服务、怎么给工具箱授权。
 - [数据与文件位置](https://151shi23.github.io/AshenFlameFoundry-Docs/start/storage.html): AshenFlame Foundry 的产物、缓存、日志与任务历史分别保存在哪里，怎么取出与清理。
 
 ### 跟着做
@@ -30,17 +31,19 @@
 - [基岩转 Java](https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-convert.html): 把基岩版世界转换成 Java 版世界，再继续导出 OBJ 的完整路径。
 - [网易存档](https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-netease.html): 扫描网易版加密存档、解密导出副本，再转成 OBJ 模型的路径。
 
-### 实用教程
-下载慢、GitHub 打不开、装不上、找不到文件……常见麻烦的解决步骤
+### 下载与安装
+下载慢、GitHub 打不开、装不上、更新提示
 - [下载慢 / 下载失败](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-slow-download.html): 安装包、更新、资源广场、开源商店与站内下载太慢或失败时的排查顺序与提速办法。
 - [GitHub 访问不了](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-github-access.html): 手机打不开 GitHub、下载不了 Release、资源广场或开源商店加载失败时，应用里哪些功能有兜底、哪些可以自己解决。
 - [安装失败与解析包错误](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-install-fail.html): 安装时提示「解析包错误」「应用未安装」「签名不一致」或安装后闪退，按提示对号入座处理。
+- [更新提示与覆盖安装](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-update.html): 启动时的更新提示是什么意思、能不能跳过、怎么下载安装新版、更新后数据会不会丢。
+
+### 文件与模型
+找不到文件、清空间、选存档、打开模型
 - [找不到导出的文件](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-find-files.html): 导出、转换、修图后的文件在哪：三步定位法、各功能产物位置速查、Android/data 进不去怎么办。
 - [手机空间不足怎么清](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-free-space.html): 用存储中心看清缓存与产物占用，按顺序清理，不误删导出的成果。
 - [存档目录怎么选](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-find-save.html): 找不到 level.dat？分不清 Java、基岩和网易存档？这一页教你把目录选对。
-- [Shizuku 从零安装](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-shizuku.html): 哪些功能需要 Shizuku、怎么安装、无线调试或 ADB 怎么启动服务、怎么给工具箱授权。
 - [模型导出后怎么打开](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-import-3d.html): 导出的 OBJ 模型怎么在手机和电脑上打开、贴图丢失怎么办、模型太大卡顿怎么处理。
-- [更新提示与覆盖安装](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-update.html): 启动时的更新提示是什么意思、能不能跳过、怎么下载安装新版、更新后数据会不会丢。
 
 ### 词典与问答
 看不懂的词、最常见的疑问
@@ -66,7 +69,7 @@
 ### 系统工具与进阶玩法（8 项）
 - 分类页：https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html — 文件保险箱、稀疏文件、日志诊断、安全守护、启动器与玩机
 
-### 统一层入口（3 项）
+### 统一功能（关于页）（3 项）
 - 分类页：https://151shi23.github.io/AshenFlameFoundry-Docs/local/about/index.html — 任务中心、消息中心、存储中心：入口唯一在「关于 → 快捷入口」
 
 ## 在线工具
@@ -104,8 +107,10 @@
 - [推荐收录在线网站](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/submit-site.html): 怎么把一个好用的 Minecraft 相关网站推荐给工具箱收录：收录标准、推荐方式、收录后在哪看到。
 
 ### 发版
-从改版本号到签名出包、写更新说明
+从改版本号到构建、签名出包、写更新说明
 - [版本发布流程](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/release.html): 从改版本号、写更新说明、构建签名到发布 Release 的完整步骤与自检清单。
+- [构建环境与编译](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/build-env.html): 编译 AshenFlame Foundry 需要哪些工具、工程目录结构、常用构建命令、增量构建原则与常见编译错误。
+- [签名与证书管理](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/signing.html): 为什么签名决定能不能覆盖安装、怎么生成密钥库、怎么签名与验证、证书丢了怎么办。
 
 ### 二次开发
 本地功能层、任务中心、统一 Kit 与主题令牌

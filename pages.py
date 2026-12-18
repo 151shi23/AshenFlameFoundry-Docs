@@ -2070,3 +2070,132 @@ PAGES["start/t-update.html"] = {
 </ol>
 """,
 }
+
+# ───────────────────────────────────────────── 进阶与发布 · 发版（补充）
+
+PAGES["advanced/build-env.html"] = {
+    "title": "构建环境与编译",
+    "desc": "编译 AshenFlame Foundry 需要哪些工具、工程目录结构、常用构建命令、增量构建原则与常见编译错误。",
+    "toc": [("need", "需要什么"), ("layout", "工程结构"), ("first", "第一次构建"), ("incremental", "增量构建原则"), ("errors", "常见编译错误")],
+    "html": """
+<h1>构建环境与编译</h1>
+<p class="lead">这一页给要自己编译安装包的人看：工具版本、工程长什么样、怎么出包，以及编译失败时先查哪里。只装应用的用户不需要读。</p>
+
+<h2 id="need">需要什么</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>工具</th><th>版本 / 说明</th></tr></thead>
+<tbody>
+<tr><td>JDK</td><td>17（Gradle 与 AGP 8.7 要求）</td></tr>
+<tr><td>Android SDK</td><td>platform 36、build-tools 36.1.0；设置 <code>ANDROID_HOME</code> 或在 <code>local.properties</code> 里写 <code>sdk.dir</code></td></tr>
+<tr><td>Gradle</td><td>随工程 wrapper 或本机安装均可；首次构建需要依赖缓存</td></tr>
+<tr><td>CMake / NDK</td><td>只有改动原生代码（<code>cpp/</code>）时才需要；原生依赖的源码缓存可离线复用</td></tr>
+</tbody>
+</table></div>
+<ul>
+  <li>最低系统 Android 8.0（API 26），目标 API 34，编译 API 36。</li>
+  <li>只支持 <code>arm64-v8a</code>，构建时请限定 ABI。</li>
+</ul>
+
+<h2 id="layout">工程结构</h2>
+<pre><code>neteasemc/
+├─ app/                     # 宿主应用（com.mineways）
+│  ├─ src/main/java/com/mineways/   # 功能页面、任务中心、Kit、本地功能层…
+│  ├─ src/main/cpp/          # 原生代码（母带 DSP、Chunker、打包等）
+│  ├─ src/main/assets/       # 内置网页工具、词库、密钥表
+│  └─ build.gradle.kts
+├─ .cmake-cache/             # 原生依赖源码缓存（assimp / zstd 等）
+├─ tools/                    # verify_apk.py 与各种 smali 校验脚本
+└─ local.properties          # 版本号、SDK 路径、签名与构建参数</code></pre>
+
+<h2 id="first">第一次构建</h2>
+<ol class="steps">
+  <li>装好 JDK 17 与 Android SDK，确认命令行能运行 <code>gradle</code> 或 <code>./gradlew</code>。</li>
+  <li>在工程根目录构建 release 包（只打 arm64）：
+<pre><code>gradle -Pabi=arm64-v8a :app:assembleRelease --offline</code></pre>
+    如果工程包含托管的游戏 dex，需要额外传 <code>-PgameDexDir=&lt;dex 目录的绝对路径&gt;</code>，且必须是绝对路径。</li>
+  <li>产物在 <code>app/build/outputs/apk/release/app-release-unsigned.apk</code>。</li>
+  <li>需要原生重编时，提前指定离线依赖源码目录，避免构建时联网下载：
+<pre><code>set FETCHCONTENT_SOURCE_DIR_ASSIMP=&lt;工程&gt;/.cmake-cache/assimp-src
+set FETCHCONTENT_SOURCE_DIR_ZSTD=&lt;工程&gt;/.cmake-cache/zstd-src</code></pre>
+  （Linux / macOS 用 <code>export</code>，Windows PowerShell 用 <code>$env:</code>。）</li>
+  <li>打包完成后按 <a href="{p}advanced/signing.html">签名与证书管理</a> 做对齐与签名，再按 <a href="{p}advanced/release.html">版本发布流程</a> 出包。</li>
+</ol>
+
+<h2 id="incremental">增量构建原则</h2>
+<ul>
+  <li><b>只改 Java / Kotlin</b>：增量编译通常几十秒到一分钟。</li>
+  <li><b>改了 <code>cpp/</code>、<code>jniLibs</code> 或原生依赖缓存</b>：需要重编原生库，耗时约两三分钟。</li>
+  <li><b>不要随手清 <code>build</code> 或 <code>.cxx</code></b>：清掉之后所有原生库都要从头编译，慢很多，还可能需要重新联网拉依赖。</li>
+  <li>调试时可以用 <code>:app:assembleDebug</code> 只做编译检查，不一定每次都出 release 包。</li>
+</ul>
+
+<h2 id="errors">常见编译错误</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>现象</th><th>原因</th><th>解决</th></tr></thead>
+<tbody>
+<tr><td>SDK location not found</td><td>没设 <code>ANDROID_HOME</code>，也没有 <code>local.properties</code> 的 <code>sdk.dir</code></td><td>设置环境变量或补上 <code>sdk.dir</code></td></tr>
+<tr><td>Unsupported class file major version</td><td>JDK 版本不对</td><td>切到 JDK 17，检查 <code>JAVA_HOME</code></td></tr>
+<tr><td>离线模式下找不到依赖</td><td>本地 Gradle 缓存没有该依赖</td><td>首次联网构建一次填充缓存，再恢复 <code>--offline</code></td></tr>
+<tr><td>CMake 下载 assimp / zstd 失败</td><td>构建时尝试联网拉源码</td><td>设置 <code>FETCHCONTENT_SOURCE_DIR_ASSIMP</code> / <code>FETCHCONTENT_SOURCE_DIR_ZSTD</code> 指向本地缓存</td></tr>
+<tr><td>dex 数量明显不对 / 启动缺类</td><td><code>gameDexDir</code> 没传或传了相对路径</td><td>传绝对路径，并确认目录里 dex 文件完整</td></tr>
+<tr><td>编译时内存不足（GC overhead / OOM）</td><td>Gradle 堆太小</td><td>调大 <code>gradle.properties</code> 里的 JVM 堆参数后重试</td></tr>
+<tr><td>改了 smali 后运行时报错</td><td>指令槽位或寄存器不匹配</td><td>跑 <code>tools/</code> 下的校验脚本：<code>verify_invoke_args</code>、<code>verify_smali_registers</code>、<code>verify_packed_dex_native</code>、<code>verify_invoke_range</code></td></tr>
+</tbody>
+</table></div>
+""",
+}
+
+PAGES["advanced/signing.html"] = {
+    "title": "签名与证书管理",
+    "desc": "为什么签名决定能不能覆盖安装、怎么生成密钥库、怎么签名与验证、证书丢了怎么办。",
+    "toc": [("why", "为什么签名很重要"), ("gen", "生成密钥库"), ("sign", "对齐与签名"), ("verify", "验证签名"), ("keep", "证书保管与更换")],
+    "html": """
+<h1>签名与证书管理</h1>
+<p class="lead">安卓要求每个安装包都有签名；<b>签名证书决定了新版本能不能直接覆盖安装旧版本</b>。证书一旦换掉，用户就必须卸载重装、丢失应用私有数据。</p>
+
+<h2 id="why">为什么签名很重要</h2>
+<ul>
+  <li>系统只允许「同一个包名 + 同一张证书」的安装包覆盖安装。</li>
+  <li>证书不同时，安装会报「签名不一致 / 与已安装应用冲突」，只能先卸载旧版。</li>
+  <li>所以正式发版的密钥库（<code>.jks</code>）和密码要长期妥善保管；丢了就再也发不出能覆盖旧版的更新。</li>
+</ul>
+
+<h2 id="gen">生成密钥库（只需一次）</h2>
+<pre><code>keytool -genkeypair -v -keystore mineways-release.jks -alias mineways \\
+  -keyalg RSA -keysize 2048 -validity 10000 \\
+  -storepass &lt;密钥库密码&gt; -keypass &lt;密钥密码&gt;</code></pre>
+<ul>
+  <li>密钥库、密码、别名都不要提交到公开仓库，也不要写进文档或脚本明文里。</li>
+  <li>建议离线备份两份密钥库文件，并单独记住密码。</li>
+</ul>
+
+<h2 id="sign">对齐与签名</h2>
+<pre><code># 1) 先做 4 字节对齐（-P 16 保留 16KB 页对齐）
+zipalign -f -P 16 4 app-release-unsigned.apk aligned.apk
+
+# 2) 用正式证书签名
+apksigner sign --ks &lt;你的密钥库.jks&gt; --ks-key-alias &lt;别名&gt; \\
+  --ks-pass pass:&lt;密钥库密码&gt; --key-pass pass:&lt;密钥密码&gt; \\
+  --out AshenFlameFoundry-&lt;版本&gt;.apk aligned.apk</code></pre>
+<ul>
+  <li>顺序不能反：先 <code>zipalign</code> 再 <code>apksigner</code>，签名后再对齐会破坏签名。</li>
+  <li>签名完成后不要再改动 APK 内容（包括重命名内部文件、二次压缩）。</li>
+  <li>密码不方便写在命令行时，可以交互输入或通过环境变量传入，避免留在命令历史里。</li>
+</ul>
+
+<h2 id="verify">验证签名</h2>
+<pre><code>apksigner verify --print-certs AshenFlameFoundry-&lt;版本&gt;.apk</code></pre>
+<ul>
+  <li>输出里会列出证书的 SHA-256 指纹；与上一次发版对比，必须完全一致。</li>
+  <li>同时检查包内容：dex 数量、<code>lib/arm64-v8a/libmasterdsp.so</code> 是否存在，以及 <code>python neteasemc/tools/verify_apk.py &lt;apk&gt;</code> 是否全部命中。</li>
+</ul>
+
+<h2 id="keep">证书保管与更换</h2>
+<ul>
+  <li><b>日常</b>：密钥库离线保存，不随代码仓库走；团队成员需要发版时走安全渠道传递。</li>
+  <li><b>必须更换证书时</b>（例如证书泄露）：在更新说明里明确告知用户「本次需要卸载重装」；卸载前先让用户把重要产物分享或复制到公共目录。</li>
+  <li><b>用户遇到签名冲突</b>：先备份 <code>files/exports/</code> 等重要产物，再卸载旧版安装新版；<code>Download/MinewaysMobile/</code> 里的文件一般不受卸载影响。</li>
+  <li>不要用调试证书（debug keystore）发布正式版：换机器后签名就变了，无法覆盖安装。</li>
+</ul>
+""",
+}

@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>网易存档：解密后再导出 · AshenFlame Foundry 文档</title>
-<meta name="description" content="扫描网易版加密存档、解密导出副本，再转成 OBJ 模型的路径。">
-<link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-netease.html">
+<title>构建环境与编译 · AshenFlame Foundry 文档</title>
+<meta name="description" content="编译 AshenFlame Foundry 需要哪些工具、工程目录结构、常用构建命令、增量构建原则与常见编译错误。">
+<link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/build-env.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
-<meta property="og:title" content="网易存档：解密后再导出">
-<meta property="og:description" content="扫描网易版加密存档、解密导出副本，再转成 OBJ 模型的路径。">
-<meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-netease.html">
+<meta property="og:title" content="构建环境与编译">
+<meta property="og:description" content="编译 AshenFlame Foundry 需要哪些工具、工程目录结构、常用构建命令、增量构建原则与常见编译错误。">
+<meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/build-env.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "网易存档：解密后再导出", "description": "扫描网易版加密存档、解密导出副本，再转成 OBJ 模型的路径。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-netease.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "新手上路", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/index.html"}, {"@type": "ListItem", "position": 3, "name": "跟着做", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/index.html#start-flows"}, {"@type": "ListItem", "position": 4, "name": "网易存档", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-netease.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "构建环境与编译", "description": "编译 AshenFlame Foundry 需要哪些工具、工程目录结构、常用构建命令、增量构建原则与常见编译错误。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/build-env.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "进阶与发布", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/index.html"}, {"@type": "ListItem", "position": 3, "name": "发版", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/index.html#adv-release"}, {"@type": "ListItem", "position": 4, "name": "构建环境与编译", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/build-env.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -29,7 +29,7 @@
     <span class="brand-name">AshenFlame Foundry</span>
     <span class="brand-sub">文档</span>
   </a>
-  <nav class="topnav" aria-label="主导航"><a class="topnav-link is-active" href="../start/index.html">新手上路</a><a class="topnav-link" href="../local/index.html">功能手册</a><a class="topnav-link" href="../online/index.html">在线工具</a><a class="topnav-link" href="../advanced/index.html">进阶与发布</a><a class="topnav-link" href="../plugin/index.html">插件开发</a><a class="topnav-link" href="../errors/index.html">报错排查</a><a class="topnav-link" href="../contribute/index.html">参与贡献</a></nav>
+  <nav class="topnav" aria-label="主导航"><a class="topnav-link" href="../start/index.html">新手上路</a><a class="topnav-link" href="../local/index.html">功能手册</a><a class="topnav-link" href="../online/index.html">在线工具</a><a class="topnav-link is-active" href="../advanced/index.html">进阶与发布</a><a class="topnav-link" href="../plugin/index.html">插件开发</a><a class="topnav-link" href="../errors/index.html">报错排查</a><a class="topnav-link" href="../contribute/index.html">参与贡献</a></nav>
   <div class="topbar-spacer"></div>
   <div class="search" role="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
@@ -57,25 +57,28 @@
 <details class="nav-group"><summary><span class="sg-title">配置</span></summary>
 <div class="nav-group-body">
 <a class="nav-link" href="../start/permissions.html">权限与 Shizuku</a>
+<a class="nav-link" href="../start/t-shizuku.html">Shizuku 从零安装</a>
 <a class="nav-link" href="../start/storage.html">数据与文件位置</a>
 </div></details>
-<details class="nav-group" open><summary><span class="sg-title">跟着做</span></summary>
+<details class="nav-group"><summary><span class="sg-title">跟着做</span></summary>
 <div class="nav-group-body">
 <a class="nav-link" href="../start/flow-model.html">存档转模型</a>
 <a class="nav-link" href="../start/flow-convert.html">基岩转 Java</a>
-<a class="nav-link is-active" href="../start/flow-netease.html">网易存档</a>
+<a class="nav-link" href="../start/flow-netease.html">网易存档</a>
 </div></details>
-<details class="nav-group"><summary><span class="sg-title">实用教程</span></summary>
+<details class="nav-group"><summary><span class="sg-title">下载与安装</span></summary>
 <div class="nav-group-body">
 <a class="nav-link" href="../start/t-slow-download.html">下载慢 / 下载失败</a>
 <a class="nav-link" href="../start/t-github-access.html">GitHub 访问不了</a>
 <a class="nav-link" href="../start/t-install-fail.html">安装失败与解析包错误</a>
+<a class="nav-link" href="../start/t-update.html">更新提示与覆盖安装</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">文件与模型</span></summary>
+<div class="nav-group-body">
 <a class="nav-link" href="../start/t-find-files.html">找不到导出的文件</a>
 <a class="nav-link" href="../start/t-free-space.html">手机空间不足怎么清</a>
 <a class="nav-link" href="../start/t-find-save.html">存档目录怎么选</a>
-<a class="nav-link" href="../start/t-shizuku.html">Shizuku 从零安装</a>
 <a class="nav-link" href="../start/t-import-3d.html">模型导出后怎么打开</a>
-<a class="nav-link" href="../start/t-update.html">更新提示与覆盖安装</a>
 </div></details>
 <details class="nav-group"><summary><span class="sg-title">词典与问答</span></summary>
 <div class="nav-group-body">
@@ -162,7 +165,7 @@
 <a class="nav-link nav-leaf" href="../local/system/gjgjx.html">搞机工具箱</a>
 <a class="nav-link nav-leaf" href="../local/system/prism.html">棱镜玩机</a>
 </div></details>
-<details class="nav-group"><summary><span class="sg-title">统一层入口</span><span class="nav-count">3</span></summary>
+<details class="nav-group"><summary><span class="sg-title">统一功能（关于页）</span><span class="nav-count">3</span></summary>
 <div class="nav-group-body">
 <div class="nav-sub">统一层功能</div>
 <a class="nav-link nav-leaf" href="../local/about/job-center.html">任务中心</a>
@@ -201,9 +204,11 @@
 <a class="nav-link" href="../advanced/resource-schema.html">资源条目与协议字段</a>
 <a class="nav-link" href="../advanced/submit-site.html">推荐收录在线网站</a>
 </div></details>
-<details class="nav-group"><summary><span class="sg-title">发版</span></summary>
+<details class="nav-group" open><summary><span class="sg-title">发版</span></summary>
 <div class="nav-group-body">
 <a class="nav-link" href="../advanced/release.html">版本发布流程</a>
+<a class="nav-link is-active" href="../advanced/build-env.html">构建环境与编译</a>
+<a class="nav-link" href="../advanced/signing.html">签名与证书管理</a>
 </div></details>
 <details class="nav-group"><summary><span class="sg-title">二次开发</span></summary>
 <div class="nav-group-body">
@@ -279,38 +284,86 @@
   </aside>
   <div class="content-col">
     <main class="content" id="content">
-<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../start/index.html">新手上路</a><span class="sep" aria-hidden="true">/</span><a href="../start/index.html#start-flows">跟着做</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">网易存档</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#check">检查结果</a></div></details>
+<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../advanced/index.html">进阶与发布</a><span class="sep" aria-hidden="true">/</span><a href="../advanced/index.html#adv-release">发版</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">构建环境与编译</span></nav>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#need">需要什么</a><a href="#layout">工程结构</a><a href="#first">第一次构建</a><a href="#incremental">增量构建原则</a><a href="#errors">常见编译错误</a></div></details>
 <article class="doc">
-<h1>网易存档：解密后再导出</h1>
-<p class="lead">网易版存档是加密的，需要先导出解密副本，再用副本导出模型。完整字段见 <a href="../local/world/netease-decrypt.html">网易存档解密</a>。</p>
+<h1>构建环境与编译</h1>
+<p class="lead">这一页给要自己编译安装包的人看：工具版本、工程长什么样、怎么出包，以及编译失败时先查哪里。只装应用的用户不需要读。</p>
 
-<h2 id="steps">操作步骤</h2>
+<h2 id="need">需要什么</h2>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>工具</th><th>版本 / 说明</th></tr></thead>
+<tbody>
+<tr><td>JDK</td><td>17（Gradle 与 AGP 8.7 要求）</td></tr>
+<tr><td>Android SDK</td><td>platform 36、build-tools 36.1.0；设置 <code>ANDROID_HOME</code> 或在 <code>local.properties</code> 里写 <code>sdk.dir</code></td></tr>
+<tr><td>Gradle</td><td>随工程 wrapper 或本机安装均可；首次构建需要依赖缓存</td></tr>
+<tr><td>CMake / NDK</td><td>只有改动原生代码（<code>cpp/</code>）时才需要；原生依赖的源码缓存可离线复用</td></tr>
+</tbody>
+</table></div></div>
+<ul>
+  <li>最低系统 Android 8.0（API 26），目标 API 34，编译 API 36。</li>
+  <li>只支持 <code>arm64-v8a</code>，构建时请限定 ABI。</li>
+</ul>
+
+<h2 id="layout">工程结构</h2>
+<pre><code>neteasemc/
+├─ app/                     # 宿主应用（com.mineways）
+│  ├─ src/main/java/com/mineways/   # 功能页面、任务中心、Kit、本地功能层…
+│  ├─ src/main/cpp/          # 原生代码（母带 DSP、Chunker、打包等）
+│  ├─ src/main/assets/       # 内置网页工具、词库、密钥表
+│  └─ build.gradle.kts
+├─ .cmake-cache/             # 原生依赖源码缓存（assimp / zstd 等）
+├─ tools/                    # verify_apk.py 与各种 smali 校验脚本
+└─ local.properties          # 版本号、SDK 路径、签名与构建参数</code></pre>
+
+<h2 id="first">第一次构建</h2>
 <ol class="steps">
-  <li>首页进入「网易存档解密」，点「扫描网易版存档」。被系统隔离时改用「Shizuku 提权扫描（被系统隔离时用）」，或点「手动指定存档文件夹」选到含 <code>level.dat</code> 的那一层（直接解密导出）。</li>
-  <li>扫描完成后在「选择要导出的存档」列表里点一个存档，再点「解密并导出到下载目录」。</li>
-  <li>完成提示「已导出到下载目录」，状态区显示「落点：<路径>（可直接在「导出」页转 OBJ）」；副本位于 <code>Download/MinewaysMobile/网易存档/</code>，并会自动设为当前世界。</li>
-  <li>回到「存档转模型」，按 <a href="../start/flow-model.html">存档转模型</a> 继续导出 OBJ（路径已自动填好）。</li>
+  <li>装好 JDK 17 与 Android SDK，确认命令行能运行 <code>gradle</code> 或 <code>./gradlew</code>。</li>
+  <li>在工程根目录构建 release 包（只打 arm64）：
+<pre><code>gradle -Pabi=arm64-v8a :app:assembleRelease --offline</code></pre>
+    如果工程包含托管的游戏 dex，需要额外传 <code>-PgameDexDir=&lt;dex 目录的绝对路径&gt;</code>，且必须是绝对路径。</li>
+  <li>产物在 <code>app/build/outputs/apk/release/app-release-unsigned.apk</code>。</li>
+  <li>需要原生重编时，提前指定离线依赖源码目录，避免构建时联网下载：
+<pre><code>set FETCHCONTENT_SOURCE_DIR_ASSIMP=&lt;工程&gt;/.cmake-cache/assimp-src
+set FETCHCONTENT_SOURCE_DIR_ZSTD=&lt;工程&gt;/.cmake-cache/zstd-src</code></pre>
+  （Linux / macOS 用 <code>export</code>，Windows PowerShell 用 <code>$env:</code>。）</li>
+  <li>打包完成后按 <a href="../advanced/signing.html">签名与证书管理</a> 做对齐与签名，再按 <a href="../advanced/release.html">版本发布流程</a> 出包。</li>
 </ol>
 
-<h2 id="check">检查结果</h2>
+<h2 id="incremental">增量构建原则</h2>
 <ul>
-  <li>列表每项显示存档名、大小、「· 网易加密 / · 未加密」与路径；原存档不会被修改。</li>
-  <li>导出副本里应有 <code>level.dat</code> 与 <code>region/</code>；普通未加密存档可直接在「存档转模型」里选，不必先解密。</li>
+  <li><b>只改 Java / Kotlin</b>：增量编译通常几十秒到一分钟。</li>
+  <li><b>改了 <code>cpp/</code>、<code>jniLibs</code> 或原生依赖缓存</b>：需要重编原生库，耗时约两三分钟。</li>
+  <li><b>不要随手清 <code>build</code> 或 <code>.cxx</code></b>：清掉之后所有原生库都要从头编译，慢很多，还可能需要重新联网拉依赖。</li>
+  <li>调试时可以用 <code>:app:assembleDebug</code> 只做编译检查，不一定每次都出 release 包。</li>
 </ul>
+
+<h2 id="errors">常见编译错误</h2>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>现象</th><th>原因</th><th>解决</th></tr></thead>
+<tbody>
+<tr><td>SDK location not found</td><td>没设 <code>ANDROID_HOME</code>，也没有 <code>local.properties</code> 的 <code>sdk.dir</code></td><td>设置环境变量或补上 <code>sdk.dir</code></td></tr>
+<tr><td>Unsupported class file major version</td><td>JDK 版本不对</td><td>切到 JDK 17，检查 <code>JAVA_HOME</code></td></tr>
+<tr><td>离线模式下找不到依赖</td><td>本地 Gradle 缓存没有该依赖</td><td>首次联网构建一次填充缓存，再恢复 <code>--offline</code></td></tr>
+<tr><td>CMake 下载 assimp / zstd 失败</td><td>构建时尝试联网拉源码</td><td>设置 <code>FETCHCONTENT_SOURCE_DIR_ASSIMP</code> / <code>FETCHCONTENT_SOURCE_DIR_ZSTD</code> 指向本地缓存</td></tr>
+<tr><td>dex 数量明显不对 / 启动缺类</td><td><code>gameDexDir</code> 没传或传了相对路径</td><td>传绝对路径，并确认目录里 dex 文件完整</td></tr>
+<tr><td>编译时内存不足（GC overhead / OOM）</td><td>Gradle 堆太小</td><td>调大 <code>gradle.properties</code> 里的 JVM 堆参数后重试</td></tr>
+<tr><td>改了 smali 后运行时报错</td><td>指令槽位或寄存器不匹配</td><td>跑 <code>tools/</code> 下的校验脚本：<code>verify_invoke_args</code>、<code>verify_smali_registers</code>、<code>verify_packed_dex_native</code>、<code>verify_invoke_range</code></td></tr>
+</tbody>
+</table></div></div>
 </article>
     </main>
-    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../start/flow-convert.html"><span>上一页</span>基岩转 Java</a><a class="pager-next" href="../start/t-slow-download.html"><span>下一页</span>下载慢 / 下载失败</a></nav>
+    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../advanced/release.html"><span>上一页</span>版本发布流程</a><a class="pager-next" href="../advanced/signing.html"><span>下一页</span>签名与证书管理</a></nav>
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/pages.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E7%BD%91%E6%98%93%E5%AD%98%E6%A1%A3%EF%BC%9A%E8%A7%A3%E5%AF%86%E5%90%8E%E5%86%8D%E5%AF%BC%E5%87%BA&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/start/flow-netease.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E6%9E%84%E5%BB%BA%E7%8E%AF%E5%A2%83%E4%B8%8E%E7%BC%96%E8%AF%91&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/advanced/build-env.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">操作步骤</a><a href="#check">检查结果</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#need">需要什么</a><a href="#layout">工程结构</a><a href="#first">第一次构建</a><a href="#incremental">增量构建原则</a><a href="#errors">常见编译错误</a></aside>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

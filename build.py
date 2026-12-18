@@ -707,16 +707,16 @@ def build_local_index():
     body = f"""
 {breadcrumb_html("local/index.html", prefix)}
 <article class="doc">
-<h1>本地功能手册</h1>
-<p class="lead">{len(TOOLS)} 个本机功能，按 {len(CATEGORIES)} 个小分类、{sum(len(v) for v in SUBS_BY_CAT.values())} 个子分类组织。每个功能一页：入口、操作步骤、输出位置与常见报错。</p>
+<h1>功能手册</h1>
+<p class="lead">{len(TOOLS)} 个本机功能，按 {len(CATEGORIES)} 个小分类、{sum(len(v) for v in SUBS_BY_CAT.values())} 个子分类组织。每个功能一页：入口、开始前准备、一步一步做、选项说明、输出位置与常见报错。</p>
 {''.join(rows)}
-<p class="note">任务中心、消息中心、存储中心属于统一层功能，入口唯一在「关于 → 快捷入口」，见 <a href="about/index.html">统一层入口</a>。</p>
+<p class="note">任务中心、消息中心、存储中心属于统一层功能，入口唯一在「关于 → 快捷入口」，见 <a href="about/index.html">统一功能（关于页）</a>。</p>
 </article>
 """
-    jsonld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "本地功能手册",
+    jsonld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "功能手册",
               "url": abs_url("local/index.html"), "inLanguage": "zh-CN",
               "hasPart": [{"@type": "TechArticle", "name": t["name"], "url": abs_url(f"local/{t['cat']}/{t['slug']}.html")} for t in TOOLS]}
-    page_shell("local/index.html", "本地功能手册", f"全部 {len(TOOLS)} 个本地功能的使用手册，按小分类与子分类组织。",
+    page_shell("local/index.html", "功能手册", f"全部 {len(TOOLS)} 个本地功能的使用手册，按小分类与子分类组织。",
                body, toc=[(c["id"], c["name"]) for c in CATEGORIES], active="local/index.html", jsonld=jsonld)
 
 
@@ -849,11 +849,13 @@ def build_online():
   <li><b>下载</b>：站点内下载的文件走应用内置下载桥接保存到设备；需要继续加工时回到对应的本地功能。</li>
   <li><b>说明</b>：站点内容与可用性由各站点自行维护，站点无法访问不影响离线功能。</li>
 </ul>
+<h2 id="submit">推荐收录</h2>
+<p>发现好用的站点？可以推荐给维护者，收录后会出现在这个列表里。需要准备什么、怎么推荐见 <a href="../advanced/submit-site.html">推荐收录在线网站</a>。</p>
 </article>
 """
     page_shell("online/index.html", "在线工具",
                f"AshenFlame Foundry 收录的 {len(WEB_SITES)} 个在线工具，按 {len(WEB_CATS)} 类整理。",
-               body, toc=[(g[0], g[1]) for g in WEB_GROUPS] + [("how", "使用方式")],
+               body, toc=[(g[0], g[1]) for g in WEB_GROUPS] + [("how", "使用方式"), ("submit", "推荐收录")],
                active="online/index.html", edit_source="structure.py",
                jsonld={"@context": "https://schema.org", "@type": "CollectionPage", "name": "在线工具",
                        "url": abs_url("online/index.html"), "inLanguage": "zh-CN"})
@@ -899,6 +901,7 @@ def build_errors():
 <article class="doc">
 <h1>报错排查</h1>
 <p class="lead">先按看到的现象定位：启动与权限、存档与导出、文件与媒体。每个功能更具体的报错，也在该功能页末尾的「常见报错」里。</p>
+<div class="callout"><b>下载慢、GitHub 打不开、装不上、找不到文件？</b>这些不是报错，是常见麻烦，看实用教程：<a href="../start/t-slow-download.html">下载慢</a> · <a href="../start/t-github-access.html">GitHub 访问不了</a> · <a href="../start/t-install-fail.html">安装失败</a> · <a href="../start/t-find-files.html">找不到导出的文件</a>。</div>
 <div class="callout"><b>反馈问题时带上三样</b>：① 具体操作步骤；② 结果区完整文本（可点「复制结果 / 分享结果」）；③ 关于 → 诊断 → 日志记录（全量日志）。</div>
 {''.join(blocks)}
 <h2 id="per-tool">按功能查报错</h2>
@@ -1065,10 +1068,10 @@ AshenFlame Foundry（烬火工具箱）官方文档站点。覆盖 {len(TOOLS)} 
 
 | 大分类 | 内容 |
 |---|---|
-| 新手上路 | 这是什么、5 分钟上手、安装与更新、界面与导航、权限与 Shizuku、文件位置、三条上手流程、术语表、常见问题 |
+| 新手上路 | 这是什么、5 分钟上手、安装与更新、界面与导航、权限与 Shizuku、Shizuku 从零安装、文件位置、三条上手流程、实用教程（下载慢、GitHub 访问不了、安装失败、更新提示、找不到文件、清空间、存档目录、模型打开）、术语表、常见问题 |
 | 功能手册 | {len(TOOLS)} 个功能，{len(CATEGORIES)} 个小分类、{sum(len(v) for v in SUBS_BY_CAT.values())} 个子分类 |
 | 在线工具 | {len(WEB_SITES)} 个站点，3 组 {len(WEB_CATS)} 类 |
-| 进阶与发布 | 上架资源（投稿流程）、资源条目与协议字段、推荐收录在线网站、版本发布流程、本地功能层、任务中心接入、统一层 Kit、界面与主题令牌 |
+| 进阶与发布 | 上架资源（投稿流程）、资源条目与协议字段、推荐收录在线网站、版本发布流程、构建环境与编译、签名与证书管理、本地功能层、任务中心接入、统一层 Kit、界面与主题令牌 |
 | 插件开发（预留） | 插件机制概览、清单规范草案、生命周期与权限、API 草案、打包发布、审核规范 |
 | 报错排查 | {len(GLOBAL_ERRORS)} 个分组，按现象查原因 |
 | 参与贡献 | 贡献指南、写作规范、署名与许可、联系与反馈 |

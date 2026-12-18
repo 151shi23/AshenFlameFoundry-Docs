@@ -259,19 +259,19 @@
   <div class="content-col">
     <main class="content" id="content">
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-ref">参考</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">生命周期与权限</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#life">生命周期</a><a href="#perm">权限模型</a><a href="#isolate">隔离与失败处理</a></div></details>
 <article class="doc">
 <h1>生命周期与权限</h1>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#life">生命周期</a><a href="#perm">权限模型</a><a href="#isolate">隔离与失败处理</a></div></details>
 <div class="callout reserved-note"><b>预留分类：</b>插件机制尚未在正式版开放，本页是规划与草案，字段和接口都可能调整，最终以正式发布说明为准。有想法或想参与内测，发邮件到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>（主题写「插件机制」）。</div>
 <h2 id="life">生命周期</h2>
 <ol class="steps">
-  <li><b>安装</b>：用户选择插件包后，宿主读取清单、校验结构、展示作者、说明与所需权限。</li>
-  <li><b>授权</b>：用户确认权限后插件进入「已安装」状态；被拒绝的权限对应功能不可用，但插件仍可安装。</li>
-  <li><b>启用</b>：插件入口出现在对应位置；首次启用时初始化插件自己的数据目录。</li>
-  <li><b>运行</b>：只在用户打开插件页面时运行；离开页面即暂停，不常驻后台。</li>
-  <li><b>停用</b>：入口隐藏，数据保留，可随时重新启用。</li>
-  <li><b>更新</b>：新版本清单通过校验后替换文件；不兼容时保留旧版并提示原因。</li>
-  <li><b>卸载</b>：删除插件文件与插件自己的数据；主应用与其他插件不受影响。</li>
+  <li><b>安装</b>用户选择插件包后，宿主读取清单、校验结构、展示作者、说明与所需权限。</li>
+  <li><b>授权</b>用户确认权限后插件进入「已安装」状态；被拒绝的权限对应功能不可用，但插件仍可安装。</li>
+  <li><b>启用</b>插件入口出现在对应位置；首次启用时初始化插件自己的数据目录。</li>
+  <li><b>运行</b>只在用户打开插件页面时运行；离开页面即暂停，不常驻后台。</li>
+  <li><b>停用</b>入口隐藏，数据保留，可随时重新启用。</li>
+  <li><b>更新</b>新版本清单通过校验后替换文件；不兼容时保留旧版并提示原因。</li>
+  <li><b>卸载</b>删除插件文件与插件自己的数据；主应用与其他插件不受影响。</li>
 </ol>
 
 <h2 id="perm">权限模型（草案）</h2>

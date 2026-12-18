@@ -259,16 +259,16 @@
   <div class="content-col">
     <main class="content" id="content">
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../base/index.html">基础</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../start/index.html">教程</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../start/index.html#start-core-model">核心教程 · 模型与素材</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Prisma3D 动画：适配与导入</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#what">两条路线</a><a href="#a">路线一：存档模型 → Prisma3D</a><a href="#b">路线二：Prisma3D 工程 → OBJ / Blockbench</a><a href="#check">检查做对了没</a><a href="#trouble">卡住了？</a><a href="#next">下一步</a><a href="#chain">和其他功能一起用</a></div></details>
 <article class="doc">
 <h1>Prisma3D 动画：适配导出与工程转模型</h1>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#what">两条路线</a><a href="#a">路线一：存档模型 → Prisma3D</a><a href="#b">路线二：Prisma3D 工程 → OBJ / Blockbench</a><a href="#check">检查做对了没</a><a href="#trouble">卡住了？</a><a href="#next">下一步</a><a href="#chain">和其他功能一起用</a></div></details>
 <p class="lead">Prisma3D 是手机上做 3D 动画的软件。这一页讲清它和工具箱怎么配合：导出的模型怎么不过曝地进 Prisma3D，Prisma3D 的工程又怎么转出来。</p>
 
 <div class="plain-talk"><span class="pt-k">说人话</span><p>Prisma3D 是手机上做 3D 动画的软件。两条路线：① 存档导出的模型要放进 Prisma3D，导出前先打开「适配 Prisma3D」，不然会过曝发白；② Prisma3D 的工程文件能用「P3D 工程工具」转成 OBJ 或 Blockbench 文件。</p></div>
 <h2 id="what">两条路线</h2>
 <ul>
-  <li><b>路线一（存档 → Prisma3D）</b>：在「存档转模型」的导出选项里打开「适配 Prisma3D」，再解压 ZIP 把模型导入 Prisma3D。</li>
-  <li><b>路线二（Prisma3D 工程 → 其他软件）</b>：用「P3D 工程工具」把 <code>.prisma</code> 工程转成 OBJ（含贴图）或 Blockbench 的 <code>.bbmodel</code>。</li>
+  <li><b>路线一（存档 → Prisma3D）</b>在「存档转模型」的导出选项里打开「适配 Prisma3D」，再解压 ZIP 把模型导入 Prisma3D。</li>
+  <li><b>路线二（Prisma3D 工程 → 其他软件）</b>用「P3D 工程工具」把 <code>.prisma</code> 工程转成 OBJ（含贴图）或 Blockbench 的 <code>.bbmodel</code>。</li>
 </ul>
 
 <h2 id="a">路线一：存档模型 → Prisma3D</h2>
@@ -286,11 +286,11 @@
   <li>读取后识别结果区显示「已识别：… 个条目」与版本信息。</li>
   <li>按需要点按钮（都在后台任务里跑，结果弹窗提示）：
     <ul>
-      <li><b>「转 OBJ 模型（含贴图）」</b>：把工程里的全部网格合成 <code>model.obj</code>（附 <code>model.mtl</code> 与贴图），写到 <code>Download/P3D/obj/工程名/</code>。</li>
-      <li><b>「转 Blockbench 静态版」</b>：最稳，世界位置烘进顶点、没有组变换，输出 .bbmodel 到 <code>Download/P3D/bb/</code>。</li>
-      <li><b>「转 Blockbench 骨骼版」</b>：每个部件一条可摆姿势的骨骼；如果导入后整包偏移，改用「骨骼版 · 轴心归零」。</li>
-      <li><b>「解包到 Download」</b>：按原目录把全部条目导到 <code>Download/P3D/工程名/</code>，方便看贴图和原始数据。</li>
-      <li><b>「修复头部另存」</b>：3.0 工程包有时打不开，它把 60 4B 头改成标准 ZIP 头，另存到 <code>Download/P3D/</code>，就能用解压工具打开。</li>
+      <li><b>「转 OBJ 模型（含贴图）」</b>把工程里的全部网格合成 <code>model.obj</code>（附 <code>model.mtl</code> 与贴图），写到 <code>Download/P3D/obj/工程名/</code>。</li>
+      <li><b>「转 Blockbench 静态版」</b>最稳，世界位置烘进顶点、没有组变换，输出 .bbmodel 到 <code>Download/P3D/bb/</code>。</li>
+      <li><b>「转 Blockbench 骨骼版」</b>每个部件一条可摆姿势的骨骼；如果导入后整包偏移，改用「骨骼版 · 轴心归零」。</li>
+      <li><b>「解包到 Download」</b>按原目录把全部条目导到 <code>Download/P3D/工程名/</code>，方便看贴图和原始数据。</li>
+      <li><b>「修复头部另存」</b>3.0 工程包有时打不开，它把 60 4B 头改成标准 ZIP 头，另存到 <code>Download/P3D/</code>，就能用解压工具打开。</li>
     </ul>
   </li>
 </ol>

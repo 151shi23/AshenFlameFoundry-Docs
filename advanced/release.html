@@ -259,9 +259,9 @@
   <div class="content-col">
     <main class="content" id="content">
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html#release">发版</a><span class="sep sep-mid" aria-hidden="true">/</span><span class="crumb-mid" aria-current="page">发布</span><span class="sep" aria-hidden="true">/</span><span aria-current="page">版本发布流程</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#bump">改版本号</a><a href="#notes">写更新说明</a><a href="#build">构建与签名</a><a href="#verify">出包核验</a><a href="#publish">发布 Release</a><a href="#checklist">发版自检清单</a></div></details>
 <article class="doc">
 <h1>版本发布流程</h1>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#bump">改版本号</a><a href="#notes">写更新说明</a><a href="#build">构建与签名</a><a href="#verify">出包核验</a><a href="#publish">发布 Release</a><a href="#checklist">发版自检清单</a></div></details>
 <p class="lead">这一页给维护者看：一个新版本从代码到用户手机上的完整步骤。普通用户不需要读。</p>
 
 <h2 id="bump">第 1 步 · 改版本号</h2>
@@ -274,7 +274,7 @@
 <h2 id="notes">第 2 步 · 写更新说明</h2>
 <ul>
   <li>更新说明写在 GitHub Release 正文里，同时把同样内容写进仓库根目录的 <code>policy.json</code>，两处保持一致。</li>
-  <li><b>首行写法决定更新行为</b>：首行写「更新 全部」表示只提示更新，用户可以关掉继续用旧版；只有确实需要拦截启动时才写强制更新的措辞，并单独说明原因。</li>
+  <li><b>首行写法决定更新行为</b>首行写「更新 全部」表示只提示更新，用户可以关掉继续用旧版；只有确实需要拦截启动时才写强制更新的措辞，并单独说明原因。</li>
   <li>正文用纯文本分段，<b>不要使用反引号、加粗、Markdown 链接</b>等标记——应用内渲染对重复标记处理不好。</li>
   <li>说明里写清楚：新增了什么、修复了什么、有没有需要注意的兼容变化。</li>
 </ul>

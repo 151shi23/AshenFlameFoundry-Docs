@@ -259,9 +259,9 @@
   <div class="content-col">
     <main class="content" id="content">
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../contribute/index.html">贡献</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../contribute/index.html#doc">文档贡献</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">贡献指南</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#start">开始之前</a><a href="#layout">仓库结构</a><a href="#edit">修改一篇文档</a><a href="#new">新增一篇文档</a><a href="#pr">提交 PR</a><a href="#checklist">发布前自检</a></div></details>
 <article class="doc">
 <h1>贡献指南</h1>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#start">开始之前</a><a href="#layout">仓库结构</a><a href="#edit">修改一篇文档</a><a href="#new">新增一篇文档</a><a href="#pr">提交 PR</a><a href="#checklist">发布前自检</a></div></details>
 <p class="lead">文档站是纯静态站点，由 <code>build.py</code> 从内容源生成。修文字、补报错、加新页面都只需要改内容源。</p>
 
 <h2 id="start">开始之前</h2>
@@ -285,11 +285,11 @@
 
 <h2 id="edit">修改一篇文档</h2>
 <ol class="steps">
-  <li><strong>Fork 并克隆</strong>：<code>git clone https://github.com/&lt;你的用户名&gt;/AshenFlameFoundry-Docs.git</code>。</li>
-  <li><strong>改内容</strong>：本地功能改 <code>catalog/&lt;分类&gt;.py</code> 里对应字典的 <code>summary / entry / requires / steps / options / outputs / tips / errors</code>；全局报错改 <code>content.py</code> 的 <code>GLOBAL_ERRORS</code>；静态页面改 <code>pages.py</code>。</li>
-  <li><strong>重新生成</strong>：在仓库根目录执行 <code>python build.py</code>。</li>
-  <li><strong>本地预览</strong>：<code>python -m http.server 8000</code> 后打开 <code>http://localhost:8000/</code>。</li>
-  <li><strong>提 PR</strong>：说明改了哪些功能、依据的源码位置或复现步骤。</li>
+  <li><strong>Fork 并克隆</strong><code>git clone https://github.com/&lt;你的用户名&gt;/AshenFlameFoundry-Docs.git</code>。</li>
+  <li><strong>改内容</strong>本地功能改 <code>catalog/&lt;分类&gt;.py</code> 里对应字典的 <code>summary / entry / requires / steps / options / outputs / tips / errors</code>；全局报错改 <code>content.py</code> 的 <code>GLOBAL_ERRORS</code>；静态页面改 <code>pages.py</code>。</li>
+  <li><strong>重新生成</strong>在仓库根目录执行 <code>python build.py</code>。</li>
+  <li><strong>本地预览</strong><code>python -m http.server 8000</code> 后打开 <code>http://localhost:8000/</code>。</li>
+  <li><strong>提 PR</strong>说明改了哪些功能、依据的源码位置或复现步骤。</li>
 </ol>
 
 <h2 id="new">新增一篇文档</h2>

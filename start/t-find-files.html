@@ -259,17 +259,17 @@
   <div class="content-col">
     <main class="content" id="content">
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../base/index.html">基础</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../start/index.html">教程</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../start/index.html#start-trouble-file">常见麻烦 · 文件与空间</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">找不到导出的文件</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#three">三步定位法</a><a href="#where">产物位置速查</a><a href="#why">为什么文件管理器里找不到</a><a href="#private">怎么取出应用私有目录里的文件</a><a href="#chain">和其他功能一起用</a></div></details>
 <article class="doc">
 <h1>找不到导出的文件？</h1>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#three">三步定位法</a><a href="#where">产物位置速查</a><a href="#why">为什么文件管理器里找不到</a><a href="#private">怎么取出应用私有目录里的文件</a><a href="#chain">和其他功能一起用</a></div></details>
 <p class="lead">导出成功但不知道文件在哪，先按这三步找，九成都能找到。</p>
 
 <div class="plain-talk"><span class="pt-k">说人话</span><p>找不到导出的文件，多半是因为应用把文件放在两个地方：一个是公共的「下载」文件夹（文件管理器能直接看到），另一个是应用自己的私有目录（要在应用里点分享或导出才拿得到）。</p></div>
 <h2 id="three">三步定位法</h2>
 <ol class="steps">
-  <li><strong>看结果区</strong>：导出 / 转换完成后，页面结果区或弹窗里会写出完整路径（例如「已导出 ZIP：…」）。先照着路径找。</li>
-  <li><strong>先看公共下载目录</strong>：<code>内部存储/Download/MinewaysMobile/</code>，文件管理器里直接可见；不少功能的成品都会放到这里。</li>
-  <li><strong>再看应用私有目录</strong>：<code>Android/data/com.mineways/files/</code> 下的 <code>exports/</code>、<code>converted/</code>、<code>convert/</code> 等。Android 11 以后文件管理器默认进不去，回到功能页面点「分享 / 导出」取出，或到「关于 → 快捷入口 → 存储中心」看占用与路径说明。</li>
+  <li><strong>看结果区</strong>导出 / 转换完成后，页面结果区或弹窗里会写出完整路径（例如「已导出 ZIP：…」）。先照着路径找。</li>
+  <li><strong>先看公共下载目录</strong><code>内部存储/Download/MinewaysMobile/</code>，文件管理器里直接可见；不少功能的成品都会放到这里。</li>
+  <li><strong>再看应用私有目录</strong><code>Android/data/com.mineways/files/</code> 下的 <code>exports/</code>、<code>converted/</code>、<code>convert/</code> 等。Android 11 以后文件管理器默认进不去，回到功能页面点「分享 / 导出」取出，或到「关于 → 快捷入口 → 存储中心」看占用与路径说明。</li>
 </ol>
 
 <h2 id="where">产物位置速查</h2>
@@ -291,19 +291,19 @@
 
 <h2 id="why">为什么文件管理器里找不到</h2>
 <ul>
-  <li><b>存在应用私有目录</b>：Android 11+ 限制了 <code>Android/data</code> 的访问，普通文件管理器看不到；用应用内分享 / 导出。</li>
-  <li><b>文件管理器没刷新</b>：下拉刷新，或退出文件管理器重进；部分机型要等几秒才显示新文件。</li>
-  <li><b>同名文件被覆盖</b>：同一功能的同名产物会覆盖旧的；需要保留就先改名或先复制走。</li>
-  <li><b>ZIP 在导出时被关掉了</b>：导出选项里 ZIP 开关关闭时只生成 <code>files/exports/</code> 里的原始产物，不生成 ZIP。</li>
-  <li><b>找错了目录</b>：有些功能写到 <code>Download/</code> 下自己的子目录（如 <code>Download/P3D/</code>），不一定在 <code>Download/MinewaysMobile/</code>。</li>
+  <li><b>存在应用私有目录</b>Android 11+ 限制了 <code>Android/data</code> 的访问，普通文件管理器看不到；用应用内分享 / 导出。</li>
+  <li><b>文件管理器没刷新</b>下拉刷新，或退出文件管理器重进；部分机型要等几秒才显示新文件。</li>
+  <li><b>同名文件被覆盖</b>同一功能的同名产物会覆盖旧的；需要保留就先改名或先复制走。</li>
+  <li><b>ZIP 在导出时被关掉了</b>导出选项里 ZIP 开关关闭时只生成 <code>files/exports/</code> 里的原始产物，不生成 ZIP。</li>
+  <li><b>找错了目录</b>有些功能写到 <code>Download/</code> 下自己的子目录（如 <code>Download/P3D/</code>），不一定在 <code>Download/MinewaysMobile/</code>。</li>
 </ul>
 
 <h2 id="private">怎么取出应用私有目录里的文件</h2>
 <ul>
-  <li><b>首选页面按钮</b>：各功能页的「分享」「导出」「打开输出目录」会通过系统分享 / 文件选择器把文件交给你，可以存到网盘、聊天工具或公共目录。</li>
-  <li><b>存储中心</b>：看得到各目录占用与说明；清缓存只清缓存目录，不会动导出产物。</li>
-  <li><b>系统文件选择器</b>：部分机型在「选择目录」界面里允许直接进入 <code>Android/data</code>，可以先把文件复制到 <code>Download</code>。</li>
-  <li><b>进阶</b>：用 Shizuku 提权后的文件管理器，或电脑 ADB 拉取（适合大文件）；普通用户优先用分享按钮。</li>
+  <li><b>首选页面按钮</b>各功能页的「分享」「导出」「打开输出目录」会通过系统分享 / 文件选择器把文件交给你，可以存到网盘、聊天工具或公共目录。</li>
+  <li><b>存储中心</b>看得到各目录占用与说明；清缓存只清缓存目录，不会动导出产物。</li>
+  <li><b>系统文件选择器</b>部分机型在「选择目录」界面里允许直接进入 <code>Android/data</code>，可以先把文件复制到 <code>Download</code>。</li>
+  <li><b>进阶</b>用 Shizuku 提权后的文件管理器，或电脑 ADB 拉取（适合大文件）；普通用户优先用分享按钮。</li>
 </ul>
 
 <h2 id="chain">和其他功能一起用</h2>

@@ -259,9 +259,9 @@
   <div class="content-col">
     <main class="content" id="content">
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../base/index.html">基础</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../start/index.html">教程</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../start/index.html#start-trouble-install">常见麻烦 · 下载与安装</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">下载慢 / 下载失败</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#apk">安装包 / 更新下载慢（最常见）</a><a href="#why">为什么这几步有用</a><a href="#plaza">资源广场：被限次怎么办</a><a href="#big">Blender 环境等大文件</a><a href="#store">开源商店 / GitHub 文件</a><a href="#site">在线工具站内下载</a><a href="#still">试完还不行</a><a href="#chain">和其他功能一起用</a></div></details>
 <article class="doc">
 <h1>下载慢 / 下载失败怎么办</h1>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#apk">安装包 / 更新下载慢（最常见）</a><a href="#why">为什么这几步有用</a><a href="#plaza">资源广场：被限次怎么办</a><a href="#big">Blender 环境等大文件</a><a href="#store">开源商店 / GitHub 文件</a><a href="#site">在线工具站内下载</a><a href="#still">试完还不行</a><a href="#chain">和其他功能一起用</a></div></details>
 <p class="lead">先看你下的是哪一类。90% 的情况是「安装包 / 更新」走 GitHub 直链被限速——下面第一条就给完整的镜像链接，照着复制粘贴即可。</p>
 
 <div class="plain-talk"><span class="pt-k">说人话</span><p>装包放在 GitHub 上，国内直连经常慢到断。这一页不只告诉你「换网络」：直接给你能点的镜像链接、能粘贴的下载器用法，以及下完怎么确认文件是完整的。</p></div>
@@ -278,10 +278,10 @@
 <h3>2. 用镜像链接下载</h3>
 <ol class="steps">
   <li><strong>长按复制「镜像 1」的整段链接</strong>，粘到手机浏览器地址栏打开。能直接下就开始下；浏览器打不开页面时，看 <a href="../start/t-github-access.html">GitHub 访问不了</a>。</li>
-  <li><strong>浏览器单线程慢 → 换下载器</strong>：装一个支持多线程与断点续传的下载器（ADM、1DM、迅雷等），新建下载 → 粘贴镜像 1 的链接 → 线程数调到 8～16。</li>
-  <li><strong>断了不用从头来</strong>：镜像支持断点续传（HTTP Range），下载器里点「继续」会从断点接着下；浏览器下载失败则删掉重新开始。</li>
-  <li><strong>下完核对大小</strong>：文件应约 <b>209 MB</b>。偏小就是没下完，删掉重下。</li>
-  <li><strong>覆盖安装</strong>：点开 APK 直接安装。与旧版同签名，不用卸载，数据不丢。</li>
+  <li><strong>浏览器单线程慢 → 换下载器</strong>装一个支持多线程与断点续传的下载器（ADM、1DM、迅雷等），新建下载 → 粘贴镜像 1 的链接 → 线程数调到 8～16。</li>
+  <li><strong>断了不用从头来</strong>镜像支持断点续传（HTTP Range），下载器里点「继续」会从断点接着下；浏览器下载失败则删掉重新开始。</li>
+  <li><strong>下完核对大小</strong>文件应约 <b>209 MB</b>。偏小就是没下完，删掉重下。</li>
+  <li><strong>覆盖安装</strong>点开 APK 直接安装。与旧版同签名，不用卸载，数据不丢。</li>
 </ol>
 <div class="callout"><b>5.61 安装包校验值</b><br>大小：<code>209 MB</code>　SHA256：<code>c38400f51dcdd56e5ba471a58de0f988020b9dec3a03e31c9576f80cac3ad65b</code><br>用 MT 管理器 / 文件管理器长按文件看大小；MT 管理器还能点「文件校验 → SHA256」比对，一致说明文件完整。</div>
 
@@ -299,10 +299,10 @@
 
 <h2 id="why">为什么这几步有用</h2>
 <ul>
-  <li><b>直连慢</b>：安装包在 GitHub Release 上，国内网络到 GitHub 的线路经常被限速或断开。</li>
-  <li><b>镜像前缀</b>：把请求交给第三方中转服务器，它从 GitHub 取文件再转发给你，绕开你到 GitHub 的慢线路。镜像服务器也有限速，所以慢时换一个前缀。</li>
-  <li><b>多线程下载器</b>：镜像支持分段请求（返回 206），下载器可以同时开多个连接分段拉取，总速度通常比浏览器单连接高；断开后还能只补没下完的那段。</li>
-  <li><b>核对大小 / SHA256</b>：确认下到的是完整、未被篡改的安装包，避免「安装包解析错误」白忙一场。</li>
+  <li><b>直连慢</b>安装包在 GitHub Release 上，国内网络到 GitHub 的线路经常被限速或断开。</li>
+  <li><b>镜像前缀</b>把请求交给第三方中转服务器，它从 GitHub 取文件再转发给你，绕开你到 GitHub 的慢线路。镜像服务器也有限速，所以慢时换一个前缀。</li>
+  <li><b>多线程下载器</b>镜像支持分段请求（返回 206），下载器可以同时开多个连接分段拉取，总速度通常比浏览器单连接高；断开后还能只补没下完的那段。</li>
+  <li><b>核对大小 / SHA256</b>确认下到的是完整、未被篡改的安装包，避免「安装包解析错误」白忙一场。</li>
 </ul>
 
 <h2 id="plaza">二、资源广场：下载慢 / 被限次</h2>
@@ -328,8 +328,8 @@
 
 <h2 id="store">四、开源商店 / GitHub 文件</h2>
 <ul>
-  <li><b>开源商店加载失败 / 限流</b>：它直接读 GitHub 公开接口，匿名每个 IP 每小时只有 60 次。换一个网络（Wi‑Fi ⇄ 流量会换公网 IP，额度重置），或直接用浏览器打开对应项目的 <code>Releases</code> 页面下 APK。</li>
-  <li><b>GitHub 页面打不开</b>：在地址前加镜像前缀，如 <code>https://gh-proxy.com/https://github.com/151shi23/AshenFlameFoundry</code>。仓库里的文本文件（如 policy.json）也可以用 jsDelivr，但它<b>不能</b>下 Release 附件。</li>
+  <li><b>开源商店加载失败 / 限流</b>它直接读 GitHub 公开接口，匿名每个 IP 每小时只有 60 次。换一个网络（Wi‑Fi ⇄ 流量会换公网 IP，额度重置），或直接用浏览器打开对应项目的 <code>Releases</code> 页面下 APK。</li>
+  <li><b>GitHub 页面打不开</b>在地址前加镜像前缀，如 <code>https://gh-proxy.com/https://github.com/151shi23/AshenFlameFoundry</code>。仓库里的文本文件（如 policy.json）也可以用 jsDelivr，但它<b>不能</b>下 Release 附件。</li>
 </ul>
 
 <h2 id="site">五、在线工具站内下载</h2>

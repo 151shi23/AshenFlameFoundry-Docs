@@ -259,9 +259,9 @@
   <div class="content-col">
     <main class="content" id="content">
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html#devdev">二次开发</a><span class="sep sep-mid" aria-hidden="true">/</span><span class="crumb-mid" aria-current="page">任务与 Kit</span><span class="sep" aria-hidden="true">/</span><span aria-current="page">接入任务中心</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#when">什么时候该用</a><a href="#api">核心类</a><a href="#submit">提交一个任务</a><a href="#cancel">取消与异常</a><a href="#retry">重试工厂</a><a href="#state">状态与持久化</a><a href="#notes">注意事项</a></div></details>
 <article class="doc">
 <h1>接入任务中心</h1>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#when">什么时候该用</a><a href="#api">核心类</a><a href="#submit">提交一个任务</a><a href="#cancel">取消与异常</a><a href="#retry">重试工厂</a><a href="#state">状态与持久化</a><a href="#notes">注意事项</a></div></details>
 <p class="lead">导出、转换、渲染、转码这类耗时操作统一交给 <code>com.mineways.jobs.JobCenter</code>：排队、进度、通知、取消、历史一次到位，切到后台也不会丢。</p>
 
 <h2 id="when">什么时候该用</h2>
@@ -302,7 +302,7 @@
 
 <h2 id="cancel">取消与异常</h2>
 <ul>
-  <li><b>取消是协作式的</b>：<code>cancel(id)</code> 只打标记并中断线程，工作体必须在检查点调用 <code>throwIfCancelled()</code>（或自行判断 <code>isCancelled()</code>）才会退出。</li>
+  <li><b>取消是协作式的</b><code>cancel(id)</code> 只打标记并中断线程，工作体必须在检查点调用 <code>throwIfCancelled()</code>（或自行判断 <code>isCancelled()</code>）才会退出。</li>
   <li>工作体抛出 <code>CancellationException</code> 或收到取消后正常返回，任务记为「已取消」。</li>
   <li>工作体抛其他异常 = 失败，异常信息记入任务的错误字段。</li>
 </ul>

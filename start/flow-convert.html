@@ -259,9 +259,9 @@
   <div class="content-col">
     <main class="content" id="content">
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../base/index.html">基础</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../start/index.html">教程</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../start/index.html#start-core-save">核心教程 · 存档变模型</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">基岩版：转 Java 再导出</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#what">这篇教程做什么</a><a href="#ready">开始前准备</a><a href="#steps">一步一步做</a><a href="#check">检查做对了没</a><a href="#trouble">卡住了？</a><a href="#next">下一步</a><a href="#chain">和其他功能一起用</a></div></details>
 <article class="doc">
 <h1>基岩转 Java：把基岩版存档翻译成 Java 版</h1>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#what">这篇教程做什么</a><a href="#ready">开始前准备</a><a href="#steps">一步一步做</a><a href="#check">检查做对了没</a><a href="#trouble">卡住了？</a><a href="#next">下一步</a><a href="#chain">和其他功能一起用</a></div></details>
 <p class="lead">基岩版存档不能直接导出模型。先用内置的 Chunker 内核把它转成 Java 版，转完点「去导出模型」，应用会自动把它带进导出页。</p>
 
 <div class="plain-talk"><span class="pt-k">说人话</span><p>「基岩版」和「Java 版」是《我的世界》两种不同的存档格式，可以理解成两种方言。导出模型的内核只听得懂 Java 版，所以基岩版存档要先在这里「翻译」一遍，转完就能直接导出模型。</p></div>
@@ -277,12 +277,12 @@
 
 <h2 id="steps">一步一步做</h2>
 <ol class="steps">
-  <li><b>打开功能</b>：首页 → 全部 → 点「基岩 → Java 转换」（进入后标题「存档格式转换」）。<br>也可以从「存档转模型」进：页面里有「基岩版？去转换」，或者直接选基岩版存档时弹窗里的「去「转换」页」。</li>
-  <li><b>选输入存档</b>：在「1 · 输入存档」卡点「选择要转换的存档目录」，点进存档文件夹，<b>选到含 <code>level.dat</code> 与 <code>db/</code> 的那一层</b>。结果区先后显示「已选择目录，正在读取存档文件…」「已载入存档「名称」，共读取 N 个文件。」（网易加密存档会附「已解密 N 个文件」）。</li>
-  <li><b>选目标格式</b>：在「2 · 目标格式」的「转换为」下拉框里选 <b>Java 版</b>目标（列表里就是内核支持的输出格式）。</li>
-  <li><b>开始转换</b>：在「3 · 转换」卡点「开始转换」。结果区先显示「正在准备转换（首次使用会解压内置映射，稍等）…」，然后进度条按百分比推进、显示「转换进度：N%」。中途可点「取消转换」。</li>
-  <li><b>点「去导出模型」</b>：转换成功后会出现两个按钮，点<b>「去导出模型」</b>。应用会把转好的 <code>converted/world</code> 自动带入「存档转模型」页并切到导出页，提示「已带入转换结果，可以直接导出 OBJ」。</li>
-  <li><b>继续导出</b>：回到 <a href="../start/flow-model.html">存档转模型</a> 的第 4 步：框范围（整图可跳过）→ 点「开始导出 OBJ」。</li>
+  <li><b>打开功能</b>首页 → 全部 → 点「基岩 → Java 转换」（进入后标题「存档格式转换」）。<br>也可以从「存档转模型」进：页面里有「基岩版？去转换」，或者直接选基岩版存档时弹窗里的「去「转换」页」。</li>
+  <li><b>选输入存档</b>在「1 · 输入存档」卡点「选择要转换的存档目录」，点进存档文件夹，<b>选到含 <code>level.dat</code> 与 <code>db/</code> 的那一层</b>。结果区先后显示「已选择目录，正在读取存档文件…」「已载入存档「名称」，共读取 N 个文件。」（网易加密存档会附「已解密 N 个文件」）。</li>
+  <li><b>选目标格式</b>在「2 · 目标格式」的「转换为」下拉框里选 <b>Java 版</b>目标（列表里就是内核支持的输出格式）。</li>
+  <li><b>开始转换</b>在「3 · 转换」卡点「开始转换」。结果区先显示「正在准备转换（首次使用会解压内置映射，稍等）…」，然后进度条按百分比推进、显示「转换进度：N%」。中途可点「取消转换」。</li>
+  <li><b>点「去导出模型」</b>转换成功后会出现两个按钮，点<b>「去导出模型」</b>。应用会把转好的 <code>converted/world</code> 自动带入「存档转模型」页并切到导出页，提示「已带入转换结果，可以直接导出 OBJ」。</li>
+  <li><b>继续导出</b>回到 <a href="../start/flow-model.html">存档转模型</a> 的第 4 步：框范围（整图可跳过）→ 点「开始导出 OBJ」。</li>
 </ol>
 
 <h2 id="check">检查做对了没</h2>

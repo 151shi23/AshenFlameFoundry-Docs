@@ -30,9 +30,9 @@ PAGES["start/install.html"] = {
 
 <h2 id="require">系统要求</h2>
 <ul>
-  <li><b>系统</b>：Android 8.0（API 26）及以上。</li>
-  <li><b>架构</b>：仅支持 64 位 ARM（<code>arm64-v8a</code>）。真实世界生成、YSM 解密、Blender 渲染、PhotoCraft 修图、Mine-imator 工作室依赖 arm64 原生库，其他架构会直接被拦下并提示。</li>
-  <li><b>空间</b>：安装包约 218 MB；导出 / 转换会在应用目录产生额外文件，建议至少留出 2 GB 可用空间。</li>
+  <li><b>系统</b>Android 8.0（API 26）及以上。</li>
+  <li><b>架构</b>仅支持 64 位 ARM（<code>arm64-v8a</code>）。真实世界生成、YSM 解密、Blender 渲染、PhotoCraft 修图、Mine-imator 工作室依赖 arm64 原生库，其他架构会直接被拦下并提示。</li>
+  <li><b>空间</b>安装包约 218 MB；导出 / 转换会在应用目录产生额外文件，建议至少留出 2 GB 可用空间。</li>
 </ul>
 
 <h2 id="install">安装与覆盖</h2>
@@ -99,18 +99,18 @@ PAGES["start/ui.html"] = {
 
 <h2 id="about">关于页</h2>
 <ul>
-  <li><b>身份卡</b>：应用名、版本与数量（本机功能 / 在线工具）。</li>
-  <li><b>二级菜单</b>：概览 / 社区 / 诊断 / 鸣谢 四组。</li>
+  <li><b>身份卡</b>应用名、版本与数量（本机功能 / 在线工具）。</li>
+  <li><b>二级菜单</b>概览 / 社区 / 诊断 / 鸣谢 四组。</li>
   <li><b>快捷入口</b>（在「概览」里）：任务中心、消息中心、存储中心。<b>只从这里进入</b>，首页工具表不再重复摆放。</li>
   <li>其余分组：社区（说明、开发者、贡献者、友链）、诊断（诊断与日志、云端配置）、鸣谢（开源项目与各收录站点，长清单默认折叠）。</li>
 </ul>
 
 <h2 id="entries">入口规则</h2>
 <ul>
-  <li><b>本地功能</b>：共 50 个条目，从首页工具卡进入；其中统一层三项只在关于页。</li>
-  <li><b>在线工具</b>：132 个站点分 11 类，点击后在内置浏览器打开，需要联网。</li>
-  <li><b>云端开关</b>：部分功能可能被开发者临时远程收起。收起后入口会消失，直接打开页面会提示「这个功能已被云端关闭」，恢复后自动回来。</li>
-  <li><b>云端文案</b>：部分标题、说明与排序可能由开发者远程调整，以应用内实际显示为准。</li>
+  <li><b>本地功能</b>共 50 个条目，从首页工具卡进入；其中统一层三项只在关于页。</li>
+  <li><b>在线工具</b>132 个站点分 11 类，点击后在内置浏览器打开，需要联网。</li>
+  <li><b>云端开关</b>部分功能可能被开发者临时远程收起。收起后入口会消失，直接打开页面会提示「这个功能已被云端关闭」，恢复后自动回来。</li>
+  <li><b>云端文案</b>部分标题、说明与排序可能由开发者远程调整，以应用内实际显示为准。</li>
 </ul>
 
 <h2 id="theme">主题</h2>
@@ -207,9 +207,9 @@ PAGES["start/storage.html"] = {
 
 <h2 id="clean">清理与迁移</h2>
 <ul>
-  <li><b>谁占了空间</b>：关于 → 快捷入口 → <a href="{p}local/about/storage-center.html">存储中心</a>，按缓存与产物分别统计，总览页可一键清理缓存。</li>
-  <li><b>清理边界</b>：清理缓存只作用于缓存目录，导出产物与 <code>Download/MinewaysMobile</code> 不会被删除。</li>
-  <li><b>换机</b>：应用设置随系统备份迁移；产物文件需自行复制 <code>Download/MinewaysMobile/</code> 与 <code>files/exports/</code>。</li>
+  <li><b>谁占了空间</b>关于 → 快捷入口 → <a href="{p}local/about/storage-center.html">存储中心</a>，按缓存与产物分别统计，总览页可一键清理缓存。</li>
+  <li><b>清理边界</b>清理缓存只作用于缓存目录，导出产物与 <code>Download/MinewaysMobile</code> 不会被删除。</li>
+  <li><b>换机</b>应用设置随系统备份迁移；产物文件需自行复制 <code>Download/MinewaysMobile/</code> 与 <code>files/exports/</code>。</li>
 </ul>
 """,
 }
@@ -252,21 +252,21 @@ PAGES["start/flow-model.html"] = {
 
 <h2 id="steps">一步一步做</h2>
 <ol class="steps">
-  <li><b>打开功能</b>：首页 → 全部 → 点「存档导出」（进入后标题是「存档转模型」）。</li>
-  <li><b>选存档</b>：在「1 · 存档」卡点「选择存档目录」，在系统文件选择器里点进你的世界文件夹，<b>选到含 <code>level.dat</code> 的那一层</b>（同层能看到 <code>region</code> 文件夹）。应用会把整个目录复制到自己的工作目录，结果区显示「世界目录已就绪，已读取 N 个文件。」并列出存档信息。</li>
-  <li><b>选错层级怎么办</b>：不用慌，结果区会直接告诉你是哪种情况——看到「这层目录里没有 level.dat（不是存档根目录）」就再往里或往外找一层；看到「这是基岩版存档，不能直接导出 OBJ」就点弹窗里的「去「转换」页」。</li>
-  <li><b>框范围</b>：进入「2 · 框选范围」。起点默认 -64 / -64 / -64，终点默认 64 / 319 / 64，<b>整张图导出可以直接跳过这步</b>。只导建筑就填建筑外围的起点（最小角）和终点（最大角）。<br>小技巧：把游戏里 <code>/tp ~ ~ ~</code> 的坐标或网页上的坐标复制，<b>直接粘进任意一个坐标框</b>——3 个数填一组，6 个数同时填起点和终点，支持 <code>X: -7 Y: -53 Z: -7</code> 这种写法；按轴自动把小的放起点、大的放终点。</li>
-  <li><b>确认选项</b>：进入「3 · 输出与选项」。默认就能导：输出格式是 Wavefront OBJ、面剔除方案「标准」、面数简化关闭。需要更多设置点「导出选项」：
+  <li><b>打开功能</b>首页 → 全部 → 点「存档导出」（进入后标题是「存档转模型」）。</li>
+  <li><b>选存档</b>在「1 · 存档」卡点「选择存档目录」，在系统文件选择器里点进你的世界文件夹，<b>选到含 <code>level.dat</code> 的那一层</b>（同层能看到 <code>region</code> 文件夹）。应用会把整个目录复制到自己的工作目录，结果区显示「世界目录已就绪，已读取 N 个文件。」并列出存档信息。</li>
+  <li><b>选错层级怎么办</b>不用慌，结果区会直接告诉你是哪种情况——看到「这层目录里没有 level.dat（不是存档根目录）」就再往里或往外找一层；看到「这是基岩版存档，不能直接导出 OBJ」就点弹窗里的「去「转换」页」。</li>
+  <li><b>框范围</b>进入「2 · 框选范围」。起点默认 -64 / -64 / -64，终点默认 64 / 319 / 64，<b>整张图导出可以直接跳过这步</b>。只导建筑就填建筑外围的起点（最小角）和终点（最大角）。<br>小技巧：把游戏里 <code>/tp ~ ~ ~</code> 的坐标或网页上的坐标复制，<b>直接粘进任意一个坐标框</b>——3 个数填一组，6 个数同时填起点和终点，支持 <code>X: -7 Y: -53 Z: -7</code> 这种写法；按轴自动把小的放起点、大的放终点。</li>
+  <li><b>确认选项</b>进入「3 · 输出与选项」。默认就能导：输出格式是 Wavefront OBJ、面剔除方案「标准」、面数简化关闭。需要更多设置点「导出选项」：
     <ul>
-      <li><b>材质与纹理</b>：默认「整幅大图 3 张马赛克」；可选单独纹理、实体材质颜色等。</li>
-      <li><b>维度</b>：建筑在下界 / 末地时务必在这里切对，否则导出的是另一张地图。</li>
-      <li><b>适配 Prisma3D</b>：要拿去做动画就打开（见 <a href="{p}start/t-prisma.html">Prisma3D 动画</a>）。</li>
-      <li><b>自定义材质包</b>：想用自己喜欢的材质，见 <a href="{p}start/t-pack.html">材质包互转与自定义材质</a>。</li>
-      <li><b>ZIP</b>：默认开，导出成功后自动打包到下载目录。</li>
+      <li><b>材质与纹理</b>默认「整幅大图 3 张马赛克」；可选单独纹理、实体材质颜色等。</li>
+      <li><b>维度</b>建筑在下界 / 末地时务必在这里切对，否则导出的是另一张地图。</li>
+      <li><b>适配 Prisma3D</b>要拿去做动画就打开（见 <a href="{p}start/t-prisma.html">Prisma3D 动画</a>）。</li>
+      <li><b>自定义材质包</b>想用自己喜欢的材质，见 <a href="{p}start/t-pack.html">材质包互转与自定义材质</a>。</li>
+      <li><b>ZIP</b>默认开，导出成功后自动打包到下载目录。</li>
     </ul>
     改动会自动保存，下次导出沿用。</li>
-  <li><b>开始导出</b>：点「开始导出 OBJ」。导出前会先校验：没选目录提示「请先选择存档目录」；缺 <code>level.dat</code> 提示「该目录不是有效的存档（缺少 level.dat）」；X 或 Z 起点大于终点提示「X/Z 选区范围不正确（起点应小于等于终点）」；Y 写反了会自动对调并提示。</li>
-  <li><b>等它跑完</b>：导出在任务中心里执行（任务名「存档导出 · 世界名」），进度条和结果区实时更新；切到后台不会中断，也可以到「关于 → 快捷入口 → 任务中心」看进度。</li>
+  <li><b>开始导出</b>点「开始导出 OBJ」。导出前会先校验：没选目录提示「请先选择存档目录」；缺 <code>level.dat</code> 提示「该目录不是有效的存档（缺少 level.dat）」；X 或 Z 起点大于终点提示「X/Z 选区范围不正确（起点应小于等于终点）」；Y 写反了会自动对调并提示。</li>
+  <li><b>等它跑完</b>导出在任务中心里执行（任务名「存档导出 · 世界名」），进度条和结果区实时更新；切到后台不会中断，也可以到「关于 → 快捷入口 → 任务中心」看进度。</li>
 </ol>
 
 <h2 id="check">检查做对了没</h2>
@@ -333,12 +333,12 @@ PAGES["start/flow-convert.html"] = {
 
 <h2 id="steps">一步一步做</h2>
 <ol class="steps">
-  <li><b>打开功能</b>：首页 → 全部 → 点「基岩 → Java 转换」（进入后标题「存档格式转换」）。<br>也可以从「存档转模型」进：页面里有「基岩版？去转换」，或者直接选基岩版存档时弹窗里的「去「转换」页」。</li>
-  <li><b>选输入存档</b>：在「1 · 输入存档」卡点「选择要转换的存档目录」，点进存档文件夹，<b>选到含 <code>level.dat</code> 与 <code>db/</code> 的那一层</b>。结果区先后显示「已选择目录，正在读取存档文件…」「已载入存档「名称」，共读取 N 个文件。」（网易加密存档会附「已解密 N 个文件」）。</li>
-  <li><b>选目标格式</b>：在「2 · 目标格式」的「转换为」下拉框里选 <b>Java 版</b>目标（列表里就是内核支持的输出格式）。</li>
-  <li><b>开始转换</b>：在「3 · 转换」卡点「开始转换」。结果区先显示「正在准备转换（首次使用会解压内置映射，稍等）…」，然后进度条按百分比推进、显示「转换进度：N%」。中途可点「取消转换」。</li>
-  <li><b>点「去导出模型」</b>：转换成功后会出现两个按钮，点<b>「去导出模型」</b>。应用会把转好的 <code>converted/world</code> 自动带入「存档转模型」页并切到导出页，提示「已带入转换结果，可以直接导出 OBJ」。</li>
-  <li><b>继续导出</b>：回到 <a href="{p}start/flow-model.html">存档转模型</a> 的第 4 步：框范围（整图可跳过）→ 点「开始导出 OBJ」。</li>
+  <li><b>打开功能</b>首页 → 全部 → 点「基岩 → Java 转换」（进入后标题「存档格式转换」）。<br>也可以从「存档转模型」进：页面里有「基岩版？去转换」，或者直接选基岩版存档时弹窗里的「去「转换」页」。</li>
+  <li><b>选输入存档</b>在「1 · 输入存档」卡点「选择要转换的存档目录」，点进存档文件夹，<b>选到含 <code>level.dat</code> 与 <code>db/</code> 的那一层</b>。结果区先后显示「已选择目录，正在读取存档文件…」「已载入存档「名称」，共读取 N 个文件。」（网易加密存档会附「已解密 N 个文件」）。</li>
+  <li><b>选目标格式</b>在「2 · 目标格式」的「转换为」下拉框里选 <b>Java 版</b>目标（列表里就是内核支持的输出格式）。</li>
+  <li><b>开始转换</b>在「3 · 转换」卡点「开始转换」。结果区先显示「正在准备转换（首次使用会解压内置映射，稍等）…」，然后进度条按百分比推进、显示「转换进度：N%」。中途可点「取消转换」。</li>
+  <li><b>点「去导出模型」</b>转换成功后会出现两个按钮，点<b>「去导出模型」</b>。应用会把转好的 <code>converted/world</code> 自动带入「存档转模型」页并切到导出页，提示「已带入转换结果，可以直接导出 OBJ」。</li>
+  <li><b>继续导出</b>回到 <a href="{p}start/flow-model.html">存档转模型</a> 的第 4 步：框范围（整图可跳过）→ 点「开始导出 OBJ」。</li>
 </ol>
 
 <h2 id="check">检查做对了没</h2>
@@ -402,16 +402,16 @@ PAGES["start/flow-netease.html"] = {
 
 <h2 id="steps">一步一步做</h2>
 <ol class="steps">
-  <li><b>打开功能</b>：首页 → 全部 → 点「网易存档解密」。</li>
-  <li><b>扫描</b>：点「扫描网易版存档」，状态文字显示「正在扫描网易版存档…（Android/data 被系统隔离时，请改用 Shizuku 提权扫描）」。<br>扫不到时二选一：
+  <li><b>打开功能</b>首页 → 全部 → 点「网易存档解密」。</li>
+  <li><b>扫描</b>点「扫描网易版存档」，状态文字显示「正在扫描网易版存档…（Android/data 被系统隔离时，请改用 Shizuku 提权扫描）」。<br>扫不到时二选一：
     <ul>
       <li>点「Shizuku 提权扫描（被系统隔离时用）」（未授权会先弹授权）；</li>
       <li>点「手动指定存档文件夹」，直接选到含 <code>level.dat</code> 的那一层。</li>
     </ul>
   </li>
-  <li><b>选存档</b>：扫描完成会弹出「选择要导出的存档」列表，每项显示存档名、大小、标记（「· 网易加密」或「· 未加密」）和路径。点一个选中。</li>
-  <li><b>解密导出</b>：点「解密并导出到下载目录」。状态区先显示「正在解密并导出，请稍候…」，完成后提示「已导出到下载目录」，并显示「落点：路径（可直接在「导出」页转 OBJ）」。</li>
-  <li><b>去导出</b>：此时副本已经自动设为当前存档。切到「存档转模型」页，存档路径已经填好，直接点「开始导出 OBJ」即可；后续按 <a href="{p}start/flow-model.html">存档转模型</a> 的框范围与导出步骤做。</li>
+  <li><b>选存档</b>扫描完成会弹出「选择要导出的存档」列表，每项显示存档名、大小、标记（「· 网易加密」或「· 未加密」）和路径。点一个选中。</li>
+  <li><b>解密导出</b>点「解密并导出到下载目录」。状态区先显示「正在解密并导出，请稍候…」，完成后提示「已导出到下载目录」，并显示「落点：路径（可直接在「导出」页转 OBJ）」。</li>
+  <li><b>去导出</b>此时副本已经自动设为当前存档。切到「存档转模型」页，存档路径已经填好，直接点「开始导出 OBJ」即可；后续按 <a href="{p}start/flow-model.html">存档转模型</a> 的框范围与导出步骤做。</li>
 </ol>
 
 <h2 id="check">检查做对了没</h2>
@@ -469,11 +469,11 @@ PAGES["contribute/guide.html"] = {
 
 <h2 id="edit">修改一篇文档</h2>
 <ol class="steps">
-  <li><strong>Fork 并克隆</strong>：<code>git clone https://github.com/&lt;你的用户名&gt;/AshenFlameFoundry-Docs.git</code>。</li>
-  <li><strong>改内容</strong>：本地功能改 <code>catalog/&lt;分类&gt;.py</code> 里对应字典的 <code>summary / entry / requires / steps / options / outputs / tips / errors</code>；全局报错改 <code>content.py</code> 的 <code>GLOBAL_ERRORS</code>；静态页面改 <code>pages.py</code>。</li>
-  <li><strong>重新生成</strong>：在仓库根目录执行 <code>python build.py</code>。</li>
-  <li><strong>本地预览</strong>：<code>python -m http.server 8000</code> 后打开 <code>http://localhost:8000/</code>。</li>
-  <li><strong>提 PR</strong>：说明改了哪些功能、依据的源码位置或复现步骤。</li>
+  <li><strong>Fork 并克隆</strong><code>git clone https://github.com/&lt;你的用户名&gt;/AshenFlameFoundry-Docs.git</code>。</li>
+  <li><strong>改内容</strong>本地功能改 <code>catalog/&lt;分类&gt;.py</code> 里对应字典的 <code>summary / entry / requires / steps / options / outputs / tips / errors</code>；全局报错改 <code>content.py</code> 的 <code>GLOBAL_ERRORS</code>；静态页面改 <code>pages.py</code>。</li>
+  <li><strong>重新生成</strong>在仓库根目录执行 <code>python build.py</code>。</li>
+  <li><strong>本地预览</strong><code>python -m http.server 8000</code> 后打开 <code>http://localhost:8000/</code>。</li>
+  <li><strong>提 PR</strong>说明改了哪些功能、依据的源码位置或复现步骤。</li>
 </ol>
 
 <h2 id="new">新增一篇文档</h2>
@@ -510,12 +510,12 @@ PAGES["contribute/style.html"] = {
 
 <h2 id="rules">写作规范</h2>
 <ul>
-  <li><b>以源码为准</b>：功能描述、路径、开关名、错误提示必须能在当前源码里对应到（Activity / 常量 / 字符串）。</li>
-  <li><b>可操作</b>：步骤从用户看到的第一屏写起，写清按钮名称（用「」包住）与预期结果；产物写完整路径或「怎么取出」。</li>
-  <li><b>报错写「现象 → 原因 → 做法」</b>：现象尽量用源码里的原提示，给出可验证的处理步骤。</li>
-  <li><b>风格</b>：简体中文、无 emoji、术语统一（「存档转模型」「基岩 ⇄ Java 转换」「任务中心」）；一句话能讲清就不写两句。</li>
-  <li><b>HTML</b>：正文允许 <code>&lt;code&gt;</code>、<code>&lt;b&gt;</code>、<code>&lt;a&gt;</code>、<code>&lt;table&gt;</code>；不要写脚本或外链样式。</li>
-  <li><b>结构稳定</b>：已有页面的路径不要改，确需更名时在 PR 里注明并保留跳转。</li>
+  <li><b>以源码为准</b>功能描述、路径、开关名、错误提示必须能在当前源码里对应到（Activity / 常量 / 字符串）。</li>
+  <li><b>可操作</b>步骤从用户看到的第一屏写起，写清按钮名称（用「」包住）与预期结果；产物写完整路径或「怎么取出」。</li>
+  <li><b>报错写「现象 → 原因 → 做法」</b>现象尽量用源码里的原提示，给出可验证的处理步骤。</li>
+  <li><b>风格</b>简体中文、无 emoji、术语统一（「存档转模型」「基岩 ⇄ Java 转换」「任务中心」）；一句话能讲清就不写两句。</li>
+  <li><b>HTML</b>正文允许 <code>&lt;code&gt;</code>、<code>&lt;b&gt;</code>、<code>&lt;a&gt;</code>、<code>&lt;table&gt;</code>；不要写脚本或外链样式。</li>
+  <li><b>结构稳定</b>已有页面的路径不要改，确需更名时在 PR 里注明并保留跳转。</li>
 </ul>
 
 <h2 id="ai">AI 可抓取约定</h2>
@@ -606,9 +606,9 @@ PAGES["start/what-is.html"] = {
 <h2 id="cannot">它不做什么</h2>
 <ul>
   <li><b>不是 Mojang 官方产品</b>，也不提供外挂、修改游戏数据或绕过正版验证的功能。</li>
-  <li><b>不收费</b>：当前所有功能免费开放；「白名单功能」只是开放范围的标记，不需要付费。</li>
-  <li><b>不改你的原始存档</b>：转换、导出、解密都会先复制到应用自己的目录里再处理，原文件保持不动。</li>
-  <li><b>不偷偷上传文件</b>：导出、转换、修图都在手机本地完成；只有你主动使用在线工具、资源下载、更新检查时才联网。</li>
+  <li><b>不收费</b>当前所有功能免费开放；「白名单功能」只是开放范围的标记，不需要付费。</li>
+  <li><b>不改你的原始存档</b>转换、导出、解密都会先复制到应用自己的目录里再处理，原文件保持不动。</li>
+  <li><b>不偷偷上传文件</b>导出、转换、修图都在手机本地完成；只有你主动使用在线工具、资源下载、更新检查时才联网。</li>
 </ul>
 
 <h2 id="kinds">两种功能：本地功能 与 在线工具</h2>
@@ -669,9 +669,9 @@ PAGES["start/quickstart.html"] = {
 
 <h2 id="first">第 3 步 · 打开后先看这三处</h2>
 <ul>
-  <li><b>底部页签</b>：「全部」是本地工具和在线工具混排；「免费」「白名单功能」按开放范围筛；「资源」是在线资源站；「关于」里有身份卡、二级菜单和统一入口。</li>
-  <li><b>顶部搜索框</b>：直接搜功能名或关键词，例如「导出」「种子」「转换」。</li>
-  <li><b>关于 → 快捷入口</b>：任务中心、消息中心、存储中心都在这里，首页不会重复放。</li>
+  <li><b>底部页签</b>「全部」是本地工具和在线工具混排；「免费」「白名单功能」按开放范围筛；「资源」是在线资源站；「关于」里有身份卡、二级菜单和统一入口。</li>
+  <li><b>顶部搜索框</b>直接搜功能名或关键词，例如「导出」「种子」「转换」。</li>
+  <li><b>关于 → 快捷入口</b>任务中心、消息中心、存储中心都在这里，首页不会重复放。</li>
 </ul>
 <p>更细的说明见 <a href="{p}start/ui.html">界面与导航</a>。</p>
 
@@ -856,8 +856,8 @@ PAGES["advanced/publish-resource.html"] = {
 
 <h2 id="what">先搞清楚资源放在哪</h2>
 <ul>
-  <li><b>资源仓库</b>：<a href="https://github.com/151shi23/MinewaysMobile-Resources" target="_blank" rel="noopener">151shi23/MinewaysMobile-Resources</a>，公开仓库。</li>
-  <li><b>目录结构</b>：根目录按功能拆成多份 JSON：
+  <li><b>资源仓库</b><a href="https://github.com/151shi23/MinewaysMobile-Resources" target="_blank" rel="noopener">151shi23/MinewaysMobile-Resources</a>，公开仓库。</li>
+  <li><b>目录结构</b>根目录按功能拆成多份 JSON：
 <pre><code>catalog.json       总清单：catalog_version + 每个文件的 sha256
 items.json         资源条目
 creators.json      创作者
@@ -865,8 +865,8 @@ collections.json   主题合集 / 官方创作者合集
 featured.json      本周精选
 rankings.json      排行榜
 search.json        别名 / 同义词 / 热门词 / 大分类与小分类</code></pre></li>
-  <li><b>客户端怎么读</b>：先拉 <code>catalog.json</code>，再拉其余文件；所有文件的哈希和 <code>catalog_version</code> 都通过后才切换快照。任一项不对就继续用上一份完整快照，不会把不同版本混在一起。</li>
-  <li><b>资源文件放哪</b>：每个资源一个独立的 GitHub Release，文件作为 Release 资产上传。客户端只信任这个仓库的 Releases 路径。</li>
+  <li><b>客户端怎么读</b>先拉 <code>catalog.json</code>，再拉其余文件；所有文件的哈希和 <code>catalog_version</code> 都通过后才切换快照。任一项不对就继续用上一份完整快照，不会把不同版本混在一起。</li>
+  <li><b>资源文件放哪</b>每个资源一个独立的 GitHub Release，文件作为 Release 资产上传。客户端只信任这个仓库的 Releases 路径。</li>
 </ul>
 
 <h2 id="prepare">准备材料</h2>
@@ -893,15 +893,15 @@ search.json        别名 / 同义词 / 热门词 / 大分类与小分类</code>
 
 <h2 id="pr">方式二：自己提 PR（适合批量或频繁更新）</h2>
 <ol class="steps">
-  <li><strong>建 Release</strong>：在资源仓库新建 Release，tag 必须符合 <code>res-[小写字母数字-]-v[版本号]</code>，例如 <code>res-map-skyblock-v1.0</code>。上传资源包、封面、可选的 3D 预览。</li>
-  <li><strong>算文件信息</strong>：记下资产的 <code>asset_name</code>、<code>size</code>、<code>sha256</code>，以及 <code>release_tag</code>。</li>
-  <li><strong>写条目</strong>：在 <code>items.json</code> 里加一条（字段示例见 <a href="{p}advanced/resource-schema.html">资源条目与协议字段</a>）。云盘条目要写 <code>third_party=true</code>、<code>attribution</code> 和 <code>reviewed_at</code>。</li>
-  <li><strong>更新目录</strong>：修改 <code>catalog.json</code> 的 <code>catalog_version</code>，并更新每个被改过文件的 <code>sha256</code>；所有 JSON 的 <code>catalog_version</code> 必须一致。</li>
-  <li><strong>本地校验</strong>：
+  <li><strong>建 Release</strong>在资源仓库新建 Release，tag 必须符合 <code>res-[小写字母数字-]-v[版本号]</code>，例如 <code>res-map-skyblock-v1.0</code>。上传资源包、封面、可选的 3D 预览。</li>
+  <li><strong>算文件信息</strong>记下资产的 <code>asset_name</code>、<code>size</code>、<code>sha256</code>，以及 <code>release_tag</code>。</li>
+  <li><strong>写条目</strong>在 <code>items.json</code> 里加一条（字段示例见 <a href="{p}advanced/resource-schema.html">资源条目与协议字段</a>）。云盘条目要写 <code>third_party=true</code>、<code>attribution</code> 和 <code>reviewed_at</code>。</li>
+  <li><strong>更新目录</strong>修改 <code>catalog.json</code> 的 <code>catalog_version</code>，并更新每个被改过文件的 <code>sha256</code>；所有 JSON 的 <code>catalog_version</code> 必须一致。</li>
+  <li><strong>本地校验</strong>
 <pre><code>python tools/build_catalog.py
 python tools/validate_resources.py</code></pre>
   PR 上 GitHub Actions 会跑同样的校验，失败不允许合并。</li>
-  <li><strong>提 PR</strong>：说明资源是什么、依据哪个 Release、有没有版权/授权问题。</li>
+  <li><strong>提 PR</strong>说明资源是什么、依据哪个 Release、有没有版权/授权问题。</li>
 </ol>
 
 <h2 id="rules">发布约束</h2>
@@ -1103,11 +1103,11 @@ PAGES["advanced/submit-site.html"] = {
   <li>发邮件到 <a href="mailto:1871915299@qq.com?subject=%E7%BD%91%E7%AB%99%E6%94%B6%E5%BD%95%E6%8E%A8%E8%8D%90">1871915299@qq.com</a>，主题写「网站收录推荐」；或到 <a href="https://github.com/151shi23/AshenFlameFoundry/issues" target="_blank" rel="noopener">主仓库</a> 提 Issue。</li>
   <li>按下面五项写清楚：
     <ul>
-      <li><b>网站名称</b>：简短好认，例如「皮肤站」。</li>
-      <li><b>网址</b>：完整的 <code>https://</code> 链接。</li>
-      <li><b>一句话功能</b>：能干什么，例如「在线画皮肤，导出 PNG」。</li>
-      <li><b>建议分类</b>：皮肤 / 模型 / 材质 / 像素 / 音乐 / 工具 / 建筑 / 命令 / 服务器 / 素材 / 社区。</li>
-      <li><b>是否需要登录 / 收费</b>：以及手机上的使用体验如何。</li>
+      <li><b>网站名称</b>简短好认，例如「皮肤站」。</li>
+      <li><b>网址</b>完整的 <code>https://</code> 链接。</li>
+      <li><b>一句话功能</b>能干什么，例如「在线画皮肤，导出 PNG」。</li>
+      <li><b>建议分类</b>皮肤 / 模型 / 材质 / 像素 / 音乐 / 工具 / 建筑 / 命令 / 服务器 / 素材 / 社区。</li>
+      <li><b>是否需要登录 / 收费</b>以及手机上的使用体验如何。</li>
     </ul>
   </li>
   <li>维护者试用后会回复是否收录；收录后通常会在下一次清单更新时出现在应用里。</li>
@@ -1148,7 +1148,7 @@ PAGES["advanced/release.html"] = {
 <h2 id="notes">第 2 步 · 写更新说明</h2>
 <ul>
   <li>更新说明写在 GitHub Release 正文里，同时把同样内容写进仓库根目录的 <code>policy.json</code>，两处保持一致。</li>
-  <li><b>首行写法决定更新行为</b>：首行写「更新 全部」表示只提示更新，用户可以关掉继续用旧版；只有确实需要拦截启动时才写强制更新的措辞，并单独说明原因。</li>
+  <li><b>首行写法决定更新行为</b>首行写「更新 全部」表示只提示更新，用户可以关掉继续用旧版；只有确实需要拦截启动时才写强制更新的措辞，并单独说明原因。</li>
   <li>正文用纯文本分段，<b>不要使用反引号、加粗、Markdown 链接</b>等标记——应用内渲染对重复标记处理不好。</li>
   <li>说明里写清楚：新增了什么、修复了什么、有没有需要注意的兼容变化。</li>
 </ul>
@@ -1222,9 +1222,9 @@ PAGES["advanced/local-feature.html"] = {
 
 <h2 id="add">新增一个本地功能</h2>
 <ol class="steps">
-  <li><strong>写页面</strong>：新建 Activity（例如 <code>StorageCenterActivity</code>），并在 <code>AndroidManifest.xml</code> 里注册。</li>
-  <li><strong>准备图标</strong>：在 <code>res/drawable/</code> 放一个矢量图标。</li>
-  <li><strong>加一行声明</strong>：在 <code>LocalFeatures</code> 的静态块里 <code>add(...)</code>：
+  <li><strong>写页面</strong>新建 Activity（例如 <code>StorageCenterActivity</code>），并在 <code>AndroidManifest.xml</code> 里注册。</li>
+  <li><strong>准备图标</strong>在 <code>res/drawable/</code> 放一个矢量图标。</li>
+  <li><strong>加一行声明</strong>在 <code>LocalFeatures</code> 的静态块里 <code>add(...)</code>：
 <pre><code>static {
     add(new LocalFeature.Builder("storage", "存储中心",
             "看本机占用：缓存、导出产物各占多少；一键清理缓存，不碰已导出的文件",
@@ -1232,7 +1232,7 @@ PAGES["advanced/local-feature.html"] = {
             .flag("storage_on", true)
             .build());
 }</code></pre></li>
-  <li><strong>编译验证</strong>：首页列表、图标、点击跳转、关于页快捷入口计数会自动生效。</li>
+  <li><strong>编译验证</strong>首页列表、图标、点击跳转、关于页快捷入口计数会自动生效。</li>
 </ol>
 
 <h2 id="builder">Builder 字段说明</h2>
@@ -1260,8 +1260,8 @@ PAGES["advanced/local-feature.html"] = {
 
 <h2 id="remove">下架一个本地功能</h2>
 <ul>
-  <li><b>临时</b>：把绑定的云端开关置 0，或运行时调用 <code>LocalFeatures.setEnabled(context, key, false)</code>。</li>
-  <li><b>永久</b>：删掉声明行，实现类可留可删。</li>
+  <li><b>临时</b>把绑定的云端开关置 0，或运行时调用 <code>LocalFeatures.setEnabled(context, key, false)</code>。</li>
+  <li><b>永久</b>删掉声明行，实现类可留可删。</li>
 </ul>
 
 <h2 id="notes">注意事项</h2>
@@ -1320,7 +1320,7 @@ PAGES["advanced/jobcenter-dev.html"] = {
 
 <h2 id="cancel">取消与异常</h2>
 <ul>
-  <li><b>取消是协作式的</b>：<code>cancel(id)</code> 只打标记并中断线程，工作体必须在检查点调用 <code>throwIfCancelled()</code>（或自行判断 <code>isCancelled()</code>）才会退出。</li>
+  <li><b>取消是协作式的</b><code>cancel(id)</code> 只打标记并中断线程，工作体必须在检查点调用 <code>throwIfCancelled()</code>（或自行判断 <code>isCancelled()</code>）才会退出。</li>
   <li>工作体抛出 <code>CancellationException</code> 或收到取消后正常返回，任务记为「已取消」。</li>
   <li>工作体抛其他异常 = 失败，异常信息记入任务的错误字段。</li>
 </ul>
@@ -1489,18 +1489,18 @@ PAGES["plugin/overview.html"] = {
 
 <h2 id="boundary">已经确定的安全边界</h2>
 <ul>
-  <li><b>不下发原生代码</b>：插件只包含声明、数据和受限网页资源，不能注入 so / dex，也不能修改应用本身。</li>
-  <li><b>权限透明</b>：安装前展示插件需要的能力（存储读取、网络、剪贴板等），按需授权，不授权也能用不依赖它的部分。</li>
-  <li><b>可随时停用和卸载</b>：停用后不留后台进程、不占入口；卸载清理插件自己的数据，不影响主应用。</li>
-  <li><b>不碰其他应用的数据</b>：插件只能访问宿主开放给它的目录与接口。</li>
-  <li><b>不绕过签名与更新</b>：插件不能改应用签名、更新链路或收费 / 权限判定。</li>
+  <li><b>不下发原生代码</b>插件只包含声明、数据和受限网页资源，不能注入 so / dex，也不能修改应用本身。</li>
+  <li><b>权限透明</b>安装前展示插件需要的能力（存储读取、网络、剪贴板等），按需授权，不授权也能用不依赖它的部分。</li>
+  <li><b>可随时停用和卸载</b>停用后不留后台进程、不占入口；卸载清理插件自己的数据，不影响主应用。</li>
+  <li><b>不碰其他应用的数据</b>插件只能访问宿主开放给它的目录与接口。</li>
+  <li><b>不绕过签名与更新</b>插件不能改应用签名、更新链路或收费 / 权限判定。</li>
 </ul>
 
 <h2 id="roadmap">推进节奏</h2>
 <ol class="steps">
-  <li><b>草案阶段（当前）</b>：确定形态、清单格式、权限模型与审核规则，就是你现在看到的这些页面。</li>
-  <li><b>开发者预览</b>：提供最小可用的加载器与示例插件，邀请少量作者试做，收集问题。</li>
-  <li><b>正式开放</b>：补齐发布渠道、审核流程与文档，开放给所有作者。</li>
+  <li><b>草案阶段（当前）</b>确定形态、清单格式、权限模型与审核规则，就是你现在看到的这些页面。</li>
+  <li><b>开发者预览</b>提供最小可用的加载器与示例插件，邀请少量作者试做，收集问题。</li>
+  <li><b>正式开放</b>补齐发布渠道、审核流程与文档，开放给所有作者。</li>
 </ol>
 
 <h2 id="join">想参与怎么做</h2>
@@ -1577,13 +1577,13 @@ PAGES["plugin/lifecycle.html"] = {
 """ + PLUGIN_NOTICE + """
 <h2 id="life">生命周期</h2>
 <ol class="steps">
-  <li><b>安装</b>：用户选择插件包后，宿主读取清单、校验结构、展示作者、说明与所需权限。</li>
-  <li><b>授权</b>：用户确认权限后插件进入「已安装」状态；被拒绝的权限对应功能不可用，但插件仍可安装。</li>
-  <li><b>启用</b>：插件入口出现在对应位置；首次启用时初始化插件自己的数据目录。</li>
-  <li><b>运行</b>：只在用户打开插件页面时运行；离开页面即暂停，不常驻后台。</li>
-  <li><b>停用</b>：入口隐藏，数据保留，可随时重新启用。</li>
-  <li><b>更新</b>：新版本清单通过校验后替换文件；不兼容时保留旧版并提示原因。</li>
-  <li><b>卸载</b>：删除插件文件与插件自己的数据；主应用与其他插件不受影响。</li>
+  <li><b>安装</b>用户选择插件包后，宿主读取清单、校验结构、展示作者、说明与所需权限。</li>
+  <li><b>授权</b>用户确认权限后插件进入「已安装」状态；被拒绝的权限对应功能不可用，但插件仍可安装。</li>
+  <li><b>启用</b>插件入口出现在对应位置；首次启用时初始化插件自己的数据目录。</li>
+  <li><b>运行</b>只在用户打开插件页面时运行；离开页面即暂停，不常驻后台。</li>
+  <li><b>停用</b>入口隐藏，数据保留，可随时重新启用。</li>
+  <li><b>更新</b>新版本清单通过校验后替换文件；不兼容时保留旧版并提示原因。</li>
+  <li><b>卸载</b>删除插件文件与插件自己的数据；主应用与其他插件不受影响。</li>
 </ol>
 
 <h2 id="perm">权限模型（草案）</h2>
@@ -1711,12 +1711,12 @@ PAGES["plugin/review.html"] = {
 """ + PLUGIN_NOTICE + """
 <h2 id="check">审核清单</h2>
 <ul>
-  <li><b>安全</b>：不含恶意代码、原生库或越权访问；权限声明与功能相符。</li>
-  <li><b>隐私</b>：不收集与功能无关的个人信息；需要联网时说明用途与域名。</li>
-  <li><b>内容</b>：说明与功能一致，没有误导性标题、诱导分享或广告跳转。</li>
-  <li><b>版权</b>：素材、代码、字体有明确来源与授权；不搬运他人作品。</li>
-  <li><b>质量</b>：在常见手机宽度下可用；深浅色主题都能看清；不卡死、不闪退。</li>
-  <li><b>风格</b>：界面遵循宿主配色与圆角约定，不使用 emoji 作为图标。</li>
+  <li><b>安全</b>不含恶意代码、原生库或越权访问；权限声明与功能相符。</li>
+  <li><b>隐私</b>不收集与功能无关的个人信息；需要联网时说明用途与域名。</li>
+  <li><b>内容</b>说明与功能一致，没有误导性标题、诱导分享或广告跳转。</li>
+  <li><b>版权</b>素材、代码、字体有明确来源与授权；不搬运他人作品。</li>
+  <li><b>质量</b>在常见手机宽度下可用；深浅色主题都能看清；不卡死、不闪退。</li>
+  <li><b>风格</b>界面遵循宿主配色与圆角约定，不使用 emoji 作为图标。</li>
 </ul>
 
 <h2 id="forbid">禁止行为</h2>
@@ -1774,10 +1774,10 @@ PAGES["contribute/contact.html"] = {
 <h2 id="template">反馈模板</h2>
 <p>发邮件或提 Issue 时，按这四项写最省时间：</p>
 <ol class="steps">
-  <li><strong>做了什么</strong>：在哪个页面、点了哪个按钮、之前选了什么文件。</li>
-  <li><strong>看到了什么</strong>：页面提示原文、报错文字，或者截图 / 录屏。</li>
-  <li><strong>设备信息</strong>：手机型号、系统版本、应用版本号（关于页顶部能看到）。</li>
-  <li><strong>日志</strong>：「关于 → 诊断与日志」复制的全量日志；导出 / 转换失败可以直接分享失败报告。</li>
+  <li><strong>做了什么</strong>在哪个页面、点了哪个按钮、之前选了什么文件。</li>
+  <li><strong>看到了什么</strong>页面提示原文、报错文字，或者截图 / 录屏。</li>
+  <li><strong>设备信息</strong>手机型号、系统版本、应用版本号（关于页顶部能看到）。</li>
+  <li><strong>日志</strong>「关于 → 诊断与日志」复制的全量日志；导出 / 转换失败可以直接分享失败报告。</li>
 </ol>
 
 <h2 id="tips">写反馈的小技巧</h2>
@@ -1835,10 +1835,10 @@ PAGES["start/t-slow-download.html"] = {
 <h3>2. 用镜像链接下载</h3>
 <ol class="steps">
   <li><strong>长按复制「镜像 1」的整段链接</strong>，粘到手机浏览器地址栏打开。能直接下就开始下；浏览器打不开页面时，看 <a href="{p}start/t-github-access.html">GitHub 访问不了</a>。</li>
-  <li><strong>浏览器单线程慢 → 换下载器</strong>：装一个支持多线程与断点续传的下载器（ADM、1DM、迅雷等），新建下载 → 粘贴镜像 1 的链接 → 线程数调到 8～16。</li>
-  <li><strong>断了不用从头来</strong>：镜像支持断点续传（HTTP Range），下载器里点「继续」会从断点接着下；浏览器下载失败则删掉重新开始。</li>
-  <li><strong>下完核对大小</strong>：文件应约 <b>209 MB</b>。偏小就是没下完，删掉重下。</li>
-  <li><strong>覆盖安装</strong>：点开 APK 直接安装。与旧版同签名，不用卸载，数据不丢。</li>
+  <li><strong>浏览器单线程慢 → 换下载器</strong>装一个支持多线程与断点续传的下载器（ADM、1DM、迅雷等），新建下载 → 粘贴镜像 1 的链接 → 线程数调到 8～16。</li>
+  <li><strong>断了不用从头来</strong>镜像支持断点续传（HTTP Range），下载器里点「继续」会从断点接着下；浏览器下载失败则删掉重新开始。</li>
+  <li><strong>下完核对大小</strong>文件应约 <b>209 MB</b>。偏小就是没下完，删掉重下。</li>
+  <li><strong>覆盖安装</strong>点开 APK 直接安装。与旧版同签名，不用卸载，数据不丢。</li>
 </ol>
 <div class="callout"><b>5.61 安装包校验值</b><br>大小：<code>209 MB</code>　SHA256：<code>c38400f51dcdd56e5ba471a58de0f988020b9dec3a03e31c9576f80cac3ad65b</code><br>用 MT 管理器 / 文件管理器长按文件看大小；MT 管理器还能点「文件校验 → SHA256」比对，一致说明文件完整。</div>
 
@@ -1856,10 +1856,10 @@ PAGES["start/t-slow-download.html"] = {
 
 <h2 id="why">为什么这几步有用</h2>
 <ul>
-  <li><b>直连慢</b>：安装包在 GitHub Release 上，国内网络到 GitHub 的线路经常被限速或断开。</li>
-  <li><b>镜像前缀</b>：把请求交给第三方中转服务器，它从 GitHub 取文件再转发给你，绕开你到 GitHub 的慢线路。镜像服务器也有限速，所以慢时换一个前缀。</li>
-  <li><b>多线程下载器</b>：镜像支持分段请求（返回 206），下载器可以同时开多个连接分段拉取，总速度通常比浏览器单连接高；断开后还能只补没下完的那段。</li>
-  <li><b>核对大小 / SHA256</b>：确认下到的是完整、未被篡改的安装包，避免「安装包解析错误」白忙一场。</li>
+  <li><b>直连慢</b>安装包在 GitHub Release 上，国内网络到 GitHub 的线路经常被限速或断开。</li>
+  <li><b>镜像前缀</b>把请求交给第三方中转服务器，它从 GitHub 取文件再转发给你，绕开你到 GitHub 的慢线路。镜像服务器也有限速，所以慢时换一个前缀。</li>
+  <li><b>多线程下载器</b>镜像支持分段请求（返回 206），下载器可以同时开多个连接分段拉取，总速度通常比浏览器单连接高；断开后还能只补没下完的那段。</li>
+  <li><b>核对大小 / SHA256</b>确认下到的是完整、未被篡改的安装包，避免「安装包解析错误」白忙一场。</li>
 </ul>
 
 <h2 id="plaza">二、资源广场：下载慢 / 被限次</h2>
@@ -1885,8 +1885,8 @@ PAGES["start/t-slow-download.html"] = {
 
 <h2 id="store">四、开源商店 / GitHub 文件</h2>
 <ul>
-  <li><b>开源商店加载失败 / 限流</b>：它直接读 GitHub 公开接口，匿名每个 IP 每小时只有 60 次。换一个网络（Wi‑Fi ⇄ 流量会换公网 IP，额度重置），或直接用浏览器打开对应项目的 <code>Releases</code> 页面下 APK。</li>
-  <li><b>GitHub 页面打不开</b>：在地址前加镜像前缀，如 <code>https://gh-proxy.com/https://github.com/151shi23/AshenFlameFoundry</code>。仓库里的文本文件（如 policy.json）也可以用 jsDelivr，但它<b>不能</b>下 Release 附件。</li>
+  <li><b>开源商店加载失败 / 限流</b>它直接读 GitHub 公开接口，匿名每个 IP 每小时只有 60 次。换一个网络（Wi‑Fi ⇄ 流量会换公网 IP，额度重置），或直接用浏览器打开对应项目的 <code>Releases</code> 页面下 APK。</li>
+  <li><b>GitHub 页面打不开</b>在地址前加镜像前缀，如 <code>https://gh-proxy.com/https://github.com/151shi23/AshenFlameFoundry</code>。仓库里的文本文件（如 policy.json）也可以用 jsDelivr，但它<b>不能</b>下 Release 附件。</li>
 </ul>
 
 <h2 id="site">五、在线工具站内下载</h2>
@@ -1954,11 +1954,11 @@ PAGES["start/t-github-access.html"] = {
 
 <h2 id="browser">二、浏览器打不开 GitHub 页面</h2>
 <ol class="steps">
-  <li><strong>换网络</strong>：Wi‑Fi 和流量互换试一次，很多地区换一个就能打开。</li>
-  <li><strong>重置网络</strong>：开飞行模式 10 秒再关；或换一个浏览器。</li>
-  <li><strong>改私人 DNS（可选）</strong>：系统设置 → 网络和互联网 → 私人 DNS，填 <code>dns.alidns.com</code> 或 <code>dot.pub</code>；不行改回「自动」。（Android 9 以上才有，路径各品牌略有差异。）</li>
-  <li><strong>用镜像打开网页</strong>：在地址前加 <code>https://gh-proxy.com/</code>，例如 <code>https://gh-proxy.com/https://github.com/151shi23/AshenFlameFoundry</code>。</li>
-  <li><strong>仓库里的文本文件</strong>：用 jsDelivr，例如 <code>https://cdn.jsdelivr.net/gh/151shi23/AshenFlameFoundry@main/policy.json</code>（只适合仓库文件，Release 附件不能用）。</li>
+  <li><strong>换网络</strong>Wi‑Fi 和流量互换试一次，很多地区换一个就能打开。</li>
+  <li><strong>重置网络</strong>开飞行模式 10 秒再关；或换一个浏览器。</li>
+  <li><strong>改私人 DNS（可选）</strong>系统设置 → 网络和互联网 → 私人 DNS，填 <code>dns.alidns.com</code> 或 <code>dot.pub</code>；不行改回「自动」。（Android 9 以上才有，路径各品牌略有差异。）</li>
+  <li><strong>用镜像打开网页</strong>在地址前加 <code>https://gh-proxy.com/</code>，例如 <code>https://gh-proxy.com/https://github.com/151shi23/AshenFlameFoundry</code>。</li>
+  <li><strong>仓库里的文本文件</strong>用 jsDelivr，例如 <code>https://cdn.jsdelivr.net/gh/151shi23/AshenFlameFoundry@main/policy.json</code>（只适合仓库文件，Release 附件不能用）。</li>
 </ol>
 
 <h2 id="affect">三、哪些功能不受影响</h2>
@@ -2021,19 +2021,19 @@ PAGES["start/t-install-fail.html"] = {
 
 <h2 id="steps">通用排查步骤</h2>
 <ol class="steps">
-  <li><strong>核对文件大小</strong>：到文件管理器看安装包大小，和下载页显示的对不上就是没下完。删掉重下。</li>
-  <li><strong>留出空间</strong>：安装过程需要额外空间，至少留 1 GB 以上。</li>
-  <li><strong>重新下载</strong>：换 Wi-Fi / 流量，或按 <a href="{p}start/t-slow-download.html">下载慢 / 下载失败</a> 的办法下载。</li>
-  <li><strong>允许安装未知应用</strong>：系统设置 → 应用 → 特殊权限 → 安装未知应用，给浏览器或文件管理器放行。</li>
-  <li><strong>确认不是旧包</strong>：如果之前装过别的渠道的同名应用，先备份数据再卸载旧版。</li>
+  <li><strong>核对文件大小</strong>到文件管理器看安装包大小，和下载页显示的对不上就是没下完。删掉重下。</li>
+  <li><strong>留出空间</strong>安装过程需要额外空间，至少留 1 GB 以上。</li>
+  <li><strong>重新下载</strong>换 Wi-Fi / 流量，或按 <a href="{p}start/t-slow-download.html">下载慢 / 下载失败</a> 的办法下载。</li>
+  <li><strong>允许安装未知应用</strong>系统设置 → 应用 → 特殊权限 → 安装未知应用，给浏览器或文件管理器放行。</li>
+  <li><strong>确认不是旧包</strong>如果之前装过别的渠道的同名应用，先备份数据再卸载旧版。</li>
 </ol>
 
 <h2 id="block">被系统拦截</h2>
 <ul>
-  <li><b>纯净模式 / 安全检测（华为、小米、OPPO、vivo 等）</b>：按弹窗提示选择「继续安装」「仍要安装」或临时关闭纯净模式；安装完可以再打开。</li>
-  <li><b>Play 保护机制</b>：提示「未知开发者」时选择「仍然安装」。</li>
-  <li><b>安装按钮点不动</b>：检查是否开了护眼 / 悬浮窗遮挡了按钮，关掉悬浮球再点。</li>
-  <li><b>企业管控 / 学生模式</b>：被系统策略禁止安装应用，需要先解除管控。</li>
+  <li><b>纯净模式 / 安全检测（华为、小米、OPPO、vivo 等）</b>按弹窗提示选择「继续安装」「仍要安装」或临时关闭纯净模式；安装完可以再打开。</li>
+  <li><b>Play 保护机制</b>提示「未知开发者」时选择「仍然安装」。</li>
+  <li><b>安装按钮点不动</b>检查是否开了护眼 / 悬浮窗遮挡了按钮，关掉悬浮球再点。</li>
+  <li><b>企业管控 / 学生模式</b>被系统策略禁止安装应用，需要先解除管控。</li>
 </ul>
 
 <h2 id="crash">装上了但闪退</h2>
@@ -2079,9 +2079,9 @@ PAGES["start/t-find-files.html"] = {
 
 <h2 id="three">三步定位法</h2>
 <ol class="steps">
-  <li><strong>看结果区</strong>：导出 / 转换完成后，页面结果区或弹窗里会写出完整路径（例如「已导出 ZIP：…」）。先照着路径找。</li>
-  <li><strong>先看公共下载目录</strong>：<code>内部存储/Download/MinewaysMobile/</code>，文件管理器里直接可见；不少功能的成品都会放到这里。</li>
-  <li><strong>再看应用私有目录</strong>：<code>Android/data/com.mineways/files/</code> 下的 <code>exports/</code>、<code>converted/</code>、<code>convert/</code> 等。Android 11 以后文件管理器默认进不去，回到功能页面点「分享 / 导出」取出，或到「关于 → 快捷入口 → 存储中心」看占用与路径说明。</li>
+  <li><strong>看结果区</strong>导出 / 转换完成后，页面结果区或弹窗里会写出完整路径（例如「已导出 ZIP：…」）。先照着路径找。</li>
+  <li><strong>先看公共下载目录</strong><code>内部存储/Download/MinewaysMobile/</code>，文件管理器里直接可见；不少功能的成品都会放到这里。</li>
+  <li><strong>再看应用私有目录</strong><code>Android/data/com.mineways/files/</code> 下的 <code>exports/</code>、<code>converted/</code>、<code>convert/</code> 等。Android 11 以后文件管理器默认进不去，回到功能页面点「分享 / 导出」取出，或到「关于 → 快捷入口 → 存储中心」看占用与路径说明。</li>
 </ol>
 
 <h2 id="where">产物位置速查</h2>
@@ -2103,19 +2103,19 @@ PAGES["start/t-find-files.html"] = {
 
 <h2 id="why">为什么文件管理器里找不到</h2>
 <ul>
-  <li><b>存在应用私有目录</b>：Android 11+ 限制了 <code>Android/data</code> 的访问，普通文件管理器看不到；用应用内分享 / 导出。</li>
-  <li><b>文件管理器没刷新</b>：下拉刷新，或退出文件管理器重进；部分机型要等几秒才显示新文件。</li>
-  <li><b>同名文件被覆盖</b>：同一功能的同名产物会覆盖旧的；需要保留就先改名或先复制走。</li>
-  <li><b>ZIP 在导出时被关掉了</b>：导出选项里 ZIP 开关关闭时只生成 <code>files/exports/</code> 里的原始产物，不生成 ZIP。</li>
-  <li><b>找错了目录</b>：有些功能写到 <code>Download/</code> 下自己的子目录（如 <code>Download/P3D/</code>），不一定在 <code>Download/MinewaysMobile/</code>。</li>
+  <li><b>存在应用私有目录</b>Android 11+ 限制了 <code>Android/data</code> 的访问，普通文件管理器看不到；用应用内分享 / 导出。</li>
+  <li><b>文件管理器没刷新</b>下拉刷新，或退出文件管理器重进；部分机型要等几秒才显示新文件。</li>
+  <li><b>同名文件被覆盖</b>同一功能的同名产物会覆盖旧的；需要保留就先改名或先复制走。</li>
+  <li><b>ZIP 在导出时被关掉了</b>导出选项里 ZIP 开关关闭时只生成 <code>files/exports/</code> 里的原始产物，不生成 ZIP。</li>
+  <li><b>找错了目录</b>有些功能写到 <code>Download/</code> 下自己的子目录（如 <code>Download/P3D/</code>），不一定在 <code>Download/MinewaysMobile/</code>。</li>
 </ul>
 
 <h2 id="private">怎么取出应用私有目录里的文件</h2>
 <ul>
-  <li><b>首选页面按钮</b>：各功能页的「分享」「导出」「打开输出目录」会通过系统分享 / 文件选择器把文件交给你，可以存到网盘、聊天工具或公共目录。</li>
-  <li><b>存储中心</b>：看得到各目录占用与说明；清缓存只清缓存目录，不会动导出产物。</li>
-  <li><b>系统文件选择器</b>：部分机型在「选择目录」界面里允许直接进入 <code>Android/data</code>，可以先把文件复制到 <code>Download</code>。</li>
-  <li><b>进阶</b>：用 Shizuku 提权后的文件管理器，或电脑 ADB 拉取（适合大文件）；普通用户优先用分享按钮。</li>
+  <li><b>首选页面按钮</b>各功能页的「分享」「导出」「打开输出目录」会通过系统分享 / 文件选择器把文件交给你，可以存到网盘、聊天工具或公共目录。</li>
+  <li><b>存储中心</b>看得到各目录占用与说明；清缓存只清缓存目录，不会动导出产物。</li>
+  <li><b>系统文件选择器</b>部分机型在「选择目录」界面里允许直接进入 <code>Android/data</code>，可以先把文件复制到 <code>Download</code>。</li>
+  <li><b>进阶</b>用 Shizuku 提权后的文件管理器，或电脑 ADB 拉取（适合大文件）；普通用户优先用分享按钮。</li>
 </ul>
 """,
 }
@@ -2152,11 +2152,11 @@ PAGES["start/t-free-space.html"] = {
 
 <h2 id="order">按顺序清理</h2>
 <ol class="steps">
-  <li><strong>先清缓存</strong>：点「清理缓存 · 大小」，确认后提示「已释放 X」。清理只作用于缓存目录（图片、音频、临时转换、预览缓存），导出产物和下载文件不会被删。</li>
-  <li><strong>再清公共下载目录</strong>：到 <code>Download/MinewaysMobile/</code>，把已经导入电脑或不再需要的导出 ZIP、地图、网易存档副本删掉。</li>
-  <li><strong>清不用的转换结果</strong>：<code>files/converted/world/</code> 里的旧转换世界、<code>files/exports/</code> 里的旧 OBJ / 贴图，可以重新导出，不需要长期留。</li>
-  <li><strong>清下载的素材</strong>：音乐缓存、素材包、Blender 环境等，不用了就在对应页面或存储中心说明的目录里删。</li>
-  <li><strong>重新扫描</strong>：回到存储中心点「重新扫描」看还剩多少。</li>
+  <li><strong>先清缓存</strong>点「清理缓存 · 大小」，确认后提示「已释放 X」。清理只作用于缓存目录（图片、音频、临时转换、预览缓存），导出产物和下载文件不会被删。</li>
+  <li><strong>再清公共下载目录</strong>到 <code>Download/MinewaysMobile/</code>，把已经导入电脑或不再需要的导出 ZIP、地图、网易存档副本删掉。</li>
+  <li><strong>清不用的转换结果</strong><code>files/converted/world/</code> 里的旧转换世界、<code>files/exports/</code> 里的旧 OBJ / 贴图，可以重新导出，不需要长期留。</li>
+  <li><strong>清下载的素材</strong>音乐缓存、素材包、Blender 环境等，不用了就在对应页面或存储中心说明的目录里删。</li>
+  <li><strong>重新扫描</strong>回到存储中心点「重新扫描」看还剩多少。</li>
 </ol>
 
 <h2 id="big">常见占用大户</h2>
@@ -2175,9 +2175,9 @@ PAGES["start/t-free-space.html"] = {
 
 <h2 id="safe">哪些能删、哪些别删</h2>
 <ul>
-  <li><b>放心删</b>：缓存目录、<code>Download/MinewaysMobile/</code> 里已备份的成品、旧转换结果、旧导出。</li>
-  <li><b>别乱删</b>：<code>files/world/world</code>（当前工作世界，删了要重新选存档）、<code>files/jobs/jobs.json</code>（任务历史，删了记录清空）、<code>files/logs/</code>（反馈问题时有用）。</li>
-  <li><b>删之前确认</b>：原存档还在不在；成品有没有复制到电脑或网盘。</li>
+  <li><b>放心删</b>缓存目录、<code>Download/MinewaysMobile/</code> 里已备份的成品、旧转换结果、旧导出。</li>
+  <li><b>别乱删</b><code>files/world/world</code>（当前工作世界，删了要重新选存档）、<code>files/jobs/jobs.json</code>（任务历史，删了记录清空）、<code>files/logs/</code>（反馈问题时有用）。</li>
+  <li><b>删之前确认</b>原存档还在不在；成品有没有复制到电脑或网盘。</li>
 </ul>
 
 <h2 id="move">把文件转移出去</h2>
@@ -2372,11 +2372,11 @@ PAGES["start/t-import-3d.html"] = {
 
 <h2 id="phone">手机上怎么看、怎么用</h2>
 <ul>
-  <li><b>马上看效果（最省事）</b>：在「存档转模型」导出成功后，直接点「预览模型（自动贴图）」，会打开 3D 预览页并自动读取刚导出的模型和贴图；单指旋转、双指缩放。</li>
-  <li><b>单独打开预览</b>：首页 →「3D 预览」；默认加载最近一次导出的模型；也可以「选择 .obj 文件」，或用「预览 ZIP 压缩包（选择文件）」直接选导出的 ZIP。</li>
-  <li><b>Prisma3D 做动画</b>：导出前在「导出选项」打开「适配 Prisma3D」，解压后在 Prisma3D 里导入 OBJ（三件套放一起）。详见 <a href="{p}start/t-prisma.html">Prisma3D 动画</a>。</li>
-  <li><b>Blockbench 继续改</b>：解压 ZIP，用 Blockbench 导入 OBJ。</li>
-  <li><b>AR 实景</b>：在 3D 预览里点「AR 实景」，把当前模型交给 <a href="{p}local/model/ar-place.html">AR 实景摆放</a>，用摄像头摆到桌面上看比例。</li>
+  <li><b>马上看效果（最省事）</b>在「存档转模型」导出成功后，直接点「预览模型（自动贴图）」，会打开 3D 预览页并自动读取刚导出的模型和贴图；单指旋转、双指缩放。</li>
+  <li><b>单独打开预览</b>首页 →「3D 预览」；默认加载最近一次导出的模型；也可以「选择 .obj 文件」，或用「预览 ZIP 压缩包（选择文件）」直接选导出的 ZIP。</li>
+  <li><b>Prisma3D 做动画</b>导出前在「导出选项」打开「适配 Prisma3D」，解压后在 Prisma3D 里导入 OBJ（三件套放一起）。详见 <a href="{p}start/t-prisma.html">Prisma3D 动画</a>。</li>
+  <li><b>Blockbench 继续改</b>解压 ZIP，用 Blockbench 导入 OBJ。</li>
+  <li><b>AR 实景</b>在 3D 预览里点「AR 实景」，把当前模型交给 <a href="{p}local/model/ar-place.html">AR 实景摆放</a>，用摄像头摆到桌面上看比例。</li>
 </ul>
 
 <h2 id="pc">电脑上打开（Blender 等）</h2>
@@ -2401,10 +2401,10 @@ PAGES["start/t-import-3d.html"] = {
 
 <h2 id="slow">模型太大 / 打开很卡</h2>
 <ul>
-  <li><b>缩小导出范围</b>：只框住建筑，别整张地图。</li>
-  <li><b>打开「面数简化」</b>：合并共面，模型明显变小。</li>
-  <li><b>贴图模式</b>：「单独纹理」会产生很多小图，一般用默认「整幅大图」更省事。</li>
-  <li><b>分区导出</b>：超大建筑分几块导出，在电脑里再合并。</li>
+  <li><b>缩小导出范围</b>只框住建筑，别整张地图。</li>
+  <li><b>打开「面数简化」</b>合并共面，模型明显变小。</li>
+  <li><b>贴图模式</b>「单独纹理」会产生很多小图，一般用默认「整幅大图」更省事。</li>
+  <li><b>分区导出</b>超大建筑分几块导出，在电脑里再合并。</li>
 </ul>
 
 <h2 id="next">下一步</h2>
@@ -2467,8 +2467,8 @@ PAGES["start/t-update.html"] = {
 
 <h2 id="keep">覆盖安装会丢数据吗</h2>
 <ul>
-  <li><b>不会丢</b>：应用设置、任务历史、偏好都保留；公共下载目录 <code>Download/MinewaysMobile/</code> 里的导出文件不受影响。</li>
-  <li><b>注意</b>：只有「卸载重装」才会清空应用私有目录（<code>files/exports/</code>、<code>files/converted/</code>、日志与任务记录）。遇到安装问题优先覆盖安装或重新下载，不要直接卸载。</li>
+  <li><b>不会丢</b>应用设置、任务历史、偏好都保留；公共下载目录 <code>Download/MinewaysMobile/</code> 里的导出文件不受影响。</li>
+  <li><b>注意</b>只有「卸载重装」才会清空应用私有目录（<code>files/exports/</code>、<code>files/converted/</code>、日志与任务记录）。遇到安装问题优先覆盖安装或重新下载，不要直接卸载。</li>
   <li>如果确实要卸载（例如签名冲突），先把重要产物通过页面「分享 / 导出」或复制到 <code>Download</code>。</li>
 </ul>
 
@@ -2534,7 +2534,7 @@ set FETCHCONTENT_SOURCE_DIR_ZSTD=&lt;工程&gt;/.cmake-cache/zstd-src</code></pr
 
 <h2 id="incremental">增量构建原则</h2>
 <ul>
-  <li><b>只改 Java / Kotlin</b>：增量编译通常几十秒到一分钟。</li>
+  <li><b>只改 Java / Kotlin</b>增量编译通常几十秒到一分钟。</li>
   <li><b>改了 <code>cpp/</code>、<code>jniLibs</code> 或原生依赖缓存</b>：需要重编原生库，耗时约两三分钟。</li>
   <li><b>不要随手清 <code>build</code> 或 <code>.cxx</code></b>：清掉之后所有原生库都要从头编译，慢很多，还可能需要重新联网拉依赖。</li>
   <li>调试时可以用 <code>:app:assembleDebug</code> 只做编译检查，不一定每次都出 release 包。</li>
@@ -2603,9 +2603,9 @@ apksigner sign --ks &lt;你的密钥库.jks&gt; --ks-key-alias &lt;别名&gt; \\
 
 <h2 id="keep">证书保管与更换</h2>
 <ul>
-  <li><b>日常</b>：密钥库离线保存，不随代码仓库走；团队成员需要发版时走安全渠道传递。</li>
+  <li><b>日常</b>密钥库离线保存，不随代码仓库走；团队成员需要发版时走安全渠道传递。</li>
   <li><b>必须更换证书时</b>（例如证书泄露）：在更新说明里明确告知用户「本次需要卸载重装」；卸载前先让用户把重要产物分享或复制到公共目录。</li>
-  <li><b>用户遇到签名冲突</b>：先备份 <code>files/exports/</code> 等重要产物，再卸载旧版安装新版；<code>Download/MinewaysMobile/</code> 里的文件一般不受卸载影响。</li>
+  <li><b>用户遇到签名冲突</b>先备份 <code>files/exports/</code> 等重要产物，再卸载旧版安装新版；<code>Download/MinewaysMobile/</code> 里的文件一般不受卸载影响。</li>
   <li>不要用调试证书（debug keystore）发布正式版：换机器后签名就变了，无法覆盖安装。</li>
 </ul>
 """,
@@ -2639,8 +2639,8 @@ PAGES["start/t-pack.html"] = {
 <h2 id="what">这篇教程做什么</h2>
 <p>走完两条线：</p>
 <ul>
-  <li><b>基岩材质包 → Java 材质包</b>：把 <code>.mcpack</code> / <code>.zip</code> 转成 Java 版资源包。</li>
-  <li><b>导出模型时选自定义材质包</b>：在「存档转模型 → 导出选项 → 材质与纹理」里选中刚转好的包，导出时用它合成贴图。</li>
+  <li><b>基岩材质包 → Java 材质包</b>把 <code>.mcpack</code> / <code>.zip</code> 转成 Java 版资源包。</li>
+  <li><b>导出模型时选自定义材质包</b>在「存档转模型 → 导出选项 → 材质与纹理」里选中刚转好的包，导出时用它合成贴图。</li>
 </ul>
 
 <h2 id="ready">开始前准备</h2>
@@ -2729,9 +2729,9 @@ PAGES["start/t-png2model.html"] = {
 
 <h2 id="ready">先准备图片</h2>
 <ul>
-  <li><b>必须是 PNG</b>：选到 JPEG 会提示「请改用 PNG：JPEG 的压缩噪点会让背景判定失真」。</li>
-  <li><b>纯色或透明背景</b>：背景越干净，抠得越准。透明背景的 PNG 直接可以用。</li>
-  <li><b>尺寸别太大</b>：每个前景像素会变成方块，同色才合并。图越大方块越多；超过预算应用会自动缩小并在结果里说明。</li>
+  <li><b>必须是 PNG</b>选到 JPEG 会提示「请改用 PNG：JPEG 的压缩噪点会让背景判定失真」。</li>
+  <li><b>纯色或透明背景</b>背景越干净，抠得越准。透明背景的 PNG 直接可以用。</li>
+  <li><b>尺寸别太大</b>每个前景像素会变成方块，同色才合并。图越大方块越多；超过预算应用会自动缩小并在结果里说明。</li>
 </ul>
 
 <h2 id="steps">四步转换</h2>
@@ -2741,7 +2741,7 @@ PAGES["start/t-png2model.html"] = {
   <li>按需调两项：
     <ul>
       <li><b>背景容差</b>（默认 12，范围 0～441）：数值越大，越多接近背景的像素被当作背景剔除。</li>
-      <li><b>锐化轮廓</b>：勾上会剔除边缘抗锯齿产生的混色像素，轮廓更干净。</li>
+      <li><b>锐化轮廓</b>勾上会剔除边缘抗锯齿产生的混色像素，轮廓更干净。</li>
     </ul>
   </li>
   <li>点「开始转换」。完成后显示像素尺寸、前景像素数、合并后的方块数、背景与透明像素数、产物大小。</li>
@@ -2750,9 +2750,9 @@ PAGES["start/t-png2model.html"] = {
 
 <h2 id="use">产物怎么用</h2>
 <ul>
-  <li><b>手机上转着看</b>：用「3D 预览」选 <code>模型名.obj</code>（贴图与 MTL 在同一目录自动读取）。</li>
-  <li><b>继续编辑</b>：用 Blockbench 打开 <code>模型名.bbmodel</code>，改颜色、加细节、做动画。</li>
-  <li><b>进其他软件</b>：<code>.obj / .mtl / .png</code> 一起复制到 Blender 等软件里导入；需要 GLB、STL 等格式用「格式转换」再转一次。</li>
+  <li><b>手机上转着看</b>用「3D 预览」选 <code>模型名.obj</code>（贴图与 MTL 在同一目录自动读取）。</li>
+  <li><b>继续编辑</b>用 Blockbench 打开 <code>模型名.bbmodel</code>，改颜色、加细节、做动画。</li>
+  <li><b>进其他软件</b><code>.obj / .mtl / .png</code> 一起复制到 Blender 等软件里导入；需要 GLB、STL 等格式用「格式转换」再转一次。</li>
 </ul>
 
 <h2 id="check">检查做对了没</h2>
@@ -2807,8 +2807,8 @@ PAGES["start/t-prisma.html"] = {
 
 <h2 id="what">两条路线</h2>
 <ul>
-  <li><b>路线一（存档 → Prisma3D）</b>：在「存档转模型」的导出选项里打开「适配 Prisma3D」，再解压 ZIP 把模型导入 Prisma3D。</li>
-  <li><b>路线二（Prisma3D 工程 → 其他软件）</b>：用「P3D 工程工具」把 <code>.prisma</code> 工程转成 OBJ（含贴图）或 Blockbench 的 <code>.bbmodel</code>。</li>
+  <li><b>路线一（存档 → Prisma3D）</b>在「存档转模型」的导出选项里打开「适配 Prisma3D」，再解压 ZIP 把模型导入 Prisma3D。</li>
+  <li><b>路线二（Prisma3D 工程 → 其他软件）</b>用「P3D 工程工具」把 <code>.prisma</code> 工程转成 OBJ（含贴图）或 Blockbench 的 <code>.bbmodel</code>。</li>
 </ul>
 
 <h2 id="a">路线一：存档模型 → Prisma3D</h2>
@@ -2826,11 +2826,11 @@ PAGES["start/t-prisma.html"] = {
   <li>读取后识别结果区显示「已识别：… 个条目」与版本信息。</li>
   <li>按需要点按钮（都在后台任务里跑，结果弹窗提示）：
     <ul>
-      <li><b>「转 OBJ 模型（含贴图）」</b>：把工程里的全部网格合成 <code>model.obj</code>（附 <code>model.mtl</code> 与贴图），写到 <code>Download/P3D/obj/工程名/</code>。</li>
-      <li><b>「转 Blockbench 静态版」</b>：最稳，世界位置烘进顶点、没有组变换，输出 .bbmodel 到 <code>Download/P3D/bb/</code>。</li>
-      <li><b>「转 Blockbench 骨骼版」</b>：每个部件一条可摆姿势的骨骼；如果导入后整包偏移，改用「骨骼版 · 轴心归零」。</li>
-      <li><b>「解包到 Download」</b>：按原目录把全部条目导到 <code>Download/P3D/工程名/</code>，方便看贴图和原始数据。</li>
-      <li><b>「修复头部另存」</b>：3.0 工程包有时打不开，它把 60 4B 头改成标准 ZIP 头，另存到 <code>Download/P3D/</code>，就能用解压工具打开。</li>
+      <li><b>「转 OBJ 模型（含贴图）」</b>把工程里的全部网格合成 <code>model.obj</code>（附 <code>model.mtl</code> 与贴图），写到 <code>Download/P3D/obj/工程名/</code>。</li>
+      <li><b>「转 Blockbench 静态版」</b>最稳，世界位置烘进顶点、没有组变换，输出 .bbmodel 到 <code>Download/P3D/bb/</code>。</li>
+      <li><b>「转 Blockbench 骨骼版」</b>每个部件一条可摆姿势的骨骼；如果导入后整包偏移，改用「骨骼版 · 轴心归零」。</li>
+      <li><b>「解包到 Download」</b>按原目录把全部条目导到 <code>Download/P3D/工程名/</code>，方便看贴图和原始数据。</li>
+      <li><b>「修复头部另存」</b>3.0 工程包有时打不开，它把 60 4B 头改成标准 ZIP 头，另存到 <code>Download/P3D/</code>，就能用解压工具打开。</li>
     </ul>
   </li>
 </ol>
@@ -2903,9 +2903,9 @@ PAGES["start/t-plaza.html"] = {
 <p>点卡片进入详情页，先确认四件事再决定下不下：</p>
 <ul>
   <li><b>模型参数</b>（人物 / 模型类）：格式、面数、骨骼、动画、制作软件。</li>
-  <li><b>授权协议</b>：是否可商用、可修改、需署名。</li>
-  <li><b>文件大小</b>：对照手机剩余空间（见 <a href="{p}start/t-free-space.html">空间不足</a>）。</li>
-  <li><b>在线预览（免下载）</b>：可以先在线看效果；注意预览和下载是<b>分开计数</b>的。</li>
+  <li><b>授权协议</b>是否可商用、可修改、需署名。</li>
+  <li><b>文件大小</b>对照手机剩余空间（见 <a href="{p}start/t-free-space.html">空间不足</a>）。</li>
+  <li><b>在线预览（免下载）</b>可以先在线看效果；注意预览和下载是<b>分开计数</b>的。</li>
 </ul>
 
 <h2 id="limit">下载与预览限额（重要）</h2>
@@ -2918,9 +2918,9 @@ PAGES["start/t-plaza.html"] = {
 </tbody>
 </table></div>
 <ul>
-  <li><b>窗口从第一次计数开始算</b>：到点自动恢复，不用清数据、不用重装。</li>
-  <li><b>换 Wi‑Fi / 流量没用</b>：同一个公网 IP 照样计数；计数只在本机，卸载重装反而会把「已下载资源」记录清掉。</li>
-  <li><b>省次数的做法</b>：先在详情页看清楚（大小、说明、在线预览），确定要了再点下载；别用「下载-删除-再下载」来试。</li>
+  <li><b>窗口从第一次计数开始算</b>到点自动恢复，不用清数据、不用重装。</li>
+  <li><b>换 Wi‑Fi / 流量没用</b>同一个公网 IP 照样计数；计数只在本机，卸载重装反而会把「已下载资源」记录清掉。</li>
+  <li><b>省次数的做法</b>先在详情页看清楚（大小、说明、在线预览），确定要了再点下载；别用「下载-删除-再下载」来试。</li>
 </ul>
 
 <h2 id="files">下载后：文件在哪、怎么用</h2>
@@ -2929,10 +2929,10 @@ PAGES["start/t-plaza.html"] = {
   <li>已下载的资源在「管家」里能看到；卡片上出现「可更新」标记时，可以点更新拿新版。</li>
   <li>按资源类型继续：
     <ul>
-      <li><b>地图 / 存档</b>：解压后找到含 <code>level.dat</code> 的那一层，用 <a href="{p}start/flow-model.html">存档转模型</a> 选它就能导出模型；基岩版先走 <a href="{p}start/flow-convert.html">基岩转 Java</a>。</li>
-      <li><b>模型（OBJ / bbmodel）</b>：OBJ 用 <a href="{p}local/model/3d-preview.html">3D 预览</a> 打开；bbmodel 用 <a href="{p}local/model/blockbench.html">Blockbench</a> 打开。</li>
-      <li><b>纹理（材质包）</b>：基岩 / Java 互转看 <a href="{p}start/t-pack.html">材质包互转与自定义材质</a>；在导出模型时用自定义材质包。</li>
-      <li><b>通用</b>：按详情页的说明使用。</li>
+      <li><b>地图 / 存档</b>解压后找到含 <code>level.dat</code> 的那一层，用 <a href="{p}start/flow-model.html">存档转模型</a> 选它就能导出模型；基岩版先走 <a href="{p}start/flow-convert.html">基岩转 Java</a>。</li>
+      <li><b>模型（OBJ / bbmodel）</b>OBJ 用 <a href="{p}local/model/3d-preview.html">3D 预览</a> 打开；bbmodel 用 <a href="{p}local/model/blockbench.html">Blockbench</a> 打开。</li>
+      <li><b>纹理（材质包）</b>基岩 / Java 互转看 <a href="{p}start/t-pack.html">材质包互转与自定义材质</a>；在导出模型时用自定义材质包。</li>
+      <li><b>通用</b>按详情页的说明使用。</li>
     </ul>
   </li>
 </ol>
@@ -2989,19 +2989,19 @@ PAGES["start/t-blender.html"] = {
 
 <h2 id="ready">开始前准备</h2>
 <ul>
-  <li><b>Shizuku</b>：必须安装并运行、给本应用授权（原生程序不能放在应用私有目录）。不会装的看 <a href="{p}start/t-shizuku.html">Shizuku 从零安装</a>。</li>
+  <li><b>Shizuku</b>必须安装并运行、给本应用授权（原生程序不能放在应用私有目录）。不会装的看 <a href="{p}start/t-shizuku.html">Shizuku 从零安装</a>。</li>
   <li><b>64 位 ARM 手机</b>（只支持 arm64-v8a）。</li>
-  <li><b>网络 + 存储</b>：环境与引擎要下载，装好后占 1 GB 以上空间。</li>
+  <li><b>网络 + 存储</b>环境与引擎要下载，装好后占 1 GB 以上空间。</li>
 </ul>
 
 <h2 id="steps">六步走完</h2>
 <ol class="steps">
-  <li><b>① 环境</b>：首页 →「Blender 渲染」→「① 环境」页签 → 点「申请 / 检查授权」完成 Shizuku 授权。</li>
-  <li><b>② 渲染环境</b>：切到「② 渲染环境」→ 点「安装 / 更新」，等待引擎与 Blender 下载安装完成。下载慢就点「镜像设置」换源（见 <a href="{p}start/t-slow-download.html">下载慢</a>）。</li>
-  <li><b>③ 工程文件</b>：切到「③ 工程文件」→ 点「选择 .blend」选单个工程文件；<b>需要外部贴图/字体就点「选择工程文件夹」</b>，把相对路径的资源一起带进来。也可以先用「模板工程（原生 .blend）」练手。</li>
-  <li><b>④ 渲染参数</b>：选引擎、分辨率、输出格式、采样数、是否动画（见下节「参数怎么选」）。</li>
-  <li><b>渲染前自检</b>：先点「渲染前预检（推荐）」或「最小自检渲染」（256×256 / 1 采样），看三种引擎哪个跑得通。</li>
-  <li><b>开始渲染</b>：点「开始渲染」，进度与日志实时显示；完成后到「⑤ 渲染产物」点「刷新」看结果。</li>
+  <li><b>① 环境</b>首页 →「Blender 渲染」→「① 环境」页签 → 点「申请 / 检查授权」完成 Shizuku 授权。</li>
+  <li><b>② 渲染环境</b>切到「② 渲染环境」→ 点「安装 / 更新」，等待引擎与 Blender 下载安装完成。下载慢就点「镜像设置」换源（见 <a href="{p}start/t-slow-download.html">下载慢</a>）。</li>
+  <li><b>③ 工程文件</b>切到「③ 工程文件」→ 点「选择 .blend」选单个工程文件；<b>需要外部贴图/字体就点「选择工程文件夹」</b>，把相对路径的资源一起带进来。也可以先用「模板工程（原生 .blend）」练手。</li>
+  <li><b>④ 渲染参数</b>选引擎、分辨率、输出格式、采样数、是否动画（见下节「参数怎么选」）。</li>
+  <li><b>渲染前自检</b>先点「渲染前预检（推荐）」或「最小自检渲染」（256×256 / 1 采样），看三种引擎哪个跑得通。</li>
+  <li><b>开始渲染</b>点「开始渲染」，进度与日志实时显示；完成后到「⑤ 渲染产物」点「刷新」看结果。</li>
 </ol>
 
 <h2 id="params">参数怎么选（小白版）</h2>

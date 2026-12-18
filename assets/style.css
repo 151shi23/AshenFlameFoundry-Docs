@@ -753,3 +753,89 @@ ul.req-list li { margin: 0 0 5px; }
   h1 { font-size: 23px; }
   .home-hero h1 { font-size: 24px; }
 }
+
+/* ── 教程正文：章节化与步骤卡片（最后加载） ── */
+.doc > h2 {
+  margin: 38px 0 16px; padding: 2px 0 9px 12px;
+  border-left: 3px solid var(--accent); border-bottom: 1px solid var(--border);
+  line-height: 1.4;
+}
+.doc > h2:first-of-type { margin-top: 30px; }
+.doc > h3 { padding-left: 10px; border-left: 2px solid var(--border-strong); }
+.doc > p { margin-bottom: 16px; }
+.doc > h2 + p { color: var(--text-2); }
+
+.doc ol.steps { margin: 14px 0 20px; }
+.doc ol.steps > li {
+  position: relative; margin: 0 0 10px;
+  padding: 12px 14px 12px 44px;
+  background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px;
+}
+.doc ol.steps > li::before {
+  left: 14px; top: 12px;
+}
+.doc ol.steps > li > strong:first-child,
+.doc ol.steps > li > b:first-child {
+  display: block; margin: 0 0 4px;
+  font-size: 14.5px; line-height: 1.5; color: var(--text);
+}
+.doc ol.steps > li > ul,
+.doc ol.steps > li > ol { margin: 7px 0 2px; font-size: 13.5px; }
+.err-card ol.steps > li {
+  padding: 0 0 0 26px; margin-bottom: 9px;
+  background: none; border: 0; border-radius: 0;
+}
+.err-card ol.steps > li::before { left: 0; top: 1px; }
+.err-card ol.steps > li > strong:first-child,
+.err-card ol.steps > li > b:first-child { display: inline; margin: 0; font-size: inherit; }
+
+@media (max-width: 720px) {
+  .doc > h2 { margin: 32px 0 14px; padding-left: 10px; }
+  .doc ol.steps > li { padding: 11px 12px 11px 40px; }
+  .doc ol.steps > li::before { left: 12px; top: 11px; }
+  .doc ol.steps > li > strong:first-child,
+  .doc ol.steps > li > b:first-child { font-size: 14px; }
+}
+
+/* ── 教程正文：章节化与步骤卡片（最后加载） ── */
+.doc > h2 {
+  margin: 38px 0 16px; padding: 2px 0 9px 12px;
+  border-left: 3px solid var(--accent); border-bottom: 1px solid var(--border);
+  line-height: 1.4;
+}
+.doc > h2:first-of-type { margin-top: 30px; }
+.doc > h3 { padding-left: 10px; border-left: 2px solid var(--border-strong); }
+.doc > p { margin-bottom: 16px; }
+.doc > h2 + p { color: var(--text-2); }
+
+.doc ol.steps { margin: 14px 0 20px; }
+.doc ol.steps > li {
+  position: relative; margin: 0 0 10px;
+  padding: 12px 14px 12px 44px;
+  background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px;
+}
+.doc ol.steps > li::before {
+  left: 14px; top: 12px;
+}
+.doc ol.steps > li > strong:first-child,
+.doc ol.steps > li > b:first-child {
+  display: block; margin: 0 0 4px;
+  font-size: 14.5px; line-height: 1.5; color: var(--text);
+}
+.doc ol.steps > li > ul,
+.doc ol.steps > li > ol { margin: 7px 0 2px; font-size: 13.5px; }
+.err-card ol.steps > li {
+  padding: 0 0 0 26px; margin-bottom: 9px;
+  background: none; border: 0; border-radius: 0;
+}
+.err-card ol.steps > li::before { left: 0; top: 1px; }
+.err-card ol.steps > li > strong:first-child,
+.err-card ol.steps > li > b:first-child { display: inline; margin: 0; font-size: inherit; }
+
+@media (max-width: 720px) {
+  .doc > h2 { margin: 32px 0 14px; padding-left: 10px; }
+  .doc ol.steps > li { padding: 11px 12px 11px 40px; }
+  .doc ol.steps > li::before { left: 12px; top: 11px; }
+  .doc ol.steps > li > strong:first-child,
+  .doc ol.steps > li > b:first-child { font-size: 14px; }
+}

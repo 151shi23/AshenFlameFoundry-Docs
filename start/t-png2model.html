@@ -259,9 +259,9 @@
   <div class="content-col">
     <main class="content" id="content">
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../base/index.html">基础</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../start/index.html">教程</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../start/index.html#start-core-model">核心教程 · 模型与素材</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">图片转模型：像素画变 3D</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#what">这篇教程做什么</a><a href="#ready">先准备图片</a><a href="#steps">四步转换</a><a href="#use">产物怎么用</a><a href="#check">检查做对了没</a><a href="#trouble">卡住了？</a><a href="#next">下一步</a><a href="#chain">和其他功能一起用</a></div></details>
 <article class="doc">
 <h1>图片转模型：把像素画变成 3D 方块模型</h1>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#what">这篇教程做什么</a><a href="#ready">先准备图片</a><a href="#steps">四步转换</a><a href="#use">产物怎么用</a><a href="#check">检查做对了没</a><a href="#trouble">卡住了？</a><a href="#next">下一步</a><a href="#chain">和其他功能一起用</a></div></details>
 <p class="lead">一张平面像素图 → 一个立体方块模型。适合把像素画、图标、角色小人做成 Minecraft 风格的 3D 模型。</p>
 
 <div class="plain-talk"><span class="pt-k">说人话</span><p>像素画里每个像素其实就是一个方块。这个功能把图里每个像素立起来变成立体方块，同色的连成一片，得到一个真的 3D 模型，还能用 Blockbench 打开继续改。</p></div>
@@ -270,9 +270,9 @@
 
 <h2 id="ready">先准备图片</h2>
 <ul>
-  <li><b>必须是 PNG</b>：选到 JPEG 会提示「请改用 PNG：JPEG 的压缩噪点会让背景判定失真」。</li>
-  <li><b>纯色或透明背景</b>：背景越干净，抠得越准。透明背景的 PNG 直接可以用。</li>
-  <li><b>尺寸别太大</b>：每个前景像素会变成方块，同色才合并。图越大方块越多；超过预算应用会自动缩小并在结果里说明。</li>
+  <li><b>必须是 PNG</b>选到 JPEG 会提示「请改用 PNG：JPEG 的压缩噪点会让背景判定失真」。</li>
+  <li><b>纯色或透明背景</b>背景越干净，抠得越准。透明背景的 PNG 直接可以用。</li>
+  <li><b>尺寸别太大</b>每个前景像素会变成方块，同色才合并。图越大方块越多；超过预算应用会自动缩小并在结果里说明。</li>
 </ul>
 
 <h2 id="steps">四步转换</h2>
@@ -282,7 +282,7 @@
   <li>按需调两项：
     <ul>
       <li><b>背景容差</b>（默认 12，范围 0～441）：数值越大，越多接近背景的像素被当作背景剔除。</li>
-      <li><b>锐化轮廓</b>：勾上会剔除边缘抗锯齿产生的混色像素，轮廓更干净。</li>
+      <li><b>锐化轮廓</b>勾上会剔除边缘抗锯齿产生的混色像素，轮廓更干净。</li>
     </ul>
   </li>
   <li>点「开始转换」。完成后显示像素尺寸、前景像素数、合并后的方块数、背景与透明像素数、产物大小。</li>
@@ -291,9 +291,9 @@
 
 <h2 id="use">产物怎么用</h2>
 <ul>
-  <li><b>手机上转着看</b>：用「3D 预览」选 <code>模型名.obj</code>（贴图与 MTL 在同一目录自动读取）。</li>
-  <li><b>继续编辑</b>：用 Blockbench 打开 <code>模型名.bbmodel</code>，改颜色、加细节、做动画。</li>
-  <li><b>进其他软件</b>：<code>.obj / .mtl / .png</code> 一起复制到 Blender 等软件里导入；需要 GLB、STL 等格式用「格式转换」再转一次。</li>
+  <li><b>手机上转着看</b>用「3D 预览」选 <code>模型名.obj</code>（贴图与 MTL 在同一目录自动读取）。</li>
+  <li><b>继续编辑</b>用 Blockbench 打开 <code>模型名.bbmodel</code>，改颜色、加细节、做动画。</li>
+  <li><b>进其他软件</b><code>.obj / .mtl / .png</code> 一起复制到 Blender 等软件里导入；需要 GLB、STL 等格式用「格式转换」再转一次。</li>
 </ul>
 
 <h2 id="check">检查做对了没</h2>

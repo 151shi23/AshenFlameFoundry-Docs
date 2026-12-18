@@ -259,9 +259,9 @@
   <div class="content-col">
     <main class="content" id="content">
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../base/index.html">基础</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../start/index.html">教程</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../start/index.html#start-core-more">核心教程 · 资源与渲染</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Blender 渲染入门</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#what">这篇教程做什么</a><a href="#ready">开始前准备</a><a href="#steps">六步走完</a><a href="#params">参数怎么选（小白版）</a><a href="#check">检查做对了没</a><a href="#trouble">卡住了？</a><a href="#next">下一步</a><a href="#chain">和其他功能一起用</a></div></details>
 <article class="doc">
 <h1>Blender 渲染入门：在手机上跑 Blender</h1>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#what">这篇教程做什么</a><a href="#ready">开始前准备</a><a href="#steps">六步走完</a><a href="#params">参数怎么选（小白版）</a><a href="#check">检查做对了没</a><a href="#trouble">卡住了？</a><a href="#next">下一步</a><a href="#chain">和其他功能一起用</a></div></details>
 <p class="lead">在手机本地跑完整 Blender，把 <code>.blend</code> 工程渲染成静帧或视频。第一次用先按这一页的六步走。</p>
 
 <div class="plain-talk"><span class="pt-k">说人话</span><p>这个功能是在手机里装一套真的 Blender，把 .blend 工程渲染成图片或视频。第一次用按六步走：授权 → 装环境 → 选工程 → 设参数 → 自检 → 渲染。</p></div>
@@ -273,19 +273,19 @@
 
 <h2 id="ready">开始前准备</h2>
 <ul>
-  <li><b>Shizuku</b>：必须安装并运行、给本应用授权（原生程序不能放在应用私有目录）。不会装的看 <a href="../start/t-shizuku.html">Shizuku 从零安装</a>。</li>
+  <li><b>Shizuku</b>必须安装并运行、给本应用授权（原生程序不能放在应用私有目录）。不会装的看 <a href="../start/t-shizuku.html">Shizuku 从零安装</a>。</li>
   <li><b>64 位 ARM 手机</b>（只支持 arm64-v8a）。</li>
-  <li><b>网络 + 存储</b>：环境与引擎要下载，装好后占 1 GB 以上空间。</li>
+  <li><b>网络 + 存储</b>环境与引擎要下载，装好后占 1 GB 以上空间。</li>
 </ul>
 
 <h2 id="steps">六步走完</h2>
 <ol class="steps">
-  <li><b>① 环境</b>：首页 →「Blender 渲染」→「① 环境」页签 → 点「申请 / 检查授权」完成 Shizuku 授权。</li>
-  <li><b>② 渲染环境</b>：切到「② 渲染环境」→ 点「安装 / 更新」，等待引擎与 Blender 下载安装完成。下载慢就点「镜像设置」换源（见 <a href="../start/t-slow-download.html">下载慢</a>）。</li>
-  <li><b>③ 工程文件</b>：切到「③ 工程文件」→ 点「选择 .blend」选单个工程文件；<b>需要外部贴图/字体就点「选择工程文件夹」</b>，把相对路径的资源一起带进来。也可以先用「模板工程（原生 .blend）」练手。</li>
-  <li><b>④ 渲染参数</b>：选引擎、分辨率、输出格式、采样数、是否动画（见下节「参数怎么选」）。</li>
-  <li><b>渲染前自检</b>：先点「渲染前预检（推荐）」或「最小自检渲染」（256×256 / 1 采样），看三种引擎哪个跑得通。</li>
-  <li><b>开始渲染</b>：点「开始渲染」，进度与日志实时显示；完成后到「⑤ 渲染产物」点「刷新」看结果。</li>
+  <li><b>① 环境</b>首页 →「Blender 渲染」→「① 环境」页签 → 点「申请 / 检查授权」完成 Shizuku 授权。</li>
+  <li><b>② 渲染环境</b>切到「② 渲染环境」→ 点「安装 / 更新」，等待引擎与 Blender 下载安装完成。下载慢就点「镜像设置」换源（见 <a href="../start/t-slow-download.html">下载慢</a>）。</li>
+  <li><b>③ 工程文件</b>切到「③ 工程文件」→ 点「选择 .blend」选单个工程文件；<b>需要外部贴图/字体就点「选择工程文件夹」</b>，把相对路径的资源一起带进来。也可以先用「模板工程（原生 .blend）」练手。</li>
+  <li><b>④ 渲染参数</b>选引擎、分辨率、输出格式、采样数、是否动画（见下节「参数怎么选」）。</li>
+  <li><b>渲染前自检</b>先点「渲染前预检（推荐）」或「最小自检渲染」（256×256 / 1 采样），看三种引擎哪个跑得通。</li>
+  <li><b>开始渲染</b>点「开始渲染」，进度与日志实时显示；完成后到「⑤ 渲染产物」点「刷新」看结果。</li>
 </ol>
 
 <h2 id="params">参数怎么选（小白版）</h2>

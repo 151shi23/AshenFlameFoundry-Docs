@@ -259,9 +259,9 @@
   <div class="content-col">
     <main class="content" id="content">
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html#devdev">二次开发</a><span class="sep sep-mid" aria-hidden="true">/</span><span class="crumb-mid" aria-current="page">本地功能</span><span class="sep" aria-hidden="true">/</span><span aria-current="page">新增 / 下架本地功能</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#why">为什么要有这一层</a><a href="#files">涉及的文件</a><a href="#add">新增一个本地功能</a><a href="#builder">Builder 字段说明</a><a href="#state">什么时候显示</a><a href="#remove">下架一个本地功能</a><a href="#notes">注意事项</a></div></details>
 <article class="doc">
 <h1>新增 / 下架本地功能</h1>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#why">为什么要有这一层</a><a href="#files">涉及的文件</a><a href="#add">新增一个本地功能</a><a href="#builder">Builder 字段说明</a><a href="#state">什么时候显示</a><a href="#remove">下架一个本地功能</a><a href="#notes">注意事项</a></div></details>
 <p class="lead">本地功能层（<code>com.mineways.localfeat</code>）把「入口、图标、点击跳转、云端开关、本地开关」收进一条声明。新增一个本地功能只需要：写页面 + 加一行声明。</p>
 
 <h2 id="why">为什么要有这一层</h2>
@@ -280,9 +280,9 @@
 
 <h2 id="add">新增一个本地功能</h2>
 <ol class="steps">
-  <li><strong>写页面</strong>：新建 Activity（例如 <code>StorageCenterActivity</code>），并在 <code>AndroidManifest.xml</code> 里注册。</li>
-  <li><strong>准备图标</strong>：在 <code>res/drawable/</code> 放一个矢量图标。</li>
-  <li><strong>加一行声明</strong>：在 <code>LocalFeatures</code> 的静态块里 <code>add(...)</code>：
+  <li><strong>写页面</strong>新建 Activity（例如 <code>StorageCenterActivity</code>），并在 <code>AndroidManifest.xml</code> 里注册。</li>
+  <li><strong>准备图标</strong>在 <code>res/drawable/</code> 放一个矢量图标。</li>
+  <li><strong>加一行声明</strong>在 <code>LocalFeatures</code> 的静态块里 <code>add(...)</code>：
 <pre><code>static {
     add(new LocalFeature.Builder("storage", "存储中心",
             "看本机占用：缓存、导出产物各占多少；一键清理缓存，不碰已导出的文件",
@@ -290,7 +290,7 @@
             .flag("storage_on", true)
             .build());
 }</code></pre></li>
-  <li><strong>编译验证</strong>：首页列表、图标、点击跳转、关于页快捷入口计数会自动生效。</li>
+  <li><strong>编译验证</strong>首页列表、图标、点击跳转、关于页快捷入口计数会自动生效。</li>
 </ol>
 
 <h2 id="builder">Builder 字段说明</h2>
@@ -318,8 +318,8 @@
 
 <h2 id="remove">下架一个本地功能</h2>
 <ul>
-  <li><b>临时</b>：把绑定的云端开关置 0，或运行时调用 <code>LocalFeatures.setEnabled(context, key, false)</code>。</li>
-  <li><b>永久</b>：删掉声明行，实现类可留可删。</li>
+  <li><b>临时</b>把绑定的云端开关置 0，或运行时调用 <code>LocalFeatures.setEnabled(context, key, false)</code>。</li>
+  <li><b>永久</b>删掉声明行，实现类可留可删。</li>
 </ul>
 
 <h2 id="notes">注意事项</h2>

@@ -462,7 +462,10 @@ def page_shell(rel_path, title, desc, body, toc=None, active="", jsonld=None, ed
     body = re.sub(r'<table\b.*?</table>', lambda m: f'<div class="table-wrap">{m.group(0)}</div>', body, flags=re.S)
     t_html = toc_html(toc)
     mobile_toc = toc_mobile(toc)
-    if mobile_toc and "<article" in body:
+    if mobile_toc and "</h1>" in body:
+        # 手机上目录放在标题之后、导语之前，先看到标题再看到目录
+        body = body.replace("</h1>", "</h1>\n" + mobile_toc, 1)
+    elif mobile_toc and "<article" in body:
         body = body.replace("<article", mobile_toc + "\n<article", 1)
     main_cls = "content content-wide" if wide else "content"
 

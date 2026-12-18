@@ -259,9 +259,9 @@
   <div class="content-col">
     <main class="content" id="content">
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-start">开始</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">插件机制概览</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#why">为什么做插件</a><a href="#kinds">插件可能长什么样</a><a href="#boundary">已经确定的安全边界</a><a href="#roadmap">推进节奏</a><a href="#join">想参与怎么做</a></div></details>
 <article class="doc">
 <h1>插件机制概览</h1>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#why">为什么做插件</a><a href="#kinds">插件可能长什么样</a><a href="#boundary">已经确定的安全边界</a><a href="#roadmap">推进节奏</a><a href="#join">想参与怎么做</a></div></details>
 <div class="callout reserved-note"><b>预留分类：</b>插件机制尚未在正式版开放，本页是规划与草案，字段和接口都可能调整，最终以正式发布说明为准。有想法或想参与内测，发邮件到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>（主题写「插件机制」）。</div>
 <p class="lead">这个分类是为后续的插件机制预留的。先在这里把方向、边界和约定写清楚，正式开放后再补全细节。</p>
 
@@ -281,18 +281,18 @@
 
 <h2 id="boundary">已经确定的安全边界</h2>
 <ul>
-  <li><b>不下发原生代码</b>：插件只包含声明、数据和受限网页资源，不能注入 so / dex，也不能修改应用本身。</li>
-  <li><b>权限透明</b>：安装前展示插件需要的能力（存储读取、网络、剪贴板等），按需授权，不授权也能用不依赖它的部分。</li>
-  <li><b>可随时停用和卸载</b>：停用后不留后台进程、不占入口；卸载清理插件自己的数据，不影响主应用。</li>
-  <li><b>不碰其他应用的数据</b>：插件只能访问宿主开放给它的目录与接口。</li>
-  <li><b>不绕过签名与更新</b>：插件不能改应用签名、更新链路或收费 / 权限判定。</li>
+  <li><b>不下发原生代码</b>插件只包含声明、数据和受限网页资源，不能注入 so / dex，也不能修改应用本身。</li>
+  <li><b>权限透明</b>安装前展示插件需要的能力（存储读取、网络、剪贴板等），按需授权，不授权也能用不依赖它的部分。</li>
+  <li><b>可随时停用和卸载</b>停用后不留后台进程、不占入口；卸载清理插件自己的数据，不影响主应用。</li>
+  <li><b>不碰其他应用的数据</b>插件只能访问宿主开放给它的目录与接口。</li>
+  <li><b>不绕过签名与更新</b>插件不能改应用签名、更新链路或收费 / 权限判定。</li>
 </ul>
 
 <h2 id="roadmap">推进节奏</h2>
 <ol class="steps">
-  <li><b>草案阶段（当前）</b>：确定形态、清单格式、权限模型与审核规则，就是你现在看到的这些页面。</li>
-  <li><b>开发者预览</b>：提供最小可用的加载器与示例插件，邀请少量作者试做，收集问题。</li>
-  <li><b>正式开放</b>：补齐发布渠道、审核流程与文档，开放给所有作者。</li>
+  <li><b>草案阶段（当前）</b>确定形态、清单格式、权限模型与审核规则，就是你现在看到的这些页面。</li>
+  <li><b>开发者预览</b>提供最小可用的加载器与示例插件，邀请少量作者试做，收集问题。</li>
+  <li><b>正式开放</b>补齐发布渠道、审核流程与文档，开放给所有作者。</li>
 </ol>
 
 <h2 id="join">想参与怎么做</h2>

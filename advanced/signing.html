@@ -259,9 +259,9 @@
   <div class="content-col">
     <main class="content" id="content">
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html#release">发版</a><span class="sep sep-mid" aria-hidden="true">/</span><span class="crumb-mid" aria-current="page">构建与签名</span><span class="sep" aria-hidden="true">/</span><span aria-current="page">签名与证书管理</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#why">为什么签名很重要</a><a href="#gen">生成密钥库</a><a href="#sign">对齐与签名</a><a href="#verify">验证签名</a><a href="#keep">证书保管与更换</a></div></details>
 <article class="doc">
 <h1>签名与证书管理</h1>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#why">为什么签名很重要</a><a href="#gen">生成密钥库</a><a href="#sign">对齐与签名</a><a href="#verify">验证签名</a><a href="#keep">证书保管与更换</a></div></details>
 <p class="lead">安卓要求每个安装包都有签名；<b>签名证书决定了新版本能不能直接覆盖安装旧版本</b>。证书一旦换掉，用户就必须卸载重装、丢失应用私有数据。</p>
 
 <h2 id="why">为什么签名很重要</h2>
@@ -303,9 +303,9 @@ apksigner sign --ks &lt;你的密钥库.jks&gt; --ks-key-alias &lt;别名&gt; \
 
 <h2 id="keep">证书保管与更换</h2>
 <ul>
-  <li><b>日常</b>：密钥库离线保存，不随代码仓库走；团队成员需要发版时走安全渠道传递。</li>
+  <li><b>日常</b>密钥库离线保存，不随代码仓库走；团队成员需要发版时走安全渠道传递。</li>
   <li><b>必须更换证书时</b>（例如证书泄露）：在更新说明里明确告知用户「本次需要卸载重装」；卸载前先让用户把重要产物分享或复制到公共目录。</li>
-  <li><b>用户遇到签名冲突</b>：先备份 <code>files/exports/</code> 等重要产物，再卸载旧版安装新版；<code>Download/MinewaysMobile/</code> 里的文件一般不受卸载影响。</li>
+  <li><b>用户遇到签名冲突</b>先备份 <code>files/exports/</code> 等重要产物，再卸载旧版安装新版；<code>Download/MinewaysMobile/</code> 里的文件一般不受卸载影响。</li>
   <li>不要用调试证书（debug keystore）发布正式版：换机器后签名就变了，无法覆盖安装。</li>
 </ul>
 </article>

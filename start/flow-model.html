@@ -259,9 +259,9 @@
   <div class="content-col">
     <main class="content" id="content">
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../base/index.html">基础</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../start/index.html">教程</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../start/index.html#start-core-save">核心教程 · 存档变模型</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">存档转模型（Java 版）</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#what">这篇教程做什么</a><a href="#ready">开始前准备</a><a href="#steps">一步一步做</a><a href="#check">检查做对了没</a><a href="#trouble">卡住了？</a><a href="#next">下一步</a><a href="#chain">和其他功能一起用</a></div></details>
 <article class="doc">
 <h1>存档转模型：把游戏里的房子变成 3D 模型</h1>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#what">这篇教程做什么</a><a href="#ready">开始前准备</a><a href="#steps">一步一步做</a><a href="#check">检查做对了没</a><a href="#trouble">卡住了？</a><a href="#next">下一步</a><a href="#chain">和其他功能一起用</a></div></details>
 <p class="lead">最常用的核心教程：把 Java 版存档里的建筑导出成带贴图的 OBJ 模型，全程离线。跟着做一遍，后面其它功能就都会用了。</p>
 
 <div class="plain-talk"><span class="pt-k">说人话</span><p>「存档转模型」说白了就是：把你在《我的世界》里盖的房子、挖的地形，打包成一个 3D 模型文件（OBJ）。有了它，就能在 Blender、Prisma3D 这类软件里打开、做动画，甚至拿去 3D 打印。</p></div>
@@ -278,21 +278,21 @@
 
 <h2 id="steps">一步一步做</h2>
 <ol class="steps">
-  <li><b>打开功能</b>：首页 → 全部 → 点「存档导出」（进入后标题是「存档转模型」）。</li>
-  <li><b>选存档</b>：在「1 · 存档」卡点「选择存档目录」，在系统文件选择器里点进你的世界文件夹，<b>选到含 <code>level.dat</code> 的那一层</b>（同层能看到 <code>region</code> 文件夹）。应用会把整个目录复制到自己的工作目录，结果区显示「世界目录已就绪，已读取 N 个文件。」并列出存档信息。</li>
-  <li><b>选错层级怎么办</b>：不用慌，结果区会直接告诉你是哪种情况——看到「这层目录里没有 level.dat（不是存档根目录）」就再往里或往外找一层；看到「这是基岩版存档，不能直接导出 OBJ」就点弹窗里的「去「转换」页」。</li>
-  <li><b>框范围</b>：进入「2 · 框选范围」。起点默认 -64 / -64 / -64，终点默认 64 / 319 / 64，<b>整张图导出可以直接跳过这步</b>。只导建筑就填建筑外围的起点（最小角）和终点（最大角）。<br>小技巧：把游戏里 <code>/tp ~ ~ ~</code> 的坐标或网页上的坐标复制，<b>直接粘进任意一个坐标框</b>——3 个数填一组，6 个数同时填起点和终点，支持 <code>X: -7 Y: -53 Z: -7</code> 这种写法；按轴自动把小的放起点、大的放终点。</li>
-  <li><b>确认选项</b>：进入「3 · 输出与选项」。默认就能导：输出格式是 Wavefront OBJ、面剔除方案「标准」、面数简化关闭。需要更多设置点「导出选项」：
+  <li><b>打开功能</b>首页 → 全部 → 点「存档导出」（进入后标题是「存档转模型」）。</li>
+  <li><b>选存档</b>在「1 · 存档」卡点「选择存档目录」，在系统文件选择器里点进你的世界文件夹，<b>选到含 <code>level.dat</code> 的那一层</b>（同层能看到 <code>region</code> 文件夹）。应用会把整个目录复制到自己的工作目录，结果区显示「世界目录已就绪，已读取 N 个文件。」并列出存档信息。</li>
+  <li><b>选错层级怎么办</b>不用慌，结果区会直接告诉你是哪种情况——看到「这层目录里没有 level.dat（不是存档根目录）」就再往里或往外找一层；看到「这是基岩版存档，不能直接导出 OBJ」就点弹窗里的「去「转换」页」。</li>
+  <li><b>框范围</b>进入「2 · 框选范围」。起点默认 -64 / -64 / -64，终点默认 64 / 319 / 64，<b>整张图导出可以直接跳过这步</b>。只导建筑就填建筑外围的起点（最小角）和终点（最大角）。<br>小技巧：把游戏里 <code>/tp ~ ~ ~</code> 的坐标或网页上的坐标复制，<b>直接粘进任意一个坐标框</b>——3 个数填一组，6 个数同时填起点和终点，支持 <code>X: -7 Y: -53 Z: -7</code> 这种写法；按轴自动把小的放起点、大的放终点。</li>
+  <li><b>确认选项</b>进入「3 · 输出与选项」。默认就能导：输出格式是 Wavefront OBJ、面剔除方案「标准」、面数简化关闭。需要更多设置点「导出选项」：
     <ul>
-      <li><b>材质与纹理</b>：默认「整幅大图 3 张马赛克」；可选单独纹理、实体材质颜色等。</li>
-      <li><b>维度</b>：建筑在下界 / 末地时务必在这里切对，否则导出的是另一张地图。</li>
-      <li><b>适配 Prisma3D</b>：要拿去做动画就打开（见 <a href="../start/t-prisma.html">Prisma3D 动画</a>）。</li>
-      <li><b>自定义材质包</b>：想用自己喜欢的材质，见 <a href="../start/t-pack.html">材质包互转与自定义材质</a>。</li>
-      <li><b>ZIP</b>：默认开，导出成功后自动打包到下载目录。</li>
+      <li><b>材质与纹理</b>默认「整幅大图 3 张马赛克」；可选单独纹理、实体材质颜色等。</li>
+      <li><b>维度</b>建筑在下界 / 末地时务必在这里切对，否则导出的是另一张地图。</li>
+      <li><b>适配 Prisma3D</b>要拿去做动画就打开（见 <a href="../start/t-prisma.html">Prisma3D 动画</a>）。</li>
+      <li><b>自定义材质包</b>想用自己喜欢的材质，见 <a href="../start/t-pack.html">材质包互转与自定义材质</a>。</li>
+      <li><b>ZIP</b>默认开，导出成功后自动打包到下载目录。</li>
     </ul>
     改动会自动保存，下次导出沿用。</li>
-  <li><b>开始导出</b>：点「开始导出 OBJ」。导出前会先校验：没选目录提示「请先选择存档目录」；缺 <code>level.dat</code> 提示「该目录不是有效的存档（缺少 level.dat）」；X 或 Z 起点大于终点提示「X/Z 选区范围不正确（起点应小于等于终点）」；Y 写反了会自动对调并提示。</li>
-  <li><b>等它跑完</b>：导出在任务中心里执行（任务名「存档导出 · 世界名」），进度条和结果区实时更新；切到后台不会中断，也可以到「关于 → 快捷入口 → 任务中心」看进度。</li>
+  <li><b>开始导出</b>点「开始导出 OBJ」。导出前会先校验：没选目录提示「请先选择存档目录」；缺 <code>level.dat</code> 提示「该目录不是有效的存档（缺少 level.dat）」；X 或 Z 起点大于终点提示「X/Z 选区范围不正确（起点应小于等于终点）」；Y 写反了会自动对调并提示。</li>
+  <li><b>等它跑完</b>导出在任务中心里执行（任务名「存档导出 · 世界名」），进度条和结果区实时更新；切到后台不会中断，也可以到「关于 → 快捷入口 → 任务中心」看进度。</li>
 </ol>
 
 <h2 id="check">检查做对了没</h2>

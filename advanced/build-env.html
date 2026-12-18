@@ -259,9 +259,9 @@
   <div class="content-col">
     <main class="content" id="content">
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html#release">发版</a><span class="sep sep-mid" aria-hidden="true">/</span><span class="crumb-mid" aria-current="page">构建与签名</span><span class="sep" aria-hidden="true">/</span><span aria-current="page">构建环境与编译</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#need">需要什么</a><a href="#layout">工程结构</a><a href="#first">第一次构建</a><a href="#incremental">增量构建原则</a><a href="#errors">常见编译错误</a></div></details>
 <article class="doc">
 <h1>构建环境与编译</h1>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#need">需要什么</a><a href="#layout">工程结构</a><a href="#first">第一次构建</a><a href="#incremental">增量构建原则</a><a href="#errors">常见编译错误</a></div></details>
 <p class="lead">这一页给要自己编译安装包的人看：工具版本、工程长什么样、怎么出包，以及编译失败时先查哪里。只装应用的用户不需要读。</p>
 
 <h2 id="need">需要什么</h2>
@@ -306,7 +306,7 @@ set FETCHCONTENT_SOURCE_DIR_ZSTD=&lt;工程&gt;/.cmake-cache/zstd-src</code></pr
 
 <h2 id="incremental">增量构建原则</h2>
 <ul>
-  <li><b>只改 Java / Kotlin</b>：增量编译通常几十秒到一分钟。</li>
+  <li><b>只改 Java / Kotlin</b>增量编译通常几十秒到一分钟。</li>
   <li><b>改了 <code>cpp/</code>、<code>jniLibs</code> 或原生依赖缓存</b>：需要重编原生库，耗时约两三分钟。</li>
   <li><b>不要随手清 <code>build</code> 或 <code>.cxx</code></b>：清掉之后所有原生库都要从头编译，慢很多，还可能需要重新联网拉依赖。</li>
   <li>调试时可以用 <code>:app:assembleDebug</code> 只做编译检查，不一定每次都出 release 包。</li>

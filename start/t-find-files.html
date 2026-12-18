@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>找不到导出的文件？ · AshenFlame Foundry 文档</title>
+<meta name="description" content="导出、转换、修图后的文件在哪：三步定位法、各功能产物位置速查、Android/data 进不去怎么办。">
+<link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-find-files.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AshenFlame Foundry 文档">
+<meta property="og:title" content="找不到导出的文件？">
+<meta property="og:description" content="导出、转换、修图后的文件在哪：三步定位法、各功能产物位置速查、Android/data 进不去怎么办。">
+<meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-find-files.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "找不到导出的文件？", "description": "导出、转换、修图后的文件在哪：三步定位法、各功能产物位置速查、Android/data 进不去怎么办。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-find-files.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "新手上路", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/index.html"}, {"@type": "ListItem", "position": 3, "name": "文件与模型", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/index.html#start-files"}, {"@type": "ListItem", "position": 4, "name": "找不到导出的文件", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-find-files.html"}]}}</script>
+</head>
+<body>
+<a class="skip" href="#content">跳到正文</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="../index.html">
+    <img class="brand-logo" src="../assets/logo.png" alt="AshenFlame Foundry" width="26" height="26">
+    <span class="brand-name">AshenFlame Foundry</span>
+    <span class="brand-sub">文档</span>
+  </a>
+  <nav class="topnav" aria-label="主导航"><a class="topnav-link is-active" href="../start/index.html">新手上路</a><a class="topnav-link" href="../local/index.html">功能手册</a><a class="topnav-link" href="../online/index.html">在线工具</a><a class="topnav-link" href="../advanced/index.html">进阶与发布</a><a class="topnav-link" href="../plugin/index.html">插件开发</a><a class="topnav-link" href="../errors/index.html">报错排查</a><a class="topnav-link" href="../contribute/index.html">参与贡献</a></nav>
+  <div class="topbar-spacer"></div>
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+    <input type="search" placeholder="搜索文档" aria-label="搜索文档" data-search autocomplete="off" spellcheck="false">
+    <kbd class="search-kbd" aria-hidden="true">/</kbd>
+    <div class="search-panel" data-search-panel hidden></div>
+  </div>
+  <button class="icon-btn search-toggle" type="button" data-search-toggle aria-label="搜索文档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
+  <a class="icon-btn" href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.35.95.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="切换深浅色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+</header>
+<div class="backdrop" data-nav-toggle></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="文档目录">
+    <nav class="nav" aria-label="文档导航">
+<div class="nav-sec">
+<a class="nav-sec-link" href="../start/index.html">新手上路</a>
+<details class="nav-group"><summary><span class="sg-title">入门</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../start/what-is.html">这是什么</a>
+<a class="nav-link" href="../start/quickstart.html">5 分钟上手</a>
+<a class="nav-link" href="../start/install.html">安装与更新</a>
+<a class="nav-link" href="../start/ui.html">界面与导航</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">配置</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../start/permissions.html">权限与 Shizuku</a>
+<a class="nav-link" href="../start/t-shizuku.html">Shizuku 从零安装</a>
+<a class="nav-link" href="../start/storage.html">数据与文件位置</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">跟着做</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../start/flow-model.html">存档转模型</a>
+<a class="nav-link" href="../start/flow-convert.html">基岩转 Java</a>
+<a class="nav-link" href="../start/flow-netease.html">网易存档</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">下载与安装</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../start/t-slow-download.html">下载慢 / 下载失败</a>
+<a class="nav-link" href="../start/t-github-access.html">GitHub 访问不了</a>
+<a class="nav-link" href="../start/t-install-fail.html">安装失败与解析包错误</a>
+<a class="nav-link" href="../start/t-update.html">更新提示与覆盖安装</a>
+</div></details>
+<details class="nav-group" open><summary><span class="sg-title">文件与模型</span></summary>
+<div class="nav-group-body">
+<a class="nav-link is-active" href="../start/t-find-files.html">找不到导出的文件</a>
+<a class="nav-link" href="../start/t-free-space.html">手机空间不足怎么清</a>
+<a class="nav-link" href="../start/t-find-save.html">存档目录怎么选</a>
+<a class="nav-link" href="../start/t-import-3d.html">模型导出后怎么打开</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">词典与问答</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../start/glossary.html">术语表</a>
+<a class="nav-link" href="../start/faq.html">常见问题</a>
+</div></details>
+</div>
+<div class="nav-sec">
+<a class="nav-sec-link" href="../local/index.html">功能手册</a>
+<details class="nav-group"><summary><span class="sg-title">存档与世界</span><span class="nav-count">8</span></summary>
+<div class="nav-group-body">
+<div class="nav-sub">存档导入与转换</div>
+<a class="nav-link nav-leaf" href="../local/world/save-to-model.html">存档转模型</a>
+<a class="nav-link nav-leaf" href="../local/world/bedrock-to-java.html">存档格式转换</a>
+<a class="nav-link nav-leaf" href="../local/world/netease-decrypt.html">网易存档解密</a>
+<div class="nav-sub">地图与生成</div>
+<a class="nav-link nav-leaf" href="../local/world/real-world.html">真实世界生成</a>
+<a class="nav-link nav-leaf" href="../local/world/seed-map.html">离线种子地图</a>
+<a class="nav-link nav-leaf" href="../local/world/pixelmap.html">像素地图存档</a>
+<div class="nav-sub">工程与修复</div>
+<a class="nav-link nav-leaf" href="../local/world/p3d-tools.html">P3D 工程工具</a>
+<a class="nav-link nav-leaf" href="../local/world/file-repair.html">文件修复</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">模型与 3D 创作</span><span class="nav-count">14</span></summary>
+<div class="nav-group-body">
+<div class="nav-sub">预览与陈列</div>
+<a class="nav-link nav-leaf" href="../local/model/3d-preview.html">3D 预览</a>
+<a class="nav-link nav-leaf" href="../local/model/ar-place.html">AR 实景摆放</a>
+<a class="nav-link nav-leaf" href="../local/model/blueprint.html">蓝图中心</a>
+<div class="nav-sub">建模与转换</div>
+<a class="nav-link nav-leaf" href="../local/model/png-to-model.html">图片转模型</a>
+<a class="nav-link nav-leaf" href="../local/model/bb-to-obj.html">bb 模型转 OBJ</a>
+<a class="nav-link nav-leaf" href="../local/model/skin-studio.html">角色皮肤工作室</a>
+<a class="nav-link nav-leaf" href="../local/model/universal-extract.html">通用资源提取</a>
+<a class="nav-link nav-leaf" href="../local/model/ysm-decrypt.html">YSM 解密</a>
+<div class="nav-sub">动画与渲染</div>
+<a class="nav-link nav-leaf" href="../local/model/mocap.html">动作捕捉</a>
+<a class="nav-link nav-leaf" href="../local/model/ai-animation.html">AI 动画助手</a>
+<a class="nav-link nav-leaf" href="../local/model/mineimator.html">Mine-imator 动画</a>
+<a class="nav-link nav-leaf" href="../local/model/blender-render.html">Blender 渲染</a>
+<a class="nav-link nav-leaf" href="../local/model/snowstorm.html">粒子编辑器</a>
+<a class="nav-link nav-leaf" href="../local/model/blockbench.html">Blockbench</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">素材、转换与影音</span><span class="nav-count">12</span></summary>
+<div class="nav-group-body">
+<div class="nav-sub">格式与材质包</div>
+<a class="nav-link nav-leaf" href="../local/media/format-convert.html">格式转换</a>
+<a class="nav-link nav-leaf" href="../local/media/bedrock-pack-to-java.html">基岩材质包转 Java</a>
+<a class="nav-link nav-leaf" href="../local/media/java-pack-to-bedrock.html">Java 材质包转基岩</a>
+<div class="nav-sub">图像与视频</div>
+<a class="nav-link nav-leaf" href="../local/media/gif-workbench.html">GIF 工具</a>
+<a class="nav-link nav-leaf" href="../local/media/brand-scrub.html">剪辑标识清除</a>
+<a class="nav-link nav-leaf" href="../local/media/opencut.html">视频剪辑</a>
+<a class="nav-link nav-leaf" href="../local/media/landscape-enhance.html">风景增强</a>
+<a class="nav-link nav-leaf" href="../local/media/photocraft.html">PhotoCraft 修图</a>
+<div class="nav-sub">音频播放</div>
+<a class="nav-link nav-leaf" href="../local/media/music-player.html">音乐播放器</a>
+<a class="nav-link nav-leaf" href="../local/media/local-player.html">本地播放器</a>
+<div class="nav-sub">文本与代码</div>
+<a class="nav-link nav-leaf" href="../local/media/phrase-toolbox.html">串词工具箱</a>
+<a class="nav-link nav-leaf" href="../local/media/color-code.html">颜色代码</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">资源、社区与娱乐</span><span class="nav-count">5</span></summary>
+<div class="nav-group-body">
+<div class="nav-sub">官方资源与商店</div>
+<a class="nav-link nav-leaf" href="../local/play/plaza.html">资源广场</a>
+<a class="nav-link nav-leaf" href="../local/play/komi-store.html">开源商店</a>
+<div class="nav-sub">演示与小游戏</div>
+<a class="nav-link nav-leaf" href="../local/play/cloud-train.html">云间列车</a>
+<a class="nav-link nav-leaf" href="../local/play/rhine-lab.html">莱茵生命终端</a>
+<a class="nav-link nav-leaf" href="../local/play/mini-game.html">寂零快跑</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">系统工具与进阶玩法</span><span class="nav-count">8</span></summary>
+<div class="nav-group-body">
+<div class="nav-sub">文件与存储</div>
+<a class="nav-link nav-leaf" href="../local/system/vault.html">文件保险箱</a>
+<a class="nav-link nav-leaf" href="../local/system/sparse-file.html">稀疏文件制作器</a>
+<div class="nav-sub">诊断与守护</div>
+<a class="nav-link nav-leaf" href="../local/system/log-diagnosis.html">日志诊断</a>
+<a class="nav-link nav-leaf" href="../local/system/security-guard.html">安全守护</a>
+<div class="nav-sub">启动器与玩机</div>
+<a class="nav-link nav-leaf" href="../local/system/magicloader.html">基岩版启动器</a>
+<a class="nav-link nav-leaf" href="../local/system/astrbot.html">AstrBot 机器人</a>
+<a class="nav-link nav-leaf" href="../local/system/gjgjx.html">搞机工具箱</a>
+<a class="nav-link nav-leaf" href="../local/system/prism.html">棱镜玩机</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">统一功能（关于页）</span><span class="nav-count">3</span></summary>
+<div class="nav-group-body">
+<div class="nav-sub">统一层功能</div>
+<a class="nav-link nav-leaf" href="../local/about/job-center.html">任务中心</a>
+<a class="nav-link nav-leaf" href="../local/about/inbox.html">消息中心</a>
+<a class="nav-link nav-leaf" href="../local/about/storage-center.html">存储中心</a>
+</div></details>
+</div>
+<div class="nav-sec">
+<a class="nav-sec-link" href="../online/index.html">在线工具</a>
+<details class="nav-group"><summary><span class="sg-title">创作与素材</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../online/w_skin.html">皮肤 / 头像<span class="nav-count">19</span></a>
+<a class="nav-link" href="../online/w_model.html">模型 / 粒子 / 3D<span class="nav-count">7</span></a>
+<a class="nav-link" href="../online/w_tex.html">材质 / 资源包<span class="nav-count">14</span></a>
+<a class="nav-link" href="../online/w_art.html">像素 / 美术<span class="nav-count">8</span></a>
+<a class="nav-link" href="../online/w_music.html">音乐 / 音符盒<span class="nav-count">4</span></a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">查询与工具箱</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../online/w_sinc.html">Sincerity 工具箱<span class="nav-count">16</span></a>
+<a class="nav-link" href="../online/w_build.html">建筑 / 规划<span class="nav-count">9</span></a>
+<a class="nav-link" href="../online/w_cmd.html">命令 / 数据<span class="nav-count">21</span></a>
+<a class="nav-link" href="../online/w_serv.html">服务器 / 实用<span class="nav-count">18</span></a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">素材与社区</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../online/w_stock.html">视频 / 图片素材<span class="nav-count">8</span></a>
+<a class="nav-link" href="../online/w_comm.html">社区 / 下载<span class="nav-count">8</span></a>
+</div></details>
+</div>
+<div class="nav-sec">
+<a class="nav-sec-link" href="../advanced/index.html">进阶与发布</a>
+<details class="nav-group"><summary><span class="sg-title">资源与收录</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../advanced/publish-resource.html">上架资源（投稿流程）</a>
+<a class="nav-link" href="../advanced/resource-schema.html">资源条目与协议字段</a>
+<a class="nav-link" href="../advanced/submit-site.html">推荐收录在线网站</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">发版</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../advanced/release.html">版本发布流程</a>
+<a class="nav-link" href="../advanced/build-env.html">构建环境与编译</a>
+<a class="nav-link" href="../advanced/signing.html">签名与证书管理</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">二次开发</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../advanced/local-feature.html">新增 / 下架本地功能</a>
+<a class="nav-link" href="../advanced/jobcenter-dev.html">接入任务中心</a>
+<a class="nav-link" href="../advanced/kits.html">统一层 Kit</a>
+<a class="nav-link" href="../advanced/ui-theme.html">界面与主题令牌</a>
+</div></details>
+</div>
+<div class="nav-sec">
+<a class="nav-sec-link" href="../plugin/index.html">插件开发<span class="nav-tag">预留</span></a>
+<details class="nav-group"><summary><span class="sg-title">开始</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../plugin/overview.html">插件机制概览</a>
+<a class="nav-link" href="../plugin/manifest.html">插件清单规范（草案）</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">参考</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../plugin/lifecycle.html">生命周期与权限</a>
+<a class="nav-link" href="../plugin/api.html">插件 API 参考（草案）</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">发布</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../plugin/publish.html">打包与发布</a>
+<a class="nav-link" href="../plugin/review.html">审核规范</a>
+</div></details>
+</div>
+<div class="nav-sec">
+<a class="nav-sec-link" href="../errors/index.html">报错排查</a>
+<details class="nav-group"><summary><span class="sg-title">启动与权限</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../errors/install.html">安装与启动</a>
+<a class="nav-link" href="../errors/permission.html">权限与 Shizuku</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">存档与导出</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../errors/save-load.html">存档识别与加载</a>
+<a class="nav-link" href="../errors/export-obj.html">导出 OBJ 与模型</a>
+<a class="nav-link" href="../errors/save-convert.html">存档转换（基岩 ⇄ Java）</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">文件与媒体</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../errors/storage.html">文件与存储</a>
+<a class="nav-link" href="../errors/network.html">网络与在线功能</a>
+<a class="nav-link" href="../errors/media.html">音频、视频与渲染</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">反馈</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../errors/logs.html">日志与问题回报</a>
+</div></details>
+</div>
+<div class="nav-sec">
+<a class="nav-sec-link" href="../contribute/index.html">参与贡献</a>
+<details class="nav-group"><summary><span class="sg-title">文档贡献</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../contribute/index.html">贡献指南</a>
+<a class="nav-link" href="../contribute/style.html">写作规范</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">关于项目</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../contribute/credits.html">署名与许可</a>
+<a class="nav-link" href="../contribute/contact.html">联系与反馈</a>
+</div></details>
+</div>
+</nav>
+    <div class="side-cta">
+      <div class="side-cta-title">参与改进</div>
+      <a href="../contribute/index.html">贡献指南</a>
+      <a href="../contribute/contact.html">联系与反馈</a>
+      <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener">修改此界面</a>
+      <a href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener">GitHub 仓库</a>
+    </div>
+  </aside>
+  <div class="content-col">
+    <main class="content" id="content">
+<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../start/index.html">新手上路</a><span class="sep" aria-hidden="true">/</span><a href="../start/index.html#start-files">文件与模型</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">找不到导出的文件</span></nav>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#three">三步定位法</a><a href="#where">产物位置速查</a><a href="#why">为什么文件管理器里找不到</a><a href="#private">怎么取出应用私有目录里的文件</a></div></details>
+<article class="doc">
+<h1>找不到导出的文件？</h1>
+<p class="lead">导出成功但不知道文件在哪，先按这三步找，九成都能找到。</p>
+
+<h2 id="three">三步定位法</h2>
+<ol class="steps">
+  <li><strong>看结果区</strong>：导出 / 转换完成后，页面结果区或弹窗里会写出完整路径（例如「已导出 ZIP：…」）。先照着路径找。</li>
+  <li><strong>先看公共下载目录</strong>：<code>内部存储/Download/MinewaysMobile/</code>，文件管理器里直接可见；不少功能的成品都会放到这里。</li>
+  <li><strong>再看应用私有目录</strong>：<code>Android/data/com.mineways/files/</code> 下的 <code>exports/</code>、<code>converted/</code>、<code>convert/</code> 等。Android 11 以后文件管理器默认进不去，回到功能页面点「分享 / 导出」取出，或到「关于 → 快捷入口 → 存储中心」看占用与路径说明。</li>
+</ol>
+
+<h2 id="where">产物位置速查</h2>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>功能</th><th>产物在哪</th><th>怎么取</th></tr></thead>
+<tbody>
+<tr><td>存档转模型</td><td>ZIP 在 <code>Download/MinewaysMobile/</code>；原始 OBJ / MTL / tex 在 <code>files/exports/</code></td><td>文件管理器直接看；或页面「预览模型」「分享结果」</td></tr>
+<tr><td>基岩 ⇄ Java 转换</td><td><code>files/converted/world/</code>（转换出的世界）</td><td>转换页「打开输出目录」或「去导出模型」</td></tr>
+<tr><td>网易存档解密</td><td><code>Download/MinewaysMobile/网易存档/</code></td><td>文件管理器直接看；解密完成会自动设为当前世界</td></tr>
+<tr><td>格式转换 / 材质包转换</td><td>结果区显示的路径（<code>files/convert/</code> 或 <code>Download/</code> 下对应目录）</td><td>结果区按钮「打开输出目录」「分享」</td></tr>
+<tr><td>P3D 工程工具</td><td><code>Download/P3D/</code></td><td>文件管理器直接看</td></tr>
+<tr><td>文件保险箱</td><td><code>Download/文件保险箱/</code></td><td>文件管理器直接看</td></tr>
+<tr><td>真实世界 / 像素地图 / 稀疏文件 / 通用资源提取</td><td><code>Download/MinewaysMobile/</code> 下对应子目录</td><td>文件管理器直接看；结果区也会写路径</td></tr>
+<tr><td>GIF / 修图 / 剪辑导出 / 动作捕捉</td><td>结果区或完成提示里会写完整路径</td><td>看结果区；或在对应页面点分享</td></tr>
+<tr><td>日志与任务历史</td><td><code>files/logs/</code>、<code>files/jobs/jobs.json</code></td><td>「关于 → 诊断与日志」「关于 → 快捷入口 → 任务中心」</td></tr>
+</tbody>
+</table></div></div>
+<p>更完整的目录地图见 <a href="../start/storage.html">数据与文件位置</a>。</p>
+
+<h2 id="why">为什么文件管理器里找不到</h2>
+<ul>
+  <li><b>存在应用私有目录</b>：Android 11+ 限制了 <code>Android/data</code> 的访问，普通文件管理器看不到；用应用内分享 / 导出。</li>
+  <li><b>文件管理器没刷新</b>：下拉刷新，或退出文件管理器重进；部分机型要等几秒才显示新文件。</li>
+  <li><b>同名文件被覆盖</b>：同一功能的同名产物会覆盖旧的；需要保留就先改名或先复制走。</li>
+  <li><b>ZIP 在导出时被关掉了</b>：导出选项里 ZIP 开关关闭时只生成 <code>files/exports/</code> 里的原始产物，不生成 ZIP。</li>
+  <li><b>找错了目录</b>：有些功能写到 <code>Download/</code> 下自己的子目录（如 <code>Download/P3D/</code>），不一定在 <code>Download/MinewaysMobile/</code>。</li>
+</ul>
+
+<h2 id="private">怎么取出应用私有目录里的文件</h2>
+<ul>
+  <li><b>首选页面按钮</b>：各功能页的「分享」「导出」「打开输出目录」会通过系统分享 / 文件选择器把文件交给你，可以存到网盘、聊天工具或公共目录。</li>
+  <li><b>存储中心</b>：看得到各目录占用与说明；清缓存只清缓存目录，不会动导出产物。</li>
+  <li><b>系统文件选择器</b>：部分机型在「选择目录」界面里允许直接进入 <code>Android/data</code>，可以先把文件复制到 <code>Download</code>。</li>
+  <li><b>进阶</b>：用 Shizuku 提权后的文件管理器，或电脑 ADB 拉取（适合大文件）；普通用户优先用分享按钮。</li>
+</ul>
+</article>
+    </main>
+    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../start/t-update.html"><span>上一页</span>更新提示与覆盖安装</a><a class="pager-next" href="../start/t-free-space.html"><span>下一页</span>手机空间不足怎么清</a></nav>
+    <footer class="page-foot">
+      <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
+      <div class="foot-actions">
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/pages.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E6%89%BE%E4%B8%8D%E5%88%B0%E5%AF%BC%E5%87%BA%E7%9A%84%E6%96%87%E4%BB%B6%EF%BC%9F&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/start/t-find-files.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
+      </div>
+    </footer>
+  </div>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#three">三步定位法</a><a href="#where">产物位置速查</a><a href="#why">为什么文件管理器里找不到</a><a href="#private">怎么取出应用私有目录里的文件</a></aside>
+</div>
+<script>window.__BASE__ = "../";</script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>基岩转 Java：从基岩存档到模型 · AshenFlame Foundry 文档</title>
+<title>基岩转 Java：把基岩版存档翻译成 Java 版 · AshenFlame Foundry 文档</title>
 <meta name="description" content="把基岩版世界转换成 Java 版世界，再继续导出 OBJ 的完整路径。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-convert.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
-<meta property="og:title" content="基岩转 Java：从基岩存档到模型">
+<meta property="og:title" content="基岩转 Java：把基岩版存档翻译成 Java 版">
 <meta property="og:description" content="把基岩版世界转换成 Java 版世界，再继续导出 OBJ 的完整路径。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-convert.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "基岩转 Java：从基岩存档到模型", "description": "把基岩版世界转换成 Java 版世界，再继续导出 OBJ 的完整路径。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-convert.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "基础", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/base/index.html"}, {"@type": "ListItem", "position": 3, "name": "新手上路", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/index.html"}, {"@type": "ListItem", "position": 4, "name": "跟着做", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/index.html#start-flows"}, {"@type": "ListItem", "position": 5, "name": "基岩转 Java", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-convert.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "基岩转 Java：把基岩版存档翻译成 Java 版", "description": "把基岩版世界转换成 Java 版世界，再继续导出 OBJ 的完整路径。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-convert.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "基础", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/base/index.html"}, {"@type": "ListItem", "position": 3, "name": "新手上路", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/index.html"}, {"@type": "ListItem", "position": 4, "name": "跟着做", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/index.html#start-flows"}, {"@type": "ListItem", "position": 5, "name": "基岩转 Java", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-convert.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -256,14 +256,15 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../start/index.html">新手上路</a><span class="sep" aria-hidden="true">/</span><a href="../start/index.html#start-flows">跟着做</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">基岩转 Java</span></nav>
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#check">检查结果</a></div></details>
 <article class="doc">
-<h1>基岩转 Java：从基岩存档到模型</h1>
-<p class="lead">基岩版世界不能被 Mineways 内核直接导出，需要先用 Chunker 内核转成 Java 版。完整说明见 <a href="../local/world/bedrock-to-java.html">存档格式转换</a>。</p>
+<h1>基岩转 Java：把基岩版存档翻译成 Java 版</h1>
+<p class="lead">基岩版世界不能被 Mineways 内核直接导出，需要先用内置的 Chunker 内核转成 Java 版。完整说明见 <a href="../local/world/bedrock-to-java.html">存档格式转换</a>。</p>
 
+<div class="plain-talk"><span class="pt-k">说人话</span><p>「基岩版」和「Java 版」是《我的世界》两种不同的存档格式，可以理解成两种方言。导出模型的内核只听得懂 Java 版，所以基岩版存档要先在这里「翻译」一遍，转完就能直接导出模型。</p></div>
 <h2 id="steps">操作步骤</h2>
 <ol class="steps">
-  <li>首页进入「基岩 → Java 转换」，点「选择要转换的存档目录」，选到含 <code>level.dat</code> 与 <code>db/</code> 的存档根目录。</li>
+  <li>首页进入「基岩 → Java 转换」，点「选择要转换的存档目录」，选到含 <code>level.dat</code> 与 <code>db/</code> 的存档根目录（点进去能看到 <code>db</code> 文件夹的那一层）。</li>
   <li>在「2 · 目标格式」的「转换为」下拉框选 Java 版目标，点「开始转换」；结果区先显示准备提示，随后进度条按百分比推进。</li>
-  <li>转换成功后结果区出现「去导出模型」「打开输出目录」两个按钮。点「去导出模型」，应用会把 <code>converted/world</code> 带入「存档转模型」并切到导出页，提示「已带入转换结果，可以直接导出 OBJ」。</li>
+  <li>转换成功后结果区出现「去导出模型」「打开输出目录」两个按钮。点「去导出模型」，应用会把转好的 Java 版世界 <code>converted/world</code> 自动带进「存档转模型」页并切到导出页，提示「已带入转换结果，可以直接导出 OBJ」。</li>
   <li>后续同 <a href="../start/flow-model.html">存档转模型</a>：框范围、导出 OBJ。</li>
 </ol>
 
@@ -280,7 +281,7 @@
       <div class="foot-actions">
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/pages.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E5%9F%BA%E5%B2%A9%E8%BD%AC%20Java%EF%BC%9A%E4%BB%8E%E5%9F%BA%E5%B2%A9%E5%AD%98%E6%A1%A3%E5%88%B0%E6%A8%A1%E5%9E%8B&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/start/flow-convert.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E5%9F%BA%E5%B2%A9%E8%BD%AC%20Java%EF%BC%9A%E6%8A%8A%E5%9F%BA%E5%B2%A9%E7%89%88%E5%AD%98%E6%A1%A3%E7%BF%BB%E8%AF%91%E6%88%90%20Java%20%E7%89%88&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/start/flow-convert.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>

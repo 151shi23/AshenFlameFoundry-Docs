@@ -255,10 +255,11 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html">模型与 3D 创作</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html#build">建模与转换</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">图片转模型</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">一步一步做</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>图片转模型</h1>
 <p class="lead">把像素图（PNG）转成自包含的 <code>.bbmodel</code>：前景像素变成立方体，同色相邻像素自动合并避免方块过多，UV 与像素一一对应，贴图原样内嵌；保存时同时写出 <code>.obj / .mtl / .png</code>。</p>
+<div class="plain-talk"><span class="pt-k">说人话</span><p>把一张像素风图片变成 3D 方块模型（.bbmodel），一个像素变成一个小方块。</p></div>
 <div class="doc-meta">
   <span><a href="index.html">模型与 3D 创作</a> › <a href="index.html#build">建模与转换</a></span>
   <span class="meta-tag">本地工具 · 离线</span>
@@ -272,7 +273,8 @@
   <a href="../../errors/index.html">遇到报错</a>
 </div>
 <h2 id="steps">一步一步做</h2>
-<ol class="steps"><li>点「选择像素图（PNG）」选一张纯色背景的像素图；选到 JPEG 会提示「请改用 PNG：JPEG 的压缩噪点会让背景判定失真」。载入后状态显示「已载入 宽×高，点「开始转换」」。</li><li>填写「模型名（同时作为贴图与文件名）」；「背景容差（默认 12）」控制透明背景判定的 alpha 阈值（有效 0～441，会记住上次值）；需要时勾「锐化轮廓（剔除抗锯齿的混色像素）」。alpha 低于阈值的像素（包括「透明白」0x00FFFFFF）一律视为透明背景。</li><li>点「开始转换」。状态先显示「正在转换…」，完成后显示像素尺寸、前景像素数、合并后的方块数、背景与透明像素数、产物大小；方块过多会提示「注意：N 个方块偏多，用 Blockbench 打开会明显变慢甚至卡住，建议改用更小的像素图」；原图超出轻量预算会自动缩小再转换并在状态里说明。</li><li>点「保存到下载」写出产物；需要发给别人时点「分享 .bbmodel」。</li></ol><h2 id="outputs">输出与产物</h2>
+<ol class="steps"><li>点「选择像素图（PNG）」选一张纯色背景的像素图；选到 JPEG 会提示「请改用 PNG：JPEG 的压缩噪点会让背景判定失真」。载入后状态显示「已载入 宽×高，点「开始转换」」。</li><li>填写「模型名（同时作为贴图与文件名）」；「背景容差（默认 12）」控制透明背景判定的 alpha 阈值（有效 0～441，会记住上次值）；需要时勾「锐化轮廓（剔除抗锯齿的混色像素）」。alpha 低于阈值的像素（包括「透明白」0x00FFFFFF）一律视为透明背景。</li><li>点「开始转换」。状态先显示「正在转换…」，完成后显示像素尺寸、前景像素数、合并后的方块数、背景与透明像素数、产物大小；方块过多会提示「注意：N 个方块偏多，用 Blockbench 打开会明显变慢甚至卡住，建议改用更小的像素图」；原图超出轻量预算会自动缩小再转换并在状态里说明。</li><li>点「保存到下载」写出产物；需要发给别人时点「分享 .bbmodel」。</li></ol><h2 id="chain">和其他功能联动</h2>
+<ul class="chain-list"><li><b>产物给谁用</b>：保存时同时写出 <code>.bbmodel</code> 与 <code>.obj / .mtl / .png</code>，可用 <a href="3d-preview.html">3D 预览</a> 查看，或用 <a href="blockbench.html">Blockbench</a> 继续编辑。</li><li><b>转成别的格式</b>：需要 GLB、STL 等格式时，用 <a href="../media/format-convert.html">格式转换</a> 把 OBJ 再转一次。</li></ul><h2 id="outputs">输出与产物</h2>
 <ul><li>Android 10+：<code>内部存储/Download/MinewaysMobile/png转模型/</code> 下同时保存 <code>模型名.bbmodel</code>、<code>模型名.obj</code>、<code>模型名.mtl</code>、<code>模型名.png</code>，提示「已保存到 下载/MinewaysMobile/png转模型/…」。</li><li>Android 8/9：保存到应用外部目录 <code>files/png转模型/</code>，提示里给出绝对路径。</li></ul><h2 id="tips">实用技巧</h2>
 <ul><li>像素图建议用纯色背景 + 锐利边缘，容差保持默认 12 即可；背景复杂时调大容差或勾锐化轮廓。</li><li>图越大方块越多：方块数上万时 Blockbench 会卡，尽量用 64×64 以内的像素图。</li><li>转出的 <code>.bbmodel</code> 贴图内嵌，单文件就能用 Blockbench 打开；<code>.obj/.mtl/.png</code> 供其他三维软件使用。</li></ul><h2 id="errors">常见报错</h2>
 <div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「请先选择一张像素图」</td><td>还没选图。先点「选择像素图（PNG）」。</td></tr><tr><td class="q">「请改用 PNG：JPEG 的压缩噪点会让背景判定失真」</td><td>选成了 JPEG。把图片另存为 PNG 后再选。</td></tr><tr><td class="q">「图片超过 W×H 上限，像素图不需要这么大」/「图片解码失败，可能不是有效的图片」</td><td>换尺寸更小或格式正确的 PNG。</td></tr><tr><td class="q">「还没有可保存的产物」</td><td>还没转换成功。先点「开始转换」，状态显示完成后再保存。</td></tr><tr><td class="q">「转换失败：…」/「内嵌贴图编码失败」</td><td>换更小的 PNG 重试；仍失败可反馈错误文本。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
@@ -290,7 +292,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">一步一步做</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

@@ -7,6 +7,7 @@ TOOLS = [
  "key": "preview", "slug": "3d-preview", "name": "3D 预览", "cat": "model",
  "tag": "本地工具 · three.js",
  "summary": "离线打开导出的 OBJ 与 MTL：单指旋转、双指缩放，自动读取同目录贴图；也可以直接选 .obj 文件，或选 ZIP 解包后预览。内置 three.js 查看器，在本机 WebView 里渲染。",
+ "plain": "在手机里直接转着看导出的 3D 模型：手指一划就转、两指一捏就缩放，贴图自动带上。",
  "entry": "首页 → 全部 / 免费 →「3D 预览」；也可从「存档转模型」页的「预览模型（自动贴图）」进入，或在「基岩 → Java 转换」等导出成功后的结果里使用。",
  "steps": [
    "从首页进入时自动加载「最近导出」目录里的 `exports/mineways_export.obj`（带同目录贴图）；没有可用模型会提示「还没有可预览的模型：请先成功导出一次。」。",
@@ -14,6 +15,11 @@ TOOLS = [
    "点「选择 .obj 文件」从系统选择器挑任意位置的 `.obj`（会把相邻的 `.mtl`、贴图一并导入缓存再加载）；选到 ZIP 会提示「这是 ZIP，请用「预览 ZIP 压缩包」入口」。",
    "在模型上单指拖动旋转、双指缩放；右上角「重新加载」重读当前模型。",
    "「诊断」会显示模型路径、目录与查看器状态（`__viewerState()`），可「复制」诊断信息；「AR 实景」把当前模型交给 AR 实景摆放页（没有加载模型时提示「请先加载一个模型再进入 AR 实景」）。",
+ ],
+ "chain": [
+  ("从导出直接进", "在 <a href=\"../world/save-to-model.html\">存档转模型</a> 导出成功后点「预览模型（自动贴图）」就会打开本页，自动读取最近一次导出的模型和贴图。"),
+  ("预览 ZIP", "手上有导出 ZIP 时，用「预览 ZIP 压缩包（选择文件）」选它，解包后直接看。"),
+  ("之后做什么", "想改模型去 <a href=\"blockbench.html\">Blockbench</a>；想摆进实景用 <a href=\"ar-place.html\">AR 实景摆放</a>；要把模型转成别的格式，用 <a href=\"../media/format-convert.html\">格式转换</a>。"),
  ],
  "outputs": [
    "只读预览，不改动模型文件；外部文件导入会复制到应用缓存目录。",
@@ -36,6 +42,7 @@ TOOLS = [
  "key": "arplace", "slug": "ar-place", "name": "AR 实景摆放", "cat": "model",
  "tag": "本地工具 · 需相机权限 · 离线",
  "summary": "用摄像头把作品摆在桌面上看比例：底层是相机预览，上层是透明 WebGL 视图渲染模型，不依赖 ARCore，可拖动、缩放、旋转，并把模型与实景合成一张渲染图存进相册。",
+ "plain": "打开摄像头，把模型「摆」在真实桌面上看大小比例，还能拍成照片。",
  "entry": "首页 → 全部 / 免费 →「AR 实景摆放」；也可在「3D 预览」加载模型后点「AR 实景」。",
  "requires": [
    "需要相机权限；拒绝后仍可看模型，但没有实景背景，也无法合成实景渲染图。",
@@ -70,12 +77,17 @@ TOOLS = [
  "key": "png2model", "slug": "png-to-model", "name": "图片转模型", "cat": "model",
  "tag": "本地工具 · 离线",
  "summary": "把像素图（PNG）转成自包含的 `.bbmodel`：前景像素变成立方体，同色相邻像素自动合并避免方块过多，UV 与像素一一对应，贴图原样内嵌；保存时同时写出 `.obj / .mtl / .png`。",
+ "plain": "把一张像素风图片变成 3D 方块模型（.bbmodel），一个像素变成一个小方块。",
  "entry": "首页 → 全部 / 免费 →「图片转模型」。",
  "steps": [
    "点「选择像素图（PNG）」选一张纯色背景的像素图；选到 JPEG 会提示「请改用 PNG：JPEG 的压缩噪点会让背景判定失真」。载入后状态显示「已载入 宽×高，点「开始转换」」。",
    "填写「模型名（同时作为贴图与文件名）」；「背景容差（默认 12）」控制透明背景判定的 alpha 阈值（有效 0～441，会记住上次值）；需要时勾「锐化轮廓（剔除抗锯齿的混色像素）」。alpha 低于阈值的像素（包括「透明白」0x00FFFFFF）一律视为透明背景。",
    "点「开始转换」。状态先显示「正在转换…」，完成后显示像素尺寸、前景像素数、合并后的方块数、背景与透明像素数、产物大小；方块过多会提示「注意：N 个方块偏多，用 Blockbench 打开会明显变慢甚至卡住，建议改用更小的像素图」；原图超出轻量预算会自动缩小再转换并在状态里说明。",
    "点「保存到下载」写出产物；需要发给别人时点「分享 .bbmodel」。",
+ ],
+ "chain": [
+  ("产物给谁用", "保存时同时写出 `.bbmodel` 与 `.obj / .mtl / .png`，可用 <a href=\"3d-preview.html\">3D 预览</a> 查看，或用 <a href=\"blockbench.html\">Blockbench</a> 继续编辑。"),
+  ("转成别的格式", "需要 GLB、STL 等格式时，用 <a href=\"../media/format-convert.html\">格式转换</a> 把 OBJ 再转一次。"),
  ],
  "outputs": [
    "Android 10+：`内部存储/Download/MinewaysMobile/png转模型/` 下同时保存 `模型名.bbmodel`、`模型名.obj`、`模型名.mtl`、`模型名.png`，提示「已保存到 下载/MinewaysMobile/png转模型/…」。",
@@ -99,6 +111,7 @@ TOOLS = [
  "key": "skinstudio", "slug": "skin-studio", "name": "角色皮肤工作室", "cat": "model",
  "tag": "本地工具 · 内嵌网页编辑器",
  "summary": "内嵌的皮肤编辑器：2D 像素笔刷 + 3D 实时预览，支持 64×64 / 128×128、粗细模型与镜像绘制；保存时经原生桥写进「下载/MinewaysMobile/皮肤/」，也可从游戏导入已有皮肤。",
+ "plain": "给 Minecraft 角色画皮肤：一边画 2D 像素图，一边实时看 3D 效果。",
  "entry": "首页 → 全部 / 免费 →「角色皮肤工作室」。",
  "steps": [
    "进入后加载内嵌编辑器（显示「正在启动编辑器…」，失败会提示「编辑器加载失败：…」）。在编辑器里用笔刷、调色板绘制，右侧 3D 预览实时显示效果；支持导入相册或下载目录里的 PNG 皮肤（可用尺寸 64×32 / 64×64 / 128×128）。",
@@ -127,6 +140,7 @@ TOOLS = [
  "key": "blueprint", "slug": "blueprint", "name": "蓝图中心", "cat": "model",
  "tag": "本地工具 · 内嵌网页",
  "summary": "内嵌网页版蓝图中心：导入 Java / 基岩的建筑文件（`.schematic`、`.litematic`、`.mcstructure` 等），在手机上转着看三维预览、尺寸与方块构成，不用先装进存档；报告与结构文件可保存到下载目录。",
+ "plain": "把建筑文件（.schematic、.litematic 等）导入进来，在手机上转着看这座建筑长什么样。",
  "entry": "首页 → 全部 / 免费 →「蓝图中心」。",
  "steps": [
    "进入后加载内嵌网页（显示「正在启动蓝图中心…」，失败会提示「蓝图中心加载失败：…」）。",
@@ -155,6 +169,7 @@ TOOLS = [
  "key": "bb2obj", "slug": "bb-to-obj", "name": "bb 模型转 OBJ", "cat": "model",
  "tag": "本地工具 · 离线 Blockbench 内核",
  "summary": "调用内置的离线 Blockbench 内核，把 `.bbmodel` 转成 `.obj` + `.mtl` + 全部贴图；支持含网格的模型，内核界面无需你操作，全程离线。",
+ "plain": "把 Blockbench 的 .bbmodel 模型文件转成 OBJ，方便在别的 3D 软件里打开。",
  "entry": "首页 → 全部 / 免费 →「bb 模型转 OBJ」。",
  "steps": [
    "进入后状态显示「正在启动内置内核…」，就绪后显示「内核已就绪（Blockbench 版本，内部缩放 1/N）」。",
@@ -162,6 +177,10 @@ TOOLS = [
    "按需勾选「按像素单位输出（顶点 ×16，推荐）」——勾上时导出顶点会按 16 倍缩放。",
    "点「开始转换」。状态依次显示「正在把模型送进内核…」「正在编译 OBJ…」「正在取回产物…」，完成后显示「完成：名称 → OBJ NKB（顶点 ×N），v N、f N、usemtl N，贴图 N 张」。",
    "点「保存」把产物写进下载目录；点「分享」发送 `.obj` 等文件。",
+ ],
+ "chain": [
+  ("和 Blockbench 配合", "在 <a href=\"blockbench.html\">Blockbench</a> 里做好模型后导出 `.bbmodel`，再拿本页转成 OBJ。"),
+  ("转完怎么用", "OBJ 可用 <a href=\"3d-preview.html\">3D 预览</a> 查看，或放进 Blender 等软件；需要别的格式用 <a href=\"../media/format-convert.html\">格式转换</a>。"),
  ],
  "outputs": [
    "`内部存储/Download/MinewaysMobile/bb转obj/<源文件名>/`：`model.obj`、`model.mtl` 与全部贴图（按导出目录结构保存）。",
@@ -184,6 +203,7 @@ TOOLS = [
  "key": "particle", "slug": "snowstorm", "name": "粒子编辑器", "cat": "model",
  "tag": "本地工具 · 内嵌 Snowstorm",
  "summary": "内嵌汉化版 Snowstorm 粒子编辑器（离线）：编辑基岩版粒子 JSON、实时预览，产物保存到「下载/MinewaysMobile/粒子」。",
+ "plain": "做 Minecraft 粒子特效的编辑器：改一改就能实时看到烟、火、魔法阵的效果。",
  "entry": "首页 → 全部 / 免费 →「粒子编辑器」。",
  "steps": [
    "进入后加载内嵌的 Snowstorm 编辑器（离线资源，界面已汉化）。在编辑器里新建或导入粒子 JSON，调整发射器、寿命、形状、外观等组件并在预览区查看效果（具体操作以页内 Snowstorm 界面为准）。",
@@ -207,6 +227,7 @@ TOOLS = [
  "key": "blockbench", "slug": "blockbench", "name": "Blockbench", "cat": "model",
  "tag": "本地工具 · 内嵌完整版",
  "summary": "把网页版 Blockbench 打包在本地离线运行，并内置保存助手、MinewaysFS 文件桥、插件管理面板、标签页会话恢复与本地作品库：导出文件一律写进「下载/MinewaysMobile」。",
+ "plain": "把电脑上的 3D 建模软件 Blockbench 搬进手机离线用：做方块模型、画贴图、做动画。",
  "entry": "首页 → 全部 / 免费 →「Blockbench」。",
  "steps": [
    "进入后加载内嵌 Blockbench（离线 web 资源）；顶部有工具栏按钮「Mineways 插件管理」，可查看内置插件开关、加载报告与 MinewaysFS 能力。",
@@ -238,6 +259,7 @@ TOOLS = [
  "key": "ysm", "slug": "ysm-decrypt", "name": "YSM 解密", "cat": "model",
  "tag": "本地工具 · 需 arm64",
  "summary": "用 YSM 解析内核（仅 arm64-v8a）解密 `.ysm` 模型，还原成可编辑的工程文件（含贴图等），可打包 zip 或分享；可能被云端临时关闭。",
+ "plain": "把 .ysm 格式的模型文件解开，还原成能编辑的工程文件（含贴图）。",
  "entry": "首页 → 全部 / 免费 →「YSM 解密」。",
  "requires": ["仅 64 位 ARM（arm64-v8a）：其他架构会提示「当前设备不支持（仅 arm64-v8a）」。"],
  "steps": [
@@ -267,6 +289,7 @@ TOOLS = [
  "key": "mocap", "slug": "mocap", "name": "动作捕捉", "cat": "model",
  "tag": "本地工具 · 相机 + 传感器",
  "summary": "把手机画面里的人变成 Blockbench / 基岩版动画：相机 33 关节点实时解算成五骨骼 `.animation.json`，也可用 CSV 解算、编辑或预览 JSON；另有单设备旋转矢量传感器模式（手持物品动作），并可同时导出 Blender BVH。",
+ "plain": "用手机摄像头拍人做动作，自动生成 Minecraft 角色动画，不用一帧一帧手调。",
  "entry": "首页 → 全部 / 免费 →「动作捕捉」。",
  "requires": [
    "实时采集需要相机权限；单设备传感器模式需要设备有旋转矢量传感器（没有会提示「这台设备没有旋转矢量传感器，无法做单设备动捕」）。",
@@ -304,6 +327,7 @@ TOOLS = [
  "key": "uniextract", "slug": "universal-extract", "name": "通用资源提取", "cat": "model",
  "tag": "本地工具 · 离线",
  "summary": "APK、压缩包、PSD、GLB、BBModel、PMX、OBJ 等容器先扫描出清单，再挑条目预览、选择性导出到「下载/容器名/」；全程离线。",
+ "plain": "「万能拆包」：把 APK、压缩包、PSD、模型文件等打开，看看里面有什么，再挑想要的文件导出来。",
  "entry": "首页 → 全部 / 免费 →「通用资源提取」。",
  "steps": [
    "点「选择文件（APK / ZIP / PSD / 模型…）」选文件，或在输入框直接填本机路径后点「打开这个路径」。",
@@ -334,6 +358,7 @@ TOOLS = [
  "key": "ai", "slug": "ai-animation", "name": "AI 动画助手", "cat": "model",
  "tag": "本地工具 · 需自备 API",
  "summary": "用自然语言描述动画逻辑，调用你自己填的 OpenAI 兼容对话接口生成产物：Blockbench / 基岩版动画 JSON、Snowstorm 粒子 JSON 或纯 Molang 表达式；API 端点、模型名与 Key 只保存在本机。",
+ "plain": "用大白话描述想要什么动画，让它调用你自己填的 AI 接口生成动画或粒子文件。",
  "entry": "首页 → 全部 / 免费 →「AI 动画助手」。",
  "requires": [
    "需自备 OpenAI 兼容的 API 端点、模型名与 Key（保存在本机偏好里）；未填会提示「请先填 API 端点、模型名与 Key（只保存在本机）」。",
@@ -367,6 +392,7 @@ TOOLS = [
  "key": "blender", "slug": "blender-render", "name": "Blender 渲染", "cat": "model",
  "tag": "本地工具 · 需 Shizuku · 运行时下载环境",
  "summary": "在手机本地跑完整 Blender：官方 glibc 引擎 + 官方 Linux 版 Blender，运行时下载安装（不进 APK），需要 Shizuku 提权。支持 Cycles / EEVEE / Workbench、静帧与动画、PNG 序列或直接视频，带预检、自检与 GPU 探测。",
+ "plain": "在手机里跑完整版 Blender 来渲染画面（需要 Shizuku，首次使用要下载引擎）。",
  "entry": "首页 → 全部 / 免费 →「Blender 渲染」。",
  "requires": [
    "需要安装并运行 Shizuku 并授权本应用（原生程序不能放在应用私有目录，那里是 noexec）。",
@@ -408,6 +434,7 @@ TOOLS = [
  "key": "mineimator", "slug": "mineimator", "name": "Mine-imator 动画", "cat": "model",
  "tag": "本地工具 · 内置引擎 · 需 arm64",
  "summary": "内置 Mine-imator 动画工作室（libmineimator.so + Qt5 原生引擎自绘界面）：建模、摆动作、渲染出片，全离线；导出后自动送进系统相册，☰ 菜单里有我的作品、语言、项目文件夹、引擎日志与崩溃记录。",
+ "plain": "在手机上做 Minecraft 动画的工作室：摆人物动作、调镜头、渲染成视频。",
  "entry": "首页 → 全部 / 免费 →「Mine-imator 动画」。",
  "requires": [
    "仅 64 位 ARM（引擎只有 arm64-v8a 版本）；设备能力评估不通过会弹提示，可选择「仍要尝试」；低内存/老机型会以保守适配模式启动。",

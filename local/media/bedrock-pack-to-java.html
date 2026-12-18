@@ -255,10 +255,11 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/media/index.html">素材、转换与影音</a><span class="sep" aria-hidden="true">/</span><a href="../../local/media/index.html#convert">格式与材质包</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">基岩材质包转 Java</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">一步一步做</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>基岩材质包转 Java</h1>
 <p class="lead">把基岩版 <code>.mcpack</code> / <code>.zip</code> 解包目录离线转成 Java 版材质包：贴图无损转换、动画拆帧、语言与声音处理，并附降级清单；与「Java 材质包转基岩」共用同一页面（按入口自动选方向）。</p>
+<div class="plain-talk"><span class="pt-k">说人话</span><p>把基岩版材质包转换成 Java 版能用的材质包。</p></div>
 <div class="doc-meta">
   <span><a href="index.html">素材、转换与影音</a> › <a href="index.html#convert">格式与材质包</a></span>
   <span class="meta-tag">本地工具 · 离线</span>
@@ -272,7 +273,8 @@
   <a href="../../errors/index.html">遇到报错</a>
 </div>
 <h2 id="steps">一步一步做</h2>
-<ol class="steps"><li>页面显示「基岩 → Java」模式。点「选择文件」选 <code>.mcpack</code> 或 <code>.zip</code>，或点「已解包目录」选一个已解包的文件夹，或点「粘贴路径」直接输入 / 粘贴本机路径（目录和文件都行，文件管理器「复制路径」最稳）。</li><li>读入后信息区显示包内条目统计与内核自检结果（「内核自检（基岩→Java）：…」）；读入失败会写明原因。就绪后提示「就绪。点「开始转换」输出到 Download/材质包转换/」。</li><li>点「开始转换」。转换在后台任务（<code>packconv</code>）中执行，状态显示「转换中…」与进度，完成后提示产物路径。</li><li>可点「看降级清单」查看无法 1:1 还原的条目及原因；点「复制诊断」把自检与转换信息复制出来反馈。</li></ol><h2 id="outputs">输出与产物</h2>
+<ol class="steps"><li>页面显示「基岩 → Java」模式。点「选择文件」选 <code>.mcpack</code> 或 <code>.zip</code>，或点「已解包目录」选一个已解包的文件夹，或点「粘贴路径」直接输入 / 粘贴本机路径（目录和文件都行，文件管理器「复制路径」最稳）。</li><li>读入后信息区显示包内条目统计与内核自检结果（「内核自检（基岩→Java）：…」）；读入失败会写明原因。就绪后提示「就绪。点「开始转换」输出到 Download/材质包转换/」。</li><li>点「开始转换」。转换在后台任务（<code>packconv</code>）中执行，状态显示「转换中…」与进度，完成后提示产物路径。</li><li>可点「看降级清单」查看无法 1:1 还原的条目及原因；点「复制诊断」把自检与转换信息复制出来反馈。</li></ol><h2 id="chain">和其他功能联动</h2>
+<ul class="chain-list"><li><b>用在导出模型里</b>：转好的 Java 材质包可以在「<a href="../world/save-to-model.html">存档转模型</a> → 导出选项 → 材质与纹理 → 选择资源包(.zip)」里选中，导出时就会用你的材质合成图集。</li><li><b>反过来</b>：要把 Java 材质包转成基岩版，用 <a href="java-pack-to-bedrock.html">Java 材质包转基岩</a>。</li></ul><h2 id="outputs">输出与产物</h2>
 <ul><li>转换产物：<code>内部存储/Download/材质包转换/<原名>_java.zip</code>（解压后放进 Java 版的 resourcepacks 目录即可使用）。</li><li>写进 Download 失败时，文件位于缓存目录 <code>packconv_out</code>，页面会显示该路径。</li></ul><h2 id="tips">实用技巧</h2>
 <ul><li>解包后的目录可以直接选，不用重新打包；选「粘贴路径」最不容易被文件管理器限制。</li><li>单个 json 文件不是材质包包体，选到会提示「这是单个 json 文件，不是材质包包体」。</li><li>包体上限 320 MB；超过会提示「包太大（…），这一版上限 320 MB」。</li></ul><h2 id="errors">常见报错</h2>
 <div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「这个文件不是材质包（要 .mcpack 或 .zip）：…」</td><td>选错文件类型。换成 <code>.mcpack</code> / <code>.zip</code> 或已解包目录。</td></tr><tr><td class="q">「这个目录里没有 pack.mcmeta / pack.assets / textures / assets，不像是材质包的根目录：…」</td><td>选到了包内子目录或上级目录。选材质包根目录，或改选压缩包。</td></tr><tr><td class="q">「这个文件管理器给的目录不是真实路径（…）换系统「文件」或 MT 管理器再选一次，或者直接用「粘贴路径」」</td><td>某些文件管理器只返回虚拟 URI。改用系统文件管理器、MT 管理器，或「粘贴路径」。</td></tr><tr><td class="q">「这个包读不出内容：…」/「包太大（…）」/「读取失败：…」</td><td>包损坏或超过 320MB 上限。换文件或先解包缩短路径再选。</td></tr><tr><td class="q">「先选一个 .mcpack 或 .zip」/「正在转换，等一下」</td><td>还没选文件或上一次转换还在跑。等当前任务结束再点。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
@@ -290,7 +292,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">一步一步做</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

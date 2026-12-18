@@ -789,10 +789,25 @@ def build_landing(node_id):
 
 # ── 静态页（pages.py） ─────────────────────────────────────────────
 
+def plain_block(text):
+    """页面 / 功能页顶部的「说人话」白话解释卡片。"""
+    if not text:
+        return ""
+    return (f'<div class="plain-talk"><span class="pt-k">说人话</span>'
+            f'<p>{mdcode(text)}</p></div>\n')
+
+
 def build_static_pages():
     for path, pg in PAGES.items():
         prefix = "../" * path.count("/")
-        body = f'{breadcrumb_html(path, prefix)}\n<article class="doc">{pg["html"].replace("{p}", prefix)}</article>'
+        html = pg["html"].replace("{p}", prefix)
+        if pg.get("plain"):
+            blk = plain_block(pg["plain"])
+            if '<p class="lead">' in html:
+                html = re.sub(r'(<p class="lead">.*?</p>\s*)', lambda m: m.group(1) + blk, html, count=1, flags=re.S)
+            else:
+                html = html.replace("</h1>", "</h1>\n" + blk, 1)
+        body = f'{breadcrumb_html(path, prefix)}\n<article class="doc">{html}</article>'
         jsonld = {
             "@context": "https://schema.org", "@type": "TechArticle",
             "headline": pg["title"], "description": pg["desc"], "inLanguage": "zh-CN",
@@ -867,9 +882,12 @@ def build_tool_page(t):
     sid, stitle, sdesc = SLUG_TO_SUB[t["slug"]]
     rel = f"local/{cat['id']}/{t['slug']}.html"
     prefix = "../../"
-    toc = [("steps", "一步一步做")]
+    toc = []
     if t.get("requires"):
-        toc.insert(0, ("requires", "开始前准备"))
+        toc.append(("requires", "开始前准备"))
+    toc.append(("steps", "一步一步做"))
+    if t.get("chain"):
+        toc.append(("chain", "和其他功能联动"))
     if t.get("options"):
         toc.append(("options", "选项说明"))
     toc += [("outputs", "输出与产物"), ("tips", "实用技巧"), ("errors", "常见报错"), ("related", "相关功能")]
@@ -889,6 +907,10 @@ def build_tool_page(t):
         req = "".join(f"<li>{mdcode(x)}</li>" for x in t["requires"])
         parts.append(section("requires", "开始前准备", f'<ul class="req-list">{req}</ul>'))
     parts.append(section("steps", "一步一步做", f'<ol class="steps">{steps}</ol>'))
+    if t.get("chain"):
+        items = "".join(f'<li><b>{mdcode(k)}</b>：{mdcode(v)}</li>' for k, v in t["chain"])
+        parts.append(section("chain", "和其他功能联动",
+                             f'<ul class="chain-list">{items}</ul>'))
     if t.get("options"):
         rows = "".join(f'<tr><td class="q">{mdcode(k)}</td><td>{mdcode(v)}</td></tr>' for k, v in t["options"])
         parts.append(section("options", "选项说明",
@@ -910,7 +932,7 @@ def build_tool_page(t):
 <article class="doc">
 <h1>{esc(t["name"])}</h1>
 <p class="lead">{mdcode(t["summary"])}</p>
-<div class="doc-meta">
+{plain_block(t.get("plain"))}<div class="doc-meta">
   <span><a href="index.html">{esc(cat["name"])}</a> › <a href="index.html#{sid}">{esc(stitle)}</a></span>
   <span class="meta-tag">{esc(t["tag"])}</span>
   <code>{esc(t["key"])}</code>

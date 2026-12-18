@@ -12,6 +12,7 @@ PAGES = {}
 PAGES["start/install.html"] = {
     "title": "安装与更新",
     "desc": "AshenFlame Foundry 的系统要求、覆盖安装、更新闸门规则与版本号说明。",
+    "plain": "装它和装普通手机软件一样：下载 APK、点开、允许安装。以后出新版直接再装一次覆盖上去就行，不用先卸载，数据也不会丢。",
     "toc": [("require", "系统要求"), ("install", "安装与覆盖"), ("gate", "更新闸门"), ("version", "版本号")],
     "html": """
 <h1>安装与更新</h1>
@@ -172,17 +173,18 @@ PAGES["start/storage.html"] = {
 # ───────────────────────────────────────────── 开始使用 · 上手流程
 
 PAGES["start/flow-model.html"] = {
-    "title": "存档转模型：从存档到 OBJ",
+    "title": "存档转模型：把游戏里的房子变成 3D 模型",
     "desc": "用四条指令完成 Java 版存档到带贴图 OBJ 模型的导出。",
+    "plain": "「存档转模型」说白了就是：把你在《我的世界》里盖的房子、挖的地形，打包成一个 3D 模型文件（OBJ）。有了它，就能在 Blender、Prisma3D 这类软件里打开、做动画，甚至拿去 3D 打印。",
     "toc": [("steps", "操作步骤"), ("check", "检查结果"), ("next", "下一步")],
     "html": """
-<h1>存档转模型：从存档到 OBJ</h1>
+<h1>存档转模型：把游戏里的房子变成 3D 模型</h1>
 <p class="lead">适合 Java 版存档（含自动解密的网易存档）。每个按钮与字段的完整说明见 <a href="{p}local/world/save-to-model.html">存档转模型</a>。</p>
 
 <h2 id="steps">操作步骤</h2>
 <ol class="steps">
-  <li><strong>选存档</strong>：首页进入「存档导出」，点「选择存档目录」，选到含 <code>level.dat</code> 的那一层。</li>
-  <li><strong>框范围</strong>：填起点 / 终点坐标，或把 3 个 / 6 个数直接粘进任意一格；留空按 -64 / 319 / 64。</li>
+  <li><strong>选存档</strong>：首页进入「存档导出」，点「选择存档目录」，选到含 <code>level.dat</code> 的那一层（就是点进去能看到 <code>region</code> 文件夹的那一层）。</li>
+  <li><strong>框范围</strong>：填起点 / 终点坐标，或把 3 个 / 6 个数直接粘进任意一格；留空按 -64 / 319 / 64（大概就是整张图中间那一块，够用）。</li>
   <li><strong>调选项</strong>：默认即可；需要分组、材质、维度、旋转时点「导出选项」。</li>
   <li><strong>导出</strong>：点「开始导出 OBJ」，完成后到 <code>Download/MinewaysMobile/</code> 取 ZIP，或点「预览模型（自动贴图）」直接看。</li>
 </ol>
@@ -196,25 +198,26 @@ PAGES["start/flow-model.html"] = {
 
 <h2 id="next">下一步</h2>
 <ul>
-  <li>基岩版存档先走 <a href="{p}start/flow-convert.html">基岩转 Java</a>。</li>
+  <li>基岩版存档不能直接导出，先走 <a href="{p}start/flow-convert.html">基岩转 Java</a>，转完点「去导出模型」会自动回到这里。</li>
   <li>网易版存档先走 <a href="{p}start/flow-netease.html">网易存档解密</a>。</li>
 </ul>
 """,
 }
 
 PAGES["start/flow-convert.html"] = {
-    "title": "基岩转 Java：从基岩存档到模型",
+    "title": "基岩转 Java：把基岩版存档翻译成 Java 版",
     "desc": "把基岩版世界转换成 Java 版世界，再继续导出 OBJ 的完整路径。",
+    "plain": "「基岩版」和「Java 版」是《我的世界》两种不同的存档格式，可以理解成两种方言。导出模型的内核只听得懂 Java 版，所以基岩版存档要先在这里「翻译」一遍，转完就能直接导出模型。",
     "toc": [("steps", "操作步骤"), ("check", "检查结果")],
     "html": """
-<h1>基岩转 Java：从基岩存档到模型</h1>
-<p class="lead">基岩版世界不能被 Mineways 内核直接导出，需要先用 Chunker 内核转成 Java 版。完整说明见 <a href="{p}local/world/bedrock-to-java.html">存档格式转换</a>。</p>
+<h1>基岩转 Java：把基岩版存档翻译成 Java 版</h1>
+<p class="lead">基岩版世界不能被 Mineways 内核直接导出，需要先用内置的 Chunker 内核转成 Java 版。完整说明见 <a href="{p}local/world/bedrock-to-java.html">存档格式转换</a>。</p>
 
 <h2 id="steps">操作步骤</h2>
 <ol class="steps">
-  <li>首页进入「基岩 → Java 转换」，点「选择要转换的存档目录」，选到含 <code>level.dat</code> 与 <code>db/</code> 的存档根目录。</li>
+  <li>首页进入「基岩 → Java 转换」，点「选择要转换的存档目录」，选到含 <code>level.dat</code> 与 <code>db/</code> 的存档根目录（点进去能看到 <code>db</code> 文件夹的那一层）。</li>
   <li>在「2 · 目标格式」的「转换为」下拉框选 Java 版目标，点「开始转换」；结果区先显示准备提示，随后进度条按百分比推进。</li>
-  <li>转换成功后结果区出现「去导出模型」「打开输出目录」两个按钮。点「去导出模型」，应用会把 <code>converted/world</code> 带入「存档转模型」并切到导出页，提示「已带入转换结果，可以直接导出 OBJ」。</li>
+  <li>转换成功后结果区出现「去导出模型」「打开输出目录」两个按钮。点「去导出模型」，应用会把转好的 Java 版世界 <code>converted/world</code> 自动带进「存档转模型」页并切到导出页，提示「已带入转换结果，可以直接导出 OBJ」。</li>
   <li>后续同 <a href="{p}start/flow-model.html">存档转模型</a>：框范围、导出 OBJ。</li>
 </ol>
 
@@ -229,6 +232,7 @@ PAGES["start/flow-convert.html"] = {
 PAGES["start/flow-netease.html"] = {
     "title": "网易存档：解密后再导出",
     "desc": "扫描网易版加密存档、解密导出副本，再转成 OBJ 模型的路径。",
+    "plain": "网易版存档是加了密的，直接打不开。这一步相当于用工具把存档复制一份「能读的副本」出来，原存档不动；之后拿这份副本去导出模型。",
     "toc": [("steps", "操作步骤"), ("check", "检查结果")],
     "html": """
 <h1>网易存档：解密后再导出</h1>
@@ -381,6 +385,7 @@ PAGES["contribute/credits.html"] = {
 PAGES["start/what-is.html"] = {
     "title": "这是什么",
     "desc": "第一次打开工具箱先看这一页：它是什么、能做什么、不能做什么、本地功能和在线工具有什么区别。",
+    "plain": "一句话：它把《我的世界》玩家和创作者常用的文件活——存档转模型、格式转换、做材质包、看模型、做动画——搬到手机上，不用开电脑。",
     "toc": [("can", "它能做什么"), ("cannot", "它不做什么"), ("kinds", "两种功能"), ("next", "接下来看什么")],
     "html": """
 <h1>这是什么</h1>
@@ -430,6 +435,7 @@ PAGES["start/what-is.html"] = {
 PAGES["start/quickstart.html"] = {
     "title": "5 分钟上手",
     "desc": "从安装到完成第一个任务：选设备、安装、认界面、跑通一次导出，以及遇到问题怎么查。",
+    "plain": "这个工具箱可以理解成「手机上的 Minecraft 文件加工厂」：把存档变成 3D 模型、把基岩版存档变成 Java 版、把图片变成模型、把材质包互相转换……原来要在电脑上做的事，手机上点几下就行。",
     "toc": [("ready", "先确认手机"), ("install", "安装"), ("first", "打开后先看这三处"), ("try", "试一个功能"), ("help", "卡住了怎么办")],
     "html": """
 <h1>5 分钟上手</h1>
@@ -480,10 +486,24 @@ PAGES["start/quickstart.html"] = {
 PAGES["start/glossary.html"] = {
     "title": "术语表",
     "desc": "文档里常见名词的通俗解释：存档、level.dat、region、db、OBJ、材质包、Shizuku、arm64、任务中心等。",
-    "toc": [("save", "存档相关"), ("model", "模型与文件"), ("system", "手机与系统"), ("app", "工具箱里的说法")],
+    "toc": [("names", "功能名说人话"), ("save", "存档相关"), ("model", "模型与文件"), ("system", "手机与系统"), ("app", "工具箱里的说法")],
     "html": """
 <h1>术语表</h1>
 <p class="lead">看到不认识的词就来这里查。每条只讲「是什么」和「你在哪会看到它」。</p>
+
+<h2 id="names">功能名说人话</h2>
+<p>不少功能名看着像专业术语，其实一句话就能说明白：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>功能名</th><th>说人话</th><th>打个比方</th></tr></thead>
+<tbody>
+<tr><td><b>存档转模型</b></td><td>把你在游戏里盖的房子、挖的地形，变成一个 3D 模型文件（OBJ），能在 Blender、Prisma3D 里打开。</td><td>把房子「缩」成一个能拿在手里转的模型</td></tr>
+<tr><td><b>基岩转 Java</b></td><td>把基岩版存档「翻译」成 Java 版存档；因为导出模型的内核只认 Java 版，所以要先翻译。</td><td>两种方言之间做翻译</td></tr>
+<tr><td><b>网易存档解密</b></td><td>把网易版加密存档复制成一份能读的副本，原存档不动。</td><td>给上锁的箱子配一把钥匙</td></tr>
+<tr><td><b>工具联动</b></td><td>上一个功能做出来的文件，直接给下一个功能接着用，比如转完 Java 直接去导出模型。每个功能页里的「和其他功能联动」小节写了它怎么和别的功能串起来。</td><td>流水线：切菜 → 下锅 → 装盘</td></tr>
+<tr><td><b>3D 预览</b></td><td>在手机里直接转着看模型，不用装别的软件。</td><td>把模型拿在手里转着看</td></tr>
+<tr><td><b>导出选项</b></td><td>导出模型前的详细设置，不改也能正常导出。</td><td>打印前的「高级设置」</td></tr>
+</tbody>
+</table></div>
 
 <h2 id="save">存档相关</h2>
 <table>
@@ -1550,6 +1570,7 @@ PAGES["contribute/contact.html"] = {
 PAGES["start/t-slow-download.html"] = {
     "title": "下载慢 / 下载失败怎么办",
     "desc": "安装包、更新、资源广场、开源商店与站内下载太慢或失败时的排查顺序与提速办法。",
+    "plain": "下载慢不是手机坏了，多半是网络到 GitHub（放安装包的地方）那条路太挤。这一页按「先换网络、再换线路、最后换工具」的顺序试，一般前两步就能解决。",
     "toc": [("which", "先分清是哪种下载"), ("common", "通用五招"), ("apk", "安装包与更新下载慢"), ("plaza", "资源广场下载慢 / 被限次"), ("big", "Blender 环境等大文件"), ("site", "在线工具站内下载"), ("still", "还是不行")],
     "html": """
 <h1>下载慢 / 下载失败怎么办</h1>
@@ -1623,6 +1644,7 @@ PAGES["start/t-slow-download.html"] = {
 PAGES["start/t-github-access.html"] = {
     "title": "GitHub 访问不了怎么办",
     "desc": "手机打不开 GitHub、下载不了 Release、资源广场或开源商店加载失败时，应用里哪些功能有兜底、哪些可以自己解决。",
+    "plain": "GitHub 是存放安装包和源码的国外网站，国内手机网络有时候打不开或很慢。打不开时不用折腾，先按这一页试镜像或换网络。",
     "toc": [("why", "为什么会这样"), ("affect", "会影响哪些功能"), ("browser", "浏览器打不开的解决办法"), ("download", "下载 GitHub 文件的办法"), ("dont", "不建议的做法"), ("still", "还是不行")],
     "html": """
 <h1>GitHub 访问不了怎么办</h1>
@@ -1688,6 +1710,7 @@ PAGES["start/t-github-access.html"] = {
 PAGES["start/t-install-fail.html"] = {
     "title": "安装失败与解析包错误",
     "desc": "安装时提示「解析包错误」「应用未安装」「签名不一致」或安装后闪退，按提示对号入座处理。",
+    "plain": "安装失败一般是三种原因：安装包没下完整、手机里已经有一个签名不一样的旧版、或者系统把「未知来源安装」拦了。对照提示看这一页就行。",
     "toc": [("table", "先看提示"), ("steps", "通用排查步骤"), ("block", "被系统拦截"), ("crash", "装上了但闪退"), ("cover", "覆盖安装要注意什么")],
     "html": """
 <h1>安装失败与解析包错误</h1>
@@ -1743,6 +1766,7 @@ PAGES["start/t-install-fail.html"] = {
 PAGES["start/t-find-files.html"] = {
     "title": "找不到导出的文件？",
     "desc": "导出、转换、修图后的文件在哪：三步定位法、各功能产物位置速查、Android/data 进不去怎么办。",
+    "plain": "找不到导出的文件，多半是因为应用把文件放在两个地方：一个是公共的「下载」文件夹（文件管理器能直接看到），另一个是应用自己的私有目录（要在应用里点分享或导出才拿得到）。",
     "toc": [("three", "三步定位法"), ("where", "产物位置速查"), ("why", "为什么文件管理器里找不到"), ("private", "怎么取出应用私有目录里的文件")],
     "html": """
 <h1>找不到导出的文件？</h1>
@@ -1794,6 +1818,7 @@ PAGES["start/t-find-files.html"] = {
 PAGES["start/t-free-space.html"] = {
     "title": "手机空间不足怎么清理",
     "desc": "用存储中心看清缓存与产物占用，按顺序清理，不误删导出的成果。",
+    "plain": "手机空间不够时别乱删照片。先清应用里「存储中心」能清的东西，再删已经导出的旧压缩包和旧转换结果，一般就够了。",
     "toc": [("look", "先看是谁占了空间"), ("order", "按顺序清理"), ("big", "常见占用大户"), ("safe", "哪些能删、哪些别删"), ("move", "把文件转移出去")],
     "html": """
 <h1>手机空间不足怎么清理</h1>
@@ -1847,6 +1872,7 @@ PAGES["start/t-free-space.html"] = {
 PAGES["start/t-find-save.html"] = {
     "title": "存档目录怎么选",
     "desc": "找不到 level.dat？分不清 Java、基岩和网易存档？这一页教你把目录选对。",
+    "plain": "选存档其实就是找到那个「装世界的文件夹」。记住一个标志：里面有一个叫 level.dat 的文件，选到有它的那一层就对了。",
     "toc": [("rule", "一句口诀"), ("where", "存档通常在哪"), ("steps", "选择器怎么点"), ("msg", "提示对照"), ("zip", "存档是压缩包怎么办")],
     "html": """
 <h1>存档目录怎么选</h1>
@@ -1902,6 +1928,7 @@ PAGES["start/t-find-save.html"] = {
 PAGES["start/t-shizuku.html"] = {
     "title": "Shizuku 从零安装与授权",
     "desc": "哪些功能需要 Shizuku、怎么安装、无线调试或 ADB 怎么启动服务、怎么给工具箱授权。",
+    "plain": "Shizuku 是一个帮你给应用「临时借权限」的小工具，不是必须装的。只有网易存档提权扫描、Blender 渲染、本地播放器全盘扫描这类需要更高权限的功能才会用到它。",
     "toc": [("what", "它是什么、哪些功能要用"), ("install", "安装"), ("start", "启动服务"), ("auth", "回到工具箱授权"), ("stop", "服务停了怎么办"), ("safe", "安全提醒")],
     "html": """
 <h1>Shizuku 从零安装与授权</h1>
@@ -1965,6 +1992,7 @@ PAGES["start/t-shizuku.html"] = {
 PAGES["start/t-import-3d.html"] = {
     "title": "模型导出后怎么打开",
     "desc": "导出的 OBJ 模型怎么在手机和电脑上打开、贴图丢失怎么办、模型太大卡顿怎么处理。",
+    "plain": "导出的 OBJ 是模型的「形状」，MTL 是「用什么材质」，tex 文件夹是「贴图图片」。三样要放在同一个文件夹里，少一样模型就会变白或者没颜色。",
     "toc": [("unzip", "先解压，别只拿 OBJ"), ("phone", "在手机上打开"), ("pc", "在电脑上打开"), ("texture", "贴图丢了怎么办"), ("slow", "模型太大 / 打开很卡")],
     "html": """
 <h1>模型导出后怎么打开</h1>
@@ -2022,6 +2050,7 @@ PAGES["start/t-import-3d.html"] = {
 PAGES["start/t-update.html"] = {
     "title": "更新提示与覆盖安装",
     "desc": "启动时的更新提示是什么意思、能不能跳过、怎么下载安装新版、更新后数据会不会丢。",
+    "plain": "启动时提示更新，一般只是提醒，点掉就能继续用旧版；只有开发者标了「必须更新」才会拦住不让用。更新直接装新版覆盖即可，不会丢数据。",
     "toc": [("gate", "启动时的两种提示"), ("skip", "提示更新能不能跳过"), ("do", "怎么更新"), ("keep", "覆盖安装会丢数据吗"), ("after", "更新之后")],
     "html": """
 <h1>更新提示与覆盖安装</h1>

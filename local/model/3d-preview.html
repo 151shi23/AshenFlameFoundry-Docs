@@ -255,10 +255,11 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html">模型与 3D 创作</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html#preview">预览与陈列</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">3D 预览</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">一步一步做</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>3D 预览</h1>
 <p class="lead">离线打开导出的 OBJ 与 MTL：单指旋转、双指缩放，自动读取同目录贴图；也可以直接选 .obj 文件，或选 ZIP 解包后预览。内置 three.js 查看器，在本机 WebView 里渲染。</p>
+<div class="plain-talk"><span class="pt-k">说人话</span><p>在手机里直接转着看导出的 3D 模型：手指一划就转、两指一捏就缩放，贴图自动带上。</p></div>
 <div class="doc-meta">
   <span><a href="index.html">模型与 3D 创作</a> › <a href="index.html#preview">预览与陈列</a></span>
   <span class="meta-tag">本地工具 · three.js</span>
@@ -272,7 +273,8 @@
   <a href="../../errors/index.html">遇到报错</a>
 </div>
 <h2 id="steps">一步一步做</h2>
-<ol class="steps"><li>从首页进入时自动加载「最近导出」目录里的 <code>exports/mineways_export.obj</code>（带同目录贴图）；没有可用模型会提示「还没有可预览的模型：请先成功导出一次。」。</li><li>顶部工具栏标题为「3D 预览 · 文件名」；加载时进度条与状态文字显示「正在加载模型…」。</li><li>点「选择 .obj 文件」从系统选择器挑任意位置的 <code>.obj</code>（会把相邻的 <code>.mtl</code>、贴图一并导入缓存再加载）；选到 ZIP 会提示「这是 ZIP，请用「预览 ZIP 压缩包」入口」。</li><li>在模型上单指拖动旋转、双指缩放；右上角「重新加载」重读当前模型。</li><li>「诊断」会显示模型路径、目录与查看器状态（<code>__viewerState()</code>），可「复制」诊断信息；「AR 实景」把当前模型交给 AR 实景摆放页（没有加载模型时提示「请先加载一个模型再进入 AR 实景」）。</li></ol><h2 id="outputs">输出与产物</h2>
+<ol class="steps"><li>从首页进入时自动加载「最近导出」目录里的 <code>exports/mineways_export.obj</code>（带同目录贴图）；没有可用模型会提示「还没有可预览的模型：请先成功导出一次。」。</li><li>顶部工具栏标题为「3D 预览 · 文件名」；加载时进度条与状态文字显示「正在加载模型…」。</li><li>点「选择 .obj 文件」从系统选择器挑任意位置的 <code>.obj</code>（会把相邻的 <code>.mtl</code>、贴图一并导入缓存再加载）；选到 ZIP 会提示「这是 ZIP，请用「预览 ZIP 压缩包」入口」。</li><li>在模型上单指拖动旋转、双指缩放；右上角「重新加载」重读当前模型。</li><li>「诊断」会显示模型路径、目录与查看器状态（<code>__viewerState()</code>），可「复制」诊断信息；「AR 实景」把当前模型交给 AR 实景摆放页（没有加载模型时提示「请先加载一个模型再进入 AR 实景」）。</li></ol><h2 id="chain">和其他功能联动</h2>
+<ul class="chain-list"><li><b>从导出直接进</b>：在 <a href="../world/save-to-model.html">存档转模型</a> 导出成功后点「预览模型（自动贴图）」就会打开本页，自动读取最近一次导出的模型和贴图。</li><li><b>预览 ZIP</b>：手上有导出 ZIP 时，用「预览 ZIP 压缩包（选择文件）」选它，解包后直接看。</li><li><b>之后做什么</b>：想改模型去 <a href="blockbench.html">Blockbench</a>；想摆进实景用 <a href="ar-place.html">AR 实景摆放</a>；要把模型转成别的格式，用 <a href="../media/format-convert.html">格式转换</a>。</li></ul><h2 id="outputs">输出与产物</h2>
 <ul><li>只读预览，不改动模型文件；外部文件导入会复制到应用缓存目录。</li></ul><h2 id="tips">实用技巧</h2>
 <ul><li>在「存档转模型」页点「预览模型（自动贴图）」会自动带上最近一次导出的产物；想换文件用本页「选择 .obj 文件」。</li><li>贴图不显示时先看 <code>.mtl</code> 与贴图是否和 <code>.obj</code> 在同一套相对路径里；外部导入会尽量把同目录素材一起复制。</li><li>预览黑屏或空白时点「诊断」复制信息，先看是不是 WebView 问题（可更新系统 WebView）。</li></ul><h2 id="errors">常见报错</h2>
 <div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「还没有可预览的模型：请先成功导出一次。」</td><td>最近导出目录里没有 <code>mineways_export.obj</code>。先到「存档转模型」成功导出一次，或直接点「选择 .obj 文件」。</td></tr><tr><td class="q">「读取失败：不是有效的 .obj 文件」/「无法读取该文件」</td><td>所选文件不是文本 OBJ，或文件选择器返回的 URI 失效。换一个 <code>.obj</code> 重选。</td></tr><tr><td class="q">「这是 ZIP，请用「预览 ZIP 压缩包」入口」</td><td>本页只读 <code>.obj</code>。ZIP 请从「存档转模型」页的「预览 ZIP 压缩包（选择文件）」进入。</td></tr><tr><td class="q">「无法创建缓存目录」/「导入外部文件失败」</td><td>应用缓存不可写或存储空间不足。清理空间后重选文件。</td></tr><tr><td class="q">「打不开文件选择器：…」</td><td>系统文件选择器不可用。重启应用或安装文件管理器后重试。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
@@ -290,7 +292,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">一步一步做</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

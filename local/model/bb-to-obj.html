@@ -255,10 +255,11 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html">模型与 3D 创作</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html#build">建模与转换</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">bb 模型转 OBJ</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">一步一步做</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>bb 模型转 OBJ</h1>
 <p class="lead">调用内置的离线 Blockbench 内核，把 <code>.bbmodel</code> 转成 <code>.obj</code> + <code>.mtl</code> + 全部贴图；支持含网格的模型，内核界面无需你操作，全程离线。</p>
+<div class="plain-talk"><span class="pt-k">说人话</span><p>把 Blockbench 的 .bbmodel 模型文件转成 OBJ，方便在别的 3D 软件里打开。</p></div>
 <div class="doc-meta">
   <span><a href="index.html">模型与 3D 创作</a> › <a href="index.html#build">建模与转换</a></span>
   <span class="meta-tag">本地工具 · 离线 Blockbench 内核</span>
@@ -272,7 +273,8 @@
   <a href="../../errors/index.html">遇到报错</a>
 </div>
 <h2 id="steps">一步一步做</h2>
-<ol class="steps"><li>进入后状态显示「正在启动内置内核…」，就绪后显示「内核已就绪（Blockbench 版本，内部缩放 1/N）」。</li><li>点「选择 .bbmodel 文件」选文件（状态显示「已选择：文件名（约 NKB）」）；缺少 <code>meta</code> 字段会提示「… 不是 Blockbench 项目文件（缺少 meta 字段）」。</li><li>按需勾选「按像素单位输出（顶点 ×16，推荐）」——勾上时导出顶点会按 16 倍缩放。</li><li>点「开始转换」。状态依次显示「正在把模型送进内核…」「正在编译 OBJ…」「正在取回产物…」，完成后显示「完成：名称 → OBJ NKB（顶点 ×N），v N、f N、usemtl N，贴图 N 张」。</li><li>点「保存」把产物写进下载目录；点「分享」发送 <code>.obj</code> 等文件。</li></ol><h2 id="outputs">输出与产物</h2>
+<ol class="steps"><li>进入后状态显示「正在启动内置内核…」，就绪后显示「内核已就绪（Blockbench 版本，内部缩放 1/N）」。</li><li>点「选择 .bbmodel 文件」选文件（状态显示「已选择：文件名（约 NKB）」）；缺少 <code>meta</code> 字段会提示「… 不是 Blockbench 项目文件（缺少 meta 字段）」。</li><li>按需勾选「按像素单位输出（顶点 ×16，推荐）」——勾上时导出顶点会按 16 倍缩放。</li><li>点「开始转换」。状态依次显示「正在把模型送进内核…」「正在编译 OBJ…」「正在取回产物…」，完成后显示「完成：名称 → OBJ NKB（顶点 ×N），v N、f N、usemtl N，贴图 N 张」。</li><li>点「保存」把产物写进下载目录；点「分享」发送 <code>.obj</code> 等文件。</li></ol><h2 id="chain">和其他功能联动</h2>
+<ul class="chain-list"><li><b>和 Blockbench 配合</b>：在 <a href="blockbench.html">Blockbench</a> 里做好模型后导出 <code>.bbmodel</code>，再拿本页转成 OBJ。</li><li><b>转完怎么用</b>：OBJ 可用 <a href="3d-preview.html">3D 预览</a> 查看，或放进 Blender 等软件；需要别的格式用 <a href="../media/format-convert.html">格式转换</a>。</li></ul><h2 id="outputs">输出与产物</h2>
 <ul><li><code>内部存储/Download/MinewaysMobile/bb转obj/<源文件名>/</code>：<code>model.obj</code>、<code>model.mtl</code> 与全部贴图（按导出目录结构保存）。</li></ul><h2 id="tips">实用技巧</h2>
 <ul><li>大模型（几十 MB）送进内核和取回产物会稍慢，状态会持续更新；不要中途退出。</li><li>含网格/网格贴图的模型也能转；非常规贴图会被跳过并在状态/日志里说明。</li><li>转完想先看效果，可用首页「3D 预览」选导出的 <code>.obj</code>。</li></ul><h2 id="errors">常见报错</h2>
 <div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「内核启动失败：…」/「引擎响应超时（…）」</td><td>内置内核未就绪或超时。重启本页重试；仍失败可重启应用。</td></tr><tr><td class="q">「… 不是 Blockbench 项目文件（缺少 meta 字段）」</td><td>选的文件不是 <code>.bbmodel</code>。用 Blockbench 重新导出为 <code>.bbmodel</code> 再选。</td></tr><tr><td class="q">「文件超过 N MB 上限」/「无法读取文件」</td><td>文件过大或选择器 URI 失效。换较小的文件或重新选择。</td></tr><tr><td class="q">「引擎没有返回任何产物」/「OBJ 内容为空」</td><td>模型没有可导出的立方体/网格。确认模型在 Blockbench 里能正常显示。</td></tr><tr><td class="q">「保存 obj 失败」/「保存贴图失败」/「无法创建目录」</td><td>下载目录不可写或空间不足。清理空间后重新保存。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
@@ -290,7 +292,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">一步一步做</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

@@ -12,6 +12,7 @@ import html
 import json
 import re
 import shutil
+import subprocess
 from pathlib import Path
 from urllib.parse import quote
 
@@ -1222,15 +1223,44 @@ def build_404():
     p2.write_text(t, encoding="utf-8")
 
 
+def git_last_commit_dates():
+    """
+    一次性取每个 HTML 的最后提交日期，给 sitemap 的 <lastmod> 用。
+
+    搜索引擎判断「要不要重抓」主要看 lastmod；全站统一写构建日期等于每天都说
+    「全站都变了」，反而不可信。这里用真实提交日期，没有提交记录的（新页）留空。
+    """
+    try:
+        out = subprocess.check_output(
+            ["git", "log", "--name-only", "--format=@%cs", "--", "*.html"],
+            cwd=str(ROOT), text=True, errors="ignore")
+    except Exception:
+        return {}
+    dates, cur = {}, None
+    for line in out.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        if line.startswith("@"):
+            cur = line[1:]
+        elif cur and line not in dates:
+            # git log 是新→旧，第一次遇到就是最后一次改动
+            dates[line] = cur
+    return dates
+
+
 def build_indexes():
     titles = section_titles()
     urls = [n["path"] for n in LEAVES]
+    dates = git_last_commit_dates()
 
     # sitemap
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
         pri = "1.0" if u == "index.html" else ("0.8" if u.count("/") <= 1 or u.endswith("/index.html") else "0.6")
-        sm.append(f"  <url><loc>{esc(abs_url(u))}</loc><changefreq>weekly</changefreq><priority>{pri}</priority></url>")
+        lastmod = dates.get(u)
+        lm = f"<lastmod>{lastmod}</lastmod>" if lastmod else ""
+        sm.append(f"  <url><loc>{esc(abs_url(u))}</loc>{lm}<changefreq>weekly</changefreq><priority>{pri}</priority></url>")
     sm.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")

@@ -365,11 +365,17 @@ def breadcrumb_html(active, prefix):
     items = crumbs_for(active)
     parts = []
     for i, (label, href) in enumerate(items):
+        if i:
+            # 手机上只保留「首页 / 当前页」，中间的层级与分隔符都隐藏
+            mid = i < len(items) - 1
+            parts.append(f'<span class="sep{" sep-mid" if mid else ""}" aria-hidden="true">/</span>')
+        mid_item = 0 < i < len(items) - 1
+        cls = ' class="crumb-mid"' if mid_item else ""
         if href:
-            parts.append(f'<a href="{prefix}{href}">{esc(label)}</a>')
+            parts.append(f'<a{cls} href="{prefix}{href}">{esc(label)}</a>')
         else:
-            parts.append(f'<span aria-current="page">{esc(label)}</span>')
-    return '<nav class="breadcrumb" aria-label="面包屑">' + '<span class="sep" aria-hidden="true">/</span>'.join(parts) + "</nav>"
+            parts.append(f'<span{cls} aria-current="page">{esc(label)}</span>')
+    return '<nav class="breadcrumb" aria-label="面包屑">' + "".join(parts) + "</nav>"
 
 
 def breadcrumb_ld(active):
@@ -498,6 +504,7 @@ def page_shell(rel_path, title, desc, body, toc=None, active="", jsonld=None, ed
   <a class="brand" href="{prefix}index.html">
     {logo_img(prefix, "brand-logo", 26)}
     <span class="brand-name">AshenFlame Foundry</span>
+    <span class="brand-name-short">烬火文档</span>
     <span class="brand-sub">文档</span>
   </a>
   <nav class="topnav" aria-label="主导航">{nav_links}</nav>
@@ -619,7 +626,7 @@ def build_home():
     <div class="home-hero-text">
       <p class="eyebrow">官方文档 · {VERSION_LABEL}</p>
       <h1>AshenFlame Foundry 文档</h1>
-      <p class="lead">烬火工具箱的使用文档，分三大分类：<b>基础</b>（<b>教程</b>、<b>故障排查</b>、功能手册、在线工具）、<b>开发</b>（上架资源、发版、二次开发、插件开发预留）、<b>贡献</b>（改文档与联系）。教程是文档重点，按 8 个子分类组织。</p>
+      <p class="lead"><span class="lead-wide">烬火工具箱的使用文档，分三大分类：<b>基础</b>（<b>教程</b>、<b>故障排查</b>、功能手册、在线工具）、<b>开发</b>（上架资源、发版、二次开发、插件开发预留）、<b>贡献</b>（改文档与联系）。教程是文档重点，按 8 个子分类组织。</span><span class="lead-narrow">烬火工具箱官方文档：教程、故障排查、功能手册与在线工具，按你要做的事分类。</span></p>
     </div>
   </div>
   <div class="home-hero-actions">

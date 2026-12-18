@@ -169,6 +169,34 @@
     });
   }
 
+  // 表格真的横向溢出时才显示「左右滑动」提示
+  function markScrollableTables() {
+    document.querySelectorAll('.table-wrap').forEach(function (wrap) {
+      var table = wrap.querySelector('table');
+      wrap.classList.toggle('is-scrollable', !!table && table.scrollWidth > wrap.clientWidth + 2);
+    });
+  }
+  markScrollableTables();
+  var tableTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(tableTimer);
+    tableTimer = setTimeout(markScrollableTables, 120);
+  });
+
+  // 表格真的横向溢出时才显示「左右滑动」提示
+  function markScrollableTables() {
+    document.querySelectorAll('.table-wrap').forEach(function (wrap) {
+      var table = wrap.querySelector('table');
+      wrap.classList.toggle('is-scrollable', !!table && table.scrollWidth > wrap.clientWidth + 2);
+    });
+  }
+  markScrollableTables();
+  var tableTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(tableTimer);
+    tableTimer = setTimeout(markScrollableTables, 120);
+  });
+
   // TOC 高亮
   var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
   if (tocLinks.length && 'IntersectionObserver' in window) {

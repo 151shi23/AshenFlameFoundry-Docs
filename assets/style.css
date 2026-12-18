@@ -687,3 +687,69 @@ ul.req-list li { margin: 0 0 5px; }
 .deep-item ul { margin: 6px 0 0; padding-left: 20px; font-size: 13.5px; line-height: 1.8; color: var(--text-2); }
 .deep-item li { margin-bottom: 5px; }
 .deep-item code { font-size: 12.5px; }
+
+/* ── 手机适配补丁（最后加载，覆盖上面的规则） ── */
+.brand-name-short, .lead-narrow { display: none; }
+@media (max-width: 720px) {
+  .topbar { padding: 0 8px; gap: 4px; }
+  .brand-name { display: none; }
+  .brand-name-short { display: inline; }
+  .lead-wide { display: none; }
+  .lead-narrow { display: inline; }
+  .breadcrumb .crumb-mid, .breadcrumb .sep-mid { display: none; }
+  .icon-btn { width: 40px; height: 40px; }
+  .btn { min-height: 42px; }
+  .btn.sm { min-height: 40px; }
+  .quick-item { min-height: 54px; }
+  .start-card { padding: 14px 16px; }
+  .nav-sec-link, .nav-group > summary, .nav-link { padding-top: 10px; padding-bottom: 10px; }
+  .table-wrap.is-scrollable::after {
+    content: "← 左右滑动查看 →"; display: block;
+    text-align: right; font-size: 11px; color: var(--text-3); padding-top: 4px;
+  }
+}
+@media (max-width: 720px) {
+  .doc p, .doc li { font-size: 14.5px; line-height: 1.8; }
+  .plain-talk { font-size: 14.5px; }
+  .chain-list li, .err-card ol.steps > li { font-size: 14px; }
+  .table-wrap table { font-size: 13.5px; }
+}
+@media (max-width: 720px) {
+  .doc p, .doc li { font-size: 14.5px; line-height: 1.8; }
+  .plain-talk { font-size: 14.5px; }
+  .chain-list li, .err-card ol.steps > li { font-size: 14px; }
+  .table-wrap table { font-size: 13.5px; }
+}
+@media (max-width: 360px) {
+  .brand-name-short { font-size: 13px; }
+  .content-col { padding-left: 12px; padding-right: 12px; }
+  h1 { font-size: 23px; }
+  .home-hero h1 { font-size: 24px; }
+}
+
+/* ── 手机适配补丁（最后加载，覆盖上面的规则） ── */
+.brand-name-short, .lead-narrow { display: none; }
+@media (max-width: 720px) {
+  .topbar { padding: 0 8px; gap: 4px; }
+  .brand-name { display: none; }
+  .brand-name-short { display: inline; }
+  .lead-wide { display: none; }
+  .lead-narrow { display: inline; }
+  .breadcrumb .crumb-mid, .breadcrumb .sep-mid { display: none; }
+  .icon-btn { width: 40px; height: 40px; }
+  .btn { min-height: 42px; }
+  .btn.sm { min-height: 40px; }
+  .quick-item { min-height: 54px; }
+  .start-card { padding: 14px 16px; }
+  .nav-sec-link, .nav-group > summary, .nav-link { padding-top: 10px; padding-bottom: 10px; }
+  .table-wrap.is-scrollable::after {
+    content: "← 左右滑动查看 →"; display: block;
+    text-align: right; font-size: 11px; color: var(--text-3); padding-top: 4px;
+  }
+}
+@media (max-width: 360px) {
+  .brand-name-short { font-size: 13px; }
+  .content-col { padding-left: 12px; padding-right: 12px; }
+  h1 { font-size: 23px; }
+  .home-hero h1 { font-size: 24px; }
+}

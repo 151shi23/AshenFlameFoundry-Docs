@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>3D 预览 · AshenFlame Foundry 文档</title>
-<meta name="description" content="3D 预览：离线打开导出的 OBJ 与 MTL：单指旋转、双指缩放，自动读取同目录贴图；也可以直接选 .obj 文件，或选 ZIP 解包后预览。内置 three.js 查看器，在本机 WebView 里渲染。">
+<title>3D 预览：手机上转视角看模型 · AshenFlame Foundry 文档</title>
+<meta name="description" content="导入 OBJ 或存档后直接三维浏览，支持旋转缩放、线框切换，用于导出前确认框选范围和模型完整度。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/3d-preview.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
-<meta property="og:title" content="3D 预览">
-<meta property="og:description" content="3D 预览：离线打开导出的 OBJ 与 MTL：单指旋转、双指缩放，自动读取同目录贴图；也可以直接选 .obj 文件，或选 ZIP 解包后预览。内置 three.js 查看器，在本机 WebView 里渲染。">
+<meta property="og:title" content="3D 预览：手机上转视角看模型">
+<meta property="og:description" content="导入 OBJ 或存档后直接三维浏览，支持旋转缩放、线框切换，用于导出前确认框选范围和模型完整度。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/3d-preview.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "3D 预览", "description": "离线打开导出的 OBJ 与 MTL：单指旋转、双指缩放，自动读取同目录贴图；也可以直接选 .obj 文件，或选 ZIP 解包后预览。内置 three.js 查看器，在本机 WebView 里渲染。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/3d-preview.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "模型与 3D 创作 / 预览与陈列", "keywords": ["3D 预览", "preview", "模型与 3D 创作", "预览与陈列", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "基础", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/base/index.html"}, {"@type": "ListItem", "position": 3, "name": "功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 4, "name": "模型与 3D 创作", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html"}, {"@type": "ListItem", "position": 5, "name": "预览与陈列", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html#preview"}, {"@type": "ListItem", "position": 6, "name": "3D 预览", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/3d-preview.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "3D 预览", "description": "离线打开导出的 OBJ 与 MTL：单指旋转、双指缩放，自动读取同目录贴图；也可以直接选 .obj 文件，或选 ZIP 解包后预览。内置 three.js 查看器，在本机 WebView 里渲染。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/3d-preview.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "模型与 3D 创作 / 预览与陈列", "keywords": ["OBJ 在线 预览 手机", "MC 模型 3D 查看", "3D 模型 预览 安卓"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "基础", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/base/index.html"}, {"@type": "ListItem", "position": 3, "name": "功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 4, "name": "模型与 3D 创作", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html"}, {"@type": "ListItem", "position": 5, "name": "预览与陈列", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html#preview"}, {"@type": "ListItem", "position": 6, "name": "3D 预览", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/3d-preview.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -444,7 +444,7 @@
       <div class="foot-actions">
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/model.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%203D%20%E9%A2%84%E8%A7%88&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/model/3d-preview.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%203D%20%E9%A2%84%E8%A7%88%EF%BC%9A%E6%89%8B%E6%9C%BA%E4%B8%8A%E8%BD%AC%E8%A7%86%E8%A7%92%E7%9C%8B%E6%A8%A1%E5%9E%8B&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/model/3d-preview.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>

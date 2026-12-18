@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>存档转模型 · AshenFlame Foundry 文档</title>
-<meta name="description" content="存档转模型：把 Java 版存档（含自动解密的网易存档）离线导出成带贴图的 OBJ / MTL 模型。页面卡片名为「存档导出」，进入后标题是「存档转模型」；内核是原生 Mineways C++ 代码，导出在统一后台任务里执行。">
+<title>存档转 3D 模型：框选范围导出 OBJ · AshenFlame Foundry 文档</title>
+<meta name="description" content="在手机上打开存档、框选要导出的区域、选择材质模式，导出可直接导入 Blender 的 OBJ + MTL + 贴图。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/save-to-model.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
-<meta property="og:title" content="存档转模型">
-<meta property="og:description" content="存档转模型：把 Java 版存档（含自动解密的网易存档）离线导出成带贴图的 OBJ / MTL 模型。页面卡片名为「存档导出」，进入后标题是「存档转模型」；内核是原生 Mineways C++ 代码，导出在统一后台任务里执行。">
+<meta property="og:title" content="存档转 3D 模型：框选范围导出 OBJ">
+<meta property="og:description" content="在手机上打开存档、框选要导出的区域、选择材质模式，导出可直接导入 Blender 的 OBJ + MTL + 贴图。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/save-to-model.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "存档转模型", "description": "把 Java 版存档（含自动解密的网易存档）离线导出成带贴图的 OBJ / MTL 模型。页面卡片名为「存档导出」，进入后标题是「存档转模型」；内核是原生 Mineways C++ 代码，导出在统一后台任务里执行。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/save-to-model.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "存档与世界 / 存档导入与转换", "keywords": ["存档转模型", "export", "存档与世界", "存档导入与转换", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "基础", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/base/index.html"}, {"@type": "ListItem", "position": 3, "name": "功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 4, "name": "存档与世界", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html"}, {"@type": "ListItem", "position": 5, "name": "存档导入与转换", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html#import"}, {"@type": "ListItem", "position": 6, "name": "存档转模型", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/save-to-model.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "存档转模型", "description": "把 Java 版存档（含自动解密的网易存档）离线导出成带贴图的 OBJ / MTL 模型。页面卡片名为「存档导出」，进入后标题是「存档转模型」；内核是原生 Mineways C++ 代码，导出在统一后台任务里执行。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/save-to-model.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "存档与世界 / 存档导入与转换", "keywords": ["我的世界 存档 转 OBJ", "MC 存档 导出 3D 模型", "存档 转 Blender"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "基础", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/base/index.html"}, {"@type": "ListItem", "position": 3, "name": "功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 4, "name": "存档与世界", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html"}, {"@type": "ListItem", "position": 5, "name": "存档导入与转换", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html#import"}, {"@type": "ListItem", "position": 6, "name": "存档转模型", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/save-to-model.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -446,7 +446,7 @@
       <div class="foot-actions">
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/world.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E5%AD%98%E6%A1%A3%E8%BD%AC%E6%A8%A1%E5%9E%8B&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/world/save-to-model.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E5%AD%98%E6%A1%A3%E8%BD%AC%203D%20%E6%A8%A1%E5%9E%8B%EF%BC%9A%E6%A1%86%E9%80%89%E8%8C%83%E5%9B%B4%E5%AF%BC%E5%87%BA%20OBJ&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/local/world/save-to-model.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>

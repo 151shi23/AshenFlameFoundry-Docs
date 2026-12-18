@@ -15,6 +15,8 @@ import shutil
 import subprocess
 import time
 from pathlib import Path
+
+from seo import PAGE_SEO
 from urllib.parse import quote
 
 from content import CATEGORIES, TOOLS, GLOBAL_ERRORS
@@ -483,6 +485,13 @@ def toc_key(active):
 
 
 def page_shell(rel_path, title, desc, body, toc=None, active="", jsonld=None, edit_source="build.py", wide=False):
+    # 集中式 SEO 覆盖（seo.py），没配的页面沿用调用方传进来的默认值
+    _seo = PAGE_SEO.get(rel_path)
+    if _seo:
+        title = _seo.get("title") or title
+        desc = _seo.get("desc") or desc
+        if _seo.get("kw") and jsonld is not None:
+            jsonld["keywords"] = _seo["kw"]
     depth = rel_path.count("/")
     prefix = "../" * depth
     active = active or rel_path

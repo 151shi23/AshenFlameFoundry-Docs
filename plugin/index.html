@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>插件开发（预留） · AshenFlame Foundry 文档</title>
-<meta name="description" content="插件机制尚未在正式版开放。这里先放规划、安全边界、清单与接口草案，正式开放后再补全细节。">
+<title>插件系统：清单 / 生命周期 / API · AshenFlame Foundry 文档</title>
+<meta name="description" content="插件开发文档：manifest 字段、安装与卸载生命周期、宿主 API 能力边界，以及发布审核要求。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
-<meta property="og:title" content="插件开发（预留）">
-<meta property="og:description" content="插件机制尚未在正式版开放。这里先放规划、安全边界、清单与接口草案，正式开放后再补全细节。">
+<meta property="og:title" content="插件系统：清单 / 生命周期 / API">
+<meta property="og:description" content="插件开发文档：manifest 字段、安装与卸载生命周期、宿主 API 能力边界，以及发布审核要求。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "插件开发（预留）", "description": "插件机制尚未在正式版开放。这里先放规划、安全边界、清单与接口草案，正式开放后再补全细节。", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html", "inLanguage": "zh-CN", "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "插件开发（预留）", "description": "插件机制尚未在正式版开放。这里先放规划、安全边界、清单与接口草案，正式开放后再补全细节。", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html", "inLanguage": "zh-CN", "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}]}, "keywords": ["插件 开发 文档", "manifest 配置", "插件 API"]}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -424,7 +424,7 @@
       <div class="foot-actions">
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/structure.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E6%8F%92%E4%BB%B6%E5%BC%80%E5%8F%91%EF%BC%88%E9%A2%84%E7%95%99%EF%BC%89&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E6%8F%92%E4%BB%B6%E7%B3%BB%E7%BB%9F%EF%BC%9A%E6%B8%85%E5%8D%95%20/%20%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%20/%20API&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>导出 OBJ / 模型 · AshenFlame Foundry 文档</title>
-<meta name="description" content="导出 OBJ / 模型：存档识别、OBJ 导出与基岩 ⇄ Java 转换。">
+<meta name="description" content="导出 OBJ / 模型：存档识别、OBJ 导出与基岩 ⇄ Java 转换。每条都有原因与可执行步骤。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/errors/export-obj.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="导出 OBJ / 模型">
-<meta property="og:description" content="导出 OBJ / 模型：存档识别、OBJ 导出与基岩 ⇄ Java 转换。">
+<meta property="og:description" content="导出 OBJ / 模型：存档识别、OBJ 导出与基岩 ⇄ Java 转换。每条都有原因与可执行步骤。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/errors/export-obj.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/export-obj.html", "mainEntity": [{"@type": "Question", "name": "导出结果 0 个方块 / ERR files=0 / world too old", "acceptedAnswer": {"@type": "Answer", "text": "确认是 Java 版世界（有 region/）、维度选项正确、坐标框覆盖建筑；基岩版需先转 Java。检查 Y 范围与 X/Z 起点终点顺序。"}}, {"@type": "Question", "name": "地图是空的 / 只有一半", "acceptedAnswer": {"@type": "Answer", "text": "坐标范围太小或偏了；把起点/终点扩到建筑包围盒外沿。粘贴 6 个坐标时会自动逐轴排序，但仍要确认填的是同一对角。"}}, {"@type": "Question", "name": "材质不对 / 有贴图但 GUI 里看不到", "acceptedAnswer": {"@type": "Answer", "text": "检查「导出选项 → 材质与纹理」：整幅大图 / 单独纹理模式、自定义材质包是否选对并成功合成；重新导出前旧产物已被清掉，不会混入旧贴图。"}}, {"@type": "Question", "name": "导出的 ZIP 在文件管理器里找不到", "acceptedAnswer": {"@type": "Answer", "text": "到 Download/MinewaysMobile/ 查看（Android 11+ 公共下载目录）；应用内「导出目录」是 Android/data/com.mineways/files/exports/，可用「预览模型」或分享取出。"}}, {"@type": "Question", "name": "失败弹窗 / 想反馈问题", "acceptedAnswer": {"@type": "Answer", "text": "导出失败会写入本地报错文件并给出可长按选中的报告；点复制/分享把整段发给开发者。报告包含应用版本、系统/设备、参数与原生诊断。"}}, {"@type": "Question", "name": "导出很慢或内存不足", "acceptedAnswer": {"@type": "Answer", "text": "缩小坐标范围、开启面数简化、关闭不必要的选项（如肥大块/掏空）；超大模型建议分区导出。"}}, {"@type": "Question", "name": "取消导出后按钮仍不可用", "acceptedAnswer": {"@type": "Answer", "text": "等当前内核调用返回检查点后会自动恢复（任务中心会显示已取消）；仍异常则退出重进重导一次。"}}], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "基础", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/base/index.html"}, {"@type": "ListItem", "position": 3, "name": "报错排查", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/index.html"}, {"@type": "ListItem", "position": 4, "name": "存档与导出", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/index.html#save"}, {"@type": "ListItem", "position": 5, "name": "导出 OBJ 与模型", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/export-obj.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/export-obj.html", "mainEntity": [{"@type": "Question", "name": "导出结果 0 个方块 / ERR files=0 / world too old", "acceptedAnswer": {"@type": "Answer", "text": "选区没盖住建筑、维度选错，或直接拿基岩版存档来导。；确认是 Java 版世界（有 region/）；基岩版先在「基岩 → Java 转换」转完再导。；打开「导出选项 → 维度」，确认选的是建筑所在维度（主世界 / 下界 / 末地）。；坐标范围盖住建筑：不确定就先留空用默认 -64 / 319 / 64 导一次整图看效果。；看结果区里的原生报告（点「复制结果」），仍为 0 就把报告发邮箱。"}}, {"@type": "Question", "name": "地图是空的 / 只导出一半", "acceptedAnswer": {"@type": "Answer", "text": "坐标范围偏了或太小。；把起点 / 终点扩到建筑外沿再多留 16～32 格。；复制游戏里的 /tp ~ ~ ~ 坐标或网页上的坐标，直接粘进任意坐标框：3 个数填一组，6 个数同时填起点和终点，应用会自动按轴把小值放起点。；确认起点和终点是同一对角（最小角 + 最大角）。"}}, {"@type": "Question", "name": "材质不对 / 有贴图但预览里看不到", "acceptedAnswer": {"@type": "Answer", "text": "材质模式或自定义材质包选择不对。；「导出选项 → 材质与纹理」先改回「整幅大图（3 张马赛克）」重导一次对比。；用了自定义材质包：点「选择资源包(.zip)」时要选 .zip 文件本身，不是解压后的文件夹。；每次导出前都会清掉旧产物，不会混入上次贴图；还不对就把结果区报告发邮箱。"}}, {"@type": "Question", "name": "导出的 ZIP 在文件管理器里找不到", "acceptedAnswer": {"@type": "Answer", "text": "ZIP 放在公共下载目录，原始产物在应用私有目录，两个地方都可能被你翻错。；公共位置：内部存储/Download/MinewaysMobile/，文件名 mineways_export-时间.zip。；私有位置：Android/data/com.mineways/files/exports/，文件管理器看不到是正常的，用应用里的「预览模型」或分享按钮取出。；结果区有「已导出 ZIP：…」一行就按那个路径找；没有这一行说明 ZIP 开关关着或发布失败，原始产物仍在 exports/。"}}, {"@type": "Question", "name": "导出失败 / 想反馈问题", "acceptedAnswer": {"@type": "Answer", "text": "导出失败会自动写一份完整报告，里面已经带齐定位信息。；弹窗里点「复制」或「分享报错文件」。；报错文件也会留在 Download/MinewaysMobile/导出报错/。；把整段报告发到 1871915299@qq.com（含版本、机型、参数与原生输出，不用你再补）。"}}, {"@type": "Question", "name": "导出很慢或内存不足", "acceptedAnswer": {"@type": "Answer", "text": "范围太大、面数太多或选项太吃内存。；把坐标范围缩到建筑本身。；打开「面数简化（合并共面）」。；关掉不需要的选项（分组、单独纹理、自定义材质包等）。；超大建筑分成几块分别导出，再到电脑里合并。"}}, {"@type": "Question", "name": "取消导出后按钮仍不可用", "acceptedAnswer": {"@type": "Answer", "text": "原生内核要跑到下一个检查点才会响应取消。；等几秒，任务中心会把这条显示为已取消，按钮随之恢复。；超过 1 分钟仍未恢复：把应用划掉重进，重新导出一次。"}}], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "基础", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/base/index.html"}, {"@type": "ListItem", "position": 3, "name": "故障排查", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/index.html"}, {"@type": "ListItem", "position": 4, "name": "存档与导出", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/index.html#save"}, {"@type": "ListItem", "position": 5, "name": "导出 OBJ 与模型", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/export-obj.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -47,7 +47,7 @@
     <nav class="nav" aria-label="文档导航">
 <div class="nav-sec">
 <a class="nav-sec-link" href="../base/index.html">基础</a>
-<details class="nav-group"><summary><span class="sg-title">新手上路</span><span class="nav-count">12 篇</span></summary>
+<details class="nav-group"><summary><span class="sg-title">教程</span><span class="nav-count">25 篇</span></summary>
 <div class="nav-group-body">
 <div class="nav-sub">入门</div>
 <a class="nav-link nav-leaf" href="../start/what-is.html">这是什么</a>
@@ -58,26 +58,46 @@
 <a class="nav-link nav-leaf" href="../start/permissions.html">权限与 Shizuku</a>
 <a class="nav-link nav-leaf" href="../start/t-shizuku.html">Shizuku 从零安装</a>
 <a class="nav-link nav-leaf" href="../start/storage.html">数据与文件位置</a>
-<div class="nav-sub">跟着做</div>
-<a class="nav-link nav-leaf" href="../start/flow-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../start/flow-convert.html">基岩转 Java</a>
-<a class="nav-link nav-leaf" href="../start/flow-netease.html">网易存档</a>
-<div class="nav-sub">词典与问答</div>
-<a class="nav-link nav-leaf" href="../start/glossary.html">术语表</a>
-<a class="nav-link nav-leaf" href="../start/faq.html">常见问题</a>
-</div></details>
-<details class="nav-group"><summary><span class="sg-title">实用教程</span><span class="nav-count">8 篇</span></summary>
-<div class="nav-group-body">
-<div class="nav-sub">下载与安装</div>
+<a class="nav-link nav-leaf" href="../start/t-find-save.html">存档目录怎么选</a>
+<div class="nav-sub">核心教程 · 存档变模型</div>
+<a class="nav-link nav-leaf" href="../start/flow-model.html">存档转模型（Java 版）</a>
+<a class="nav-link nav-leaf" href="../start/flow-convert.html">基岩版：转 Java 再导出</a>
+<a class="nav-link nav-leaf" href="../start/flow-netease.html">网易版：解密后导出</a>
+<a class="nav-link nav-leaf" href="../start/t-import-3d.html">导出之后：预览与使用模型</a>
+<div class="nav-sub">核心教程 · 模型与素材</div>
+<a class="nav-link nav-leaf" href="../start/t-pack.html">材质包互转与自定义材质</a>
+<a class="nav-link nav-leaf" href="../start/t-png2model.html">图片转模型：像素画变 3D</a>
+<a class="nav-link nav-leaf" href="../start/t-prisma.html">Prisma3D 动画：适配与导入</a>
+<div class="nav-sub">核心教程 · 资源与渲染</div>
+<a class="nav-link nav-leaf" href="../start/t-plaza.html">资源广场：找资源到用上</a>
+<a class="nav-link nav-leaf" href="../start/t-blender.html">Blender 渲染入门</a>
+<div class="nav-sub">常见麻烦 · 下载与安装</div>
 <a class="nav-link nav-leaf" href="../start/t-slow-download.html">下载慢 / 下载失败</a>
 <a class="nav-link nav-leaf" href="../start/t-github-access.html">GitHub 访问不了</a>
 <a class="nav-link nav-leaf" href="../start/t-install-fail.html">安装失败与解析包错误</a>
 <a class="nav-link nav-leaf" href="../start/t-update.html">更新提示与覆盖安装</a>
-<div class="nav-sub">文件与模型</div>
+<div class="nav-sub">常见麻烦 · 文件与空间</div>
 <a class="nav-link nav-leaf" href="../start/t-find-files.html">找不到导出的文件</a>
 <a class="nav-link nav-leaf" href="../start/t-free-space.html">手机空间不足怎么清</a>
-<a class="nav-link nav-leaf" href="../start/t-find-save.html">存档目录怎么选</a>
-<a class="nav-link nav-leaf" href="../start/t-import-3d.html">模型导出后怎么打开</a>
+<div class="nav-sub">词典与问答</div>
+<a class="nav-link nav-leaf" href="../start/glossary.html">术语表</a>
+<a class="nav-link nav-leaf" href="../start/faq.html">常见问题</a>
+</div></details>
+<details class="nav-group" open><summary><span class="sg-title">故障排查</span><span class="nav-count">9 组</span></summary>
+<div class="nav-group-body">
+<div class="nav-sub">启动与权限</div>
+<a class="nav-link nav-leaf" href="../errors/install.html">安装与启动</a>
+<a class="nav-link nav-leaf" href="../errors/permission.html">权限与 Shizuku</a>
+<div class="nav-sub">存档与导出</div>
+<a class="nav-link nav-leaf" href="../errors/save-load.html">存档识别与加载</a>
+<a class="nav-link nav-leaf is-active" href="../errors/export-obj.html">导出 OBJ 与模型</a>
+<a class="nav-link nav-leaf" href="../errors/save-convert.html">存档转换（基岩 ⇄ Java）</a>
+<div class="nav-sub">文件与媒体</div>
+<a class="nav-link nav-leaf" href="../errors/storage.html">文件与存储</a>
+<a class="nav-link nav-leaf" href="../errors/network.html">网络与在线功能</a>
+<a class="nav-link nav-leaf" href="../errors/media.html">音频、视频与渲染</a>
+<div class="nav-sub">反馈</div>
+<a class="nav-link nav-leaf" href="../errors/logs.html">日志与问题回报</a>
 </div></details>
 <details class="nav-group"><summary><span class="sg-title">功能手册</span><span class="nav-count">50 项</span></summary>
 <div class="nav-group-body">
@@ -171,22 +191,6 @@
 <a class="nav-link nav-leaf" href="../online/w_stock.html">视频 / 图片素材<span class="nav-count">8</span></a>
 <a class="nav-link nav-leaf" href="../online/w_comm.html">社区 / 下载<span class="nav-count">8</span></a>
 </div></details>
-<details class="nav-group" open><summary><span class="sg-title">报错排查</span><span class="nav-count">9 组</span></summary>
-<div class="nav-group-body">
-<div class="nav-sub">启动与权限</div>
-<a class="nav-link nav-leaf" href="../errors/install.html">安装与启动</a>
-<a class="nav-link nav-leaf" href="../errors/permission.html">权限与 Shizuku</a>
-<div class="nav-sub">存档与导出</div>
-<a class="nav-link nav-leaf" href="../errors/save-load.html">存档识别与加载</a>
-<a class="nav-link nav-leaf is-active" href="../errors/export-obj.html">导出 OBJ 与模型</a>
-<a class="nav-link nav-leaf" href="../errors/save-convert.html">存档转换（基岩 ⇄ Java）</a>
-<div class="nav-sub">文件与媒体</div>
-<a class="nav-link nav-leaf" href="../errors/storage.html">文件与存储</a>
-<a class="nav-link nav-leaf" href="../errors/network.html">网络与在线功能</a>
-<a class="nav-link nav-leaf" href="../errors/media.html">音频、视频与渲染</a>
-<div class="nav-sub">反馈</div>
-<a class="nav-link nav-leaf" href="../errors/logs.html">日志与问题回报</a>
-</div></details>
 </div>
 <div class="nav-sec">
 <a class="nav-sec-link" href="../dev/index.html">开发</a>
@@ -254,12 +258,71 @@
   <div class="content-col">
     <main class="content" id="content">
 
-<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../errors/index.html">报错排查</a><span class="sep" aria-hidden="true">/</span><a href="../errors/index.html#save">存档与导出</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">导出 OBJ 与模型</span></nav>
+<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../errors/index.html">故障排查</a><span class="sep" aria-hidden="true">/</span><a href="../errors/index.html#save">存档与导出</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">导出 OBJ 与模型</span></nav>
 <article class="doc">
+<p class="eyebrow">报错排查</p>
 <h1>导出 OBJ / 模型</h1>
-<p class="lead">存档识别、OBJ 导出与基岩 ⇄ Java 转换。共 7 条。</p>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">导出结果 0 个方块 / ERR files=0 / world too old</td><td>确认是 Java 版世界（有 region/）、维度选项正确、坐标框覆盖建筑；基岩版需先转 Java。检查 Y 范围与 X/Z 起点终点顺序。</td></tr><tr><td class="q">地图是空的 / 只有一半</td><td>坐标范围太小或偏了；把起点/终点扩到建筑包围盒外沿。粘贴 6 个坐标时会自动逐轴排序，但仍要确认填的是同一对角。</td></tr><tr><td class="q">材质不对 / 有贴图但 GUI 里看不到</td><td>检查「导出选项 → 材质与纹理」：整幅大图 / 单独纹理模式、自定义材质包是否选对并成功合成；重新导出前旧产物已被清掉，不会混入旧贴图。</td></tr><tr><td class="q">导出的 ZIP 在文件管理器里找不到</td><td>到 Download/MinewaysMobile/ 查看（Android 11+ 公共下载目录）；应用内「导出目录」是 Android/data/com.mineways/files/exports/，可用「预览模型」或分享取出。</td></tr><tr><td class="q">失败弹窗 / 想反馈问题</td><td>导出失败会写入本地报错文件并给出可长按选中的报告；点复制/分享把整段发给开发者。报告包含应用版本、系统/设备、参数与原生诊断。</td></tr><tr><td class="q">导出很慢或内存不足</td><td>缩小坐标范围、开启面数简化、关闭不必要的选项（如肥大块/掏空）；超大模型建议分区导出。</td></tr><tr><td class="q">取消导出后按钮仍不可用</td><td>等当前内核调用返回检查点后会自动恢复（任务中心会显示已取消）；仍异常则退出重进重导一次。</td></tr></tbody></table></div>
-<p class="note">没有你要找的报错？回到 <a href="index.html">报错排查</a> 看其他分组，或带上日志反馈。</p>
+<p class="lead">存档识别、OBJ 导出与基岩 ⇄ Java 转换。共 7 条；每条都给出原因、可执行步骤，以及解决不了时的反馈渠道。</p>
+<section class="err-card">
+  <h3>导出结果 0 个方块 / ERR files=0 / world too old</h3>
+  <p class="err-why"><span class="err-tag">怎么回事</span>选区没盖住建筑、维度选错，或直接拿基岩版存档来导。</p>
+  <p class="err-tag er">照这样做</p>
+  <ol class="steps"><li>确认是 Java 版世界（有 <code>region/</code>）；基岩版先在「基岩 → Java 转换」转完再导。</li><li>打开「导出选项 → 维度」，确认选的是建筑所在维度（主世界 / 下界 / 末地）。</li><li>坐标范围盖住建筑：不确定就先留空用默认 -64 / 319 / 64 导一次整图看效果。</li><li>看结果区里的原生报告（点「复制结果」），仍为 0 就把报告发邮箱。</li></ol>
+  
+</section>
+<section class="err-card">
+  <h3>地图是空的 / 只导出一半</h3>
+  <p class="err-why"><span class="err-tag">怎么回事</span>坐标范围偏了或太小。</p>
+  <p class="err-tag er">照这样做</p>
+  <ol class="steps"><li>把起点 / 终点扩到建筑外沿再多留 16～32 格。</li><li>复制游戏里的 <code>/tp ~ ~ ~</code> 坐标或网页上的坐标，直接粘进任意坐标框：3 个数填一组，6 个数同时填起点和终点，应用会自动按轴把小值放起点。</li><li>确认起点和终点是同一对角（最小角 + 最大角）。</li></ol>
+  
+</section>
+<section class="err-card">
+  <h3>材质不对 / 有贴图但预览里看不到</h3>
+  <p class="err-why"><span class="err-tag">怎么回事</span>材质模式或自定义材质包选择不对。</p>
+  <p class="err-tag er">照这样做</p>
+  <ol class="steps"><li>「导出选项 → 材质与纹理」先改回「整幅大图（3 张马赛克）」重导一次对比。</li><li>用了自定义材质包：点「选择资源包(.zip)」时要选 <code>.zip</code> 文件本身，不是解压后的文件夹。</li><li>每次导出前都会清掉旧产物，不会混入上次贴图；还不对就把结果区报告发邮箱。</li></ol>
+  
+</section>
+<section class="err-card">
+  <h3>导出的 ZIP 在文件管理器里找不到</h3>
+  <p class="err-why"><span class="err-tag">怎么回事</span>ZIP 放在公共下载目录，原始产物在应用私有目录，两个地方都可能被你翻错。</p>
+  <p class="err-tag er">照这样做</p>
+  <ol class="steps"><li>公共位置：<code>内部存储/Download/MinewaysMobile/</code>，文件名 <code>mineways_export-时间.zip</code>。</li><li>私有位置：<code>Android/data/com.mineways/files/exports/</code>，文件管理器看不到是正常的，用应用里的「预览模型」或分享按钮取出。</li><li>结果区有「已导出 ZIP：…」一行就按那个路径找；没有这一行说明 ZIP 开关关着或发布失败，原始产物仍在 <code>exports/</code>。</li></ol>
+  
+</section>
+<section class="err-card">
+  <h3>导出失败 / 想反馈问题</h3>
+  <p class="err-why"><span class="err-tag">怎么回事</span>导出失败会自动写一份完整报告，里面已经带齐定位信息。</p>
+  <p class="err-tag er">照这样做</p>
+  <ol class="steps"><li>弹窗里点「复制」或「分享报错文件」。</li><li>报错文件也会留在 <code>Download/MinewaysMobile/导出报错/</code>。</li><li>把整段报告发到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>（含版本、机型、参数与原生输出，不用你再补）。</li></ol>
+  
+</section>
+<section class="err-card">
+  <h3>导出很慢或内存不足</h3>
+  <p class="err-why"><span class="err-tag">怎么回事</span>范围太大、面数太多或选项太吃内存。</p>
+  <p class="err-tag er">照这样做</p>
+  <ol class="steps"><li>把坐标范围缩到建筑本身。</li><li>打开「面数简化（合并共面）」。</li><li>关掉不需要的选项（分组、单独纹理、自定义材质包等）。</li><li>超大建筑分成几块分别导出，再到电脑里合并。</li></ol>
+  
+</section>
+<section class="err-card">
+  <h3>取消导出后按钮仍不可用</h3>
+  <p class="err-why"><span class="err-tag">怎么回事</span>原生内核要跑到下一个检查点才会响应取消。</p>
+  <p class="err-tag er">照这样做</p>
+  <ol class="steps"><li>等几秒，任务中心会把这条显示为已取消，按钮随之恢复。</li><li>超过 1 分钟仍未恢复：把应用划掉重进，重新导出一次。</li></ol>
+  
+</section>
+
+<div class="help-box" id="help">
+  <h2>按上面做完还不行？走这三个渠道</h2>
+  <ol class="steps">
+    <li><b>发邮件（最直接）</b>：打开「关于 → 诊断 → 日志记录」，点「复制并关闭」或「分享」，把日志连同问题现象、应用版本（关于 → 概览）和手机型号发到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>。导出 / 转换失败就直接点弹窗里的「分享报错文件」。</li>
+    <li><b>GitHub Issue</b>：能访问 GitHub 时到 <a href="https://github.com/151shi23/AshenFlameFoundry/issues" target="_blank" rel="noopener">Issues</a> 提，附版本号、日志与复现步骤。</li>
+    <li><b>抖音主页</b>：<a href="https://www.douyin.com/search/32811719925" target="_blank" rel="noopener">抖音主页</a> 有开发进度与新版本演示，也可以直接留言。</li>
+  </ol>
+</div>
+
+<p class="note">没找到你要找的？回到 <a href="index.html">报错排查</a> 看其他分组，或到 <a href="../start/faq.html">常见问题</a>。</p>
 </article>
 
     </main>

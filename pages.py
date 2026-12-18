@@ -13,6 +13,16 @@ PAGES["start/install.html"] = {
     "title": "安装与更新",
     "desc": "AshenFlame Foundry 的系统要求、覆盖安装、更新闸门规则与版本号说明。",
     "plain": "装它和装普通手机软件一样：下载 APK、点开、允许安装。以后出新版直接再装一次覆盖上去就行，不用先卸载，数据也不会丢。",
+    "chain": [
+ [
+  "装完先跑通一次",
+  "安装后按「<a href=\"quickstart.html\">5 分钟上手</a>」跑一次「<a href=\"flow-model.html\">存档转模型</a>」，能导出就说明核心环境正常。"
+ ],
+ [
+  "更新下载慢",
+  "更新弹窗打开的是 GitHub 直链；慢时按「<a href=\"t-slow-download.html\">下载慢 / 下载失败</a>」里的镜像链接下载。"
+ ]
+],
     "toc": [("require", "系统要求"), ("install", "安装与覆盖"), ("gate", "更新闸门"), ("version", "版本号")],
     "html": """
 <h1>安装与更新</h1>
@@ -57,6 +67,16 @@ PAGES["start/install.html"] = {
 PAGES["start/ui.html"] = {
     "title": "界面与导航",
     "desc": "AshenFlame Foundry 的首页页签、搜索、关于页二级菜单、入口规则与主题。",
+    "chain": [
+ [
+  "联动入口",
+  "「存档转模型」里点「去导出模型」「预览模型（自动贴图）」会直接跳到对应功能并自动带入数据，不用手动复制文件。"
+ ],
+ [
+  "统一层入口",
+  "任务中心、消息中心、存储中心只在「关于 → 快捷入口」，页面不会重复放；后台任务进度去「<a href=\"../local/about/job-center.html\">任务中心</a>」看。"
+ ]
+],
     "toc": [("tabs", "底部页签"), ("search", "搜索"), ("about", "关于页"), ("entries", "入口规则"), ("theme", "主题")],
     "html": """
 <h1>界面与导航</h1>
@@ -103,6 +123,20 @@ PAGES["start/ui.html"] = {
 PAGES["start/permissions.html"] = {
     "title": "权限与兼容",
     "desc": "AshenFlame Foundry 需要哪些权限、用在哪里，以及 Shizuku 的安装与授权方式。",
+    "chain": [
+ [
+  "授权后能串起来",
+  "Shizuku 授权后：「<a href=\"flow-netease.html\">网易存档解密</a>」提权扫描 → 导出副本 →「<a href=\"flow-model.html\">存档转模型</a>」；「<a href=\"../local/model/blender-render.html\">Blender 渲染</a>」也才有授权去装环境与渲染。"
+ ],
+ [
+  "本地播放器",
+  "授权后「<a href=\"../local/media/local-player.html\">本地播放器</a>」能扫全盘的 KGM 音乐。"
+ ],
+ [
+  "不授权",
+  "其它离线功能照常用，不影响导出与转换。"
+ ]
+],
     "toc": [("perms", "权限清单"), ("shizuku", "Shizuku"), ("compat", "系统兼容")],
     "html": """
 <h1>权限与兼容</h1>
@@ -142,6 +176,16 @@ PAGES["start/permissions.html"] = {
 PAGES["start/storage.html"] = {
     "title": "数据与文件位置",
     "desc": "AshenFlame Foundry 的产物、缓存、日志与任务历史分别保存在哪里，怎么取出与清理。",
+    "chain": [
+ [
+  "产物接力",
+  "「<a href=\"flow-convert.html\">基岩转 Java</a>」把世界写到 <code>converted/world</code>，点「去导出模型」就带到「存档转模型」接着导出；查具体路径看「<a href=\"t-find-files.html\">找不到导出的文件</a>」。"
+ ],
+ [
+  "清理",
+  "「<a href=\"../local/about/storage-center.html\">存储中心</a>」只清缓存，不动产物；旧 ZIP 与转换结果要自己按目录删。"
+ ]
+],
     "toc": [("map", "文件位置地图"), ("clean", "清理与迁移")],
     "html": """
 <h1>数据与文件位置</h1>
@@ -174,88 +218,228 @@ PAGES["start/storage.html"] = {
 
 PAGES["start/flow-model.html"] = {
     "title": "存档转模型：把游戏里的房子变成 3D 模型",
-    "desc": "用四条指令完成 Java 版存档到带贴图 OBJ 模型的导出。",
+    "desc": "Java 版存档导出成带贴图 OBJ 的完整教程：选存档、框范围、选项、导出、检查结果与卡住怎么办。",
     "plain": "「存档转模型」说白了就是：把你在《我的世界》里盖的房子、挖的地形，打包成一个 3D 模型文件（OBJ）。有了它，就能在 Blender、Prisma3D 这类软件里打开、做动画，甚至拿去 3D 打印。",
-    "toc": [("steps", "操作步骤"), ("check", "检查结果"), ("next", "下一步")],
+    "chain": [
+ [
+  "转格式 → 导出",
+  "基岩存档先在「<a href=\"flow-convert.html\">基岩 → Java 转换</a>」转好，点「去导出模型」自动带入；网易存档先在「<a href=\"flow-netease.html\">网易存档解密</a>」导出副本。"
+ ],
+ [
+  "导出 → 预览 / 动画 / 编辑",
+  "点「预览模型（自动贴图）」进「<a href=\"t-import-3d.html\">3D 预览与使用</a>」；做动画打开「适配 Prisma3D」，见「<a href=\"t-prisma.html\">Prisma3D 动画</a>」。"
+ ],
+ [
+  "导出 → 自定义材质",
+  "想换掉方块外观，先按「<a href=\"t-pack.html\">材质包互转与自定义材质</a>」转好资源包，再在导出选项里选中它。"
+ ]
+],
+    "toc": [("what", "这篇教程做什么"), ("ready", "开始前准备"), ("steps", "一步一步做"), ("check", "检查做对了没"), ("trouble", "卡住了？"), ("next", "下一步")],
     "html": """
 <h1>存档转模型：把游戏里的房子变成 3D 模型</h1>
-<p class="lead">适合 Java 版存档（含自动解密的网易存档）。每个按钮与字段的完整说明见 <a href="{p}local/world/save-to-model.html">存档转模型</a>。</p>
+<p class="lead">最常用的核心教程：把 Java 版存档里的建筑导出成带贴图的 OBJ 模型，全程离线。跟着做一遍，后面其它功能就都会用了。</p>
 
-<h2 id="steps">操作步骤</h2>
+<h2 id="what">这篇教程做什么</h2>
+<p>完成后你会得到：一个 ZIP 压缩包，里面是 <code>mineways_export.obj</code>（模型形状）、<code>mineways_export.mtl</code>（材质）和 <code>tex/</code>（贴图）。它可以在本应用里转着预览，也能拿到 Blender、Prisma3D、Blockbench 里用。</p>
+
+<h2 id="ready">开始前准备</h2>
+<ul>
+  <li>一个 <b>Java 版</b>存档：文件夹里同时有 <code>level.dat</code> 和 <code>region/</code> 文件夹（选存档只认 <code>level.dat</code>，见 <a href="{p}start/t-find-save.html">存档目录怎么选</a>）。</li>
+  <li>存档是<b>基岩版</b>（有 <code>db/</code> 没 <code>region/</code>）→ 先看 <a href="{p}start/flow-convert.html">基岩版：转 Java 再导出</a>。</li>
+  <li>存档是<b>网易版</b>（加密）→ 先看 <a href="{p}start/flow-netease.html">网易版：解密后导出</a>。</li>
+  <li>建议留 2 GB 以上空间（导出会生成模型与贴图）。</li>
+</ul>
+
+<h2 id="steps">一步一步做</h2>
 <ol class="steps">
-  <li><strong>选存档</strong>：首页进入「存档导出」，点「选择存档目录」，选到含 <code>level.dat</code> 的那一层（就是点进去能看到 <code>region</code> 文件夹的那一层）。</li>
-  <li><strong>框范围</strong>：填起点 / 终点坐标，或把 3 个 / 6 个数直接粘进任意一格；留空按 -64 / 319 / 64（大概就是整张图中间那一块，够用）。</li>
-  <li><strong>调选项</strong>：默认即可；需要分组、材质、维度、旋转时点「导出选项」。</li>
-  <li><strong>导出</strong>：点「开始导出 OBJ」，完成后到 <code>Download/MinewaysMobile/</code> 取 ZIP，或点「预览模型（自动贴图）」直接看。</li>
+  <li><b>打开功能</b>：首页 → 全部 → 点「存档导出」（进入后标题是「存档转模型」）。</li>
+  <li><b>选存档</b>：在「1 · 存档」卡点「选择存档目录」，在系统文件选择器里点进你的世界文件夹，<b>选到含 <code>level.dat</code> 的那一层</b>（同层能看到 <code>region</code> 文件夹）。应用会把整个目录复制到自己的工作目录，结果区显示「世界目录已就绪，已读取 N 个文件。」并列出存档信息。</li>
+  <li><b>选错层级怎么办</b>：不用慌，结果区会直接告诉你是哪种情况——看到「这层目录里没有 level.dat（不是存档根目录）」就再往里或往外找一层；看到「这是基岩版存档，不能直接导出 OBJ」就点弹窗里的「去「转换」页」。</li>
+  <li><b>框范围</b>：进入「2 · 框选范围」。起点默认 -64 / -64 / -64，终点默认 64 / 319 / 64，<b>整张图导出可以直接跳过这步</b>。只导建筑就填建筑外围的起点（最小角）和终点（最大角）。<br>小技巧：把游戏里 <code>/tp ~ ~ ~</code> 的坐标或网页上的坐标复制，<b>直接粘进任意一个坐标框</b>——3 个数填一组，6 个数同时填起点和终点，支持 <code>X: -7 Y: -53 Z: -7</code> 这种写法；按轴自动把小的放起点、大的放终点。</li>
+  <li><b>确认选项</b>：进入「3 · 输出与选项」。默认就能导：输出格式是 Wavefront OBJ、面剔除方案「标准」、面数简化关闭。需要更多设置点「导出选项」：
+    <ul>
+      <li><b>材质与纹理</b>：默认「整幅大图 3 张马赛克」；可选单独纹理、实体材质颜色等。</li>
+      <li><b>维度</b>：建筑在下界 / 末地时务必在这里切对，否则导出的是另一张地图。</li>
+      <li><b>适配 Prisma3D</b>：要拿去做动画就打开（见 <a href="{p}start/t-prisma.html">Prisma3D 动画</a>）。</li>
+      <li><b>自定义材质包</b>：想用自己喜欢的材质，见 <a href="{p}start/t-pack.html">材质包互转与自定义材质</a>。</li>
+      <li><b>ZIP</b>：默认开，导出成功后自动打包到下载目录。</li>
+    </ul>
+    改动会自动保存，下次导出沿用。</li>
+  <li><b>开始导出</b>：点「开始导出 OBJ」。导出前会先校验：没选目录提示「请先选择存档目录」；缺 <code>level.dat</code> 提示「该目录不是有效的存档（缺少 level.dat）」；X 或 Z 起点大于终点提示「X/Z 选区范围不正确（起点应小于等于终点）」；Y 写反了会自动对调并提示。</li>
+  <li><b>等它跑完</b>：导出在任务中心里执行（任务名「存档导出 · 世界名」），进度条和结果区实时更新；切到后台不会中断，也可以到「关于 → 快捷入口 → 任务中心」看进度。</li>
 </ol>
 
-<h2 id="check">检查结果</h2>
+<h2 id="check">检查做对了没</h2>
 <ul>
-  <li>结果区会显示完整报告（环境信息、参数、原生核心输出；成功时还会有「已导出 ZIP：路径（N 个文件，大小）」一行）；可点「复制结果」「分享结果」。</li>
-  <li>ZIP 在 <code>Download/MinewaysMobile/</code>；原始 OBJ / MTL / tex 在应用目录 <code>files/exports/</code>。</li>
-  <li>导出 0 个方块：先看 <a href="{p}errors/export-obj.html">导出 OBJ 报错</a>。</li>
+  <li>结果区出现 <b>「已导出 ZIP：路径（N 个文件，大小）」</b>——有这一行才算成功；失败会弹报错对话框。</li>
+  <li>文件管理器里去 <code>内部存储/Download/MinewaysMobile/</code>，能看到 <code>mineways_export-时间.zip</code>。</li>
+  <li>点结果下方的「预览模型（自动贴图）」，应该能在本机转着看带贴图的模型。</li>
+  <li>原始产物在 <code>Android/data/com.mineways/files/exports/</code>（OBJ / MTL / <code>tex/</code>），需要时用「分享结果」取出。</li>
 </ul>
+
+<h2 id="trouble">卡住了？</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>提示 / 现象</th><th>怎么办</th></tr></thead>
+<tbody>
+<tr><td>「这层目录里没有 level.dat」</td><td>选到了世界文件夹的上一层或子文件夹。重新点进含 <code>level.dat</code> 那一层再选。</td></tr>
+<tr><td>「这是基岩版存档，不能直接导出 OBJ」</td><td>点弹窗的「去「转换」页」把存档转成 Java 版，成功后再点「去导出模型」。</td></tr>
+<tr><td>导出结果 0 个方块 / ERR files=0</td><td>先确认维度（导出选项 → 维度）和坐标范围是否盖住建筑；详情见 <a href="{p}errors/export-obj.html">导出 OBJ 报错</a>。</td></tr>
+<tr><td>勾了 ZIP 但没生成 ZIP</td><td>看结果区有没有「已导出 ZIP」一行；关掉了 ZIP 或发布失败时原始产物仍在 <code>files/exports/</code>，可用「预览模型」或分享取出。</td></tr>
+<tr><td>导出取消后按钮没恢复</td><td>等几秒到检查点就会恢复；超过 1 分钟仍卡，划掉应用重进再导。</td></tr>
+</tbody>
+</table></div>
+<p>完整选项与报错见功能页：<a href="{p}local/world/save-to-model.html">存档转模型</a>；全部报错见 <a href="{p}errors/export-obj.html">导出 OBJ / 模型</a>。</p>
 
 <h2 id="next">下一步</h2>
 <ul>
-  <li>基岩版存档不能直接导出，先走 <a href="{p}start/flow-convert.html">基岩转 Java</a>，转完点「去导出模型」会自动回到这里。</li>
-  <li>网易版存档先走 <a href="{p}start/flow-netease.html">网易存档解密</a>。</li>
+  <li>拿到模型之后怎么预览、在电脑打开：<a href="{p}start/t-import-3d.html">导出之后：预览与使用模型</a>。</li>
+  <li>想用自己的材质：<a href="{p}start/t-pack.html">材质包互转与自定义材质</a>。</li>
+  <li>拿去做动画：<a href="{p}start/t-prisma.html">Prisma3D 动画</a>。</li>
 </ul>
 """,
 }
-
 PAGES["start/flow-convert.html"] = {
     "title": "基岩转 Java：把基岩版存档翻译成 Java 版",
-    "desc": "把基岩版世界转换成 Java 版世界，再继续导出 OBJ 的完整路径。",
+    "desc": "把基岩版世界用内置转换器转成 Java 版，再「去导出模型」直接导出 OBJ 的完整教程与卡住怎么办。",
     "plain": "「基岩版」和「Java 版」是《我的世界》两种不同的存档格式，可以理解成两种方言。导出模型的内核只听得懂 Java 版，所以基岩版存档要先在这里「翻译」一遍，转完就能直接导出模型。",
-    "toc": [("steps", "操作步骤"), ("check", "检查结果")],
+    "chain": [
+ [
+  "转完直接导出",
+  "「去导出模型」把 <code>converted/world</code> 自动带入「<a href=\"flow-model.html\">存档转模型</a>」，接着框范围、点「开始导出 OBJ」即可。"
+ ],
+ [
+  "结果被覆盖",
+  "<code>converted/world</code> 每次转换都会替换成最新结果；要留旧结果先复制出去，见「<a href=\"t-find-files.html\">找不到导出的文件</a>」。"
+ ],
+ [
+  "任务进度",
+  "转换在后台跑，进度和取消都在「<a href=\"../local/about/job-center.html\">任务中心</a>」。"
+ ]
+],
+    "toc": [("what", "这篇教程做什么"), ("ready", "开始前准备"), ("steps", "一步一步做"), ("check", "检查做对了没"), ("trouble", "卡住了？"), ("next", "下一步")],
     "html": """
 <h1>基岩转 Java：把基岩版存档翻译成 Java 版</h1>
-<p class="lead">基岩版世界不能被 Mineways 内核直接导出，需要先用内置的 Chunker 内核转成 Java 版。完整说明见 <a href="{p}local/world/bedrock-to-java.html">存档格式转换</a>。</p>
+<p class="lead">基岩版存档不能直接导出模型。先用内置的 Chunker 内核把它转成 Java 版，转完点「去导出模型」，应用会自动把它带进导出页。</p>
 
-<h2 id="steps">操作步骤</h2>
+<h2 id="what">这篇教程做什么</h2>
+<p>把基岩版世界（<code>level.dat</code> + <code>db/</code>）转成 Java 版结构（<code>level.dat</code> + <code>region/</code>），输出到 <code>converted/world</code>，再接着导出成 3D 模型。原始存档不会被改动——应用是复制一份到自己的目录再转的。</p>
+
+<h2 id="ready">开始前准备</h2>
+<ul>
+  <li>基岩版存档文件夹：里面同时有 <code>level.dat</code> 和 <code>db/</code> 文件夹。</li>
+  <li>存储空间：转换会先复制一份再转，准备约 2 倍于存档的空间。</li>
+  <li>不用先装别的软件：转换内核（Chunker）已经内置。</li>
+</ul>
+
+<h2 id="steps">一步一步做</h2>
 <ol class="steps">
-  <li>首页进入「基岩 → Java 转换」，点「选择要转换的存档目录」，选到含 <code>level.dat</code> 与 <code>db/</code> 的存档根目录（点进去能看到 <code>db</code> 文件夹的那一层）。</li>
-  <li>在「2 · 目标格式」的「转换为」下拉框选 Java 版目标，点「开始转换」；结果区先显示准备提示，随后进度条按百分比推进。</li>
-  <li>转换成功后结果区出现「去导出模型」「打开输出目录」两个按钮。点「去导出模型」，应用会把转好的 Java 版世界 <code>converted/world</code> 自动带进「存档转模型」页并切到导出页，提示「已带入转换结果，可以直接导出 OBJ」。</li>
-  <li>后续同 <a href="{p}start/flow-model.html">存档转模型</a>：框范围、导出 OBJ。</li>
+  <li><b>打开功能</b>：首页 → 全部 → 点「基岩 → Java 转换」（进入后标题「存档格式转换」）。<br>也可以从「存档转模型」进：页面里有「基岩版？去转换」，或者直接选基岩版存档时弹窗里的「去「转换」页」。</li>
+  <li><b>选输入存档</b>：在「1 · 输入存档」卡点「选择要转换的存档目录」，点进存档文件夹，<b>选到含 <code>level.dat</code> 与 <code>db/</code> 的那一层</b>。结果区先后显示「已选择目录，正在读取存档文件…」「已载入存档「名称」，共读取 N 个文件。」（网易加密存档会附「已解密 N 个文件」）。</li>
+  <li><b>选目标格式</b>：在「2 · 目标格式」的「转换为」下拉框里选 <b>Java 版</b>目标（列表里就是内核支持的输出格式）。</li>
+  <li><b>开始转换</b>：在「3 · 转换」卡点「开始转换」。结果区先显示「正在准备转换（首次使用会解压内置映射，稍等）…」，然后进度条按百分比推进、显示「转换进度：N%」。中途可点「取消转换」。</li>
+  <li><b>点「去导出模型」</b>：转换成功后会出现两个按钮，点<b>「去导出模型」</b>。应用会把转好的 <code>converted/world</code> 自动带入「存档转模型」页并切到导出页，提示「已带入转换结果，可以直接导出 OBJ」。</li>
+  <li><b>继续导出</b>：回到 <a href="{p}start/flow-model.html">存档转模型</a> 的第 4 步：框范围（整图可跳过）→ 点「开始导出 OBJ」。</li>
 </ol>
 
-<h2 id="check">检查结果</h2>
+<h2 id="check">检查做对了没</h2>
 <ul>
-  <li>转换结果在 <code>Android/data/com.mineways/files/converted/world/</code>，应含 <code>level.dat</code> 与 <code>region/</code>；同名输出目录会被覆盖，需要保留请先自行复制。</li>
-  <li>点「去导出模型」时若提示「输出世界还不存在，请先完成一次转换」，说明 <code>converted/world/level.dat</code> 还不存在；先确认转换成功，或按 <a href="{p}errors/save-convert.html">存档转换报错</a> 排查。</li>
+  <li>转换结果目录 <code>Android/data/com.mineways/files/converted/world/</code> 里应有 <code>level.dat</code> 和 <code>region/</code> 文件夹。</li>
+  <li>点「去导出模型」后页面标题变成「存档转模型」，存档路径一栏已经填好，并弹出「已带入转换结果，可以直接导出 OBJ」。</li>
+  <li>如果点「去导出模型」时提示「输出世界还不存在，请先完成一次转换」——说明转换还没成功或没转完，回转换页确认结果。</li>
+</ul>
+
+<h2 id="trouble">卡住了？</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>提示 / 现象</th><th>怎么办</th></tr></thead>
+<tbody>
+<tr><td>「所选存档无效（缺少 level.dat）。」</td><td>选错层级了。重新选到含 <code>level.dat</code> 的那一层（基岩版同层带 <code>db/</code>）。</td></tr>
+<tr><td>转换失败或一直 0%</td><td>看结果区原文：常见是缺 <code>level.dat</code>、存档损坏、空间不足或转换方向选反了。换一个小存档对比测试。</td></tr>
+<tr><td>转换完导出说没有 region/</td><td>「转换为」没选 Java 版目标，重新转一次。</td></tr>
+<tr><td>同名输出目录被覆盖</td><td><code>converted/world</code> 每次转换都会替换成最新结果；需要保留旧结果就先复制出去。</td></tr>
+</tbody>
+</table></div>
+<p>完整说明见功能页：<a href="{p}local/world/bedrock-to-java.html">存档格式转换</a>；报错见 <a href="{p}errors/save-convert.html">存档转换（基岩 ⇄ Java）</a>。</p>
+
+<h2 id="next">下一步</h2>
+<ul>
+  <li>接着导出模型：<a href="{p}start/flow-model.html">存档转模型（Java 版）</a>。</li>
+  <li>导出后预览与使用：<a href="{p}start/t-import-3d.html">导出之后：预览与使用模型</a>。</li>
 </ul>
 """,
 }
-
 PAGES["start/flow-netease.html"] = {
     "title": "网易存档：解密后再导出",
-    "desc": "扫描网易版加密存档、解密导出副本，再转成 OBJ 模型的路径。",
+    "desc": "扫描网易版加密存档、解密导出副本、自动设为当前存档，再导出 OBJ 的完整教程与卡住怎么办。",
     "plain": "网易版存档是加了密的，直接打不开。这一步相当于用工具把存档复制一份「能读的副本」出来，原存档不动；之后拿这份副本去导出模型。",
-    "toc": [("steps", "操作步骤"), ("check", "检查结果")],
+    "chain": [
+ [
+  "解密 → 导出",
+  "导出副本后应用已自动设为当前存档：切到「<a href=\"flow-model.html\">存档转模型</a>」直接点「开始导出 OBJ」。"
+ ],
+ [
+  "扫不到",
+  "用 Shizuku 提权（见「<a href=\"t-shizuku.html\">Shizuku 从零安装</a>」）或「手动指定存档文件夹」；两者都在这页里。"
+ ],
+ [
+  "导出后",
+  "预览与电脑打开见「<a href=\"t-import-3d.html\">导出之后：预览与使用模型</a>」。"
+ ]
+],
+    "toc": [("what", "这篇教程做什么"), ("ready", "开始前准备"), ("steps", "一步一步做"), ("check", "检查做对了没"), ("trouble", "卡住了？"), ("next", "下一步")],
     "html": """
 <h1>网易存档：解密后再导出</h1>
-<p class="lead">网易版存档是加密的，需要先导出解密副本，再用副本导出模型。完整字段见 <a href="{p}local/world/netease-decrypt.html">网易存档解密</a>。</p>
+<p class="lead">网易版存档是加密的。先在「网易存档解密」里扫出来、导出成普通存档副本，应用会自动把它设为当前存档，切回「存档转模型」直接导出就行。</p>
 
-<h2 id="steps">操作步骤</h2>
+<h2 id="what">这篇教程做什么</h2>
+<p>扫描本机网易版《我的世界》的存档，把加密的存档复制一份并解密到 <code>Download/MinewaysMobile/网易存档/</code>，同时自动设为「存档转模型」的当前存档。原存档只读不改。</p>
+
+<h2 id="ready">开始前准备</h2>
+<ul>
+  <li>手机上装有网易版《我的世界》，并且里面有你想要的存档。</li>
+  <li>建议装好 <a href="{p}start/t-shizuku.html">Shizuku</a>（可选）：Android 11 以后系统会隔离 <code>Android/data</code>，普通扫描扫不到时要用「Shizuku 提权扫描」。</li>
+  <li>存储空间：解密会生成一份完整副本，留出与存档差不多的空间。</li>
+</ul>
+
+<h2 id="steps">一步一步做</h2>
 <ol class="steps">
-  <li>首页进入「网易存档解密」，点「扫描网易版存档」。被系统隔离时改用「Shizuku 提权扫描（被系统隔离时用）」，或点「手动指定存档文件夹」选到含 <code>level.dat</code> 的那一层（直接解密导出）。</li>
-  <li>扫描完成后在「选择要导出的存档」列表里点一个存档，再点「解密并导出到下载目录」。</li>
-  <li>完成提示「已导出到下载目录」，状态区显示「落点：<路径>（可直接在「导出」页转 OBJ）」；副本位于 <code>Download/MinewaysMobile/网易存档/</code>，并会自动设为当前世界。</li>
-  <li>回到「存档转模型」，按 <a href="{p}start/flow-model.html">存档转模型</a> 继续导出 OBJ（路径已自动填好）。</li>
+  <li><b>打开功能</b>：首页 → 全部 → 点「网易存档解密」。</li>
+  <li><b>扫描</b>：点「扫描网易版存档」，状态文字显示「正在扫描网易版存档…（Android/data 被系统隔离时，请改用 Shizuku 提权扫描）」。<br>扫不到时二选一：
+    <ul>
+      <li>点「Shizuku 提权扫描（被系统隔离时用）」（未授权会先弹授权）；</li>
+      <li>点「手动指定存档文件夹」，直接选到含 <code>level.dat</code> 的那一层。</li>
+    </ul>
+  </li>
+  <li><b>选存档</b>：扫描完成会弹出「选择要导出的存档」列表，每项显示存档名、大小、标记（「· 网易加密」或「· 未加密」）和路径。点一个选中。</li>
+  <li><b>解密导出</b>：点「解密并导出到下载目录」。状态区先显示「正在解密并导出，请稍候…」，完成后提示「已导出到下载目录」，并显示「落点：路径（可直接在「导出」页转 OBJ）」。</li>
+  <li><b>去导出</b>：此时副本已经自动设为当前存档。切到「存档转模型」页，存档路径已经填好，直接点「开始导出 OBJ」即可；后续按 <a href="{p}start/flow-model.html">存档转模型</a> 的框范围与导出步骤做。</li>
 </ol>
 
-<h2 id="check">检查结果</h2>
+<h2 id="check">检查做对了没</h2>
 <ul>
-  <li>列表每项显示存档名、大小、「· 网易加密 / · 未加密」与路径；原存档不会被修改。</li>
-  <li>导出副本里应有 <code>level.dat</code> 与 <code>region/</code>；普通未加密存档可直接在「存档转模型」里选，不必先解密。</li>
+  <li>文件管理器里能看到 <code>Download/MinewaysMobile/网易存档/世界名/</code>，里面有 <code>level.dat</code> 与 <code>region/</code>。</li>
+  <li>「存档转模型」页的存档路径已经变成刚才的副本路径，并显示存档信息。</li>
+</ul>
+
+<h2 id="trouble">卡住了？</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>提示 / 现象</th><th>怎么办</th></tr></thead>
+<tbody>
+<tr><td>「没找到网易版存档。可以依次试：Shizuku 提权扫描；或者手动指定存档文件夹…」</td><td>普通扫描被 Android 11+ 的隔离挡住了。依次试 Shizuku 提权扫描、手动指定存档文件夹（选到含 <code>level.dat</code> 那一层）。</td></tr>
+<tr><td>「未检测到 Shizuku。请先安装 Shizuku 并开启其服务。」</td><td>先装 Shizuku 并用无线调试或 ADB 启动，再回来点提权扫描。</td></tr>
+<tr><td>「导出失败：…」</td><td>看失败原因：确认所选目录含 <code>level.dat</code>、下载目录有空间；源存档损坏只能从原处重新获取。</td></tr>
+<tr><td>点「打开下载目录」没反应</td><td>部分系统不支持跳到 Downloads 界面，手动在文件管理器打开 <code>Download/MinewaysMobile/网易存档/</code>。</td></tr>
+<tr><td>列表里显示「· 未加密」</td><td>这种存档不用解密，直接在「存档转模型」里选它就行。</td></tr>
+</tbody>
+</table></div>
+<p>完整说明见功能页：<a href="{p}local/world/netease-decrypt.html">网易存档解密</a>；系统冲突看 <a href="{p}start/t-shizuku.html">Shizuku 从零安装</a>。</p>
+
+<h2 id="next">下一步</h2>
+<ul>
+  <li>继续导出模型：<a href="{p}start/flow-model.html">存档转模型（Java 版）</a>。</li>
+  <li>导出之后怎么用：<a href="{p}start/t-import-3d.html">导出之后：预览与使用模型</a>。</li>
 </ul>
 """,
 }
-
-# ───────────────────────────────────────────── 参与贡献
-
 PAGES["contribute/guide.html"] = {
     "title": "贡献指南",
     "desc": "如何为 AshenFlame Foundry 官方文档贡献内容：仓库结构、修改流程与自检。",
@@ -386,6 +570,20 @@ PAGES["start/what-is.html"] = {
     "title": "这是什么",
     "desc": "第一次打开工具箱先看这一页：它是什么、能做什么、不能做什么、本地功能和在线工具有什么区别。",
     "plain": "一句话：它把《我的世界》玩家和创作者常用的文件活——存档转模型、格式转换、做材质包、看模型、做动画——搬到手机上，不用开电脑。",
+    "chain": [
+ [
+  "一条龙的例子",
+  "基岩版存档 →「<a href=\"../local/world/bedrock-to-java.html\">存档格式转换</a>」转 Java →「<a href=\"../local/world/save-to-model.html\">存档转模型</a>」导出 OBJ →「<a href=\"../local/model/3d-preview.html\">3D 预览</a>」当场看。"
+ ],
+ [
+  "用上自己的材质",
+  "「<a href=\"../local/media/bedrock-pack-to-java.html\">基岩材质包转 Java</a>」转好资源包后，在「存档转模型」的导出选项里选中它，模型就带上你的材质。"
+ ],
+ [
+  "耗时任务",
+  "导出、转换、渲染都进「<a href=\"../local/about/job-center.html\">任务中心</a>」：有进度、能取消、切后台不中断。"
+ ]
+],
     "toc": [("can", "它能做什么"), ("cannot", "它不做什么"), ("kinds", "两种功能"), ("next", "接下来看什么")],
     "html": """
 <h1>这是什么</h1>
@@ -436,6 +634,20 @@ PAGES["start/quickstart.html"] = {
     "title": "5 分钟上手",
     "desc": "从安装到完成第一个任务：选设备、安装、认界面、跑通一次导出，以及遇到问题怎么查。",
     "plain": "这个工具箱可以理解成「手机上的 Minecraft 文件加工厂」：把存档变成 3D 模型、把基岩版存档变成 Java 版、把图片变成模型、把材质包互相转换……原来要在电脑上做的事，手机上点几下就行。",
+    "chain": [
+ [
+  "第一次串起来用",
+  "安装 →「5 分钟上手」→ 基岩存档先「<a href=\"flow-convert.html\">转 Java</a>」→「<a href=\"flow-model.html\">存档转模型</a>」→「预览模型（自动贴图）」。网易存档先走「<a href=\"flow-netease.html\">解密导出副本</a>」。"
+ ],
+ [
+  "产物在哪 / 怎么取",
+  "ZIP 在 <code>Download/MinewaysMobile/</code>；私有产物用页面「分享 / 预览」取出，目录地图见「<a href=\"storage.html\">数据与文件位置</a>」。"
+ ],
+ [
+  "卡住了",
+  "到「<a href=\"../errors/index.html\">故障排查</a>」按现象查；还不行看「<a href=\"../contribute/contact.html\">联系与反馈</a>」。"
+ ]
+],
     "toc": [("ready", "先确认手机"), ("install", "安装"), ("first", "打开后先看这三处"), ("try", "试一个功能"), ("help", "卡住了怎么办")],
     "html": """
 <h1>5 分钟上手</h1>
@@ -486,6 +698,16 @@ PAGES["start/quickstart.html"] = {
 PAGES["start/glossary.html"] = {
     "title": "术语表",
     "desc": "文档里常见名词的通俗解释：存档、level.dat、region、db、OBJ、材质包、Shizuku、arm64、任务中心等。",
+    "chain": [
+ [
+  "术语串起来",
+  "存档 → 转 Java（基岩版）→ OBJ / MTL / 贴图 → 3D 预览 → 动画 / 渲染；每一步对应一篇核心教程。"
+ ],
+ [
+  "按词找教程",
+  "「存档转模型」「基岩转 Java」「网易存档解密」是三条主路线，见「<a href=\"index.html\">教程首页</a>」。"
+ ]
+],
     "toc": [("names", "功能名说人话"), ("save", "存档相关"), ("model", "模型与文件"), ("system", "手机与系统"), ("app", "工具箱里的说法")],
     "html": """
 <h1>术语表</h1>
@@ -565,6 +787,16 @@ PAGES["start/glossary.html"] = {
 PAGES["start/faq.html"] = {
     "title": "常见问题",
     "desc": "新手最常问的问题：收费吗、要联网吗、会不会改存档、支持什么设备、怎么反馈问题。",
+    "chain": [
+ [
+  "按问题找教程",
+  "下载慢 / GitHub / 装不上 →「<a href=\"t-slow-download.html\">常见麻烦</a>」；具体报错 →「<a href=\"../errors/index.html\">故障排查</a>」；功能不见了 → 本页云端关闭那条。"
+ ],
+ [
+  "从入门到熟练",
+  "看「<a href=\"index.html\">教程首页</a>」按入门 → 配置 → 核心教程顺序走。"
+ ]
+],
     "toc": [("basic", "基础"), ("use", "使用"), ("data", "文件与数据"), ("feedback", "问题与反馈")],
     "html": """
 <h1>常见问题</h1>
@@ -584,7 +816,7 @@ PAGES["start/faq.html"] = {
 <h3>第一次用，该从哪个功能开始？</h3>
 <p>看 <a href="{p}start/quickstart.html">5 分钟上手</a>；最常见的路线是 <a href="{p}start/flow-model.html">存档转模型</a>。</p>
 <h3>为什么首页找不到某个功能 / 点了提示「已被云端关闭」？</h3>
-<p>开发者可以远程临时收起某个功能（下架或维护中）。入口会消失，或者点进去提示「这个功能已被云端关闭」。等恢复后会自动回来，不需要重装。</p>
+<p>开发者可以远程临时收起某个功能（下架或维护中）。入口会消失，或者点进去提示「这个功能已被云端关闭」。这不是手机或安装的问题：记下功能名和应用版本（关于 → 概览），发邮件到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> 或到抖音主页留言申请恢复；恢复后入口自动回来，不用重装。</p>
 <h3>为什么有些功能要 Shizuku？</h3>
 <p>访问 <code>Android/data</code> 里的存档、全盘扫描音乐、Blender 渲染等需要更高权限，安卓只允许通过 Shizuku 借到。不授权只影响这几个功能。安装方法见 <a href="{p}start/permissions.html">权限与 Shizuku</a>。</p>
 <h3>提示更新，一定要装吗？</h3>
@@ -1569,140 +1801,185 @@ PAGES["contribute/contact.html"] = {
 
 PAGES["start/t-slow-download.html"] = {
     "title": "下载慢 / 下载失败怎么办",
-    "desc": "安装包、更新、资源广场、开源商店与站内下载太慢或失败时的排查顺序与提速办法。",
-    "plain": "下载慢不是手机坏了，多半是网络到 GitHub（放安装包的地方）那条路太挤。这一页按「先换网络、再换线路、最后换工具」的顺序试，一般前两步就能解决。",
-    "toc": [("which", "先分清是哪种下载"), ("common", "通用五招"), ("apk", "安装包与更新下载慢"), ("plaza", "资源广场下载慢 / 被限次"), ("big", "Blender 环境等大文件"), ("site", "在线工具站内下载"), ("still", "还是不行")],
+    "desc": "安装包、更新、资源广场、开源商店与 Blender 环境下载慢或被限次时的具体做法：镜像链接、多线程下载器、校验大小与 SHA256。",
+    "plain": "装包放在 GitHub 上，国内直连经常慢到断。这一页不只告诉你「换网络」：直接给你能点的镜像链接、能粘贴的下载器用法，以及下完怎么确认文件是完整的。",
+    "chain": [
+ [
+  "下载完接着用",
+  "安装包覆盖安装后，按「<a href=\"quickstart.html\">5 分钟上手</a>」跑一次导出，确认环境正常。"
+ ],
+ [
+  "资源广场限次",
+  "资源广场的下载与预览是分开计数的（默认每 60 分钟 3 次 / 10 次），规则见「<a href=\"t-plaza.html\">资源广场：找资源到用上</a>」。"
+ ],
+ [
+  "失败反馈",
+  "看「<a href=\"../local/system/log-diagnosis.html\">日志诊断</a>」取日志，或到「<a href=\"../errors/network.html\">网络与在线功能报错</a>」按现象查。"
+ ]
+],
+    "toc": [("apk", "安装包 / 更新下载慢（最常见）"), ("why", "为什么这几步有用"), ("plaza", "资源广场：被限次怎么办"), ("big", "Blender 环境等大文件"), ("store", "开源商店 / GitHub 文件"), ("site", "在线工具站内下载"), ("still", "试完还不行")],
     "html": """
 <h1>下载慢 / 下载失败怎么办</h1>
-<p class="lead">先别急着删应用重装。不同地方的下载走的是不同通道，原因和办法也不一样——先对号入座，再按顺序试。</p>
+<p class="lead">先看你下的是哪一类。90% 的情况是「安装包 / 更新」走 GitHub 直链被限速——下面第一条就给完整的镜像链接，照着复制粘贴即可。</p>
 
-<h2 id="which">先分清是哪种下载</h2>
+<h2 id="apk">一、安装包 / 更新下载慢（最常见）</h2>
+<p>更新弹窗里的「前往下载更新」会用系统浏览器打开 GitHub 直链。直连慢时，把链接换成镜像地址，或者用多线程下载器抓镜像地址。</p>
+<h3>1. 直接复制下面的链接（以 5.61 为例）</h3>
+<ul class="dl-links">
+  <li><div class="dl-head"><span class="dl-name">镜像 1（优先）</span><a class="btn primary sm" href="https://gh-proxy.com/https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.61/AshenFlameFoundry-5.61.apk" target="_blank" rel="noopener">直接下载</a></div><code>https://gh-proxy.com/https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.61/AshenFlameFoundry-5.61.apk</code></li>
+  <li><div class="dl-head"><span class="dl-name">镜像 2（备选）</span><a class="btn sm" href="https://ghproxy.net/https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.61/AshenFlameFoundry-5.61.apk" target="_blank" rel="noopener">直接下载</a></div><code>https://ghproxy.net/https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.61/AshenFlameFoundry-5.61.apk</code></li>
+  <li><div class="dl-head"><span class="dl-name">GitHub 直连（原链接）</span><a class="btn sm" href="https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.61/AshenFlameFoundry-5.61.apk" target="_blank" rel="noopener">直接下载</a></div><code>https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.61/AshenFlameFoundry-5.61.apk</code></li>
+</ul>
+<p class="note">镜像规则就是「前缀 + 原链接」。以后出了新版本，把链接里的 <code>v5.61</code> 和 <code>AshenFlameFoundry-5.61.apk</code> 换成新版本号即可；也可以在 Release 页面复制新版链接后再加前缀。</p>
+
+<h3>2. 用镜像链接下载</h3>
+<ol class="steps">
+  <li><strong>长按复制「镜像 1」的整段链接</strong>，粘到手机浏览器地址栏打开。能直接下就开始下；浏览器打不开页面时，看 <a href="{p}start/t-github-access.html">GitHub 访问不了</a>。</li>
+  <li><strong>浏览器单线程慢 → 换下载器</strong>：装一个支持多线程与断点续传的下载器（ADM、1DM、迅雷等），新建下载 → 粘贴镜像 1 的链接 → 线程数调到 8～16。</li>
+  <li><strong>断了不用从头来</strong>：镜像支持断点续传（HTTP Range），下载器里点「继续」会从断点接着下；浏览器下载失败则删掉重新开始。</li>
+  <li><strong>下完核对大小</strong>：文件应约 <b>209 MB</b>。偏小就是没下完，删掉重下。</li>
+  <li><strong>覆盖安装</strong>：点开 APK 直接安装。与旧版同签名，不用卸载，数据不丢。</li>
+</ol>
+<div class="callout"><b>5.61 安装包校验值</b><br>大小：<code>209 MB</code>　SHA256：<code>c38400f51dcdd56e5ba471a58de0f988020b9dec3a03e31c9576f80cac3ad65b</code><br>用 MT 管理器 / 文件管理器长按文件看大小；MT 管理器还能点「文件校验 → SHA256」比对，一致说明文件完整。</div>
+
+<h3>3. 对照处理</h3>
 <div class="table-wrap"><table>
-<thead><tr><th>你正在下载什么</th><th>从哪下</th><th>常见卡点</th></tr></thead>
+<thead><tr><th>你遇到的情况</th><th>直接这样做</th></tr></thead>
 <tbody>
-<tr><td>安装包 / 应用更新</td><td>GitHub Release 的下载链接（浏览器或系统下载器）</td><td>GitHub 直连不稳定，速度忽快忽慢或直接失败</td></tr>
-<tr><td>资源广场的资源</td><td>应用内下载，自动在直连与镜像之间择优</td><td>被下载次数限制拦住；网络差时单源慢</td></tr>
-<tr><td>开源商店的 APK</td><td>应用内从 GitHub 下载</td><td>GitHub 不稳定、匿名接口限流</td></tr>
-<tr><td>Blender 环境、素材包等大文件</td><td>应用内下载器（多镜像 + 分段 + 断点续传）</td><td>中途断网；空间不足</td></tr>
-<tr><td>在线工具里的文件</td><td>第三方站点自己的下载</td><td>站点本身慢或限制，和工具箱无关</td></tr>
+<tr><td>浏览器里进度一直是 0 / 几 KB 每秒</td><td>换成镜像 1 的链接；或把链接交给多线程下载器</td></tr>
+<tr><td>下到一半断了</td><td>下载器里点继续（断点续传）；浏览器则重下镜像 1</td></tr>
+<tr><td>下完提示「解析包错误」</td><td>看大小是否 209 MB；偏小删掉重下。仍不行见 <a href="{p}start/t-install-fail.html">安装失败</a></td></tr>
+<tr><td>镜像 1 也慢</td><td>换镜像 2；或切 Wi‑Fi / 流量后再试；隔几分钟重试</td></tr>
+<tr><td>手机空间不够</td><td>先清出 1 GB 以上空间（见 <a href="{p}start/t-free-space.html">空间不足</a>），安装包 + 解压安装约需 500 MB</td></tr>
 </tbody>
 </table></div>
 
-<h2 id="common">通用五招（先做这五个）</h2>
+<h2 id="why">为什么这几步有用</h2>
+<ul>
+  <li><b>直连慢</b>：安装包在 GitHub Release 上，国内网络到 GitHub 的线路经常被限速或断开。</li>
+  <li><b>镜像前缀</b>：把请求交给第三方中转服务器，它从 GitHub 取文件再转发给你，绕开你到 GitHub 的慢线路。镜像服务器也有限速，所以慢时换一个前缀。</li>
+  <li><b>多线程下载器</b>：镜像支持分段请求（返回 206），下载器可以同时开多个连接分段拉取，总速度通常比浏览器单连接高；断开后还能只补没下完的那段。</li>
+  <li><b>核对大小 / SHA256</b>：确认下到的是完整、未被篡改的安装包，避免「安装包解析错误」白忙一场。</li>
+</ul>
+
+<h2 id="plaza">二、资源广场：下载慢 / 被限次</h2>
+<p>资源广场的下载和预览<strong>分开计数</strong>，计数只存在你的手机上，按「同一设备」和「同一公网 IP」各算一份（默认每 60 分钟：下载 3 次、预览 10 次，以提示里的数字为准）。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>提示 / 现象</th><th>原因</th><th>直接这样做</th></tr></thead>
+<tbody>
+<tr><td>「下载次数已达上限（每 N 分钟 N 次）」</td><td>本设备或本公网 IP 在窗口内下载次数用完了</td><td>看提示里的 N 分钟：从第一次下载算起，到点自动恢复，<b>不用清数据也不用重装</b>。换 Wi‑Fi / 流量没用，同 IP 一样计数。</td></tr>
+<tr><td>「预览次数已达上限」</td><td>预览单独计数（默认 10 次 / 小时）</td><td>等提示里的窗口过去；下次先看资源详情与文件大小，确定要下再点预览。</td></tr>
+<tr><td>下载中卡住 / 很慢</td><td>当前源线路差</td><td>点「重试」一次；应用会在直连和镜像间切换；换个网络通常更快。</td></tr>
+<tr><td>下载失败</td><td>空间不足、线路断开或文件没下完</td><td>看剩余空间；对照资源详情写的大小检查下载文件是否完整；重试一次。</td></tr>
+</tbody>
+</table></div>
+<div class="callout"><b>省次数的做法</b>：先用预览或详情页看文件大小、作者说明，确认要了再点「下载」；预览的次数和下载互不影响。</div>
+
+<h2 id="big">三、Blender 环境等大文件</h2>
+<p>这类文件走应用内自带的下载器：同时探测多个镜像、分段并行下载、校验文件哈希，断网后重新点会从断点继续。</p>
 <ol class="steps">
-  <li><strong>换网络对比</strong>：Wi-Fi 和手机流量互换试一次；Wi-Fi 尽量连 5G 频段（名字通常带 5G），离路由近一点。</li>
-  <li><strong>重置网络</strong>：开飞行模式 10 秒再关掉，让手机重新拿一次 DNS 和线路。</li>
-  <li><strong>留够空间</strong>：安装包约 200 MB，下载过程还要临时空间；剩余空间不足会下到一半失败。</li>
-  <li><strong>别让系统掐后台</strong>：下载时保持应用在前台，关掉省电模式；把应用加入电池「不受限制」白名单。</li>
-  <li><strong>断点续传别重来</strong>：应用内大文件下载中断后，重新点一次会从断点接着下，不要卸载重装。</li>
+  <li>在下载页点「安装环境」后保持应用在前台，别锁屏放后台太久。</li>
+  <li>很慢或提示「安装失败（镜像不通？）」：点页面上的「<b>镜像设置</b>」，换一组源再装。默认 Blender 走南京大学 / 清华源，Debian 依赖走阿里 / 中科大源，可以改成其中另一个。</li>
+  <li>确认剩余空间：环境 + 依赖要 1 GB 以上。</li>
 </ol>
 
-<h2 id="apk">安装包与更新下载慢</h2>
-<ol class="steps">
-  <li>更新提示里的下载按钮打开的是 GitHub 的下载页或直链。如果页面打不开，先看 <a href="{p}start/t-github-access.html">GitHub 访问不了怎么办</a>。</li>
-  <li>用手机自带浏览器或支持断点续传的下载器下载，比在应用内点开更稳；下载完再点安装。</li>
-  <li>直链太慢时，可以在链接前面加镜像前缀再访问：
-    <ul>
-      <li><code>https://gh-proxy.com/</code> + 原始链接</li>
-      <li><code>https://ghfast.top/</code> + 原始链接</li>
-    </ul>
-    例如原链接是 <code>https://github.com/…/AshenFlameFoundry-5.61.apk</code>，就改成 <code>https://gh-proxy.com/https://github.com/…/AshenFlameFoundry-5.61.apk</code>。</li>
-  <li>镜像偶尔也会抽风：换一个前缀、换网络、过几分钟重试，通常就能下完。</li>
-  <li>下载完先看文件大小是否正常（200 MB 左右）；明显偏小就是没下完，删掉重下。</li>
-</ol>
-
-<h2 id="plaza">资源广场下载慢 / 被限次</h2>
+<h2 id="store">四、开源商店 / GitHub 文件</h2>
 <ul>
-  <li><b>提示「下载次数已达上限（每 N 分钟 N 次）」</b>：这是防止刷流量的限制，同一台设备和同一网络各算一份。等提示里的时间过去再下；不要反复狂点。</li>
-  <li><b>提示「预览次数已达上限」</b>：预览和正式下载分开计数，同理等窗口过去即可。</li>
-  <li><b>下载很慢或卡住</b>：应用会自动在直连和镜像之间探测、失败自动换源。点重试一次，或换 Wi-Fi / 流量。</li>
-  <li><b>下载失败</b>：先看空间够不够；再看资源详情里的文件大小，下完的文件大小对不上就是没下完。</li>
+  <li><b>开源商店加载失败 / 限流</b>：它直接读 GitHub 公开接口，匿名每个 IP 每小时只有 60 次。换一个网络（Wi‑Fi ⇄ 流量会换公网 IP，额度重置），或直接用浏览器打开对应项目的 <code>Releases</code> 页面下 APK。</li>
+  <li><b>GitHub 页面打不开</b>：在地址前加镜像前缀，如 <code>https://gh-proxy.com/https://github.com/151shi23/AshenFlameFoundry</code>。仓库里的文本文件（如 policy.json）也可以用 jsDelivr，但它<b>不能</b>下 Release 附件。</li>
 </ul>
 
-<h2 id="big">Blender 环境等大文件</h2>
+<h2 id="site">五、在线工具站内下载</h2>
 <ul>
-  <li>应用内的下载器会同时探测多个镜像、按最快的分段并行下载，并校验文件哈希；中途断网后重试会从断点继续。</li>
-  <li>下载期间尽量别切走太久，避免系统限制后台网络。</li>
-  <li>提示「安装失败（镜像不通？）」时：换网络重试，或在页面里的「镜像设置」换一组镜像地址。</li>
+  <li>在线工具里的下载由那个网站自己提供，和工具箱无关：慢或失败时换网络重试，或回到 <a href="{p}online/index.html">在线工具</a> 换一个同类站点。</li>
+  <li>站点要求登录 / 验证码时按站点提示走；文件下完后回到对应本地功能继续处理。</li>
 </ul>
 
-<h2 id="site">在线工具站内下载</h2>
+<h2 id="still">六、试完还不行</h2>
 <ul>
-  <li>在线工具里的下载由那个网站自己提供，慢或失败先换网络重试，或换一个同类站点。</li>
-  <li>站点需要登录 / 验证码时按站点提示操作；下载完成后回到对应本地功能继续处理。</li>
-</ul>
-
-<h2 id="still">还是不行</h2>
-<ul>
-  <li>测一下别的应用下载是否也慢：如果都慢，是当前网络的问题，换网络或等一会儿。</li>
-  <li>确认没开省电模式、流量节省或第三方限速软件。</li>
-  <li>把「下载的是什么、在哪一步失败、提示原文、网络环境」发到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>。</li>
+  <li>测一下别的应用下载是否也慢：都慢就是当前宽带 / 流量线路的问题，换网络或隔一会儿再试。</li>
+  <li>把「下载的是什么、用的哪个链接、卡在哪一步、提示原文」发到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>。</li>
+  <li>也不要装来路不明的「加速器」「破解工具」；不要因为更新下载失败就卸载重装（会清掉应用数据）。</li>
 </ul>
 """,
 }
 
 PAGES["start/t-github-access.html"] = {
     "title": "GitHub 访问不了怎么办",
-    "desc": "手机打不开 GitHub、下载不了 Release、资源广场或开源商店加载失败时，应用里哪些功能有兜底、哪些可以自己解决。",
-    "plain": "GitHub 是存放安装包和源码的国外网站，国内手机网络有时候打不开或很慢。打不开时不用折腾，先按这一页试镜像或换网络。",
-    "toc": [("why", "为什么会这样"), ("affect", "会影响哪些功能"), ("browser", "浏览器打不开的解决办法"), ("download", "下载 GitHub 文件的办法"), ("dont", "不建议的做法"), ("still", "还是不行")],
+    "desc": "手机打不开 GitHub 时，哪些功能照常可用、下载安装包的具体镜像链接、浏览器打不开的逐步做法。",
+    "plain": "GitHub 是放安装包和源码的国外网站，国内网络有时打不开。打不开时不用折腾手机：看下面那张表，大部分功能本来就有兜底，只有下载安装包需要换个镜像链接。",
+    "chain": [
+ [
+  "离线功能照常用",
+  "导出、转换、建模、修图、剪辑、本地播放器都不依赖 GitHub；只有下载安装包与在线目录需要换线路。"
+ ],
+ [
+  "下载走镜像",
+  "安装包镜像直链在「<a href=\"t-slow-download.html\">下载慢 / 下载失败</a>」里，能点、能复制。"
+ ],
+ [
+  "投稿不用 GitHub",
+  "投稿资源、推荐网站直接发邮件，见「<a href=\"../advanced/publish-resource.html\">上架资源</a>」与「<a href=\"../advanced/submit-site.html\">推荐收录在线网站</a>」。"
+ ]
+],
+    "toc": [("what", "先确认：哪件事做不了"), ("apk", "要下载安装包"), ("browser", "浏览器打不开 GitHub 页面"), ("affect", "哪些功能不受影响"), ("dont", "不要做的事"), ("still", "还是不行")],
     "html": """
 <h1>GitHub 访问不了怎么办</h1>
-<p class="lead">工具箱的安装包、更新说明、资源广场目录和开源商店都放在 GitHub 上。国内网络访问 GitHub 经常不稳定，打不开、很慢、下到一半断了都算正常现象。先看这一页，大多数情况不用折腾。</p>
+<p class="lead">打不开 GitHub 不影响离线功能，也不影响应用启动。真正需要处理的只有两件事：下载安装包、在浏览器里看 GitHub 页面。</p>
 
-<h2 id="why">为什么会这样</h2>
-<ul>
-  <li>GitHub 的网页、接口、文件直链（raw）和 Release 附件在国内网络下经常超时或被重置。</li>
-  <li>同一时间不同运营商、不同地区表现差别很大；今天不通明天可能就好了。</li>
-  <li>这不是应用坏了，也不是你手机的问题。</li>
-</ul>
-
-<h2 id="affect">会影响哪些功能（以及应用的兜底）</h2>
+<h2 id="what">先确认：哪件事做不了</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>场景</th><th>打不开时会怎样</th><th>你该怎么做</th></tr></thead>
+<thead><tr><th>你想做的事</th><th>要处理吗</th><th>直接这样做</th></tr></thead>
 <tbody>
-<tr><td>启动时检查更新</td><td>自动依次尝试 GitHub 接口、仓库里的 <code>policy.json</code> 与镜像；都失败就按放行处理，照常使用</td><td>不用管，正常进入即可</td></tr>
-<tr><td>公告 / 更新说明</td><td>按顺序尝试多个来源（含镜像），失败就用上次缓存</td><td>联网后过一会儿会自动刷新</td></tr>
-<tr><td>资源广场</td><td>目录有镜像地址与上一份完整快照兜底；下载会在直连与镜像间自动择优</td><td>重试一次，或换网络</td></tr>
-<tr><td>开源商店</td><td>有本地缓存；匿名接口可能限流</td><td>稍后重试或换网络</td></tr>
-<tr><td>「投稿」「去 GitHub 看看」等外链</td><td>在浏览器里打开，页面可能加载不出来</td><td>见下面的浏览器办法，或直接发邮件</td></tr>
+<tr><td>下载 / 更新安装包</td><td><b>要</b></td><td>用镜像链接下载，见下一节</td></tr>
+<tr><td>看更新说明、公告</td><td>不用</td><td>应用内照常显示；失败时用缓存或仓库里的静态配置兜底</td></tr>
+<tr><td>逛资源广场</td><td>不用</td><td>目录有镜像与快照兜底，下载会自动在直连和镜像间切换</td></tr>
+<tr><td>开源商店</td><td>偶尔</td><td>接口限流时换网络；或在浏览器打开项目 Releases 页下载</td></tr>
+<tr><td>投稿资源、推荐网站、提 Issue</td><td>不用</td><td>直接发邮件到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a></td></tr>
 </tbody>
 </table></div>
 
-<h2 id="browser">浏览器打不开的解决办法</h2>
+<h2 id="apk">一、要下载安装包：用镜像链接</h2>
+<p>在 GitHub 下载链接前加镜像前缀即可。5.61 安装包的可直接复制链接：</p>
+<ul class="dl-links">
+  <li><div class="dl-head"><span class="dl-name">镜像 1（优先）</span><a class="btn primary sm" href="https://gh-proxy.com/https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.61/AshenFlameFoundry-5.61.apk" target="_blank" rel="noopener">直接下载</a></div><code>https://gh-proxy.com/https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.61/AshenFlameFoundry-5.61.apk</code></li>
+  <li><div class="dl-head"><span class="dl-name">镜像 2（备选）</span><a class="btn sm" href="https://ghproxy.net/https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.61/AshenFlameFoundry-5.61.apk" target="_blank" rel="noopener">直接下载</a></div><code>https://ghproxy.net/https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.61/AshenFlameFoundry-5.61.apk</code></li>
+</ul>
 <ol class="steps">
-  <li><strong>换网络</strong>：Wi-Fi 和手机流量互换试一次，很多时候换一下就能打开。</li>
-  <li><strong>重置网络</strong>：开飞行模式 10 秒再关掉；或重启浏览器再试。</li>
-  <li><strong>改私人 DNS（可选）</strong>：系统设置 → 网络和互联网 → 私人 DNS，填 <code>dns.alidns.com</code> 或 <code>dot.pub</code>；不行就改回「自动」。（不同品牌手机路径略有差异，Android 9 以上才有。）</li>
-  <li><strong>换入口</strong>：用 GitHub 官方 App 打开仓库；或用手机浏览器的「桌面版网站」模式再试。</li>
-  <li><strong>用镜像访问</strong>：
-    <ul>
-      <li>网页 / Release 页面：在地址前加 <code>https://gh-proxy.com/</code> 或 <code>https://ghfast.top/</code>，例如 <code>https://gh-proxy.com/https://github.com/151shi23/AshenFlameFoundry</code>。</li>
-      <li>仓库里的文本 / JSON 文件：用 jsDelivr，例如 <code>https://cdn.jsdelivr.net/gh/151shi23/AshenFlameFoundry@main/policy.json</code>（只适合仓库文件，Release 附件不能用）。</li>
-    </ul>
-  </li>
+  <li>长按复制上面任一整段链接，粘贴到浏览器地址栏打开。</li>
+  <li>还是慢就用多线程下载器（ADM / 1DM / 迅雷）粘贴该链接下载，支持断点续传。</li>
+  <li>下完核对大小约 209 MB；偏小就是没下完，删掉重下。</li>
+</ol>
+<p>更细的下载与校验步骤见 <a href="{p}start/t-slow-download.html">下载慢 / 下载失败</a>。</p>
+
+<h2 id="browser">二、浏览器打不开 GitHub 页面</h2>
+<ol class="steps">
+  <li><strong>换网络</strong>：Wi‑Fi 和流量互换试一次，很多地区换一个就能打开。</li>
+  <li><strong>重置网络</strong>：开飞行模式 10 秒再关；或换一个浏览器。</li>
+  <li><strong>改私人 DNS（可选）</strong>：系统设置 → 网络和互联网 → 私人 DNS，填 <code>dns.alidns.com</code> 或 <code>dot.pub</code>；不行改回「自动」。（Android 9 以上才有，路径各品牌略有差异。）</li>
+  <li><strong>用镜像打开网页</strong>：在地址前加 <code>https://gh-proxy.com/</code>，例如 <code>https://gh-proxy.com/https://github.com/151shi23/AshenFlameFoundry</code>。</li>
+  <li><strong>仓库里的文本文件</strong>：用 jsDelivr，例如 <code>https://cdn.jsdelivr.net/gh/151shi23/AshenFlameFoundry@main/policy.json</code>（只适合仓库文件，Release 附件不能用）。</li>
 </ol>
 
-<h2 id="download">下载 GitHub 文件的办法</h2>
+<h2 id="affect">三、哪些功能不受影响</h2>
 <ul>
-  <li><b>Release 附件（APK 等）</b>：给下载直链加镜像前缀（见上）；或用支持断点续传的下载器多试几次。</li>
-  <li><b>实在下不动</b>：让能访问的朋友帮忙下载后通过网盘或聊天工具发给你；文件本身不区分渠道，装的是同一个包。</li>
-  <li><b>下载完核对大小</b>：明显偏小就是没下完，删掉重来。</li>
-  <li><b>资源投稿 / 网站推荐</b>：GitHub 打不开不影响反馈——直接发邮件到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>，见 <a href="{p}advanced/publish-resource.html">上架资源</a> 与 <a href="{p}advanced/submit-site.html">推荐收录在线网站</a>。</li>
+  <li>启动时的更新检查：会依次尝试 GitHub 接口、仓库 policy.json 和镜像，全部失败按放行处理，照常进。</li>
+  <li>公告、更新说明：失败时用上次缓存。</li>
+  <li>资源广场：有镜像地址与上一份完整快照兜底。</li>
+  <li>所有离线功能：导出、转换、建模、预览、修图、剪辑、本地播放器等，完全不需要 GitHub。</li>
 </ul>
 
-<h2 id="dont">不建议的做法</h2>
+<h2 id="dont">四、不要做的事</h2>
 <ul>
-  <li>不要安装来路不明的「加速器」「破解工具」，有安全风险。</li>
-  <li>不要为了访问 GitHub 关闭系统安全校验或随意改 hosts（需要 root，且很快失效）。</li>
-  <li>不要因为更新检查失败就卸载重装——检查失败会自动放行，应用可以照常使用。</li>
+  <li>不要安装来路不明的「加速器」「破解工具」。</li>
+  <li>不要为了访问 GitHub 关闭系统安全校验或改 hosts（需要 root，很快失效）。</li>
+  <li>不要因为更新检查失败就卸载重装——检查失败会自动放行，应用照常能用。</li>
 </ul>
 
-<h2 id="still">还是不行</h2>
+<h2 id="still">五、还是不行</h2>
 <ul>
-  <li>离线功能完全不受影响：导出、转换、建模、修图等都可以照常用。</li>
-  <li>隔一段时间或换个地点再试；GitHub 的连通性会自己恢复。</li>
-  <li>如果是某个页面提示异常，把截图和提示原文发到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>。</li>
+  <li>把「你要打开哪个链接、什么提示、截图」发到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>。</li>
+  <li>到 <a href="https://www.douyin.com/search/32811719925" target="_blank" rel="noopener">抖音主页</a> 看开发进度与新版本演示，也可以直接留言。</li>
 </ul>
 """,
 }
@@ -1711,6 +1988,20 @@ PAGES["start/t-install-fail.html"] = {
     "title": "安装失败与解析包错误",
     "desc": "安装时提示「解析包错误」「应用未安装」「签名不一致」或安装后闪退，按提示对号入座处理。",
     "plain": "安装失败一般是三种原因：安装包没下完整、手机里已经有一个签名不一样的旧版、或者系统把「未知来源安装」拦了。对照提示看这一页就行。",
+    "chain": [
+ [
+  "先拿到完整包",
+  "解析包错误通常是没下完：用「<a href=\"t-slow-download.html\">下载慢 / 下载失败</a>」的镜像链接重下，并核对大小与 SHA256。"
+ ],
+ [
+  "装不上先查环境",
+  "更新闸门与覆盖安装说明见「<a href=\"t-update.html\">更新提示与覆盖安装</a>」。"
+ ],
+ [
+  "闪退带日志",
+  "按「<a href=\"../local/system/log-diagnosis.html\">日志诊断</a>」复制日志反馈。"
+ ]
+],
     "toc": [("table", "先看提示"), ("steps", "通用排查步骤"), ("block", "被系统拦截"), ("crash", "装上了但闪退"), ("cover", "覆盖安装要注意什么")],
     "html": """
 <h1>安装失败与解析包错误</h1>
@@ -1767,6 +2058,20 @@ PAGES["start/t-find-files.html"] = {
     "title": "找不到导出的文件？",
     "desc": "导出、转换、修图后的文件在哪：三步定位法、各功能产物位置速查、Android/data 进不去怎么办。",
     "plain": "找不到导出的文件，多半是因为应用把文件放在两个地方：一个是公共的「下载」文件夹（文件管理器能直接看到），另一个是应用自己的私有目录（要在应用里点分享或导出才拿得到）。",
+    "chain": [
+ [
+  "从结果区 / 分享取出",
+  "导出成功点「预览模型（自动贴图）」或「分享结果」；私有目录取文件见「<a href=\"../local/about/storage-center.html\">存储中心</a>」。"
+ ],
+ [
+  "产物接力",
+  "「<a href=\"flow-convert.html\">基岩转 Java</a>」的输出会被「<a href=\"flow-model.html\">存档转模型</a>」直接带入，不必手动找 <code>converted/world</code>。"
+ ],
+ [
+  "模型怎么用",
+  "找到 ZIP 后看「<a href=\"t-import-3d.html\">导出之后：预览与使用模型</a>」。"
+ ]
+],
     "toc": [("three", "三步定位法"), ("where", "产物位置速查"), ("why", "为什么文件管理器里找不到"), ("private", "怎么取出应用私有目录里的文件")],
     "html": """
 <h1>找不到导出的文件？</h1>
@@ -1819,6 +2124,20 @@ PAGES["start/t-free-space.html"] = {
     "title": "手机空间不足怎么清理",
     "desc": "用存储中心看清缓存与产物占用，按顺序清理，不误删导出的成果。",
     "plain": "手机空间不够时别乱删照片。先清应用里「存储中心」能清的东西，再删已经导出的旧压缩包和旧转换结果，一般就够了。",
+    "chain": [
+ [
+  "先清缓存",
+  "「<a href=\"../local/about/storage-center.html\">存储中心</a>」只清缓存，不动导出产物；空间还是不够再按本页手动删旧 ZIP。"
+ ],
+ [
+  "占用大户",
+  "Blender 环境、素材包、旧导出与转换结果占空间最多，删之前确认还要不要。"
+ ],
+ [
+  "删错了",
+  "重要产物删除后无法找回，先按「<a href=\"t-find-files.html\">找不到导出的文件</a>」里的路径确认。"
+ ]
+],
     "toc": [("look", "先看是谁占了空间"), ("order", "按顺序清理"), ("big", "常见占用大户"), ("safe", "哪些能删、哪些别删"), ("move", "把文件转移出去")],
     "html": """
 <h1>手机空间不足怎么清理</h1>
@@ -1873,6 +2192,16 @@ PAGES["start/t-find-save.html"] = {
     "title": "存档目录怎么选",
     "desc": "找不到 level.dat？分不清 Java、基岩和网易存档？这一页教你把目录选对。",
     "plain": "选存档其实就是找到那个「装世界的文件夹」。记住一个标志：里面有一个叫 level.dat 的文件，选到有它的那一层就对了。",
+    "chain": [
+ [
+  "选对之后",
+  "选到含 <code>level.dat</code> 的那一层：Java 版（有 <code>region/</code>）直接「<a href=\"flow-model.html\">存档转模型</a>」；基岩版（有 <code>db/</code>）先「<a href=\"flow-convert.html\">基岩转 Java</a>」。"
+ ],
+ [
+  "看不到 Android/data",
+  "用「<a href=\"flow-netease.html\">网易存档解密</a>」的 Shizuku 提权扫描，或把存档复制到 <code>Download/</code> 再选。"
+ ]
+],
     "toc": [("rule", "一句口诀"), ("where", "存档通常在哪"), ("steps", "选择器怎么点"), ("msg", "提示对照"), ("zip", "存档是压缩包怎么办")],
     "html": """
 <h1>存档目录怎么选</h1>
@@ -1929,6 +2258,20 @@ PAGES["start/t-shizuku.html"] = {
     "title": "Shizuku 从零安装与授权",
     "desc": "哪些功能需要 Shizuku、怎么安装、无线调试或 ADB 怎么启动服务、怎么给工具箱授权。",
     "plain": "Shizuku 是一个帮你给应用「临时借权限」的小工具，不是必须装的。只有网易存档提权扫描、Blender 渲染、本地播放器全盘扫描这类需要更高权限的功能才会用到它。",
+    "chain": [
+ [
+  "网易存档链",
+  "装好并授权后，用「<a href=\"flow-netease.html\">网易存档解密</a>」提权扫描 → 导出副本 →「<a href=\"flow-model.html\">存档转模型</a>」。"
+ ],
+ [
+  "渲染链",
+  "「<a href=\"../local/model/blender-render.html\">Blender 渲染</a>」的环境安装与渲染需要 Shizuku，教程见「<a href=\"t-blender.html\">Blender 渲染入门</a>」。"
+ ],
+ [
+  "音乐链",
+  "授权后「<a href=\"../local/media/local-player.html\">本地播放器</a>」能扫描应用私有目录里的音乐。"
+ ]
+],
     "toc": [("what", "它是什么、哪些功能要用"), ("install", "安装"), ("start", "启动服务"), ("auth", "回到工具箱授权"), ("stop", "服务停了怎么办"), ("safe", "安全提醒")],
     "html": """
 <h1>Shizuku 从零安装与授权</h1>
@@ -1990,40 +2333,60 @@ PAGES["start/t-shizuku.html"] = {
 }
 
 PAGES["start/t-import-3d.html"] = {
-    "title": "模型导出后怎么打开",
-    "desc": "导出的 OBJ 模型怎么在手机和电脑上打开、贴图丢失怎么办、模型太大卡顿怎么处理。",
+    "title": "导出之后：预览与使用模型",
+    "desc": "导出得到的 ZIP 怎么在手机上预览、在 Prisma3D / Blockbench / Blender 打开，贴图丢了怎么办，模型太大卡顿怎么处理。",
     "plain": "导出的 OBJ 是模型的「形状」，MTL 是「用什么材质」，tex 文件夹是「贴图图片」。三样要放在同一个文件夹里，少一样模型就会变白或者没颜色。",
-    "toc": [("unzip", "先解压，别只拿 OBJ"), ("phone", "在手机上打开"), ("pc", "在电脑上打开"), ("texture", "贴图丢了怎么办"), ("slow", "模型太大 / 打开很卡")],
+    "chain": [
+ [
+  "导出 → 预览",
+  "导出成功页点「预览模型（自动贴图）」直接进 3D 预览；也能在「<a href=\"../local/model/3d-preview.html\">3D 预览</a>」里选 ZIP。"
+ ],
+ [
+  "模型 → 动画 / 渲染 / 编辑",
+  "做动画看「<a href=\"t-prisma.html\">Prisma3D</a>」，手机渲染看「<a href=\"t-blender.html\">Blender 渲染入门</a>」，改模型用「<a href=\"../local/model/blockbench.html\">Blockbench</a>」。"
+ ],
+ [
+  "换材质再导出",
+  "颜色不对时按「<a href=\"t-pack.html\">材质包互转与自定义材质</a>」重新导出一次。"
+ ]
+],
+    "toc": [("what", "拿到的是什么"), ("unzip", "第一步：先解压"), ("phone", "手机上怎么看、怎么用"), ("pc", "电脑上打开（Blender 等）"), ("texture", "贴图丢了怎么办"), ("slow", "模型太大 / 打开很卡"), ("next", "下一步")],
     "html": """
-<h1>模型导出后怎么打开</h1>
-<p class="lead">导出得到的是一个压缩包（ZIP），里面是 OBJ 模型、MTL 材质和贴图文件夹。三者要放在一起才能正确显示贴图。</p>
+<h1>导出之后：预览与使用模型</h1>
+<p class="lead">「存档转模型」导出成功后会得到一个 ZIP 压缩包。这一页讲清它里面是什么、手机上怎么马上看、怎么放到电脑软件里用。</p>
 
-<h2 id="unzip">先解压，别只拿 OBJ</h2>
+<h2 id="what">拿到的是什么</h2>
+<p>ZIP 里有三样东西，<b>要放一起用</b>：</p>
+<ul>
+  <li><code>mineways_export.obj</code>：模型的形状（顶点、面）。</li>
+  <li><code>mineways_export.mtl</code>：材质定义，告诉软件每块面用哪张贴图。</li>
+  <li><code>tex/</code> 文件夹：贴图图片。</li>
+</ul>
+
+<h2 id="unzip">第一步：先解压</h2>
 <ol class="steps">
-  <li>到 <code>Download/MinewaysMobile/</code> 找到 <code>mineways_export-时间.zip</code>。</li>
-  <li>用文件管理器解压到一个文件夹，确认里面有：
-    <ul>
-      <li><code>mineways_export.obj</code>（模型形状）</li>
-      <li><code>mineways_export.mtl</code>（材质定义）</li>
-      <li><code>tex/</code> 文件夹（贴图图片）</li>
-    </ul>
-  </li>
-  <li>保持这三个在同一目录，不要改名，也不要单独把 OBJ 发走——只发 OBJ 会没有贴图。</li>
+  <li>到 <code>Download/MinewaysMobile/</code> 找到 <code>mineways_export-时间.zip</code>（安卓解压软件、MT 管理器都能解）。</li>
+  <li>解压到一个文件夹，确认里面有 <code>.obj</code>、<code>.mtl</code> 与 <code>tex/</code>。</li>
+  <li><b>不要改名、不要只把 OBJ 单独发走</b>——只发 OBJ 会没有贴图。</li>
 </ol>
 
-<h2 id="phone">在手机上打开</h2>
+<h2 id="phone">手机上怎么看、怎么用</h2>
 <ul>
-  <li><b>应用内 3D 预览</b>：在「存档转模型」页点「预览模型（自动贴图）」，或在「3D 预览」功能里打开最近一次导出 / 选择 ZIP，切线框、看贴图、自动旋转都在里面。</li>
-  <li><b>Prisma3D</b>：导入 OBJ 做动画。导出前在「导出选项」里打开「适配 Prisma3D」，可以避免模型过曝。</li>
-  <li><b>其他 3D 查看器</b>：支持 OBJ 的手机查看器都能打开，记得把贴图目录一起放进去。</li>
+  <li><b>马上看效果（最省事）</b>：在「存档转模型」导出成功后，直接点「预览模型（自动贴图）」，会打开 3D 预览页并自动读取刚导出的模型和贴图；单指旋转、双指缩放。</li>
+  <li><b>单独打开预览</b>：首页 →「3D 预览」；默认加载最近一次导出的模型；也可以「选择 .obj 文件」，或用「预览 ZIP 压缩包（选择文件）」直接选导出的 ZIP。</li>
+  <li><b>Prisma3D 做动画</b>：导出前在「导出选项」打开「适配 Prisma3D」，解压后在 Prisma3D 里导入 OBJ（三件套放一起）。详见 <a href="{p}start/t-prisma.html">Prisma3D 动画</a>。</li>
+  <li><b>Blockbench 继续改</b>：解压 ZIP，用 Blockbench 导入 OBJ。</li>
+  <li><b>AR 实景</b>：在 3D 预览里点「AR 实景」，把当前模型交给 <a href="{p}local/model/ar-place.html">AR 实景摆放</a>，用摄像头摆到桌面上看比例。</li>
 </ul>
 
-<h2 id="pc">在电脑上打开</h2>
-<ul>
-  <li><b>Blender</b>：文件 → 导入 → Wavefront (.obj)，选中 <code>.obj</code> 文件；确认勾选了「按 MTL 导入材质」，贴图会自动按 <code>tex/</code> 相对路径找到。导入后如果模型特别小或方向不对，在导入面板调整缩放与坐标轴（Y 向上 / Z 向上）。</li>
-  <li><b>其他软件</b>：3ds Max、Maya、C4D 等支持 OBJ 的软件同理，导入时把 <code>.mtl</code> 和 <code>tex/</code> 放在同目录。</li>
-  <li><b>只查看不改</b>：Windows 自带的 3D 查看器或在线 OBJ 查看器也能打开，但贴图支持不一定完整。</li>
-</ul>
+<h2 id="pc">电脑上打开（Blender 等）</h2>
+<ol class="steps">
+  <li>把解压后的整个文件夹传到电脑（数据线 / 聊天工具 / 网盘都行）。</li>
+  <li>打开 Blender → 文件 → 导入 → Wavefront (.obj)，选中 <code>.obj</code> 文件。</li>
+  <li>在导入面板里确认勾选了「按 MTL 导入材质」；贴图会按 <code>tex/</code> 的相对路径自动找到。</li>
+  <li>导入后模型太小或方向不对：在导入面板调缩放与坐标轴（Y 向上 / Z 向上）。</li>
+  <li>其它软件（3ds Max、Maya、C4D 等）同理：OBJ、MTL、<code>tex/</code> 放在同一个文件夹里。</li>
+</ol>
 
 <h2 id="texture">贴图丢了怎么办</h2>
 <div class="table-wrap"><table>
@@ -2031,26 +2394,45 @@ PAGES["start/t-import-3d.html"] = {
 <tbody>
 <tr><td>模型是白的 / 灰的</td><td>只复制了 OBJ，没带 MTL 和 tex 目录</td><td>把整个解压文件夹一起移动或导入</td></tr>
 <tr><td>提示找不到贴图</td><td>MTL 里的路径和实际文件位置不一致，或改过文件名</td><td>恢复原目录结构与文件名；不要重命名 <code>tex/</code></td></tr>
-<tr><td>电脑上能看到贴图、手机上看不到</td><td>查看器不支持 MTL 或相对路径</td><td>换支持 OBJ+MTL 的查看器，或用应用内 3D 预览</td></tr>
+<tr><td>电脑上能看到贴图、手机上看不到</td><td>查看器不支持 MTL 或相对路径</td><td>换支持 OBJ+MTL 的查看器，或直接用应用内 3D 预览</td></tr>
 <tr><td>贴图错位 / 花掉</td><td>导出时贴图模式选得不对，或自定义材质包没对上</td><td>重新导出，材质与纹理先选默认的「整幅大图」再试</td></tr>
 </tbody>
 </table></div>
 
 <h2 id="slow">模型太大 / 打开很卡</h2>
 <ul>
-  <li><b>缩小导出范围</b>：只框住建筑，不要整张地图。</li>
-  <li><b>开启面数简化</b>：合并共面，模型明显变小，细节要求高时再关。</li>
-  <li><b>选面剔除方案</b>：默认「标准」即可；不需要被遮挡的面就保持默认。</li>
-  <li><b>贴图模式</b>：「单独纹理」会产生很多小图，文件数量多；一般用默认的整幅大图更省事。</li>
+  <li><b>缩小导出范围</b>：只框住建筑，别整张地图。</li>
+  <li><b>打开「面数简化」</b>：合并共面，模型明显变小。</li>
+  <li><b>贴图模式</b>：「单独纹理」会产生很多小图，一般用默认「整幅大图」更省事。</li>
   <li><b>分区导出</b>：超大建筑分几块导出，在电脑里再合并。</li>
+</ul>
+
+<h2 id="next">下一步</h2>
+<ul>
+  <li>用自己的材质导出：<a href="{p}start/t-pack.html">材质包互转与自定义材质</a>。</li>
+  <li>做动画：<a href="{p}start/t-prisma.html">Prisma3D 动画</a>。</li>
+  <li>在手机上渲染：<a href="{p}start/t-blender.html">Blender 渲染入门</a>。</li>
 </ul>
 """,
 }
-
 PAGES["start/t-update.html"] = {
     "title": "更新提示与覆盖安装",
     "desc": "启动时的更新提示是什么意思、能不能跳过、怎么下载安装新版、更新后数据会不会丢。",
     "plain": "启动时提示更新，一般只是提醒，点掉就能继续用旧版；只有开发者标了「必须更新」才会拦住不让用。更新直接装新版覆盖即可，不会丢数据。",
+    "chain": [
+ [
+  "提示更新",
+  "「更新 全部」只是提示，点「继续使用当前版本」即可；强制更新要装新版才能进。"
+ ],
+ [
+  "下载慢",
+  "更新按钮用浏览器打开 GitHub 直链；慢时按「<a href=\"t-slow-download.html\">下载慢 / 下载失败</a>」换镜像链接。"
+ ],
+ [
+  "覆盖后",
+  "同签名直接覆盖，数据不丢；装完建议跑一次「<a href=\"quickstart.html\">5 分钟上手</a>」验证。"
+ ]
+],
     "toc": [("gate", "启动时的两种提示"), ("skip", "提示更新能不能跳过"), ("do", "怎么更新"), ("keep", "覆盖安装会丢数据吗"), ("after", "更新之后")],
     "html": """
 <h1>更新提示与覆盖安装</h1>
@@ -2228,3 +2610,439 @@ apksigner sign --ks &lt;你的密钥库.jks&gt; --ks-key-alias &lt;别名&gt; \\
 </ul>
 """,
 }
+
+# ───────────────────────────────────────────── 教程 · 核心教程（精讲）
+
+PAGES["start/t-pack.html"] = {
+    "title": "材质包互转与自定义材质：用自己的材质导出模型",
+    "desc": "把基岩版材质包转成 Java 版，再在「存档转模型 → 导出选项 → 材质与纹理」里选中它，导出就带上自己的材质；也讲了 Java 转基岩的反方向。",
+    "plain": "材质包就是替换方块外观的「皮肤包」。导出模型时想用自己喜欢的材质，先把材质包转成 Java 版，再在导出选项里选中它就行。",
+    "chain": [
+ [
+  "材质包 → 导出模型",
+  "转好的 Java 资源包在「存档转模型 → 导出选项 → 材质与纹理 → 选择资源包(.zip)」里选中，导出就带上你的材质。"
+ ],
+ [
+  "反方向",
+  "Java 材质包要放进基岩游戏，用「<a href=\"../local/media/java-pack-to-bedrock.html\">Java 材质包转基岩</a>」。"
+ ],
+ [
+  "模型后续",
+  "导出完成看「<a href=\"t-import-3d.html\">导出之后：预览与使用模型</a>」。"
+ ]
+],
+    "toc": [("what", "这篇教程做什么"), ("ready", "开始前准备"), ("tojava", "第一步：基岩材质包转 Java"), ("use", "第二步：导出时用上它"), ("check", "检查做对了没"), ("trouble", "卡住了？"), ("back", "反方向：Java 转基岩"), ("next", "下一步")],
+    "html": """
+<h1>材质包互转与自定义材质：用自己的材质导出模型</h1>
+<p class="lead">「存档转模型」默认用原版贴图。如果你有喜欢的材质包，先转成 Java 版，导出时就能用自己的方块材质。</p>
+
+<h2 id="what">这篇教程做什么</h2>
+<p>走完两条线：</p>
+<ul>
+  <li><b>基岩材质包 → Java 材质包</b>：把 <code>.mcpack</code> / <code>.zip</code> 转成 Java 版资源包。</li>
+  <li><b>导出模型时选自定义材质包</b>：在「存档转模型 → 导出选项 → 材质与纹理」里选中刚转好的包，导出时用它合成贴图。</li>
+</ul>
+
+<h2 id="ready">开始前准备</h2>
+<ul>
+  <li>一个基岩版材质包（<code>.mcpack</code> 或 <code>.zip</code>），或者一个已经解包的材质包文件夹。</li>
+  <li>一份可以导出的 Java 版存档（没有的话先看 <a href="{p}start/flow-model.html">存档转模型</a>；基岩版先看 <a href="{p}start/flow-convert.html">基岩转 Java</a>）。</li>
+</ul>
+
+<h2 id="tojava">第一步：把基岩材质包转成 Java 版</h2>
+<ol class="steps">
+  <li>首页 → 全部 → 点「基岩材质包转 Java」。页面默认就是「基岩 → Java」模式。</li>
+  <li>点「选择文件」选 <code>.mcpack</code> 或 <code>.zip</code>；也可以点「已解包目录」选解压后的文件夹，或点「粘贴路径」直接填本机路径。</li>
+  <li>读入后信息区会显示包内条目统计和内核对结果（「内核自检（基岩→Java）：…」）；就绪时提示「就绪。点『开始转换』输出到 Download/材质包转换/」。</li>
+  <li>点「开始转换」。转换在后台任务里跑，状态显示「转换中…」与进度。</li>
+  <li>完成后产物在 <code>Download/材质包转换/&lt;原名&gt;_java.zip</code>。想确认哪些条目无法 1:1 还原，可以点「看降级清单」。</li>
+</ol>
+<div class="callout">建议解压一下看看结构：Java 版资源包根目录里应有 <code>assets/minecraft/textures/</code>，导出模型用的是里面方块的贴图。</div>
+
+<h2 id="use">第二步：导出模型时用上它</h2>
+<ol class="steps">
+  <li>打开「存档转模型」，按平常一样选存档、框范围。</li>
+  <li>点「导出选项」，进入「材质与纹理」。先打开「自定义材质包」开关，再点「选择资源包(.zip)」。<b>注意选的是 <code>.zip</code> 文件本身，不是解压后的文件夹。</b></li>
+  <li>选刚才转好的 <code>&lt;原名&gt;_java.zip</code>，点确定保存。</li>
+  <li>回到导出页，点「开始导出 OBJ」。导出时会把资源包贴图合成图集，<b>对得上的方块用你的材质</b>，对不上的保持原版。</li>
+</ol>
+
+<h2 id="check">检查做对了没</h2>
+<ul>
+  <li>结果区出现「已导出 ZIP：…」且没有报「已开启但没选资源包」。</li>
+  <li>导出后的原始产物目录 <code>files/exports/</code> 里除了 <code>mineways_export.obj / .mtl / tex/</code>，还会多出一张合成的 <code>terrain_custom.png</code>。</li>
+  <li>点「预览模型（自动贴图）」，看看建筑方块的纹理是不是材质包的样子。</li>
+</ul>
+
+<h2 id="trouble">卡住了？</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>提示 / 现象</th><th>怎么办</th></tr></thead>
+<tbody>
+<tr><td>「导出选项 → 自定义材质」提示已开启但没选资源包</td><td>回到「导出选项 → 材质与纹理」点「选择资源包(.zip)」选一个 zip；或者把该开关关掉再导出。</td></tr>
+<tr><td>选了材质包但模型外观没变化</td><td>先确认选区里的方块真的被这个材质包覆盖；再看资源包是不是 Java 结构（<code>assets/minecraft/textures/</code>）。</td></tr>
+<tr><td>转换后「降级清单」里有条目</td><td>那是无法 1:1 还原的部分（例如部分动画或声音），不影响贴图导出；按需接受即可。</td></tr>
+<tr><td>想做的是反方向</td><td>看下面「反方向：Java 转基岩」。</td></tr>
+</tbody>
+</table></div>
+<p>更细的报错与路径见功能页：<a href="{p}local/media/bedrock-pack-to-java.html">基岩材质包转 Java</a>、<a href="{p}local/world/save-to-model.html">存档转模型</a>。</p>
+
+<h2 id="back">反方向：Java 材质包转基岩</h2>
+<ol class="steps">
+  <li>首页 → 全部 → 点「Java 材质包转基岩」。</li>
+  <li>选 Java 版材质包（<code>.zip</code> 或已解包目录），点「开始转换」。</li>
+  <li>产物是 <code>.mcpack</code>，放进基岩版游戏的资源包目录使用。说明见 <a href="{p}local/media/java-pack-to-bedrock.html">Java 材质包转基岩</a>。</li>
+</ol>
+
+<h2 id="next">下一步</h2>
+<ul>
+  <li>导出完成后怎么预览与在电脑打开：<a href="{p}start/t-import-3d.html">导出之后：预览与使用模型</a>。</li>
+  <li>想把模型拿去做动画：<a href="{p}start/t-prisma.html">Prisma3D 动画</a>。</li>
+</ul>
+""",
+}
+
+PAGES["start/t-png2model.html"] = {
+    "title": "图片转模型：把像素画变成 3D 方块模型",
+    "desc": "选一张 PNG 像素图，前景像素立成立方体、同色相邻自动合并，输出 .bbmodel / .obj / .mtl / .png 到 Download/MinewaysMobile/png转模型/。",
+    "plain": "像素画里每个像素其实就是一个方块。这个功能把图里每个像素立起来变成立体方块，同色的连成一片，得到一个真的 3D 模型，还能用 Blockbench 打开继续改。",
+    "chain": [
+ [
+  "模型 → 预览 / Blockbench",
+  "产物在 <code>Download/MinewaysMobile/png转模型/</code>，OBJ 用「<a href=\"../local/model/3d-preview.html\">3D 预览</a>」看，bbmodel 用「<a href=\"../local/model/blockbench.html\">Blockbench</a>」继续改。"
+ ],
+ [
+  "模型 → 其他格式",
+  "需要 GLB、STL 时用「<a href=\"../local/media/format-convert.html\">格式转换</a>」再转一次。"
+ ],
+ [
+  "模型 → 动画",
+  "做好后用「<a href=\"t-prisma.html\">Prisma3D 动画</a>」让它动起来。"
+ ]
+],
+    "toc": [("what", "这篇教程做什么"), ("ready", "先准备图片"), ("steps", "四步转换"), ("use", "产物怎么用"), ("check", "检查做对了没"), ("trouble", "卡住了？"), ("next", "下一步")],
+    "html": """
+<h1>图片转模型：把像素画变成 3D 方块模型</h1>
+<p class="lead">一张平面像素图 → 一个立体方块模型。适合把像素画、图标、角色小人做成 Minecraft 风格的 3D 模型。</p>
+
+<h2 id="what">这篇教程做什么</h2>
+<p>走完你会得到 4 个文件：<code>模型名.bbmodel</code>（Blockbench 工程）、<code>模型名.obj</code> + <code>模型名.mtl</code>（通用模型）、<code>模型名.png</code>（贴图）。</p>
+
+<h2 id="ready">先准备图片</h2>
+<ul>
+  <li><b>必须是 PNG</b>：选到 JPEG 会提示「请改用 PNG：JPEG 的压缩噪点会让背景判定失真」。</li>
+  <li><b>纯色或透明背景</b>：背景越干净，抠得越准。透明背景的 PNG 直接可以用。</li>
+  <li><b>尺寸别太大</b>：每个前景像素会变成方块，同色才合并。图越大方块越多；超过预算应用会自动缩小并在结果里说明。</li>
+</ul>
+
+<h2 id="steps">四步转换</h2>
+<ol class="steps">
+  <li>首页 → 全部 → 点「图片转模型」，点「选择像素图（PNG）」选图。载入后状态显示「已载入 宽×高，点『开始转换』」。</li>
+  <li>填「模型名（同时作为贴图与文件名）」。</li>
+  <li>按需调两项：
+    <ul>
+      <li><b>背景容差</b>（默认 12，范围 0～441）：数值越大，越多接近背景的像素被当作背景剔除。</li>
+      <li><b>锐化轮廓</b>：勾上会剔除边缘抗锯齿产生的混色像素，轮廓更干净。</li>
+    </ul>
+  </li>
+  <li>点「开始转换」。完成后显示像素尺寸、前景像素数、合并后的方块数、背景与透明像素数、产物大小。</li>
+  <li>点「保存到下载」写出产物；要发给别人点「分享 .bbmodel」。</li>
+</ol>
+
+<h2 id="use">产物怎么用</h2>
+<ul>
+  <li><b>手机上转着看</b>：用「3D 预览」选 <code>模型名.obj</code>（贴图与 MTL 在同一目录自动读取）。</li>
+  <li><b>继续编辑</b>：用 Blockbench 打开 <code>模型名.bbmodel</code>，改颜色、加细节、做动画。</li>
+  <li><b>进其他软件</b>：<code>.obj / .mtl / .png</code> 一起复制到 Blender 等软件里导入；需要 GLB、STL 等格式用「格式转换」再转一次。</li>
+</ul>
+
+<h2 id="check">检查做对了没</h2>
+<ul>
+  <li>状态行给出方块数与产物大小；方块数为 0 说明整张图都被当成了背景（把背景容差调小或换一张对比度更高的图）。</li>
+  <li>Android 10 及以上：产物在 <code>Download/MinewaysMobile/png转模型/</code>，提示会写「已保存到 下载/MinewaysMobile/png转模型/…」。</li>
+  <li>Android 8 / 9：在应用目录 <code>files/png转模型/</code>，提示里给出绝对路径。</li>
+</ul>
+
+<h2 id="trouble">卡住了？</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>提示 / 现象</th><th>怎么办</th></tr></thead>
+<tbody>
+<tr><td>提示「请改用 PNG」</td><td>用画图或在线工具把图另存为 PNG，不要用 JPEG。</td></tr>
+<tr><td>提示方块偏多、Blockbench 打开会卡</td><td>把图片缩小（比如宽 ≤ 64 像素），或先把背景抠成透明再转。</td></tr>
+<tr><td>转出来只剩一点点</td><td>背景容差太大，把多数像素当成背景了：把容差调小（如 6～12）再试。</td></tr>
+<tr><td>轮廓有毛边 / 杂色</td><td>勾上「锐化轮廓」；或先把原图边缘清理干净。</td></tr>
+</tbody>
+</table></div>
+<p>详细字段说明见功能页：<a href="{p}local/model/png-to-model.html">图片转模型</a>。</p>
+
+<h2 id="next">下一步</h2>
+<ul>
+  <li>看怎么改模型：<a href="{p}local/model/blockbench.html">Blockbench</a>。</li>
+  <li>看怎么做动画：<a href="{p}start/t-prisma.html">Prisma3D 动画</a>。</li>
+</ul>
+""",
+}
+
+PAGES["start/t-prisma.html"] = {
+    "title": "Prisma3D 动画：适配导出与工程转模型",
+    "desc": "两条路线：把存档导出的模型拿进 Prisma3D 做动画（导出前先开「适配 Prisma3D」）；或用 P3D 工程工具把 .prisma 工程转成 OBJ / Blockbench。",
+    "plain": "Prisma3D 是手机上做 3D 动画的软件。两条路线：① 存档导出的模型要放进 Prisma3D，导出前先打开「适配 Prisma3D」，不然会过曝发白；② Prisma3D 的工程文件能用「P3D 工程工具」转成 OBJ 或 Blockbench 文件。",
+    "chain": [
+ [
+  "存档 → Prisma3D",
+  "「存档转模型」打开「适配 Prisma3D」导出 → 解压 ZIP → 在 Prisma3D 里导入 OBJ；否则模型发白过曝。"
+ ],
+ [
+  "Prisma3D → 其它软件",
+  "「<a href=\"../local/world/p3d-tools.html\">P3D 工程工具</a>」把 <code>.prisma</code> 转成 OBJ（含贴图）或 Blockbench 的 <code>.bbmodel</code>，再去 Blender 等软件里用。"
+ ],
+ [
+  "图片也能做动画",
+  "先用「<a href=\"t-png2model.html\">图片转模型</a>」把像素画变成 OBJ，再导入 Prisma3D。"
+ ]
+],
+    "toc": [("what", "两条路线"), ("a", "路线一：存档模型 → Prisma3D"), ("b", "路线二：Prisma3D 工程 → OBJ / Blockbench"), ("check", "检查做对了没"), ("trouble", "卡住了？"), ("next", "下一步")],
+    "html": """
+<h1>Prisma3D 动画：适配导出与工程转模型</h1>
+<p class="lead">Prisma3D 是手机上做 3D 动画的软件。这一页讲清它和工具箱怎么配合：导出的模型怎么不过曝地进 Prisma3D，Prisma3D 的工程又怎么转出来。</p>
+
+<h2 id="what">两条路线</h2>
+<ul>
+  <li><b>路线一（存档 → Prisma3D）</b>：在「存档转模型」的导出选项里打开「适配 Prisma3D」，再解压 ZIP 把模型导入 Prisma3D。</li>
+  <li><b>路线二（Prisma3D 工程 → 其他软件）</b>：用「P3D 工程工具」把 <code>.prisma</code> 工程转成 OBJ（含贴图）或 Blockbench 的 <code>.bbmodel</code>。</li>
+</ul>
+
+<h2 id="a">路线一：存档模型 → Prisma3D</h2>
+<ol class="steps">
+  <li>按 <a href="{p}start/flow-model.html">存档转模型</a> 选好存档、框好范围。</li>
+  <li>点「导出选项」，找到「适配 Prisma3D」并打开。它会把材质参数改成不会在 Prisma3D 里过曝的组合（Ka 0 / 无环境贴图 / 无自发光 / illum 4）。</li>
+  <li>点「开始导出 OBJ」。完成后到 <code>Download/MinewaysMobile/</code> 取 ZIP。</li>
+  <li>解压 ZIP 到任意文件夹，确认里面有 <code>mineways_export.obj</code>、<code>mineways_export.mtl</code> 与 <code>tex/</code>。</li>
+  <li>打开 Prisma3D → 新建或打开工程 → 用它的「导入模型」选 <code>.obj</code> 文件（三样保持在同一目录，贴图才会自动找到）。</li>
+</ol>
+
+<h2 id="b">路线二：Prisma3D 工程 → OBJ / Blockbench</h2>
+<ol class="steps">
+  <li>首页 → 全部 → 点「P3D 工程工具」，点「选择 .prisma 工程包」选文件（单文件上限 256 MB）。</li>
+  <li>读取后识别结果区显示「已识别：… 个条目」与版本信息。</li>
+  <li>按需要点按钮（都在后台任务里跑，结果弹窗提示）：
+    <ul>
+      <li><b>「转 OBJ 模型（含贴图）」</b>：把工程里的全部网格合成 <code>model.obj</code>（附 <code>model.mtl</code> 与贴图），写到 <code>Download/P3D/obj/工程名/</code>。</li>
+      <li><b>「转 Blockbench 静态版」</b>：最稳，世界位置烘进顶点、没有组变换，输出 .bbmodel 到 <code>Download/P3D/bb/</code>。</li>
+      <li><b>「转 Blockbench 骨骼版」</b>：每个部件一条可摆姿势的骨骼；如果导入后整包偏移，改用「骨骼版 · 轴心归零」。</li>
+      <li><b>「解包到 Download」</b>：按原目录把全部条目导到 <code>Download/P3D/工程名/</code>，方便看贴图和原始数据。</li>
+      <li><b>「修复头部另存」</b>：3.0 工程包有时打不开，它把 60 4B 头改成标准 ZIP 头，另存到 <code>Download/P3D/</code>，就能用解压工具打开。</li>
+    </ul>
+  </li>
+</ol>
+<div class="callout"><b>注意：</b>转 Blockbench 是「按导出姿态烘焙」——蒙皮网格已经贴回身体，不搬动画。动效请留在 Prisma3D 里做。</div>
+
+<h2 id="check">检查做对了没</h2>
+<ul>
+  <li>路线一：导出结果区有「已导出 ZIP：…」，ZIP 里有 OBJ、MTL、<code>tex/</code>；导入 Prisma3D 后模型颜色正常、没有发白过曝。</li>
+  <li>路线二：弹窗提示「OBJ 已导出：… → Download/P3D/obj/」或「Blockbench 文件已写到 Download/P3D/bb/」；在文件管理器对应目录能看到文件。</li>
+</ul>
+
+<h2 id="trouble">卡住了？</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>提示 / 现象</th><th>怎么办</th></tr></thead>
+<tbody>
+<tr><td>「包里没有可识别的工程数据」</td><td>2.0 工程要有 <code>.proj</code>，3.0 工程要有 <code>project.proj</code> + <code>*.pobject</code>；文件可能不是 Prisma3D 工程，或已损坏——先试「修复头部另存」。</td></tr>
+<tr><td>导入 Prisma3D 后发白过曝</td><td>导出前没开「适配 Prisma3D」；重新导出时在「导出选项」里打开它。</td></tr>
+<tr><td>Blockbench 打开后整包偏移</td><td>换用「转 Blockbench 骨骼版 · 轴心归零」。</td></tr>
+<tr><td>贴图丢失</td><td>导入时只拿了 OBJ。把 MTL 与 <code>tex/</code> 和 OBJ 放在同一目录一起导入。</td></tr>
+</tbody>
+</table></div>
+<p>完整字段见：<a href="{p}local/world/p3d-tools.html">P3D 工程工具</a>、<a href="{p}local/world/save-to-model.html">存档转模型</a>。</p>
+
+<h2 id="next">下一步</h2>
+<ul>
+  <li>导出与预览基础：<a href="{p}start/t-import-3d.html">导出之后：预览与使用模型</a>。</li>
+  <li>用自己的材质导出：<a href="{p}start/t-pack.html">材质包互转与自定义材质</a>。</li>
+</ul>
+""",
+}
+
+PAGES["start/t-plaza.html"] = {
+    "title": "资源广场：找资源、下载限额与用上",
+    "desc": "资源广场怎么逛、详情页看什么、下载与预览限额怎么算、下载完的文件在哪和怎么用。",
+    "plain": "资源广场是官方整理好的资源商店，分地图、人物、纹理、通用四类。这一页讲清三件事：怎么找到想要的、下载和预览的次数限制怎么算、下完之后文件在哪、怎么用起来。",
+    "chain": [
+ [
+  "地图 → 模型",
+  "下载的地图解压后找到含 <code>level.dat</code> 的那一层，用「<a href=\"flow-model.html\">存档转模型</a>」导出；基岩版先「<a href=\"flow-convert.html\">转 Java</a>」。"
+ ],
+ [
+  "模型 / 纹理 → 继续用",
+  "OBJ 用「<a href=\"../local/model/3d-preview.html\">3D 预览</a>」；材质包配合「<a href=\"t-pack.html\">材质包互转与自定义材质</a>」导出自己的模型。"
+ ],
+ [
+  "自己也要上架",
+  "按「<a href=\"../advanced/publish-resource.html\">上架资源</a>」投稿。"
+ ]
+],
+    "toc": [("what", "资源广场是什么"), ("find", "怎么找"), ("detail", "下载前先看详情"), ("limit", "下载与预览限额（重要）"), ("files", "下载后：文件在哪、怎么用"), ("trouble", "卡住了？"), ("next", "下一步")],
+    "html": """
+<h1>资源广场：找资源、下载限额与用上</h1>
+<p class="lead">资源广场是应用内的官方精选资源目录，分「地图 / 人物 / 纹理 / 通用」四类。先看完这一页，能少踩「次数用完」和「下载完不知道文件在哪」两个坑。</p>
+
+<h2 id="what">资源广场是什么</h2>
+<ul>
+  <li>首页 → 全部 / 免费 → 点「资源广场」。</li>
+  <li>顶部大分类：全部 / 地图 / 人物 / 纹理 / 通用；点「♥ 收藏」只看收藏。</li>
+  <li>页头右侧：投稿、刷新、管家（管理已下载资源）、缓存。</li>
+</ul>
+
+<h2 id="find">怎么找</h2>
+<ol class="steps">
+  <li>用搜索框直接搜：<b>标题、创作者、标签、简介</b>都能搜到；结果区显示「搜索结果」与「N 条」。</li>
+  <li>看子页签：资源、排行榜（每周更新）、用户（创作者）、合集；首页还有「本周精选」与「猜你喜欢」（按你的浏览和下载推荐）。</li>
+  <li>卡片右上角的 ♥ 可以收藏，之后在「♥ 收藏」里集中看。</li>
+</ol>
+
+<h2 id="detail">下载前先看详情</h2>
+<p>点卡片进入详情页，先确认四件事再决定下不下：</p>
+<ul>
+  <li><b>模型参数</b>（人物 / 模型类）：格式、面数、骨骼、动画、制作软件。</li>
+  <li><b>授权协议</b>：是否可商用、可修改、需署名。</li>
+  <li><b>文件大小</b>：对照手机剩余空间（见 <a href="{p}start/t-free-space.html">空间不足</a>）。</li>
+  <li><b>在线预览（免下载）</b>：可以先在线看效果；注意预览和下载是<b>分开计数</b>的。</li>
+</ul>
+
+<h2 id="limit">下载与预览限额（重要）</h2>
+<p>为了防止刷流量，资源广场对下载和预览分别限次。规则（默认值，实际以提示里的数字为准）：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>项目</th><th>默认上限</th><th>怎么算</th></tr></thead>
+<tbody>
+<tr><td>下载</td><td>每 60 分钟 3 次</td><td>同一设备、同一公网 IP 各算一份，计数只有本机在记</td></tr>
+<tr><td>预览</td><td>每 60 分钟 10 次</td><td>与下载分开计数</td></tr>
+</tbody>
+</table></div>
+<ul>
+  <li><b>窗口从第一次计数开始算</b>：到点自动恢复，不用清数据、不用重装。</li>
+  <li><b>换 Wi‑Fi / 流量没用</b>：同一个公网 IP 照样计数；计数只在本机，卸载重装反而会把「已下载资源」记录清掉。</li>
+  <li><b>省次数的做法</b>：先在详情页看清楚（大小、说明、在线预览），确定要了再点下载；别用「下载-删除-再下载」来试。</li>
+</ul>
+
+<h2 id="files">下载后：文件在哪、怎么用</h2>
+<ol class="steps">
+  <li>下载完成会提示「下载完成，已保存到 …」，<b>以这条提示里的路径为准</b>。</li>
+  <li>已下载的资源在「管家」里能看到；卡片上出现「可更新」标记时，可以点更新拿新版。</li>
+  <li>按资源类型继续：
+    <ul>
+      <li><b>地图 / 存档</b>：解压后找到含 <code>level.dat</code> 的那一层，用 <a href="{p}start/flow-model.html">存档转模型</a> 选它就能导出模型；基岩版先走 <a href="{p}start/flow-convert.html">基岩转 Java</a>。</li>
+      <li><b>模型（OBJ / bbmodel）</b>：OBJ 用 <a href="{p}local/model/3d-preview.html">3D 预览</a> 打开；bbmodel 用 <a href="{p}local/model/blockbench.html">Blockbench</a> 打开。</li>
+      <li><b>纹理（材质包）</b>：基岩 / Java 互转看 <a href="{p}start/t-pack.html">材质包互转与自定义材质</a>；在导出模型时用自定义材质包。</li>
+      <li><b>通用</b>：按详情页的说明使用。</li>
+    </ul>
+  </li>
+</ol>
+
+<h2 id="trouble">卡住了？</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>提示 / 现象</th><th>怎么办</th></tr></thead>
+<tbody>
+<tr><td>「下载次数已达上限（每 N 分钟 N 次）」</td><td>看提示里的 N 分钟，到点自动恢复；别反复点，也别卸载重装。</td></tr>
+<tr><td>「预览次数已达上限」</td><td>等提示的窗口过去；下次先看详情文字再决定要不要预览。</td></tr>
+<tr><td>下载卡住 / 很慢</td><td>点重试一次，应用会在直连与镜像间切换；换 Wi‑Fi / 流量通常更快。</td></tr>
+<tr><td>下载失败</td><td>看剩余空间够不够；对照详情里的文件大小确认没下完；再点一次下载。</td></tr>
+<tr><td>下载完找不到文件</td><td>看「下载完成，已保存到 …」的路径；在「管家」里也能看到已下载资源。</td></tr>
+</tbody>
+</table></div>
+<p>完整说明见功能页：<a href="{p}local/play/plaza.html">资源广场</a>；下载慢的通用办法见 <a href="{p}start/t-slow-download.html">下载慢 / 下载失败</a>。</p>
+
+<h2 id="next">下一步</h2>
+<ul>
+  <li>下载的地图想导出成 3D 模型：<a href="{p}start/flow-model.html">存档转模型（Java 版）</a>。</li>
+  <li>想把自己做的资源上架：<a href="{p}advanced/publish-resource.html">上架资源（投稿流程）</a>。</li>
+</ul>
+""",
+}
+
+PAGES["start/t-blender.html"] = {
+    "title": "Blender 渲染入门：在手机上跑 Blender",
+    "desc": "需要 Shizuku；安装渲染环境、选工程、选引擎与分辨率、预检、开始渲染与导出产物，附参数怎么选。",
+    "plain": "这个功能是在手机里装一套真的 Blender，把 .blend 工程渲染成图片或视频。第一次用按六步走：授权 → 装环境 → 选工程 → 设参数 → 自检 → 渲染。",
+    "chain": [
+ [
+  "模型从哪来",
+  "「<a href=\"flow-model.html\">存档转模型</a>」导出的 OBJ、「<a href=\"t-png2model.html\">图片转模型</a>」的 OBJ，或「<a href=\"t-prisma.html\">P3D 工程转出的 OBJ</a>」都能当渲染素材。"
+ ],
+ [
+  "渲染产物",
+  "PNG 序列用「序列 → MP4（硬编）」合成视频；要分享到相册用页面的产物/分享入口。"
+ ],
+ [
+  "失败找谁",
+  "「查看上次崩溃」「复制运行日志」后，按「<a href=\"../errors/media.html\">音视频与渲染报错</a>」对照，或直接反馈。"
+ ]
+],
+    "toc": [("what", "这篇教程做什么"), ("ready", "开始前准备"), ("steps", "六步走完"), ("params", "参数怎么选（小白版）"), ("check", "检查做对了没"), ("trouble", "卡住了？"), ("next", "下一步")],
+    "html": """
+<h1>Blender 渲染入门：在手机上跑 Blender</h1>
+<p class="lead">在手机本地跑完整 Blender，把 <code>.blend</code> 工程渲染成静帧或视频。第一次用先按这一页的六步走。</p>
+
+<h2 id="what">这篇教程做什么</h2>
+<ul>
+  <li>在手机里装 Blender 的渲染环境（运行时下载，不进安装包）。</li>
+  <li>选一个 <code>.blend</code> 工程或工程文件夹，用 Cycles / EEVEE / Workbench 渲染出图或视频。</li>
+</ul>
+
+<h2 id="ready">开始前准备</h2>
+<ul>
+  <li><b>Shizuku</b>：必须安装并运行、给本应用授权（原生程序不能放在应用私有目录）。不会装的看 <a href="{p}start/t-shizuku.html">Shizuku 从零安装</a>。</li>
+  <li><b>64 位 ARM 手机</b>（只支持 arm64-v8a）。</li>
+  <li><b>网络 + 存储</b>：环境与引擎要下载，装好后占 1 GB 以上空间。</li>
+</ul>
+
+<h2 id="steps">六步走完</h2>
+<ol class="steps">
+  <li><b>① 环境</b>：首页 →「Blender 渲染」→「① 环境」页签 → 点「申请 / 检查授权」完成 Shizuku 授权。</li>
+  <li><b>② 渲染环境</b>：切到「② 渲染环境」→ 点「安装 / 更新」，等待引擎与 Blender 下载安装完成。下载慢就点「镜像设置」换源（见 <a href="{p}start/t-slow-download.html">下载慢</a>）。</li>
+  <li><b>③ 工程文件</b>：切到「③ 工程文件」→ 点「选择 .blend」选单个工程文件；<b>需要外部贴图/字体就点「选择工程文件夹」</b>，把相对路径的资源一起带进来。也可以先用「模板工程（原生 .blend）」练手。</li>
+  <li><b>④ 渲染参数</b>：选引擎、分辨率、输出格式、采样数、是否动画（见下节「参数怎么选」）。</li>
+  <li><b>渲染前自检</b>：先点「渲染前预检（推荐）」或「最小自检渲染」（256×256 / 1 采样），看三种引擎哪个跑得通。</li>
+  <li><b>开始渲染</b>：点「开始渲染」，进度与日志实时显示；完成后到「⑤ 渲染产物」点「刷新」看结果。</li>
+</ol>
+
+<h2 id="params">参数怎么选（小白版）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>选项</th><th>怎么选</th></tr></thead>
+<tbody>
+<tr><td>引擎</td><td><b>Cycles</b>（CPU 光追，最稳，首选）；<b>EEVEE</b>（需要软件 OpenGL，快）；<b>Workbench</b>（着色预览，最快，适合先看构图）</td></tr>
+<tr><td>分辨率</td><td>先跑「960×540 预览」确认效果，满意再改 720p / 1080p / 工程原始分辨率</td></tr>
+<tr><td>输出格式</td><td>静帧选 PNG；要视频选 MP4（H.264）等；要中途可续选「PNG 序列」</td></tr>
+<tr><td>采样数</td><td>预览用低采样（如 16～32），成片再调高；越高越慢</td></tr>
+<tr><td>是否动画</td><td>先关掉渲染单帧测通；要做动画再打开并填起止帧</td></tr>
+</tbody>
+</table></div>
+<p class="note">硬件 GPU 加速只对 EEVEE / Workbench 有意义（Cycles 手机上只能 CPU）。在「④ 硬件加速（GPU）」区可以「GPU 探测并试跑」或装 Mesa Vulkan 驱动；不熟就先别动，用 Cycles 一样能出图。</p>
+
+<h2 id="check">检查做对了没</h2>
+<ul>
+  <li>「① 环境」显示已授权；「② 渲染环境」显示已安装。</li>
+  <li>「最小自检渲染」给出结论：全过 = 环境没问题；只有 Cycles 过 = GL 那条路没通（EEVEE/Workbench 用不了）；Cycles 也失败 = 环境有问题，重装环境。</li>
+  <li>「⑤ 渲染产物」点「刷新」能看到输出文件；做了 PNG 序列的，可以点「序列 → MP4（硬编）」合成视频。</li>
+</ul>
+
+<h2 id="trouble">卡住了？</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>提示 / 现象</th><th>怎么办</th></tr></thead>
+<tbody>
+<tr><td>「没装 Shizuku：请先从应用商店安装并启动…」</td><td>先装并运行 Shizuku；页面上的「打开 Shizuku」可直接跳过去。</td></tr>
+<tr><td>安装环境很慢 / 中途失败</td><td>「镜像设置」换下载源；保持前台、留足空间，再点「安装 / 更新」。</td></tr>
+<tr><td>渲染很慢</td><td>先用 Workbench / EEVEE 或 960×540 + 低采样出预览；成片再提分辨率与采样。</td></tr>
+<tr><td>单文件缺贴图</td><td>改用「选择工程文件夹」导入，把外部贴图/字体一起带进来。</td></tr>
+<tr><td>提示架构不支持</td><td>只支持 64 位 ARM；32 位设备无法使用。</td></tr>
+<tr><td>渲染失败想看原因</td><td>「查看上次崩溃」「复制运行日志」，连同现象发到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>。</td></tr>
+</tbody>
+</table></div>
+<p>完整字段见功能页：<a href="{p}local/model/blender-render.html">Blender 渲染</a>。</p>
+
+<h2 id="next">下一步</h2>
+<ul>
+  <li>模型从哪来：<a href="{p}start/flow-model.html">存档转模型（Java 版）</a> / <a href="{p}start/t-png2model.html">图片转模型</a>。</li>
+  <li>模型进 Blockbench / Prisma3D：<a href="{p}start/t-prisma.html">Prisma3D 动画</a>。</li>
+</ul>
+""",
+}
+

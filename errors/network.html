@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>网络与在线功能 · AshenFlame Foundry 文档</title>
-<meta name="description" content="网络与在线功能：存储、网络与音视频渲染。">
+<meta name="description" content="网络与在线功能：存储、网络与音视频渲染。每条都有原因与可执行步骤。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/errors/network.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="网络与在线功能">
-<meta property="og:description" content="网络与在线功能：存储、网络与音视频渲染。">
+<meta property="og:description" content="网络与在线功能：存储、网络与音视频渲染。每条都有原因与可执行步骤。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/errors/network.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/network.html", "mainEntity": [{"@type": "Question", "name": "开源商店加载失败 / 限流", "acceptedAnswer": {"@type": "Answer", "text": "GitHub 公开 API 有匿名限流。稍后重试或换网络；已加载数据有本地缓存。"}}, {"@type": "Question", "name": "真实世界生成取数失败", "acceptedAnswer": {"@type": "Answer", "text": "地图瓦片/Overpass 镜像不可达。换镜像、切网络或开加速后重试。"}}, {"@type": "Question", "name": "在线资源/公告/更新检查失败", "acceptedAnswer": {"@type": "Answer", "text": "应用对更新与公告都有本地/静态兜底（policy.json、缓存公告）；失败时按旧缓存显示。网络恢复后自然刷新。"}}, {"@type": "Question", "name": "某个功能不见了 / 提示已被云端关闭", "acceptedAnswer": {"@type": "Answer", "text": "功能可能被开发者远程临时关闭：入口消失，或点进去提示已关闭。等恢复后自动回来，不需要重装。"}}], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "基础", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/base/index.html"}, {"@type": "ListItem", "position": 3, "name": "报错排查", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/index.html"}, {"@type": "ListItem", "position": 4, "name": "文件与媒体", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/index.html#media"}, {"@type": "ListItem", "position": 5, "name": "网络与在线功能", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/network.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/network.html", "mainEntity": [{"@type": "Question", "name": "开源商店加载失败 / 限流", "acceptedAnswer": {"@type": "Answer", "text": "它直接读 GitHub 公开接口，匿名每 IP 每小时 60 次，用超了就会失败。；换一个网络（切换 Wi-Fi / 流量会换公网 IP，额度重新算）。；或者直接在浏览器打开项目的 GitHub Releases 页面下载 APK。；已加载过的列表有本地缓存，断网时仍能看。"}}, {"@type": "Question", "name": "真实世界生成取数失败", "acceptedAnswer": {"@type": "Answer", "text": "地图瓦片或 Overpass 数据源不可达。；在页面里换一组镜像或换网络重试。；把范围缩小、或换一个地点再试一次。；连续失败时把提示原文发邮箱。"}}, {"@type": "Question", "name": "在线资源 / 公告 / 更新检查失败", "acceptedAnswer": {"@type": "Answer", "text": "GitHub 连通性波动，但应用对这几项都有本地或静态兜底。；不用处理：更新会按缓存的策略放行，公告与资源广场会用上次的缓存或快照显示。；想立即刷新：把应用划掉重开，或网络恢复后下次启动自动刷新。；一直失败：换网络（Wi-Fi ⇄ 流量）再试。"}}, {"@type": "Question", "name": "某个功能不见了 / 提示「已被云端关闭」", "acceptedAnswer": {"@type": "Answer", "text": "开发者可以远程临时收起某个功能（维护、故障或调整），入口会消失或点进去提示已被云端关闭。；先看提示原文：写「已被云端关闭」就是远端收起，不是手机或安装的问题。；记下：功能名 + 应用版本（关于 → 概览）+ 截图。；发邮件到 1871915299@qq.com（主题写「申请恢复功能：功能名」），或到抖音主页留言。；恢复后入口会自动回来，不用重装，也不用清数据。；能访问 GitHub 时也可以直接提 Issue。"}}], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "基础", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/base/index.html"}, {"@type": "ListItem", "position": 3, "name": "故障排查", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/index.html"}, {"@type": "ListItem", "position": 4, "name": "文件与媒体", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/index.html#media"}, {"@type": "ListItem", "position": 5, "name": "网络与在线功能", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/network.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -47,7 +47,7 @@
     <nav class="nav" aria-label="文档导航">
 <div class="nav-sec">
 <a class="nav-sec-link" href="../base/index.html">基础</a>
-<details class="nav-group"><summary><span class="sg-title">新手上路</span><span class="nav-count">12 篇</span></summary>
+<details class="nav-group"><summary><span class="sg-title">教程</span><span class="nav-count">25 篇</span></summary>
 <div class="nav-group-body">
 <div class="nav-sub">入门</div>
 <a class="nav-link nav-leaf" href="../start/what-is.html">这是什么</a>
@@ -58,26 +58,46 @@
 <a class="nav-link nav-leaf" href="../start/permissions.html">权限与 Shizuku</a>
 <a class="nav-link nav-leaf" href="../start/t-shizuku.html">Shizuku 从零安装</a>
 <a class="nav-link nav-leaf" href="../start/storage.html">数据与文件位置</a>
-<div class="nav-sub">跟着做</div>
-<a class="nav-link nav-leaf" href="../start/flow-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../start/flow-convert.html">基岩转 Java</a>
-<a class="nav-link nav-leaf" href="../start/flow-netease.html">网易存档</a>
-<div class="nav-sub">词典与问答</div>
-<a class="nav-link nav-leaf" href="../start/glossary.html">术语表</a>
-<a class="nav-link nav-leaf" href="../start/faq.html">常见问题</a>
-</div></details>
-<details class="nav-group"><summary><span class="sg-title">实用教程</span><span class="nav-count">8 篇</span></summary>
-<div class="nav-group-body">
-<div class="nav-sub">下载与安装</div>
+<a class="nav-link nav-leaf" href="../start/t-find-save.html">存档目录怎么选</a>
+<div class="nav-sub">核心教程 · 存档变模型</div>
+<a class="nav-link nav-leaf" href="../start/flow-model.html">存档转模型（Java 版）</a>
+<a class="nav-link nav-leaf" href="../start/flow-convert.html">基岩版：转 Java 再导出</a>
+<a class="nav-link nav-leaf" href="../start/flow-netease.html">网易版：解密后导出</a>
+<a class="nav-link nav-leaf" href="../start/t-import-3d.html">导出之后：预览与使用模型</a>
+<div class="nav-sub">核心教程 · 模型与素材</div>
+<a class="nav-link nav-leaf" href="../start/t-pack.html">材质包互转与自定义材质</a>
+<a class="nav-link nav-leaf" href="../start/t-png2model.html">图片转模型：像素画变 3D</a>
+<a class="nav-link nav-leaf" href="../start/t-prisma.html">Prisma3D 动画：适配与导入</a>
+<div class="nav-sub">核心教程 · 资源与渲染</div>
+<a class="nav-link nav-leaf" href="../start/t-plaza.html">资源广场：找资源到用上</a>
+<a class="nav-link nav-leaf" href="../start/t-blender.html">Blender 渲染入门</a>
+<div class="nav-sub">常见麻烦 · 下载与安装</div>
 <a class="nav-link nav-leaf" href="../start/t-slow-download.html">下载慢 / 下载失败</a>
 <a class="nav-link nav-leaf" href="../start/t-github-access.html">GitHub 访问不了</a>
 <a class="nav-link nav-leaf" href="../start/t-install-fail.html">安装失败与解析包错误</a>
 <a class="nav-link nav-leaf" href="../start/t-update.html">更新提示与覆盖安装</a>
-<div class="nav-sub">文件与模型</div>
+<div class="nav-sub">常见麻烦 · 文件与空间</div>
 <a class="nav-link nav-leaf" href="../start/t-find-files.html">找不到导出的文件</a>
 <a class="nav-link nav-leaf" href="../start/t-free-space.html">手机空间不足怎么清</a>
-<a class="nav-link nav-leaf" href="../start/t-find-save.html">存档目录怎么选</a>
-<a class="nav-link nav-leaf" href="../start/t-import-3d.html">模型导出后怎么打开</a>
+<div class="nav-sub">词典与问答</div>
+<a class="nav-link nav-leaf" href="../start/glossary.html">术语表</a>
+<a class="nav-link nav-leaf" href="../start/faq.html">常见问题</a>
+</div></details>
+<details class="nav-group" open><summary><span class="sg-title">故障排查</span><span class="nav-count">9 组</span></summary>
+<div class="nav-group-body">
+<div class="nav-sub">启动与权限</div>
+<a class="nav-link nav-leaf" href="../errors/install.html">安装与启动</a>
+<a class="nav-link nav-leaf" href="../errors/permission.html">权限与 Shizuku</a>
+<div class="nav-sub">存档与导出</div>
+<a class="nav-link nav-leaf" href="../errors/save-load.html">存档识别与加载</a>
+<a class="nav-link nav-leaf" href="../errors/export-obj.html">导出 OBJ 与模型</a>
+<a class="nav-link nav-leaf" href="../errors/save-convert.html">存档转换（基岩 ⇄ Java）</a>
+<div class="nav-sub">文件与媒体</div>
+<a class="nav-link nav-leaf" href="../errors/storage.html">文件与存储</a>
+<a class="nav-link nav-leaf is-active" href="../errors/network.html">网络与在线功能</a>
+<a class="nav-link nav-leaf" href="../errors/media.html">音频、视频与渲染</a>
+<div class="nav-sub">反馈</div>
+<a class="nav-link nav-leaf" href="../errors/logs.html">日志与问题回报</a>
 </div></details>
 <details class="nav-group"><summary><span class="sg-title">功能手册</span><span class="nav-count">50 项</span></summary>
 <div class="nav-group-body">
@@ -171,22 +191,6 @@
 <a class="nav-link nav-leaf" href="../online/w_stock.html">视频 / 图片素材<span class="nav-count">8</span></a>
 <a class="nav-link nav-leaf" href="../online/w_comm.html">社区 / 下载<span class="nav-count">8</span></a>
 </div></details>
-<details class="nav-group" open><summary><span class="sg-title">报错排查</span><span class="nav-count">9 组</span></summary>
-<div class="nav-group-body">
-<div class="nav-sub">启动与权限</div>
-<a class="nav-link nav-leaf" href="../errors/install.html">安装与启动</a>
-<a class="nav-link nav-leaf" href="../errors/permission.html">权限与 Shizuku</a>
-<div class="nav-sub">存档与导出</div>
-<a class="nav-link nav-leaf" href="../errors/save-load.html">存档识别与加载</a>
-<a class="nav-link nav-leaf" href="../errors/export-obj.html">导出 OBJ 与模型</a>
-<a class="nav-link nav-leaf" href="../errors/save-convert.html">存档转换（基岩 ⇄ Java）</a>
-<div class="nav-sub">文件与媒体</div>
-<a class="nav-link nav-leaf" href="../errors/storage.html">文件与存储</a>
-<a class="nav-link nav-leaf is-active" href="../errors/network.html">网络与在线功能</a>
-<a class="nav-link nav-leaf" href="../errors/media.html">音频、视频与渲染</a>
-<div class="nav-sub">反馈</div>
-<a class="nav-link nav-leaf" href="../errors/logs.html">日志与问题回报</a>
-</div></details>
 </div>
 <div class="nav-sec">
 <a class="nav-sec-link" href="../dev/index.html">开发</a>
@@ -254,12 +258,50 @@
   <div class="content-col">
     <main class="content" id="content">
 
-<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../errors/index.html">报错排查</a><span class="sep" aria-hidden="true">/</span><a href="../errors/index.html#media">文件与媒体</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">网络与在线功能</span></nav>
+<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../errors/index.html">故障排查</a><span class="sep" aria-hidden="true">/</span><a href="../errors/index.html#media">文件与媒体</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">网络与在线功能</span></nav>
 <article class="doc">
+<p class="eyebrow">报错排查</p>
 <h1>网络与在线功能</h1>
-<p class="lead">存储、网络与音视频渲染。共 4 条。</p>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">开源商店加载失败 / 限流</td><td>GitHub 公开 API 有匿名限流。稍后重试或换网络；已加载数据有本地缓存。</td></tr><tr><td class="q">真实世界生成取数失败</td><td>地图瓦片/Overpass 镜像不可达。换镜像、切网络或开加速后重试。</td></tr><tr><td class="q">在线资源/公告/更新检查失败</td><td>应用对更新与公告都有本地/静态兜底（policy.json、缓存公告）；失败时按旧缓存显示。网络恢复后自然刷新。</td></tr><tr><td class="q">某个功能不见了 / 提示已被云端关闭</td><td>功能可能被开发者远程临时关闭：入口消失，或点进去提示已关闭。等恢复后自动回来，不需要重装。</td></tr></tbody></table></div>
-<p class="note">没有你要找的报错？回到 <a href="index.html">报错排查</a> 看其他分组，或带上日志反馈。</p>
+<p class="lead">存储、网络与音视频渲染。共 4 条；每条都给出原因、可执行步骤，以及解决不了时的反馈渠道。</p>
+<section class="err-card">
+  <h3>开源商店加载失败 / 限流</h3>
+  <p class="err-why"><span class="err-tag">怎么回事</span>它直接读 GitHub 公开接口，匿名每 IP 每小时 60 次，用超了就会失败。</p>
+  <p class="err-tag er">照这样做</p>
+  <ol class="steps"><li>换一个网络（切换 Wi-Fi / 流量会换公网 IP，额度重新算）。</li><li>或者直接在浏览器打开项目的 GitHub Releases 页面下载 APK。</li><li>已加载过的列表有本地缓存，断网时仍能看。</li></ol>
+  
+</section>
+<section class="err-card">
+  <h3>真实世界生成取数失败</h3>
+  <p class="err-why"><span class="err-tag">怎么回事</span>地图瓦片或 Overpass 数据源不可达。</p>
+  <p class="err-tag er">照这样做</p>
+  <ol class="steps"><li>在页面里换一组镜像或换网络重试。</li><li>把范围缩小、或换一个地点再试一次。</li><li>连续失败时把提示原文发邮箱。</li></ol>
+  
+</section>
+<section class="err-card">
+  <h3>在线资源 / 公告 / 更新检查失败</h3>
+  <p class="err-why"><span class="err-tag">怎么回事</span>GitHub 连通性波动，但应用对这几项都有本地或静态兜底。</p>
+  <p class="err-tag er">照这样做</p>
+  <ol class="steps"><li>不用处理：更新会按缓存的策略放行，公告与资源广场会用上次的缓存或快照显示。</li><li>想立即刷新：把应用划掉重开，或网络恢复后下次启动自动刷新。</li><li>一直失败：换网络（Wi-Fi ⇄ 流量）再试。</li></ol>
+  
+</section>
+<section class="err-card">
+  <h3>某个功能不见了 / 提示「已被云端关闭」</h3>
+  <p class="err-why"><span class="err-tag">怎么回事</span>开发者可以远程临时收起某个功能（维护、故障或调整），入口会消失或点进去提示已被云端关闭。</p>
+  <p class="err-tag er">照这样做</p>
+  <ol class="steps"><li>先看提示原文：写「已被云端关闭」就是远端收起，不是手机或安装的问题。</li><li>记下：功能名 + 应用版本（关于 → 概览）+ 截图。</li><li>发邮件到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>（主题写「申请恢复功能：功能名」），或到抖音主页留言。</li><li>恢复后入口会自动回来，不用重装，也不用清数据。</li></ol>
+  <p class="err-alt"><span class="err-tag">还不行</span>能访问 GitHub 时也可以直接提 <a href="https://github.com/151shi23/AshenFlameFoundry/issues">Issue</a>。</p>
+</section>
+
+<div class="help-box" id="help">
+  <h2>按上面做完还不行？走这三个渠道</h2>
+  <ol class="steps">
+    <li><b>发邮件（最直接）</b>：打开「关于 → 诊断 → 日志记录」，点「复制并关闭」或「分享」，把日志连同问题现象、应用版本（关于 → 概览）和手机型号发到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>。导出 / 转换失败就直接点弹窗里的「分享报错文件」。</li>
+    <li><b>GitHub Issue</b>：能访问 GitHub 时到 <a href="https://github.com/151shi23/AshenFlameFoundry/issues" target="_blank" rel="noopener">Issues</a> 提，附版本号、日志与复现步骤。</li>
+    <li><b>抖音主页</b>：<a href="https://www.douyin.com/search/32811719925" target="_blank" rel="noopener">抖音主页</a> 有开发进度与新版本演示，也可以直接留言。</li>
+  </ol>
+</div>
+
+<p class="note">没找到你要找的？回到 <a href="index.html">报错排查</a> 看其他分组，或到 <a href="../start/faq.html">常见问题</a>。</p>
 </article>
 
     </main>

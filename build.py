@@ -17,7 +17,7 @@ from urllib.parse import quote
 
 from content import CATEGORIES, TOOLS, GLOBAL_ERRORS
 from pages import PAGES
-from structure import (LOCAL_SUBS, WEB_GROUPS, ERROR_GROUPS, START_SUBS, TUTORIAL_SUBS,
+from structure import (LOCAL_SUBS, WEB_GROUPS, ERROR_GROUPS, START_SUBS,
                        COLLECT_SUBS, RELEASE_SUBS, DEV_SUBS, PLUGIN_SUBS, CONTRIBUTE_SUBS,
                        SECTION_DESC)
 
@@ -170,21 +170,18 @@ def nav_tree():
     base = {
         "id": "base", "title": "基础", "path": "base/index.html", "desc": SECTION_DESC["base"],
         "children": [
-            {"id": "start", "title": "新手上路", "path": "start/index.html",
-             "desc": "第一次用先看这里：这是什么、怎么装、怎么点，以及三条最常见的使用路线。",
+            {"id": "start", "title": "教程", "path": "start/index.html",
+             "desc": "文档重点：按入门 → 配置 → 核心教程 → 常见麻烦 → 词典分类，每篇都写到点哪里、看到什么、怎么算成功。",
              "children": sub_nodes(START_SUBS)},
-            {"id": "tutorials", "title": "实用教程", "path": "tutorials/index.html",
-             "desc": "下载慢、GitHub 打不开、装不上、找不到文件……常见麻烦的解决步骤。",
-             "children": sub_nodes(TUTORIAL_SUBS)},
+            {"id": "errors", "title": "故障排查", "path": "errors/index.html",
+             "desc": f"出问题了查这里：{len(GLOBAL_ERRORS)} 个分组，每条都有怎么回事、照这样做的步骤和还不行时找谁。",
+             "children": err_children},
             {"id": "local", "title": "功能手册", "path": "local/index.html",
              "desc": f"{len(TOOLS)} 个本机功能，按 {len(CATEGORIES)} 个小分类、{sum(len(v) for v in SUBS_BY_CAT.values())} 个子分类组织，每项一页。",
              "children": local_children},
             {"id": "online", "title": "在线工具", "path": "online/index.html",
              "desc": f"{len(WEB_SITES)} 个在线站点，分 3 组、{len(WEB_CATS)} 类，附原始链接。",
              "children": online_children},
-            {"id": "errors", "title": "报错排查", "path": "errors/index.html",
-             "desc": f"按现象查原因：{len(GLOBAL_ERRORS)} 个分组覆盖常见报错与处理办法。",
-             "children": err_children},
         ],
     }
     for ch in base["children"]:
@@ -566,7 +563,7 @@ def build_home():
     steps = [
         ("1", "先认识它", "start/what-is.html", "它是什么、能做什么、本地功能和在线工具有什么区别。", "约 2 分钟"),
         ("2", "5 分钟上手", "start/quickstart.html", "从安装到跑通第一个功能，每一步只写点哪里、看到什么。", "约 5 分钟"),
-        ("3", "跟着做一遍", "start/flow-model.html", "三条最常见路线：存档转模型、基岩转 Java、网易存档解密。", "按需查看"),
+        ("3", "照着教程做一遍", "start/flow-model.html", "核心教程：存档转模型、基岩转 Java、网易存档、材质包、图片转模型等。", "按需查看"),
     ]
     steps_html = "".join(
         f'<li class="start-card"><span class="step-no">{n}</span><h3><a href="{href}">{esc(title)}</a></h3>'
@@ -575,7 +572,7 @@ def build_home():
 
     cards = [
         ("book", "基础", f"{counts['base']} 篇 · 面向使用者", "base/index.html",
-         "新手上路、实用教程、功能手册（50 个本机功能）、在线工具（132 个站点）与报错排查。"),
+         "教程（重点，详细分类）、故障排查（每条给步骤与渠道）、功能手册（50 个本机功能）与在线工具（132 个站点）。"),
         ("rocket", "开发", f"{counts['dev']} 篇 · 面向作者与维护者", "dev/index.html",
          "上架资源、推荐收录网站、发版与构建签名、二次开发接口，以及插件开发（预留）。"),
         ("users", "贡献", f"{counts['contribute']} 篇 · 面向贡献者", "contribute/index.html",
@@ -597,6 +594,9 @@ def build_home():
         ("上架资源", "把地图、模型、材质投稿到资源广场", "advanced/publish-resource.html"),
         ("推荐收录网站", "把你觉得好用的站点推荐过来", "advanced/submit-site.html"),
         ("新增本地功能", "开发者一条声明接入新功能", "advanced/local-feature.html"),
+        ("材质包与自定义材质", "用自己的材质导出模型", "start/t-pack.html"),
+        ("图片转模型", "把像素画变成 3D 方块模型", "start/t-png2model.html"),
+        ("资源广场怎么用", "找资源、下载限额与导入", "start/t-plaza.html"),
         ("术语表", "不认识的词在这里查", "start/glossary.html"),
         ("常见问题", "第一次用最常问的十个问题", "start/faq.html"),
         ("联系与反馈", "邮箱、反馈模板与响应说明", "contribute/contact.html"),
@@ -612,7 +612,7 @@ def build_home():
     <div class="home-hero-text">
       <p class="eyebrow">官方文档 · {VERSION_LABEL}</p>
       <h1>AshenFlame Foundry 文档</h1>
-      <p class="lead">烬火工具箱的使用文档，分三大分类：<b>基础</b>（新手上路、实用教程、功能手册、在线工具、报错排查）、<b>开发</b>（上架资源、发版、二次开发、插件开发预留）、<b>贡献</b>（改文档与联系）。</p>
+      <p class="lead">烬火工具箱的使用文档，分三大分类：<b>基础</b>（<b>教程</b>、<b>故障排查</b>、功能手册、在线工具）、<b>开发</b>（上架资源、发版、二次开发、插件开发预留）、<b>贡献</b>（改文档与联系）。教程是文档重点，按 8 个子分类组织。</p>
     </div>
   </div>
   <div class="home-hero-actions">
@@ -644,7 +644,7 @@ def build_home():
     jsonld = {
         "@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "url": SITE_URL + "/",
         "inLanguage": "zh-CN",
-        "description": "AshenFlame Foundry 工具箱官方文档：新手上路、本地功能与在线工具的使用步骤、上架资源与发版、报错处理。",
+        "description": "AshenFlame Foundry 工具箱官方文档：详细分类的教程、故障排查与解决、功能手册与在线工具、上架资源与发版。",
         "author": {"@type": "Person", "name": "151shi23"},
     }
     page_shell("index.html", "文档首页",
@@ -655,8 +655,8 @@ def build_home():
 LANDING = {
     "base": {
         "eyebrow": "基础",
-        "title": "使用文档：从第一次打开到熟练",
-        "lead": "面向使用者：先看新手上路和实用教程，再去功能手册查具体工具、在线工具找网站，遇到报错到报错排查按现象查。",
+        "title": "使用文档：教程优先",
+        "lead": "面向使用者：重点是教程——先按分类看完入门与核心教程，再去功能手册查具体工具、在线工具找网站；出问题到「故障排查」按现象查。",
         "cta": ("我是新手，从这里开始", "start/what-is.html"),
     },
     "dev": {
@@ -672,16 +672,10 @@ LANDING = {
         "cta": ("看贡献指南", "contribute/guide.html"),
     },
     "start": {
-        "eyebrow": "新手上路",
-        "title": "第一次用？从这里开始",
-        "lead": "先弄明白它是什么，再按步骤装好、跑通第一个功能；遇到不认识的词或疑问，最后两页能兜底。",
-        "cta": ("直接看 5 分钟上手", "start/quickstart.html"),
-    },
-    "tutorials": {
-        "eyebrow": "实用教程",
-        "title": "常见麻烦的解决步骤",
-        "lead": "下载慢、GitHub 打不开、安装失败、找不到文件、空间不足……按场景整理的可操作步骤。",
-        "cta": ("先看下载慢怎么办", "start/t-slow-download.html"),
+        "eyebrow": "教程",
+        "title": "教程：从第一次打开到熟练",
+        "lead": "文档的重点在这里。按「入门 → 配置 → 核心教程 → 常见麻烦 → 词典与问答」分类：先看入门和配置，再按要做的功能挑一篇核心教程照着做。",
+        "cta": ("先看 5 分钟上手", "start/quickstart.html"),
     },
     "plugin": {
         "eyebrow": "开发 · 预留",
@@ -734,6 +728,8 @@ def build_landing(node_id):
                     chips.append(f'<a class="sub-chip" href="{prefix}{href}">{esc(ch["title"])}</a>')
                 elif ch.get("path"):
                     chips.append(f'<a class="sub-chip" href="{prefix}{ch["path"]}">{esc(ch["title"])}</a>')
+                else:
+                    chips.append(f'<span class="sub-chip">{esc(ch["title"])}</span>')
             badge = f'<span class="sc-meta">{esc(g["badge"])}</span>' if g.get("badge") else ""
             blocks.append(
                 f'<section class="landing-group" id="{gid}">'
@@ -807,6 +803,12 @@ def build_static_pages():
                 html = re.sub(r'(<p class="lead">.*?</p>\s*)', lambda m: m.group(1) + blk, html, count=1, flags=re.S)
             else:
                 html = html.replace("</h1>", "</h1>\n" + blk, 1)
+        toc = list(pg.get("toc") or [])
+        if pg.get("chain"):
+            items = "".join(f"<li><b>{mdcode(k)}</b>：{mdcode(v)}</li>" for k, v in pg["chain"])
+            html += ('\n<h2 id="chain">和其他功能一起用</h2>\n'
+                     f'<ul class="chain-list">{items}</ul>')
+            toc.append(("chain", "和其他功能一起用"))
         body = f'{breadcrumb_html(path, prefix)}\n<article class="doc">{html}</article>'
         jsonld = {
             "@context": "https://schema.org", "@type": "TechArticle",
@@ -814,7 +816,7 @@ def build_static_pages():
             "url": abs_url(path), "author": {"@type": "Person", "name": "151shi23"},
             "breadcrumb": dict({"@context": "https://schema.org"}, **breadcrumb_ld(path)),
         }
-        page_shell(path, pg["title"], pg["desc"], body, toc=pg.get("toc"), active=path, jsonld=jsonld, edit_source="pages.py")
+        page_shell(path, pg["title"], pg["desc"], body, toc=toc, active=path, jsonld=jsonld, edit_source="pages.py")
 
 
 # ── 本地功能手册 ───────────────────────────────────────────────────
@@ -1021,12 +1023,48 @@ def build_online():
 
 # ── 报错排查 ───────────────────────────────────────────────────────
 
+HELP_CHANNELS = """
+<div class="help-box" id="help">
+  <h2>按上面做完还不行？走这三个渠道</h2>
+  <ol class="steps">
+    <li><b>发邮件（最直接）</b>：打开「关于 → 诊断 → 日志记录」，点「复制并关闭」或「分享」，把日志连同问题现象、应用版本（关于 → 概览）和手机型号发到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>。导出 / 转换失败就直接点弹窗里的「分享报错文件」。</li>
+    <li><b>GitHub Issue</b>：能访问 GitHub 时到 <a href="https://github.com/151shi23/AshenFlameFoundry/issues" target="_blank" rel="noopener">Issues</a> 提，附版本号、日志与复现步骤。</li>
+    <li><b>抖音主页</b>：<a href="https://www.douyin.com/search/32811719925" target="_blank" rel="noopener">抖音主页</a> 有开发进度与新版本演示，也可以直接留言。</li>
+  </ol>
+</div>
+"""
+
+
+def err_answer_text(it):
+    parts = [it.get("why", "")]
+    parts += list(it.get("steps") or [])
+    if it.get("alt"):
+        parts.append(it["alt"])
+    return "；".join(x for x in parts if x)
+
+
+def err_cards(items):
+    out = []
+    for it in items:
+        steps = "".join(f"<li>{mdcode(s)}</li>" for s in it.get("steps") or [])
+        why = (f'<p class="err-why"><span class="err-tag">怎么回事</span>{mdcode(it["why"])}</p>'
+               if it.get("why") else "")
+        alt = (f'<p class="err-alt"><span class="err-tag">还不行</span>{mdcode(it["alt"])}</p>'
+               if it.get("alt") else "")
+        out.append(
+            f'<section class="err-card">\n  <h3>{mdcode(it["q"])}</h3>\n  {why}\n'
+            f'  <p class="err-tag er">照这样做</p>\n  <ol class="steps">{steps}</ol>\n  {alt}\n</section>')
+    return "\n".join(out)
+
+
 def build_errors():
     prefix = "../"
     blocks = []
     for gid, gtitle, gdesc, leaves in ERR_SECTION:
         items = "".join(f'<li><a class="doc-item-title" href="{slug}.html">{esc(title)}</a></li>' for slug, title, _ in leaves)
-        blocks.append(f'<h2 id="{gid}">{esc(gtitle)}</h2>\n<p class="sub-desc">{esc(gdesc)}</p>\n<ul class="doc-list compact">{items}</ul>')
+        blocks.append(f'<section class="err-group" id="{gid}"><h2><a href="{leaves[0][0]}.html">{esc(gtitle)}</a>'
+                      f'<span class="count">{len(leaves)}</span></h2><p class="sub-desc">{esc(gdesc)}</p>'
+                      f'<ul class="doc-list compact">{items}</ul></section>')
     # 按功能查报错（紧凑链接）
     per = []
     for c in CATEGORIES:
@@ -1036,42 +1074,43 @@ def build_errors():
 {breadcrumb_html("errors/index.html", prefix)}
 <article class="doc">
 <h1>报错排查</h1>
-<p class="lead">先按看到的现象定位：启动与权限、存档与导出、文件与媒体。每个功能更具体的报错，也在该功能页末尾的「常见报错」里。</p>
-<div class="callout"><b>下载慢、GitHub 打不开、装不上、找不到文件？</b>这些不是报错，是常见麻烦，看实用教程：<a href="../start/t-slow-download.html">下载慢</a> · <a href="../start/t-github-access.html">GitHub 访问不了</a> · <a href="../start/t-install-fail.html">安装失败</a> · <a href="../start/t-find-files.html">找不到导出的文件</a>。</div>
-<div class="callout"><b>反馈问题时带上三样</b>：① 具体操作步骤；② 结果区完整文本（可点「复制结果 / 分享结果」）；③ 关于 → 诊断 → 日志记录（全量日志）。</div>
-{''.join(blocks)}
+<p class="lead">按你看到的现象点进去。每个分组里每一条都写清三件事：<b>怎么回事</b>、<b>照这样做的具体步骤</b>、<b>还不行走哪个渠道</b>。</p>
+<div class="callout"><b>不是报错，是常见麻烦？</b>下载慢 / GitHub 打不开 / 装不上 / 找不到文件：<a href="../start/t-slow-download.html">下载慢</a> · <a href="../start/t-github-access.html">GitHub 访问不了</a> · <a href="../start/t-install-fail.html">安装失败</a> · <a href="../start/t-find-files.html">找不到导出的文件</a>。</div>
+<div class="err-grid">{''.join(blocks)}</div>
+{HELP_CHANNELS}
 <h2 id="per-tool">按功能查报错</h2>
-<p class="sub-desc">每项功能的源码提示与处理办法，见对应功能页。</p>
+<p class="sub-desc">每项功能自己的报错清单，在该功能页末尾的「常见报错」。</p>
 <div class="subrows">{''.join(per)}</div>
 </article>
 """
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-CN", "url": abs_url("errors/index.html"),
-          "mainEntity": [{"@type": "Question", "name": strip_tags(mdcode(q)),
-                          "acceptedAnswer": {"@type": "Answer", "text": strip_tags(mdcode(a))}}
-                         for g in GLOBAL_ERRORS for q, a in g["items"]]}
-    page_shell("errors/index.html", "报错排查", "按现象查原因：安装、存档、导出、转换、权限、存储、网络与音视频问题的处理办法。",
-               body, toc=[(g[0], g[1]) for g in ERROR_GROUPS] + [("per-tool", "按功能查报错")],
+          "mainEntity": [{"@type": "Question", "name": strip_tags(mdcode(it["q"])),
+                          "acceptedAnswer": {"@type": "Answer", "text": strip_tags(mdcode(err_answer_text(it)))}}
+                         for g in GLOBAL_ERRORS for it in g["items"]]}
+    page_shell("errors/index.html", "报错排查", "按现象查原因与步骤：安装、存档、导出、转换、权限、存储、网络与音视频问题的处理办法。",
+               body, toc=[(g[0], g[1]) for g in ERR_SECTION] + [("per-tool", "按功能查报错")],
                active="errors/index.html", jsonld=ld, edit_source="content.py")
 
     for gid, gtitle, gdesc, leaves in ERR_SECTION:
         for slug, title, idx in leaves:
             g = GLOBAL_ERRORS[idx]
             rel = f"errors/{slug}.html"
-            rows = "".join(f'<tr><td class="q">{mdcode(q)}</td><td>{mdcode(a)}</td></tr>' for q, a in g["items"])
             body = f"""
 {breadcrumb_html(rel, prefix)}
 <article class="doc">
+<p class="eyebrow">报错排查</p>
 <h1>{esc(g["group"])}</h1>
-<p class="lead">{esc(gdesc)}。共 {len(g["items"])} 条。</p>
-<table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody>{rows}</tbody></table>
-<p class="note">没有你要找的报错？回到 <a href="index.html">报错排查</a> 看其他分组，或带上日志反馈。</p>
+<p class="lead">{esc(gdesc)}。共 {len(g["items"])} 条；每条都给出原因、可执行步骤，以及解决不了时的反馈渠道。</p>
+{err_cards(g["items"])}
+{HELP_CHANNELS}
+<p class="note">没找到你要找的？回到 <a href="index.html">报错排查</a> 看其他分组，或到 <a href="../start/faq.html">常见问题</a>。</p>
 </article>
 """
             ld = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-CN", "url": abs_url(rel),
-                  "mainEntity": [{"@type": "Question", "name": strip_tags(mdcode(q)),
-                                  "acceptedAnswer": {"@type": "Answer", "text": strip_tags(mdcode(a))}} for q, a in g["items"]],
+                  "mainEntity": [{"@type": "Question", "name": strip_tags(mdcode(it["q"])),
+                                  "acceptedAnswer": {"@type": "Answer", "text": strip_tags(mdcode(err_answer_text(it)))}} for it in g["items"]],
                   "breadcrumb": dict({"@context": "https://schema.org"}, **breadcrumb_ld(rel))}
-            page_shell(rel, g["group"], f'{g["group"]}：{gdesc}。', body, active=rel, jsonld=ld, edit_source="content.py")
+            page_shell(rel, g["group"], f'{g["group"]}：{gdesc}。每条都有原因与可执行步骤。', body, active=rel, jsonld=ld, edit_source="content.py")
 
 
 # ── 404 / 索引文件 / 仓库元信息 ────────────────────────────────────
@@ -1130,7 +1169,7 @@ def build_indexes():
             kw += [s["title"] for s in WEB_SITES if s["cat"] == cid]
         elif n.get("err"):
             g = GLOBAL_ERRORS[ERR_BY_SLUG[n["err"]][1]]
-            kw += [strip_tags(mdcode(q)) for q, _ in g["items"]]
+            kw += [strip_tags(mdcode(it["q"])) for it in g["items"]]
         else:
             pg = PAGES.get(path)
             if pg:
@@ -1303,10 +1342,28 @@ def clean_generated():
             p.unlink()
 
 
+def build_redirects():
+    """旧地址保持可访问：跳到新位置。"""
+    p = ROOT / "tutorials" / "index.html"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(f"""<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>页面已移动 · {SITE_NAME}</title>
+<meta http-equiv="refresh" content="0;url=../start/index.html">
+<link rel="canonical" href="{SITE_URL}/start/index.html">
+</head><body>
+<p>「新手上路」与「实用教程」已合并为「教程」。如果页面没有自动跳转，<a href="../start/index.html">点这里继续</a>。</p>
+</body></html>
+""", encoding="utf-8")
+
+
 def main():
     clean_generated()
+    build_redirects()
     build_home()
-    for node_id in ("base", "dev", "contribute", "start", "tutorials", "plugin"):
+    for node_id in ("base", "dev", "contribute", "start", "plugin"):
         build_landing(node_id)
     build_static_pages()
     build_local_index()

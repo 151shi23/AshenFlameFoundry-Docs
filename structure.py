@@ -93,43 +93,48 @@ ERROR_GROUPS = [
     ]),
 ]
 
-# ── 基础 · 新手上路：子分类
+# ── 基础 · 教程：子分类（文档重点，按「入门 → 配置 → 核心教程 → 常见麻烦 → 词典」组织）
 START_SUBS = [
-    ("start-guide", "入门", "先认识它，再动手装", [
+    ("start-guide", "入门", "先认识它，再把软件装到手机上", [
         ("这是什么", "start/what-is.html"),
         ("5 分钟上手", "start/quickstart.html"),
         ("安装与更新", "start/install.html"),
         ("界面与导航", "start/ui.html"),
     ]),
-    ("start-setup", "配置", "权限、Shizuku、文件位置，一次配好", [
+    ("start-setup", "配置", "权限、Shizuku、文件位置、存档目录，一次配好", [
         ("权限与 Shizuku", "start/permissions.html"),
         ("Shizuku 从零安装", "start/t-shizuku.html"),
         ("数据与文件位置", "start/storage.html"),
+        ("存档目录怎么选", "start/t-find-save.html"),
     ]),
-    ("start-flows", "跟着做", "三条最常见的使用路线，照着点就行", [
-        ("存档转模型", "start/flow-model.html"),
-        ("基岩转 Java", "start/flow-convert.html"),
-        ("网易存档", "start/flow-netease.html"),
+    ("start-core-save", "核心教程 · 存档变模型", "从存档到 3D 模型：每条路线每一步都写清点哪里、看到什么", [
+        ("存档转模型（Java 版）", "start/flow-model.html"),
+        ("基岩版：转 Java 再导出", "start/flow-convert.html"),
+        ("网易版：解密后导出", "start/flow-netease.html"),
+        ("导出之后：预览与使用模型", "start/t-import-3d.html"),
     ]),
-    ("start-help", "词典与问答", "看不懂的词、最常见的疑问", [
-        ("术语表", "start/glossary.html"),
-        ("常见问题", "start/faq.html"),
+    ("start-core-model", "核心教程 · 模型与素材", "用自己的材质包导出、把像素画变成模型、拿去做动画", [
+        ("材质包互转与自定义材质", "start/t-pack.html"),
+        ("图片转模型：像素画变 3D", "start/t-png2model.html"),
+        ("Prisma3D 动画：适配与导入", "start/t-prisma.html"),
     ]),
-]
-
-# ── 基础 · 实用教程：子分类
-TUTORIAL_SUBS = [
-    ("tut-install", "下载与安装", "下载慢、GitHub 打不开、装不上、更新提示", [
+    ("start-core-more", "核心教程 · 资源与渲染", "找资源到用上，以及在手机上跑 Blender 渲染", [
+        ("资源广场：找资源到用上", "start/t-plaza.html"),
+        ("Blender 渲染入门", "start/t-blender.html"),
+    ]),
+    ("start-trouble-install", "常见麻烦 · 下载与安装", "下载慢、GitHub 打不开、装不上、更新提示", [
         ("下载慢 / 下载失败", "start/t-slow-download.html"),
         ("GitHub 访问不了", "start/t-github-access.html"),
         ("安装失败与解析包错误", "start/t-install-fail.html"),
         ("更新提示与覆盖安装", "start/t-update.html"),
     ]),
-    ("tut-files", "文件与模型", "找不到文件、清空间、选存档、打开模型", [
+    ("start-trouble-file", "常见麻烦 · 文件与空间", "找不到文件、手机空间不足", [
         ("找不到导出的文件", "start/t-find-files.html"),
         ("手机空间不足怎么清", "start/t-free-space.html"),
-        ("存档目录怎么选", "start/t-find-save.html"),
-        ("模型导出后怎么打开", "start/t-import-3d.html"),
+    ]),
+    ("start-help", "词典与问答", "看不懂的词、最常见的疑问", [
+        ("术语表", "start/glossary.html"),
+        ("常见问题", "start/faq.html"),
     ]),
 ]
 
@@ -199,7 +204,7 @@ CONTRIBUTE_SUBS = [
 
 # 大分类简介（首页与分区索引使用）
 SECTION_DESC = {
-    "base": "面向使用者：新手上路、实用教程、50 个本机功能、132 个在线站点与报错排查。",
+    "base": "面向使用者：详细分类的教程（重点）、故障排查与解决、50 个功能手册、132 个在线站点。",
     "dev": "面向作者与维护者：上架资源、推荐收录网站、发版构建、二次开发与插件开发（预留）。",
     "contribute": "面向文档贡献者：贡献指南、写作规范、署名口径、联系方式与许可。",
 }

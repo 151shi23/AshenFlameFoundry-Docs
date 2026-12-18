@@ -9,20 +9,34 @@
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/permissions.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-shizuku.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/storage.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-find-save.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-model.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-convert.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-netease.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/glossary.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/faq.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/tutorials/index.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-import-3d.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-pack.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-png2model.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-prisma.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-plaza.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-blender.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-slow-download.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-github-access.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-install-fail.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-update.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-find-files.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-free-space.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-find-save.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-import-3d.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/glossary.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/faq.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/errors/index.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/errors/install.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/errors/permission.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/errors/save-load.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/errors/export-obj.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/errors/save-convert.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/errors/storage.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/errors/network.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/errors/media.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/errors/logs.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/save-to-model.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -92,16 +106,6 @@
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/online/w_serv.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/online/w_stock.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/online/w_comm.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/errors/index.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/errors/install.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/errors/permission.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/errors/save-load.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/errors/export-obj.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/errors/save-convert.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/errors/storage.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/errors/network.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/errors/media.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/errors/logs.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/publish-resource.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/resource-schema.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>

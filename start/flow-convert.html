@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>基岩转 Java：把基岩版存档翻译成 Java 版 · AshenFlame Foundry 文档</title>
-<meta name="description" content="把基岩版世界转换成 Java 版世界，再继续导出 OBJ 的完整路径。">
+<meta name="description" content="把基岩版世界用内置转换器转成 Java 版，再「去导出模型」直接导出 OBJ 的完整教程与卡住怎么办。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-convert.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="基岩转 Java：把基岩版存档翻译成 Java 版">
-<meta property="og:description" content="把基岩版世界转换成 Java 版世界，再继续导出 OBJ 的完整路径。">
+<meta property="og:description" content="把基岩版世界用内置转换器转成 Java 版，再「去导出模型」直接导出 OBJ 的完整教程与卡住怎么办。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-convert.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "基岩转 Java：把基岩版存档翻译成 Java 版", "description": "把基岩版世界转换成 Java 版世界，再继续导出 OBJ 的完整路径。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-convert.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "基础", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/base/index.html"}, {"@type": "ListItem", "position": 3, "name": "新手上路", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/index.html"}, {"@type": "ListItem", "position": 4, "name": "跟着做", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/index.html#start-flows"}, {"@type": "ListItem", "position": 5, "name": "基岩转 Java", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-convert.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "基岩转 Java：把基岩版存档翻译成 Java 版", "description": "把基岩版世界用内置转换器转成 Java 版，再「去导出模型」直接导出 OBJ 的完整教程与卡住怎么办。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-convert.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "基础", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/base/index.html"}, {"@type": "ListItem", "position": 3, "name": "教程", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/index.html"}, {"@type": "ListItem", "position": 4, "name": "核心教程 · 存档变模型", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/index.html#start-core-save"}, {"@type": "ListItem", "position": 5, "name": "基岩版：转 Java 再导出", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-convert.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -47,7 +47,7 @@
     <nav class="nav" aria-label="文档导航">
 <div class="nav-sec">
 <a class="nav-sec-link" href="../base/index.html">基础</a>
-<details class="nav-group" open><summary><span class="sg-title">新手上路</span><span class="nav-count">12 篇</span></summary>
+<details class="nav-group" open><summary><span class="sg-title">教程</span><span class="nav-count">25 篇</span></summary>
 <div class="nav-group-body">
 <div class="nav-sub">入门</div>
 <a class="nav-link nav-leaf" href="../start/what-is.html">这是什么</a>
@@ -58,26 +58,46 @@
 <a class="nav-link nav-leaf" href="../start/permissions.html">权限与 Shizuku</a>
 <a class="nav-link nav-leaf" href="../start/t-shizuku.html">Shizuku 从零安装</a>
 <a class="nav-link nav-leaf" href="../start/storage.html">数据与文件位置</a>
-<div class="nav-sub">跟着做</div>
-<a class="nav-link nav-leaf" href="../start/flow-model.html">存档转模型</a>
-<a class="nav-link nav-leaf is-active" href="../start/flow-convert.html">基岩转 Java</a>
-<a class="nav-link nav-leaf" href="../start/flow-netease.html">网易存档</a>
-<div class="nav-sub">词典与问答</div>
-<a class="nav-link nav-leaf" href="../start/glossary.html">术语表</a>
-<a class="nav-link nav-leaf" href="../start/faq.html">常见问题</a>
-</div></details>
-<details class="nav-group"><summary><span class="sg-title">实用教程</span><span class="nav-count">8 篇</span></summary>
-<div class="nav-group-body">
-<div class="nav-sub">下载与安装</div>
+<a class="nav-link nav-leaf" href="../start/t-find-save.html">存档目录怎么选</a>
+<div class="nav-sub">核心教程 · 存档变模型</div>
+<a class="nav-link nav-leaf" href="../start/flow-model.html">存档转模型（Java 版）</a>
+<a class="nav-link nav-leaf is-active" href="../start/flow-convert.html">基岩版：转 Java 再导出</a>
+<a class="nav-link nav-leaf" href="../start/flow-netease.html">网易版：解密后导出</a>
+<a class="nav-link nav-leaf" href="../start/t-import-3d.html">导出之后：预览与使用模型</a>
+<div class="nav-sub">核心教程 · 模型与素材</div>
+<a class="nav-link nav-leaf" href="../start/t-pack.html">材质包互转与自定义材质</a>
+<a class="nav-link nav-leaf" href="../start/t-png2model.html">图片转模型：像素画变 3D</a>
+<a class="nav-link nav-leaf" href="../start/t-prisma.html">Prisma3D 动画：适配与导入</a>
+<div class="nav-sub">核心教程 · 资源与渲染</div>
+<a class="nav-link nav-leaf" href="../start/t-plaza.html">资源广场：找资源到用上</a>
+<a class="nav-link nav-leaf" href="../start/t-blender.html">Blender 渲染入门</a>
+<div class="nav-sub">常见麻烦 · 下载与安装</div>
 <a class="nav-link nav-leaf" href="../start/t-slow-download.html">下载慢 / 下载失败</a>
 <a class="nav-link nav-leaf" href="../start/t-github-access.html">GitHub 访问不了</a>
 <a class="nav-link nav-leaf" href="../start/t-install-fail.html">安装失败与解析包错误</a>
 <a class="nav-link nav-leaf" href="../start/t-update.html">更新提示与覆盖安装</a>
-<div class="nav-sub">文件与模型</div>
+<div class="nav-sub">常见麻烦 · 文件与空间</div>
 <a class="nav-link nav-leaf" href="../start/t-find-files.html">找不到导出的文件</a>
 <a class="nav-link nav-leaf" href="../start/t-free-space.html">手机空间不足怎么清</a>
-<a class="nav-link nav-leaf" href="../start/t-find-save.html">存档目录怎么选</a>
-<a class="nav-link nav-leaf" href="../start/t-import-3d.html">模型导出后怎么打开</a>
+<div class="nav-sub">词典与问答</div>
+<a class="nav-link nav-leaf" href="../start/glossary.html">术语表</a>
+<a class="nav-link nav-leaf" href="../start/faq.html">常见问题</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">故障排查</span><span class="nav-count">9 组</span></summary>
+<div class="nav-group-body">
+<div class="nav-sub">启动与权限</div>
+<a class="nav-link nav-leaf" href="../errors/install.html">安装与启动</a>
+<a class="nav-link nav-leaf" href="../errors/permission.html">权限与 Shizuku</a>
+<div class="nav-sub">存档与导出</div>
+<a class="nav-link nav-leaf" href="../errors/save-load.html">存档识别与加载</a>
+<a class="nav-link nav-leaf" href="../errors/export-obj.html">导出 OBJ 与模型</a>
+<a class="nav-link nav-leaf" href="../errors/save-convert.html">存档转换（基岩 ⇄ Java）</a>
+<div class="nav-sub">文件与媒体</div>
+<a class="nav-link nav-leaf" href="../errors/storage.html">文件与存储</a>
+<a class="nav-link nav-leaf" href="../errors/network.html">网络与在线功能</a>
+<a class="nav-link nav-leaf" href="../errors/media.html">音频、视频与渲染</a>
+<div class="nav-sub">反馈</div>
+<a class="nav-link nav-leaf" href="../errors/logs.html">日志与问题回报</a>
 </div></details>
 <details class="nav-group"><summary><span class="sg-title">功能手册</span><span class="nav-count">50 项</span></summary>
 <div class="nav-group-body">
@@ -171,22 +191,6 @@
 <a class="nav-link nav-leaf" href="../online/w_stock.html">视频 / 图片素材<span class="nav-count">8</span></a>
 <a class="nav-link nav-leaf" href="../online/w_comm.html">社区 / 下载<span class="nav-count">8</span></a>
 </div></details>
-<details class="nav-group"><summary><span class="sg-title">报错排查</span><span class="nav-count">9 组</span></summary>
-<div class="nav-group-body">
-<div class="nav-sub">启动与权限</div>
-<a class="nav-link nav-leaf" href="../errors/install.html">安装与启动</a>
-<a class="nav-link nav-leaf" href="../errors/permission.html">权限与 Shizuku</a>
-<div class="nav-sub">存档与导出</div>
-<a class="nav-link nav-leaf" href="../errors/save-load.html">存档识别与加载</a>
-<a class="nav-link nav-leaf" href="../errors/export-obj.html">导出 OBJ 与模型</a>
-<a class="nav-link nav-leaf" href="../errors/save-convert.html">存档转换（基岩 ⇄ Java）</a>
-<div class="nav-sub">文件与媒体</div>
-<a class="nav-link nav-leaf" href="../errors/storage.html">文件与存储</a>
-<a class="nav-link nav-leaf" href="../errors/network.html">网络与在线功能</a>
-<a class="nav-link nav-leaf" href="../errors/media.html">音频、视频与渲染</a>
-<div class="nav-sub">反馈</div>
-<a class="nav-link nav-leaf" href="../errors/logs.html">日志与问题回报</a>
-</div></details>
 </div>
 <div class="nav-sec">
 <a class="nav-sec-link" href="../dev/index.html">开发</a>
@@ -253,29 +257,62 @@
   </aside>
   <div class="content-col">
     <main class="content" id="content">
-<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../start/index.html">新手上路</a><span class="sep" aria-hidden="true">/</span><a href="../start/index.html#start-flows">跟着做</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">基岩转 Java</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#check">检查结果</a></div></details>
+<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../start/index.html">教程</a><span class="sep" aria-hidden="true">/</span><a href="../start/index.html#start-core-save">核心教程 · 存档变模型</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">基岩版：转 Java 再导出</span></nav>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#what">这篇教程做什么</a><a href="#ready">开始前准备</a><a href="#steps">一步一步做</a><a href="#check">检查做对了没</a><a href="#trouble">卡住了？</a><a href="#next">下一步</a><a href="#chain">和其他功能一起用</a></div></details>
 <article class="doc">
 <h1>基岩转 Java：把基岩版存档翻译成 Java 版</h1>
-<p class="lead">基岩版世界不能被 Mineways 内核直接导出，需要先用内置的 Chunker 内核转成 Java 版。完整说明见 <a href="../local/world/bedrock-to-java.html">存档格式转换</a>。</p>
+<p class="lead">基岩版存档不能直接导出模型。先用内置的 Chunker 内核把它转成 Java 版，转完点「去导出模型」，应用会自动把它带进导出页。</p>
 
 <div class="plain-talk"><span class="pt-k">说人话</span><p>「基岩版」和「Java 版」是《我的世界》两种不同的存档格式，可以理解成两种方言。导出模型的内核只听得懂 Java 版，所以基岩版存档要先在这里「翻译」一遍，转完就能直接导出模型。</p></div>
-<h2 id="steps">操作步骤</h2>
+<h2 id="what">这篇教程做什么</h2>
+<p>把基岩版世界（<code>level.dat</code> + <code>db/</code>）转成 Java 版结构（<code>level.dat</code> + <code>region/</code>），输出到 <code>converted/world</code>，再接着导出成 3D 模型。原始存档不会被改动——应用是复制一份到自己的目录再转的。</p>
+
+<h2 id="ready">开始前准备</h2>
+<ul>
+  <li>基岩版存档文件夹：里面同时有 <code>level.dat</code> 和 <code>db/</code> 文件夹。</li>
+  <li>存储空间：转换会先复制一份再转，准备约 2 倍于存档的空间。</li>
+  <li>不用先装别的软件：转换内核（Chunker）已经内置。</li>
+</ul>
+
+<h2 id="steps">一步一步做</h2>
 <ol class="steps">
-  <li>首页进入「基岩 → Java 转换」，点「选择要转换的存档目录」，选到含 <code>level.dat</code> 与 <code>db/</code> 的存档根目录（点进去能看到 <code>db</code> 文件夹的那一层）。</li>
-  <li>在「2 · 目标格式」的「转换为」下拉框选 Java 版目标，点「开始转换」；结果区先显示准备提示，随后进度条按百分比推进。</li>
-  <li>转换成功后结果区出现「去导出模型」「打开输出目录」两个按钮。点「去导出模型」，应用会把转好的 Java 版世界 <code>converted/world</code> 自动带进「存档转模型」页并切到导出页，提示「已带入转换结果，可以直接导出 OBJ」。</li>
-  <li>后续同 <a href="../start/flow-model.html">存档转模型</a>：框范围、导出 OBJ。</li>
+  <li><b>打开功能</b>：首页 → 全部 → 点「基岩 → Java 转换」（进入后标题「存档格式转换」）。<br>也可以从「存档转模型」进：页面里有「基岩版？去转换」，或者直接选基岩版存档时弹窗里的「去「转换」页」。</li>
+  <li><b>选输入存档</b>：在「1 · 输入存档」卡点「选择要转换的存档目录」，点进存档文件夹，<b>选到含 <code>level.dat</code> 与 <code>db/</code> 的那一层</b>。结果区先后显示「已选择目录，正在读取存档文件…」「已载入存档「名称」，共读取 N 个文件。」（网易加密存档会附「已解密 N 个文件」）。</li>
+  <li><b>选目标格式</b>：在「2 · 目标格式」的「转换为」下拉框里选 <b>Java 版</b>目标（列表里就是内核支持的输出格式）。</li>
+  <li><b>开始转换</b>：在「3 · 转换」卡点「开始转换」。结果区先显示「正在准备转换（首次使用会解压内置映射，稍等）…」，然后进度条按百分比推进、显示「转换进度：N%」。中途可点「取消转换」。</li>
+  <li><b>点「去导出模型」</b>：转换成功后会出现两个按钮，点<b>「去导出模型」</b>。应用会把转好的 <code>converted/world</code> 自动带入「存档转模型」页并切到导出页，提示「已带入转换结果，可以直接导出 OBJ」。</li>
+  <li><b>继续导出</b>：回到 <a href="../start/flow-model.html">存档转模型</a> 的第 4 步：框范围（整图可跳过）→ 点「开始导出 OBJ」。</li>
 </ol>
 
-<h2 id="check">检查结果</h2>
+<h2 id="check">检查做对了没</h2>
 <ul>
-  <li>转换结果在 <code>Android/data/com.mineways/files/converted/world/</code>，应含 <code>level.dat</code> 与 <code>region/</code>；同名输出目录会被覆盖，需要保留请先自行复制。</li>
-  <li>点「去导出模型」时若提示「输出世界还不存在，请先完成一次转换」，说明 <code>converted/world/level.dat</code> 还不存在；先确认转换成功，或按 <a href="../errors/save-convert.html">存档转换报错</a> 排查。</li>
+  <li>转换结果目录 <code>Android/data/com.mineways/files/converted/world/</code> 里应有 <code>level.dat</code> 和 <code>region/</code> 文件夹。</li>
+  <li>点「去导出模型」后页面标题变成「存档转模型」，存档路径一栏已经填好，并弹出「已带入转换结果，可以直接导出 OBJ」。</li>
+  <li>如果点「去导出模型」时提示「输出世界还不存在，请先完成一次转换」——说明转换还没成功或没转完，回转换页确认结果。</li>
 </ul>
-</article>
+
+<h2 id="trouble">卡住了？</h2>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>提示 / 现象</th><th>怎么办</th></tr></thead>
+<tbody>
+<tr><td>「所选存档无效（缺少 level.dat）。」</td><td>选错层级了。重新选到含 <code>level.dat</code> 的那一层（基岩版同层带 <code>db/</code>）。</td></tr>
+<tr><td>转换失败或一直 0%</td><td>看结果区原文：常见是缺 <code>level.dat</code>、存档损坏、空间不足或转换方向选反了。换一个小存档对比测试。</td></tr>
+<tr><td>转换完导出说没有 region/</td><td>「转换为」没选 Java 版目标，重新转一次。</td></tr>
+<tr><td>同名输出目录被覆盖</td><td><code>converted/world</code> 每次转换都会替换成最新结果；需要保留旧结果就先复制出去。</td></tr>
+</tbody>
+</table></div></div>
+<p>完整说明见功能页：<a href="../local/world/bedrock-to-java.html">存档格式转换</a>；报错见 <a href="../errors/save-convert.html">存档转换（基岩 ⇄ Java）</a>。</p>
+
+<h2 id="next">下一步</h2>
+<ul>
+  <li>接着导出模型：<a href="../start/flow-model.html">存档转模型（Java 版）</a>。</li>
+  <li>导出后预览与使用：<a href="../start/t-import-3d.html">导出之后：预览与使用模型</a>。</li>
+</ul>
+
+<h2 id="chain">和其他功能一起用</h2>
+<ul class="chain-list"><li><b>转完直接导出</b>：「去导出模型」把 <code>converted/world</code> 自动带入「<a href="flow-model.html">存档转模型</a>」，接着框范围、点「开始导出 OBJ」即可。</li><li><b>结果被覆盖</b>：<code>converted/world</code> 每次转换都会替换成最新结果；要留旧结果先复制出去，见「<a href="t-find-files.html">找不到导出的文件</a>」。</li><li><b>任务进度</b>：转换在后台跑，进度和取消都在「<a href="../local/about/job-center.html">任务中心</a>」。</li></ul></article>
     </main>
-    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../start/flow-model.html"><span>上一页</span>存档转模型</a><a class="pager-next" href="../start/flow-netease.html"><span>下一页</span>网易存档</a></nav>
+    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../start/flow-model.html"><span>上一页</span>存档转模型（Java 版）</a><a class="pager-next" href="../start/flow-netease.html"><span>下一页</span>网易版：解密后导出</a></nav>
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
@@ -285,7 +322,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">操作步骤</a><a href="#check">检查结果</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#what">这篇教程做什么</a><a href="#ready">开始前准备</a><a href="#steps">一步一步做</a><a href="#check">检查做对了没</a><a href="#trouble">卡住了？</a><a href="#next">下一步</a><a href="#chain">和其他功能一起用</a></aside>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

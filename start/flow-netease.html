@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>网易存档：解密后再导出 · AshenFlame Foundry 文档</title>
-<meta name="description" content="扫描网易版加密存档、解密导出副本，再转成 OBJ 模型的路径。">
+<meta name="description" content="扫描网易版加密存档、解密导出副本、自动设为当前存档，再导出 OBJ 的完整教程与卡住怎么办。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-netease.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="网易存档：解密后再导出">
-<meta property="og:description" content="扫描网易版加密存档、解密导出副本，再转成 OBJ 模型的路径。">
+<meta property="og:description" content="扫描网易版加密存档、解密导出副本、自动设为当前存档，再导出 OBJ 的完整教程与卡住怎么办。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-netease.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "网易存档：解密后再导出", "description": "扫描网易版加密存档、解密导出副本，再转成 OBJ 模型的路径。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-netease.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "基础", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/base/index.html"}, {"@type": "ListItem", "position": 3, "name": "新手上路", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/index.html"}, {"@type": "ListItem", "position": 4, "name": "跟着做", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/index.html#start-flows"}, {"@type": "ListItem", "position": 5, "name": "网易存档", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-netease.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "网易存档：解密后再导出", "description": "扫描网易版加密存档、解密导出副本、自动设为当前存档，再导出 OBJ 的完整教程与卡住怎么办。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-netease.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "基础", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/base/index.html"}, {"@type": "ListItem", "position": 3, "name": "教程", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/index.html"}, {"@type": "ListItem", "position": 4, "name": "核心教程 · 存档变模型", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/index.html#start-core-save"}, {"@type": "ListItem", "position": 5, "name": "网易版：解密后导出", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-netease.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -47,7 +47,7 @@
     <nav class="nav" aria-label="文档导航">
 <div class="nav-sec">
 <a class="nav-sec-link" href="../base/index.html">基础</a>
-<details class="nav-group" open><summary><span class="sg-title">新手上路</span><span class="nav-count">12 篇</span></summary>
+<details class="nav-group" open><summary><span class="sg-title">教程</span><span class="nav-count">25 篇</span></summary>
 <div class="nav-group-body">
 <div class="nav-sub">入门</div>
 <a class="nav-link nav-leaf" href="../start/what-is.html">这是什么</a>
@@ -58,26 +58,46 @@
 <a class="nav-link nav-leaf" href="../start/permissions.html">权限与 Shizuku</a>
 <a class="nav-link nav-leaf" href="../start/t-shizuku.html">Shizuku 从零安装</a>
 <a class="nav-link nav-leaf" href="../start/storage.html">数据与文件位置</a>
-<div class="nav-sub">跟着做</div>
-<a class="nav-link nav-leaf" href="../start/flow-model.html">存档转模型</a>
-<a class="nav-link nav-leaf" href="../start/flow-convert.html">基岩转 Java</a>
-<a class="nav-link nav-leaf is-active" href="../start/flow-netease.html">网易存档</a>
-<div class="nav-sub">词典与问答</div>
-<a class="nav-link nav-leaf" href="../start/glossary.html">术语表</a>
-<a class="nav-link nav-leaf" href="../start/faq.html">常见问题</a>
-</div></details>
-<details class="nav-group"><summary><span class="sg-title">实用教程</span><span class="nav-count">8 篇</span></summary>
-<div class="nav-group-body">
-<div class="nav-sub">下载与安装</div>
+<a class="nav-link nav-leaf" href="../start/t-find-save.html">存档目录怎么选</a>
+<div class="nav-sub">核心教程 · 存档变模型</div>
+<a class="nav-link nav-leaf" href="../start/flow-model.html">存档转模型（Java 版）</a>
+<a class="nav-link nav-leaf" href="../start/flow-convert.html">基岩版：转 Java 再导出</a>
+<a class="nav-link nav-leaf is-active" href="../start/flow-netease.html">网易版：解密后导出</a>
+<a class="nav-link nav-leaf" href="../start/t-import-3d.html">导出之后：预览与使用模型</a>
+<div class="nav-sub">核心教程 · 模型与素材</div>
+<a class="nav-link nav-leaf" href="../start/t-pack.html">材质包互转与自定义材质</a>
+<a class="nav-link nav-leaf" href="../start/t-png2model.html">图片转模型：像素画变 3D</a>
+<a class="nav-link nav-leaf" href="../start/t-prisma.html">Prisma3D 动画：适配与导入</a>
+<div class="nav-sub">核心教程 · 资源与渲染</div>
+<a class="nav-link nav-leaf" href="../start/t-plaza.html">资源广场：找资源到用上</a>
+<a class="nav-link nav-leaf" href="../start/t-blender.html">Blender 渲染入门</a>
+<div class="nav-sub">常见麻烦 · 下载与安装</div>
 <a class="nav-link nav-leaf" href="../start/t-slow-download.html">下载慢 / 下载失败</a>
 <a class="nav-link nav-leaf" href="../start/t-github-access.html">GitHub 访问不了</a>
 <a class="nav-link nav-leaf" href="../start/t-install-fail.html">安装失败与解析包错误</a>
 <a class="nav-link nav-leaf" href="../start/t-update.html">更新提示与覆盖安装</a>
-<div class="nav-sub">文件与模型</div>
+<div class="nav-sub">常见麻烦 · 文件与空间</div>
 <a class="nav-link nav-leaf" href="../start/t-find-files.html">找不到导出的文件</a>
 <a class="nav-link nav-leaf" href="../start/t-free-space.html">手机空间不足怎么清</a>
-<a class="nav-link nav-leaf" href="../start/t-find-save.html">存档目录怎么选</a>
-<a class="nav-link nav-leaf" href="../start/t-import-3d.html">模型导出后怎么打开</a>
+<div class="nav-sub">词典与问答</div>
+<a class="nav-link nav-leaf" href="../start/glossary.html">术语表</a>
+<a class="nav-link nav-leaf" href="../start/faq.html">常见问题</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">故障排查</span><span class="nav-count">9 组</span></summary>
+<div class="nav-group-body">
+<div class="nav-sub">启动与权限</div>
+<a class="nav-link nav-leaf" href="../errors/install.html">安装与启动</a>
+<a class="nav-link nav-leaf" href="../errors/permission.html">权限与 Shizuku</a>
+<div class="nav-sub">存档与导出</div>
+<a class="nav-link nav-leaf" href="../errors/save-load.html">存档识别与加载</a>
+<a class="nav-link nav-leaf" href="../errors/export-obj.html">导出 OBJ 与模型</a>
+<a class="nav-link nav-leaf" href="../errors/save-convert.html">存档转换（基岩 ⇄ Java）</a>
+<div class="nav-sub">文件与媒体</div>
+<a class="nav-link nav-leaf" href="../errors/storage.html">文件与存储</a>
+<a class="nav-link nav-leaf" href="../errors/network.html">网络与在线功能</a>
+<a class="nav-link nav-leaf" href="../errors/media.html">音频、视频与渲染</a>
+<div class="nav-sub">反馈</div>
+<a class="nav-link nav-leaf" href="../errors/logs.html">日志与问题回报</a>
 </div></details>
 <details class="nav-group"><summary><span class="sg-title">功能手册</span><span class="nav-count">50 项</span></summary>
 <div class="nav-group-body">
@@ -171,22 +191,6 @@
 <a class="nav-link nav-leaf" href="../online/w_stock.html">视频 / 图片素材<span class="nav-count">8</span></a>
 <a class="nav-link nav-leaf" href="../online/w_comm.html">社区 / 下载<span class="nav-count">8</span></a>
 </div></details>
-<details class="nav-group"><summary><span class="sg-title">报错排查</span><span class="nav-count">9 组</span></summary>
-<div class="nav-group-body">
-<div class="nav-sub">启动与权限</div>
-<a class="nav-link nav-leaf" href="../errors/install.html">安装与启动</a>
-<a class="nav-link nav-leaf" href="../errors/permission.html">权限与 Shizuku</a>
-<div class="nav-sub">存档与导出</div>
-<a class="nav-link nav-leaf" href="../errors/save-load.html">存档识别与加载</a>
-<a class="nav-link nav-leaf" href="../errors/export-obj.html">导出 OBJ 与模型</a>
-<a class="nav-link nav-leaf" href="../errors/save-convert.html">存档转换（基岩 ⇄ Java）</a>
-<div class="nav-sub">文件与媒体</div>
-<a class="nav-link nav-leaf" href="../errors/storage.html">文件与存储</a>
-<a class="nav-link nav-leaf" href="../errors/network.html">网络与在线功能</a>
-<a class="nav-link nav-leaf" href="../errors/media.html">音频、视频与渲染</a>
-<div class="nav-sub">反馈</div>
-<a class="nav-link nav-leaf" href="../errors/logs.html">日志与问题回报</a>
-</div></details>
 </div>
 <div class="nav-sec">
 <a class="nav-sec-link" href="../dev/index.html">开发</a>
@@ -253,29 +257,66 @@
   </aside>
   <div class="content-col">
     <main class="content" id="content">
-<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../start/index.html">新手上路</a><span class="sep" aria-hidden="true">/</span><a href="../start/index.html#start-flows">跟着做</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">网易存档</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#check">检查结果</a></div></details>
+<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../start/index.html">教程</a><span class="sep" aria-hidden="true">/</span><a href="../start/index.html#start-core-save">核心教程 · 存档变模型</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">网易版：解密后导出</span></nav>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#what">这篇教程做什么</a><a href="#ready">开始前准备</a><a href="#steps">一步一步做</a><a href="#check">检查做对了没</a><a href="#trouble">卡住了？</a><a href="#next">下一步</a><a href="#chain">和其他功能一起用</a></div></details>
 <article class="doc">
 <h1>网易存档：解密后再导出</h1>
-<p class="lead">网易版存档是加密的，需要先导出解密副本，再用副本导出模型。完整字段见 <a href="../local/world/netease-decrypt.html">网易存档解密</a>。</p>
+<p class="lead">网易版存档是加密的。先在「网易存档解密」里扫出来、导出成普通存档副本，应用会自动把它设为当前存档，切回「存档转模型」直接导出就行。</p>
 
 <div class="plain-talk"><span class="pt-k">说人话</span><p>网易版存档是加了密的，直接打不开。这一步相当于用工具把存档复制一份「能读的副本」出来，原存档不动；之后拿这份副本去导出模型。</p></div>
-<h2 id="steps">操作步骤</h2>
+<h2 id="what">这篇教程做什么</h2>
+<p>扫描本机网易版《我的世界》的存档，把加密的存档复制一份并解密到 <code>Download/MinewaysMobile/网易存档/</code>，同时自动设为「存档转模型」的当前存档。原存档只读不改。</p>
+
+<h2 id="ready">开始前准备</h2>
+<ul>
+  <li>手机上装有网易版《我的世界》，并且里面有你想要的存档。</li>
+  <li>建议装好 <a href="../start/t-shizuku.html">Shizuku</a>（可选）：Android 11 以后系统会隔离 <code>Android/data</code>，普通扫描扫不到时要用「Shizuku 提权扫描」。</li>
+  <li>存储空间：解密会生成一份完整副本，留出与存档差不多的空间。</li>
+</ul>
+
+<h2 id="steps">一步一步做</h2>
 <ol class="steps">
-  <li>首页进入「网易存档解密」，点「扫描网易版存档」。被系统隔离时改用「Shizuku 提权扫描（被系统隔离时用）」，或点「手动指定存档文件夹」选到含 <code>level.dat</code> 的那一层（直接解密导出）。</li>
-  <li>扫描完成后在「选择要导出的存档」列表里点一个存档，再点「解密并导出到下载目录」。</li>
-  <li>完成提示「已导出到下载目录」，状态区显示「落点：<路径>（可直接在「导出」页转 OBJ）」；副本位于 <code>Download/MinewaysMobile/网易存档/</code>，并会自动设为当前世界。</li>
-  <li>回到「存档转模型」，按 <a href="../start/flow-model.html">存档转模型</a> 继续导出 OBJ（路径已自动填好）。</li>
+  <li><b>打开功能</b>：首页 → 全部 → 点「网易存档解密」。</li>
+  <li><b>扫描</b>：点「扫描网易版存档」，状态文字显示「正在扫描网易版存档…（Android/data 被系统隔离时，请改用 Shizuku 提权扫描）」。<br>扫不到时二选一：
+    <ul>
+      <li>点「Shizuku 提权扫描（被系统隔离时用）」（未授权会先弹授权）；</li>
+      <li>点「手动指定存档文件夹」，直接选到含 <code>level.dat</code> 的那一层。</li>
+    </ul>
+  </li>
+  <li><b>选存档</b>：扫描完成会弹出「选择要导出的存档」列表，每项显示存档名、大小、标记（「· 网易加密」或「· 未加密」）和路径。点一个选中。</li>
+  <li><b>解密导出</b>：点「解密并导出到下载目录」。状态区先显示「正在解密并导出，请稍候…」，完成后提示「已导出到下载目录」，并显示「落点：路径（可直接在「导出」页转 OBJ）」。</li>
+  <li><b>去导出</b>：此时副本已经自动设为当前存档。切到「存档转模型」页，存档路径已经填好，直接点「开始导出 OBJ」即可；后续按 <a href="../start/flow-model.html">存档转模型</a> 的框范围与导出步骤做。</li>
 </ol>
 
-<h2 id="check">检查结果</h2>
+<h2 id="check">检查做对了没</h2>
 <ul>
-  <li>列表每项显示存档名、大小、「· 网易加密 / · 未加密」与路径；原存档不会被修改。</li>
-  <li>导出副本里应有 <code>level.dat</code> 与 <code>region/</code>；普通未加密存档可直接在「存档转模型」里选，不必先解密。</li>
+  <li>文件管理器里能看到 <code>Download/MinewaysMobile/网易存档/世界名/</code>，里面有 <code>level.dat</code> 与 <code>region/</code>。</li>
+  <li>「存档转模型」页的存档路径已经变成刚才的副本路径，并显示存档信息。</li>
 </ul>
-</article>
+
+<h2 id="trouble">卡住了？</h2>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>提示 / 现象</th><th>怎么办</th></tr></thead>
+<tbody>
+<tr><td>「没找到网易版存档。可以依次试：Shizuku 提权扫描；或者手动指定存档文件夹…」</td><td>普通扫描被 Android 11+ 的隔离挡住了。依次试 Shizuku 提权扫描、手动指定存档文件夹（选到含 <code>level.dat</code> 那一层）。</td></tr>
+<tr><td>「未检测到 Shizuku。请先安装 Shizuku 并开启其服务。」</td><td>先装 Shizuku 并用无线调试或 ADB 启动，再回来点提权扫描。</td></tr>
+<tr><td>「导出失败：…」</td><td>看失败原因：确认所选目录含 <code>level.dat</code>、下载目录有空间；源存档损坏只能从原处重新获取。</td></tr>
+<tr><td>点「打开下载目录」没反应</td><td>部分系统不支持跳到 Downloads 界面，手动在文件管理器打开 <code>Download/MinewaysMobile/网易存档/</code>。</td></tr>
+<tr><td>列表里显示「· 未加密」</td><td>这种存档不用解密，直接在「存档转模型」里选它就行。</td></tr>
+</tbody>
+</table></div></div>
+<p>完整说明见功能页：<a href="../local/world/netease-decrypt.html">网易存档解密</a>；系统冲突看 <a href="../start/t-shizuku.html">Shizuku 从零安装</a>。</p>
+
+<h2 id="next">下一步</h2>
+<ul>
+  <li>继续导出模型：<a href="../start/flow-model.html">存档转模型（Java 版）</a>。</li>
+  <li>导出之后怎么用：<a href="../start/t-import-3d.html">导出之后：预览与使用模型</a>。</li>
+</ul>
+
+<h2 id="chain">和其他功能一起用</h2>
+<ul class="chain-list"><li><b>解密 → 导出</b>：导出副本后应用已自动设为当前存档：切到「<a href="flow-model.html">存档转模型</a>」直接点「开始导出 OBJ」。</li><li><b>扫不到</b>：用 Shizuku 提权（见「<a href="t-shizuku.html">Shizuku 从零安装</a>」）或「手动指定存档文件夹」；两者都在这页里。</li><li><b>导出后</b>：预览与电脑打开见「<a href="t-import-3d.html">导出之后：预览与使用模型</a>」。</li></ul></article>
     </main>
-    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../start/flow-convert.html"><span>上一页</span>基岩转 Java</a><a class="pager-next" href="../start/glossary.html"><span>下一页</span>术语表</a></nav>
+    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../start/flow-convert.html"><span>上一页</span>基岩版：转 Java 再导出</a><a class="pager-next" href="../start/t-import-3d.html"><span>下一页</span>导出之后：预览与使用模型</a></nav>
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
@@ -285,7 +326,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">操作步骤</a><a href="#check">检查结果</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#what">这篇教程做什么</a><a href="#ready">开始前准备</a><a href="#steps">一步一步做</a><a href="#check">检查做对了没</a><a href="#trouble">卡住了？</a><a href="#next">下一步</a><a href="#chain">和其他功能一起用</a></aside>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

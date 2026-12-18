@@ -259,7 +259,7 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html">模型与 3D 创作</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html#build">建模与转换</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">角色皮肤工作室</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>角色皮肤工作室</h1>
 <p class="lead">内嵌的皮肤编辑器：2D 像素笔刷 + 3D 实时预览，支持 64×64 / 128×128、粗细模型与镜像绘制；保存时经原生桥写进「下载/MinewaysMobile/皮肤/」，也可从游戏导入已有皮肤。</p>
@@ -267,6 +267,7 @@
 <div class="doc-meta">
   <span><a href="index.html">模型与 3D 创作</a> › <a href="index.html#build">建模与转换</a></span>
   <span class="meta-tag">本地工具 · 内嵌网页编辑器</span>
+  
   <code>skinstudio</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「角色皮肤工作室」。</div></div>
@@ -276,7 +277,8 @@
   <a href="../../start/glossary.html">有不懂的词</a>
   <a href="../../errors/index.html">遇到报错</a>
 </div>
-<h2 id="steps">一步一步做</h2>
+<h2 id="scenes">什么时候用</h2>
+<ul class="chain-list"><li><b>给角色画皮肤</b>：2D 像素笔刷配 3D 实时预览，保存进下载目录。</li></ul><h2 id="steps">一步一步做</h2>
 <ol class="steps"><li>进入后加载内嵌编辑器（显示「正在启动编辑器…」，失败会提示「编辑器加载失败：…」）。在编辑器里用笔刷、调色板绘制，右侧 3D 预览实时显示效果；支持导入相册或下载目录里的 PNG 皮肤（可用尺寸 64×32 / 64×64 / 128×128）。</li><li>右上角菜单「从游戏导入」：应用扫描游戏皮肤目录里的 PNG 并弹列表（最多 40 张，显示文件名与大小），选一张送入编辑器；扫不到会提示「没扫到游戏里的皮肤文件（Android 11+ 会挡住 Android/data）。用编辑器里的「导入」按钮从相册或下载目录选一张就行。」。</li><li>右上角菜单「保存位置」会提示保存目录与游戏内导入路径（设置 → 外观 → 拥有 → 从文件导入）。</li><li>在编辑器里点保存，皮肤会经原生桥写入下载目录并弹出「已保存：Download/MinewaysMobile/皮肤/文件名.png」；尺寸不对时提示「这张图的尺寸不是 64×32 / 64×64 / 128×128，用不了」。</li></ol><h2 id="chain">和其他功能联动</h2>
 <ul class="chain-list"><li><b>皮肤给谁用</b>：做好的皮肤保存到下载目录后，导入游戏使用；可从 <a href="universal-extract.html">通用资源提取</a> 里找现成皮肤作参考。</li></ul><h2 id="outputs">输出与产物</h2>
 <ul><li>皮肤 PNG：<code>内部存储/Download/MinewaysMobile/皮肤/</code>（重名自动加后缀，不覆盖上一次成品）；Android 8/9 写应用外部目录并在提示里给出路径。</li></ul><h2 id="tips">实用技巧</h2>
@@ -296,7 +298,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

@@ -259,7 +259,7 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/system/index.html">系统工具与进阶玩法</a><span class="sep" aria-hidden="true">/</span><a href="../../local/system/index.html#files">文件与存储</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">稀疏文件制作器</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>稀疏文件制作器</h1>
 <p class="lead">填文件名与大小，生成一个「声明大小 = 输入值、磁盘实际占用 0 字节」的稀疏文件：只改文件头的长度字段，不写任何数据。</p>
@@ -267,6 +267,7 @@
 <div class="doc-meta">
   <span><a href="index.html">系统工具与进阶玩法</a> › <a href="index.html#files">文件与存储</a></span>
   <span class="meta-tag">本地工具 · 云端可下架</span>
+  
   <code>sparse</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「稀疏文件制作器」。被云端临时关闭时入口与页面整体下架。</div></div>
@@ -276,7 +277,8 @@
   <a href="../../start/glossary.html">有不懂的词</a>
   <a href="../../errors/index.html">遇到报错</a>
 </div>
-<h2 id="steps">一步一步做</h2>
+<h2 id="scenes">什么时候用</h2>
+<ul class="chain-list"><li><b>要一个「显示很大、实际不占空间」的文件</b>：填大小生成稀疏文件，只改文件头长度字段。</li></ul><h2 id="steps">一步一步做</h2>
 <ol class="steps"><li>在「文件参数」填「文件名（不含后缀）」、「后缀名（可留空）」和「大小」（配单位，默认上限 2TB）。</li><li>选「保存位置」：「下载目录（可见）」写 <code>内部存储/Download/MinewaysMobile/稀疏文件/</code>，或「应用目录」写应用专属目录（Android 10 以下只能写应用目录，页面会说明）。</li><li>点「生成稀疏文件」。结果区显示生成结果：位置、声明大小、实际占用（通常 0 字节）、是否真正稀疏（是 · 省下 100% 空间 / 否 · 换到支持稀疏的存储再试）。</li><li>结果下方可「复制路径」「分享」或「删除」；删除失败会提示可能被其他应用占用。</li></ol><h2 id="chain">和其他功能联动</h2>
 <ul class="chain-list"><li><b>和文件修复配合</b>：稀疏文件异常时用 <a href="../world/file-repair.html">文件修复</a> 体检。</li></ul><h2 id="outputs">输出与产物</h2>
 <ul><li>稀疏文件：<code>内部存储/Download/MinewaysMobile/稀疏文件/</code>（或应用外部目录 <code>files/稀疏文件/</code>，视「保存位置」而定）。</li></ul><h2 id="tips">实用技巧</h2>
@@ -296,7 +298,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

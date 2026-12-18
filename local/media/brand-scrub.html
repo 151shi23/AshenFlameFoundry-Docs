@@ -259,7 +259,7 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/media/index.html">素材、转换与影音</a><span class="sep" aria-hidden="true">/</span><a href="../../local/media/index.html#visual">图像与视频</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">剪辑标识清除</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>剪辑标识清除</h1>
 <p class="lead">抹掉剪映 / 快影 / 必剪 等写进视频元数据的标识，不转码、画面与音频一个字节不动：只改 MP4 的元数据盒，产物另存到相册，原件不改。</p>
@@ -267,6 +267,7 @@
 <div class="doc-meta">
   <span><a href="index.html">素材、转换与影音</a> › <a href="index.html#visual">图像与视频</a></span>
   <span class="meta-tag">本地工具 · 不转码</span>
+  
   <code>scrub</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「剪辑标识清除」。</div></div>
@@ -276,7 +277,8 @@
   <a href="../../start/glossary.html">有不懂的词</a>
   <a href="../../errors/index.html">遇到报错</a>
 </div>
-<h2 id="steps">一步一步做</h2>
+<h2 id="scenes">什么时候用</h2>
+<ul class="chain-list"><li><b>视频被剪映 / 快影加了标识</b>：只改元数据、不转码，画面与音频一个字节不动。</li></ul><h2 id="steps">一步一步做</h2>
 <ol class="steps"><li>点「＋ 添加」/「添加视频」可选多个视频；列表显示每个文件是否分片 MP4（分片 MP4 不能新增标识）等状态。</li><li>按开关决定要清的类型：「剪辑软件品牌字样」（剪映 / 快影 / 必剪，含抖音、快手、B 站、CapCut 等同族词）、「压制器指纹（Lavf 那一套）」（Lavf 版本号、Tencent CAPD MTS 署名、转码参数注释、ffmpeg 默认 hdlr 名）、「AI 生成合成（AIGC）标识」（默认关，命中项按法规保留，勾了才清）、「彻底模式」（连创作备注、封面、章节、日期等普通元数据一起清，hdlr 名也抹平）。</li><li>选中视频后页面列出「清单：命中 N 条」：检出的标识（勾上的才清）与其他元数据（默认不动），可逐条改勾选、用「按开关重选」「全选」「全不勾」，每条可选手法「整盒作废」或「只抹字段」。</li><li>可选在「写入自己的标识（可选）」里填 4 字符键与文字（如「由 Mineways 制作」），填了才写、已有同条目原地改写；键不是正好 4 个字符时提示不会写入。</li><li>点「开始清除」。不转码，产物写进相册 <code>Movies/剪辑标识清除</code>，原件不改；完成后给出结果与清单变化。</li><li>读取失败可展开「读不了，点开看原因 ▾」查看原因；「展开清单 ▾」查看文件里现有的元数据。</li></ol><h2 id="chain">和其他功能联动</h2>
 <ul class="chain-list"><li><b>清理后接着剪</b>：去掉标识的视频可交给 <a href="opencut.html">视频剪辑</a> 再导出，原视频不变。</li></ul><h2 id="outputs">输出与产物</h2>
 <ul><li>成品：系统相册 <code>Movies/剪辑标识清除</code>（MediaStore 写入，页面显示「相册 · Movies/剪辑标识清除」）。</li><li>相册写不进时产物留在应用目录 <code>Android/data/com.mineways/files/scrub/</code>，页面会提示该路径。</li></ul><h2 id="tips">实用技巧</h2>
@@ -296,7 +298,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

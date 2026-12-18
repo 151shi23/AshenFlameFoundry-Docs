@@ -259,7 +259,7 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/system/index.html">系统工具与进阶玩法</a><span class="sep" aria-hidden="true">/</span><a href="../../local/system/index.html#power">启动器与玩机</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">棱镜玩机</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">开始前准备</a><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>棱镜玩机</h1>
 <p class="lead">按本机系统自动适配：澎湃OS / OriginOS / ColorOS 专属开关 + Android 通用项（冻结、卸载、动画速度、状态栏、演示模式、应用管理、权限审计等）；所有可逆改动先备份原值，支持一键恢复。</p>
@@ -267,6 +267,7 @@
 <div class="doc-meta">
   <span><a href="index.html">系统工具与进阶玩法</a> › <a href="index.html#power">启动器与玩机</a></span>
   <span class="meta-tag">本地工具 · 需 Shizuku</span>
+  
   <code>prism</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「棱镜玩机」。被云端临时关闭时提示「棱镜玩机已被云端关闭」。</div></div>
@@ -277,7 +278,8 @@
   <a href="../../errors/index.html">遇到报错</a>
 </div>
 <h2 id="requires">开始前准备</h2>
-<ul class="req-list"><li>需要 Shizuku（顶部「○ 未授权 / ● 已授权」），部分写设置项需要 Shizuku 或「写设置」权限；未授权时提示「先激活 Shizuku 或授予写设置权限」「一键锁屏需要 Shizuku」。</li><li>按 <code>Build.MANUFACTURER</code> + ROM 属性自动识别系统；未识别的 ROM 只显示 Android 通用项。</li></ul><h2 id="steps">一步一步做</h2>
+<ul class="req-list"><li>需要 Shizuku（顶部「○ 未授权 / ● 已授权」），部分写设置项需要 Shizuku 或「写设置」权限；未授权时提示「先激活 Shizuku 或授予写设置权限」「一键锁屏需要 Shizuku」。</li><li>按 <code>Build.MANUFACTURER</code> + ROM 属性自动识别系统；未识别的 ROM 只显示 Android 通用项。</li></ul><h2 id="scenes">什么时候用</h2>
+<ul class="chain-list"><li><b>想调系统玩机开关</b>：按机型提供专属开关与通用项：冻结、动画速度、状态栏等。</li></ul><h2 id="steps">一步一步做</h2>
 <ol class="steps"><li>进入时「正在识别本机系统…」，顶部显示品牌 ROM 与授权状态（「● 已授权」/「○ 未授权」）；点「刷新」重新识别，点「授权」按提示激活 Shizuku（或在授权弹窗里允许）。</li><li>功能列表按当前系统裁剪显示：ColorOS 15/16 覆盖最全（高刷/极暗/指纹动画等为 ColorOS 专属）、vivo 有插帧/直驱供电/充电 AOD 等；澎湃OS 只保留可读写校验通过的项，写入被拒会自动回滚。可按关键词搜索功能。</li><li>点单个功能进入其操作页（开关、选择应用、修改名称、授予权限、体检等）：例如「分应用断网」「演示模式」「Animator 时长」「应用管理」「应用待机分组」「权限审计」「电池循环与损耗」等；带「说明」的可先看说明与风险。</li><li>所有可逆功能首次修改前会写入 <code>original_<键></code> 备份；点「一键恢复全部修改」只恢复设置键，不解冻/不装回应用。</li><li>部分功能可能被云端隐藏或停用：页面显示「隐藏 N 项 / 停用 N 项（灰色行，点按看原因）」「云端限制：只开放到「安全 / 谨慎」档功能」；灰色行点按会显示「该功能已被云端停用，恢复时间以配置为准。」（想恢复可发邮件到 1871915299@qq.com 或到抖音主页留言）。</li></ol><h2 id="chain">和其他功能联动</h2>
 <ul class="chain-list"><li><b>和权限 / 诊断配合</b>：冻结 / 卸载类操作需要系统授权；功能异常时用 <a href="log-diagnosis.html">日志诊断</a> 反馈。</li></ul><h2 id="outputs">输出与产物</h2>
 <ul><li>只修改系统设置 / 应用状态；原值备份保存在应用私有目录（<code>original_<键></code>），用于一键恢复。</li></ul><h2 id="tips">实用技巧</h2>
@@ -297,7 +299,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">开始前准备</a><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

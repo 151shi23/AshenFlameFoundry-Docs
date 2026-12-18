@@ -29,6 +29,13 @@ SITE_NAME = "AshenFlame Foundry 文档"
 VERSION_LABEL = "v5.61"
 CONTACT_EMAIL = "1871915299@qq.com"
 
+# 重点讲解功能：功能页会额外展开「重点讲解」小节
+FEATURED = {
+    "save-to-model", "bedrock-to-java", "netease-decrypt", "3d-preview",
+    "png-to-model", "bedrock-pack-to-java", "plaza", "p3d-tools",
+    "blender-render", "job-center", "local-player", "magicloader",
+}
+
 CONTRIBUTORS = [
     ("151shi23", "主开发", "个人移植开发工具，不属于任何团队与组织；移植（桌面版 Mineways → 安卓）与全部实现均由开发者本人主导。", "https://github.com/151shi23"),
     ("AshenFlame·赤犹", "贡献者 · 测试", "测试反馈：找出导出选项失效、3D 预览、0 方块、玻璃漏导、维度错误、选择器三态等多个问题并给出可复现现象与日志。", "https://github.com/151shi23/AshenFlameFoundry"),
@@ -828,7 +835,10 @@ def build_local_index():
         subs = SUBS_BY_CAT[c["id"]]
         sub_html = []
         for sid, stitle, sdesc, slugs in subs:
-            links = "".join(f'<a href="{c["id"]}/{s}.html">{esc(TOOL_BY_SLUG[s]["name"])}</a>' for s in slugs)
+            links = "".join(
+                f'<a href="{c["id"]}/{s}.html">{esc(TOOL_BY_SLUG[s]["name"])}</a>'
+                + ('<span class="featured-tag">重点</span>' if s in FEATURED else "")
+                for s in slugs)
             sub_html.append(f'<div class="subrow"><span class="subrow-name">{esc(stitle)}</span><div class="subrow-links">{links}</div></div>')
         rows.append(f"""<section class="cat-block" id="{c['id']}">
   <h2><a href="{c['id']}/index.html">{esc(c['name'])}</a><span class="count">{sum(len(x[3]) for x in subs)}</span></h2>
@@ -887,12 +897,17 @@ def build_tool_page(t):
     toc = []
     if t.get("requires"):
         toc.append(("requires", "开始前准备"))
+    if t.get("scenes"):
+        toc.append(("scenes", "什么时候用"))
     toc.append(("steps", "一步一步做"))
     if t.get("chain"):
         toc.append(("chain", "和其他功能联动"))
     if t.get("options"):
         toc.append(("options", "选项说明"))
-    toc += [("outputs", "输出与产物"), ("tips", "实用技巧"), ("errors", "常见报错"), ("related", "相关功能")]
+    toc += [("outputs", "输出与产物"), ("tips", "实用技巧")]
+    if t.get("deep"):
+        toc.append(("deep", "重点讲解"))
+    toc += [("errors", "常见报错"), ("related", "相关功能")]
     toc = [x for x in toc if x[0] not in ("outputs", "tips") or t.get(x[0])]
 
     steps = "".join(f"<li>{mdcode(x)}</li>" for x in t["steps"])
@@ -908,6 +923,9 @@ def build_tool_page(t):
     if t.get("requires"):
         req = "".join(f"<li>{mdcode(x)}</li>" for x in t["requires"])
         parts.append(section("requires", "开始前准备", f'<ul class="req-list">{req}</ul>'))
+    if t.get("scenes"):
+        items = "".join(f'<li><b>{mdcode(k)}</b>：{mdcode(v)}</li>' for k, v in t["scenes"])
+        parts.append(section("scenes", "什么时候用", f'<ul class="chain-list">{items}</ul>'))
     parts.append(section("steps", "一步一步做", f'<ol class="steps">{steps}</ol>'))
     if t.get("chain"):
         items = "".join(f'<li><b>{mdcode(k)}</b>：{mdcode(v)}</li>' for k, v in t["chain"])
@@ -921,6 +939,11 @@ def build_tool_page(t):
         parts.append(section("outputs", "输出与产物", f"<ul>{outputs}</ul>"))
     if tips:
         parts.append(section("tips", "实用技巧", f"<ul>{tips}</ul>"))
+    if t.get("deep"):
+        deep_html = "".join(
+            f'<section class="deep-item"><h3>{esc(k)}</h3>{v}</section>'
+            for k, v in t["deep"])
+        parts.append(section("deep", "重点讲解", f'<div class="deep-wrap">{deep_html}</div>'))
     if errs:
         parts.append(section("errors", "常见报错", f'<table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody>{errs}</tbody></table>'
                              f'<p class="note">没找到你的报错？看 <a href="{prefix}errors/index.html">报错排查</a> 总览。</p>'))
@@ -937,6 +960,7 @@ def build_tool_page(t):
 {plain_block(t.get("plain"))}<div class="doc-meta">
   <span><a href="index.html">{esc(cat["name"])}</a> › <a href="index.html#{sid}">{esc(stitle)}</a></span>
   <span class="meta-tag">{esc(t["tag"])}</span>
+  {'<span class="featured-tag">重点讲解</span>' if t["slug"] in FEATURED else ""}
   <code>{esc(t["key"])}</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">{mdcode(t["entry"])}</div></div>

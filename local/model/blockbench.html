@@ -259,7 +259,7 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html">模型与 3D 创作</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html#anim">动画与渲染</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Blockbench</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>Blockbench</h1>
 <p class="lead">把网页版 Blockbench 打包在本地离线运行，并内置保存助手、MinewaysFS 文件桥、插件管理面板、标签页会话恢复与本地作品库：导出文件一律写进「下载/MinewaysMobile」。</p>
@@ -267,6 +267,7 @@
 <div class="doc-meta">
   <span><a href="index.html">模型与 3D 创作</a> › <a href="index.html#anim">动画与渲染</a></span>
   <span class="meta-tag">本地工具 · 内嵌完整版</span>
+  
   <code>blockbench</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「Blockbench」。</div></div>
@@ -276,7 +277,8 @@
   <a href="../../start/glossary.html">有不懂的词</a>
   <a href="../../errors/index.html">遇到报错</a>
 </div>
-<h2 id="steps">一步一步做</h2>
+<h2 id="scenes">什么时候用</h2>
+<ul class="chain-list"><li><b>在手机上做方块模型、画贴图、做动画</b>：离线版 Blockbench，带保存助手、文件桥与作品库。</li></ul><h2 id="steps">一步一步做</h2>
 <ol class="steps"><li>进入后加载内嵌 Blockbench（离线 web 资源）；顶部有工具栏按钮「Mineways 插件管理」，可查看内置插件开关、加载报告与 MinewaysFS 能力。</li><li>新建或打开模型：在 Blockbench 的「文件」菜单打开/导入；需要从手机任意位置选文件时可用内置桥 <code>MinewaysFS.pickFile()</code>（会把文件复制到 <code>exports/imports/</code>），选图用 <code>pickImage()</code>（复制到 <code>exports/textures/</code>）。</li><li>导出/保存：内置「Mineways 保存助手」会接管导出，产物写到 <code>Download/MinewaysMobile/</code>（重名自动改名）；Android 10+ 经 MediaStore 写入，Android 8/9 无权限时退回应用私有 <code>exports/</code> 目录。</li><li>多标签与会话：应用会保存标签页会话与 localStorage 镜像到 <code>exports/bb_state.json</code>、<code>exports/tabs/</code>，退回桌面或进程被杀后再进可恢复；作品库数据在 <code>exports/library/</code>。</li><li>插件商店/内置插件：插件管理面板可一键全部启用/停用、清除源码缓存、查看加载报告；内置插件（保存助手、Full Physics Ragdoll、3D Pen 等）随包提供，加载失败会记录到报告里并回退缓存。</li></ol><h2 id="chain">和其他功能联动</h2>
 <ul class="chain-list"><li><b>模型来源</b>：<a href="../world/save-to-model.html">存档转模型</a> 的 OBJ、<a href="png-to-model.html">图片转模型</a> 的.bbmodel、<a href="../world/p3d-tools.html">P3D 转出的文件</a>都能在这里继续改。</li><li><b>做完导出</b>：需要 OBJ 给别的软件时用 <a href="bb-to-obj.html">bb 模型转 OBJ</a> 或 <a href="../media/format-convert.html">格式转换</a>。</li></ul><h2 id="outputs">输出与产物</h2>
 <ul><li>导出文件与截图等：<code>内部存储/Download/MinewaysMobile/</code>。</li><li>应用私有工作区：<code>Android/data/com.mineways/files/exports/</code>（导入文件 <code>imports/</code>、贴图 <code>textures/</code>、会话 <code>tabs/</code>、作品库 <code>library/</code>、状态 <code>bb_state.json</code>、插件开关 <code>bb_plugins.json</code>）。</li></ul><h2 id="tips">实用技巧</h2>
@@ -296,7 +298,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

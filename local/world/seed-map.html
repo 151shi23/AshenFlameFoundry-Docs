@@ -259,7 +259,7 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/world/index.html">存档与世界</a><span class="sep" aria-hidden="true">/</span><a href="../../local/world/index.html#map">地图与生成</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">离线种子地图</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">开始前准备</a><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>离线种子地图</h1>
 <p class="lead">用 cubiomes 原生内核离线计算 Java 版群系地图，并查结构、要塞、出生点、最近群系与史莱姆区块；点地图查群系，长按把它设为地图中心。</p>
@@ -267,6 +267,7 @@
 <div class="doc-meta">
   <span><a href="index.html">存档与世界</a> › <a href="index.html#map">地图与生成</a></span>
   <span class="meta-tag">本地工具 · cubiomes 内核</span>
+  
   <code>seedmap</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「离线种子地图」。</div></div>
@@ -277,7 +278,8 @@
   <a href="../../errors/index.html">遇到报错</a>
 </div>
 <h2 id="requires">开始前准备</h2>
-<ul class="req-list"><li>仅 64 位 ARM：依赖 <code>libcubiomes</code> 原生库，加载失败会提示「native 库没加载成功」。</li></ul><h2 id="steps">一步一步做</h2>
+<ul class="req-list"><li>仅 64 位 ARM：依赖 <code>libcubiomes</code> 原生库，加载失败会提示「native 库没加载成功」。</li></ul><h2 id="scenes">什么时候用</h2>
+<ul class="chain-list"><li><b>想找合适的种子 / 查村庄要塞位置</b>：离线算 Java 版群系地图与结构，不进游戏也能看。</li></ul><h2 id="steps">一步一步做</h2>
 <ol class="steps"><li>填写「种子」（数字或文字均可，文字按游戏规则换算成数字）、选「版本（Java 版生成规则）」、「维度」（主世界 / 下界 / 末地）、「地图分辨率」（每像素 16 方块 = 1 区块视野大，或每像素 4 方块精细）、「中心 X / Z」，需要时勾「显示史莱姆区块（主世界 · 每像素 16 方块时）」。</li><li>点「生成地图」。状态区显示「正在计算 … 采样点…」，完成后显示地图与摘要「地图已生成：版本 … · 每像素 N 方块 · 覆盖范围 X …」。</li><li>在地图上点一下查该处群系与坐标（状态区显示区块与史莱姆区块信息）；长按把该点设为地图中心并提示「已设为地图中心，点「生成地图」刷新」。</li><li>「找结构（±4000 方块）」：在当前中心周围搜索结构，结果按距离排序最多列 40 个，并说明「地图上的圆圈就是它们的位置（颜色对应结构类型）」；找不到会提示 ±4000 方块内没找到。</li><li>「找要塞」：只在主世界可用，搜索 ±6000 方块，列出要塞坐标（通常在 1400~2700 格外）；其他维度会提示「要塞只在主世界」。</li><li>「出生点」：显示 cubiomes 估算的出生点坐标，并提示 1.18+ 的出生点还跟地表高度有关，结果仅供参考。</li><li>「查找最近群系」：输入群系名后以 4 方块精度在半径 6000 方块内扫描，找到后给出坐标，并提示把中心 X/Z 填成这组坐标再生成地图。</li><li>「复制种子」把当前种子复制到剪贴板并提示「种子已复制」。</li></ol><h2 id="chain">和其他功能联动</h2>
 <ul class="chain-list"><li><b>坐标给导出用</b>：查到的村庄 / 要塞 / 结构坐标可以直接填进 <a href="save-to-model.html">存档转模型</a> 的起点 / 终点框，只导需要的区域。</li></ul><h2 id="outputs">输出与产物</h2>
 <ul><li>所有结果都在页面内展示，不写文件；地图与查询依赖本地计算，不需要联网。</li></ul><h2 id="tips">实用技巧</h2>
@@ -297,7 +299,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">开始前准备</a><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

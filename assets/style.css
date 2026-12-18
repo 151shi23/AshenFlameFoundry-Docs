@@ -670,3 +670,20 @@ ul.req-list li { margin: 0 0 5px; }
 .dl-name { font-size: 13.5px; font-weight: 600; color: var(--text); }
 .dl-links code { display: block; font-size: 11.5px; line-height: 1.65; word-break: break-all; color: var(--text-2); background: none; padding: 0; border: 0; }
 .btn.sm { height: 32px; padding: 0 12px; font-size: 12.5px; flex: none; }
+
+/* 重点功能与深度讲解 */
+.featured-tag {
+  display: inline-block; margin-left: 6px; padding: 1px 6px;
+  border: 1px solid var(--accent); border-radius: 5px;
+  background: var(--accent-soft); color: var(--accent);
+  font-size: 10.5px; font-weight: 600; letter-spacing: .02em; vertical-align: 1px;
+}
+.subrow-links .featured-tag { margin-left: 3px; }
+.deep-wrap { border-top: 1px solid var(--border); padding-top: 4px; margin-top: 10px; }
+.deep-item { padding: 12px 0 14px; border-bottom: 1px solid var(--border); }
+.deep-item:last-child { border-bottom: 0; }
+.deep-item h3 { margin: 0 0 8px; font-size: 14.5px; font-weight: 600; color: var(--text); }
+.deep-item p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.8; color: var(--text-2); }
+.deep-item ul { margin: 6px 0 0; padding-left: 20px; font-size: 13.5px; line-height: 1.8; color: var(--text-2); }
+.deep-item li { margin-bottom: 5px; }
+.deep-item code { font-size: 12.5px; }

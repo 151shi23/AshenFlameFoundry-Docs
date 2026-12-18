@@ -259,7 +259,7 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html">模型与 3D 创作</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html#anim">动画与渲染</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Mine-imator 动画</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">开始前准备</a><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>Mine-imator 动画</h1>
 <p class="lead">内置 Mine-imator 动画工作室（libmineimator.so + Qt5 原生引擎自绘界面）：建模、摆动作、渲染出片，全离线；导出后自动送进系统相册，☰ 菜单里有我的作品、语言、项目文件夹、引擎日志与崩溃记录。</p>
@@ -267,6 +267,7 @@
 <div class="doc-meta">
   <span><a href="index.html">模型与 3D 创作</a> › <a href="index.html#anim">动画与渲染</a></span>
   <span class="meta-tag">本地工具 · 内置引擎 · 需 arm64</span>
+  
   <code>mineimator</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「Mine-imator 动画」。</div></div>
@@ -277,7 +278,8 @@
   <a href="../../errors/index.html">遇到报错</a>
 </div>
 <h2 id="requires">开始前准备</h2>
-<ul class="req-list"><li>仅 64 位 ARM（引擎只有 arm64-v8a 版本）；设备能力评估不通过会弹提示，可选择「仍要尝试」；低内存/老机型会以保守适配模式启动。</li></ul><h2 id="steps">一步一步做</h2>
+<ul class="req-list"><li>仅 64 位 ARM（引擎只有 arm64-v8a 版本）；设备能力评估不通过会弹提示，可选择「仍要尝试」；低内存/老机型会以保守适配模式启动。</li></ul><h2 id="scenes">什么时候用</h2>
+<ul class="chain-list"><li><b>想做 Minecraft 风格动画短片</b>：建模、摆动作、渲染出片，全离线。</li></ul><h2 id="steps">一步一步做</h2>
 <ol class="steps"><li>启动时先做设备能力评估：不通过会弹「设备能力评估未通过」（返回 / 仍要尝试），有风险提示会弹「设备能力评估」（仍然进入 / 返回）；进入后由原生引擎自绘完整工作室界面（Projects → New / Open 新建或打开工程，建模、时间轴摆动作、设置镜头与材质）。</li><li>导出视频：点界面上的导出按钮（Export movie），选帧率与分辨率后开始渲染（内核自带 FFmpeg，渲染时别退出工作室）；对话框里若出现「浏览 / 更改文件夹」按钮不要点（安卓版没有通道，点了无反应），直接用默认文件名导出即可。</li><li>导出完成后，点界面上的 ☰ 菜单 →「我的作品（保存到相册）」，对导出的视频/图片点「保存到相册」「分享」或「打开」。开启「导出后自动存相册」时，写稳的成品会自动送进系统相册。</li><li>☰ 菜单其他项：「怎么导出视频？」（步骤说明）、「界面语言」（中文（默认）/ 跟随系统 / English，重新进入工作室后生效）、「项目文件夹（查看 / 切换）」（存储根可在应用私有与外部可见目录间切换）、「引擎日志」（显示/隐藏引擎日志浮层，黑屏时点开看）、「崩溃记录（闪退取证）」、「退出工作室」。</li></ol><h2 id="chain">和其他功能联动</h2>
 <ul class="chain-list"><li><b>素材从哪来</b>：<a href="../world/save-to-model.html">存档转模型</a> 导出的 OBJ 可导入当场景素材。</li><li><b>产物</b>：渲染出的视频进相册，可接着用 <a href="../media/opencut.html">视频剪辑</a> 再加工。</li></ul><h2 id="outputs">输出与产物</h2>
 <ul><li>渲染导出的视频/图片：写入当前项目文件夹（可在 ☰ →「项目文件夹」查看/切换），并可在「我的作品」里保存到相册。</li></ul><h2 id="tips">实用技巧</h2>
@@ -297,7 +299,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">开始前准备</a><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

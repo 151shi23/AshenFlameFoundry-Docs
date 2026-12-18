@@ -259,7 +259,7 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/system/index.html">系统工具与进阶玩法</a><span class="sep" aria-hidden="true">/</span><a href="../../local/system/index.html#files">文件与存储</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">文件保险箱</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">开始前准备</a><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>文件保险箱</h1>
 <p class="lead">用口令 + 本机密钥双因子加密任意文件为 <code>.寂密</code> 容器，或把 <code>.寂密</code> 解密回明文；密码学全程离线（Argon2id），密钥只保存在本机，可导出迁移。</p>
@@ -267,6 +267,7 @@
 <div class="doc-meta">
   <span><a href="index.html">系统工具与进阶玩法</a> › <a href="index.html#files">文件与存储</a></span>
   <span class="meta-tag">本地工具 · 口令 + 密钥双因子</span>
+  
   <code>vault</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「文件保险箱」。被云端临时关闭时提示「文件保险箱已被云端关闭」。</div></div>
@@ -277,7 +278,8 @@
   <a href="../../errors/index.html">遇到报错</a>
 </div>
 <h2 id="requires">开始前准备</h2>
-<ul class="req-list"><li>必须先生成或导入密钥；只记得口令、没有密钥也打不开。换手机前要先用「导出」把密钥带走。</li><li>口令至少 8 位；标准强度 Argon2id 32 MiB × 3，强力强度 256 MiB × 6（抗暴力更强，老机可能卡几十秒）。</li></ul><h2 id="steps">一步一步做</h2>
+<ul class="req-list"><li>必须先生成或导入密钥；只记得口令、没有密钥也打不开。换手机前要先用「导出」把密钥带走。</li><li>口令至少 8 位；标准强度 Argon2id 32 MiB × 3，强力强度 256 MiB × 6（抗暴力更强，老机可能卡几十秒）。</li></ul><h2 id="scenes">什么时候用</h2>
+<ul class="chain-list"><li><b>有文件不想被别人看到</b>：口令 + 本机密钥加密成 <code>.寂密</code> 容器。</li></ul><h2 id="steps">一步一步做</h2>
 <ol class="steps"><li>顶部切换「加密」或「解密」模式。先处理密钥：点「生成新密钥」（会提示「换密钥后，之前用旧密钥加密的文件只能用旧密钥打开…」，确认后显示新密钥指纹），或用「导入」导入已有密钥；也可用「导出」保存密钥文件（丢密钥=打不开）。</li><li>填写「口令」（至少 8 位，建议一句话）和「再输一次，确认没打错」；选强度「标准」或「强力（更慢）」。</li><li>点「选择文件」选要加密的文件（或要解密的 <code>.寂密</code> 容器）；载入后提示「已载入文件，输入口令后点「开始加密」」/「已载入容器，输入口令后点「开始解密」」。</li><li>点「开始加密」或「开始解密」，处理中显示进度并可取消；完成后显示结果与产物路径，可「分享 / 导出」。</li></ol><h2 id="chain">和其他功能联动</h2>
 <ul class="chain-list"><li><b>和文件修复配合</b>：加密前先确认文件可用：损坏文件用 <a href="../world/file-repair.html">文件修复</a> 体检，解密后再交给对应功能。</li></ul><h2 id="outputs">输出与产物</h2>
 <ul><li>加密产物：<code>内部存储/Download/文件保险箱/</code> 下的 <code><文件名>.寂密</code>。</li><li>解密产物：<code>内部存储/Download/文件保险箱/解密/</code> 下的明文文件。</li></ul><h2 id="tips">实用技巧</h2>
@@ -297,7 +299,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">开始前准备</a><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

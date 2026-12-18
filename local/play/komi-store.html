@@ -259,7 +259,7 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/play/index.html">资源、社区与娱乐</a><span class="sep" aria-hidden="true">/</span><a href="../../local/play/index.html#official">官方资源与商店</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">开源商店</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">开始前准备</a><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>开源商店</h1>
 <p class="lead">发现并安装 GitHub 上的开源安卓应用：热门 / 最近更新 / 已浏览 / 搜索结果，详情页看 Release 安装包、下载并安装或保存到下载；数据来自 GitHub 公开 API。</p>
@@ -267,6 +267,7 @@
 <div class="doc-meta">
   <span><a href="index.html">资源、社区与娱乐</a> › <a href="index.html#official">官方资源与商店</a></span>
   <span class="meta-tag">本地功能 · GitHub 公开 API</span>
+  
   <code>komi</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「开源商店」；被云端临时关闭时入口与页面会关闭。</div></div>
@@ -277,7 +278,8 @@
   <a href="../../errors/index.html">遇到报错</a>
 </div>
 <h2 id="requires">开始前准备</h2>
-<ul class="req-list"><li>需要网络访问 GitHub 公开 API（匿名每 IP 每小时 60 次，超限会提示「GitHub 接口限流，请稍后再试」；换网络会换公网 IP，额度立即重置）。</li><li>安装 APK 需要允许本应用「安装未知应用」；每日下载次数受应用内配额限制。</li></ul><h2 id="steps">一步一步做</h2>
+<ul class="req-list"><li>需要网络访问 GitHub 公开 API（匿名每 IP 每小时 60 次，超限会提示「GitHub 接口限流，请稍后再试」；换网络会换公网 IP，额度立即重置）。</li><li>安装 APK 需要允许本应用「安装未知应用」；每日下载次数受应用内配额限制。</li></ul><h2 id="scenes">什么时候用</h2>
+<ul class="chain-list"><li><b>发现开源安卓应用</b>：GitHub Releases 列表与下载安装，有本地缓存。</li></ul><h2 id="steps">一步一步做</h2>
 <ol class="steps"><li>顶部提示「数据来自 GitHub 公开 API，仅收录开源项目。安装第三方应用前请自行确认来源可信。」；搜索框输入关键词（如 termux、阅读、音乐）点「搜索」，或留空看标签「热门 / 最近更新 / 已浏览 / 搜索结果」。</li><li>列表卡片显示项目名、全名、简介、★ 星数、语言、许可证与更新时间；点「刷新」重新拉取。</li><li>点卡片进入详情页：介绍、项目主页/发布页入口与「安装包」区域，显示最新 Release 的 APK 列表；没有 Release 或没有 APK 时会提示「这个项目可能尚未发布 Release，或只提供源码」「最新版本 vX 没有提供 APK」。</li><li>点「下载并安装」（或安装能力被关闭时显示「下载 APK」）开始下载，进度文字实时更新；可重新下载。</li><li>下载完成后弹窗：「安装」直接拉起系统安装器（需要时先弹「需要安装权限」指引去设置允许「安装未知应用」），「保存到下载」把 APK 存到 <code>Download/开源商店/</code>。</li></ol><h2 id="chain">和其他功能联动</h2>
 <ul class="chain-list"><li><b>和应用资源互补</b>：这里发现的是开源安卓应用；地图 / 模型 / 材质去 <a href="plaza.html">资源广场</a>。</li></ul><h2 id="outputs">输出与产物</h2>
 <ul><li>下载的 APK：<code>内部存储/Download/开源商店/</code>（「保存到下载」或安装前暂存）。</li><li>浏览记录与配额保存在本机。</li></ul><h2 id="tips">实用技巧</h2>
@@ -297,7 +299,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">开始前准备</a><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

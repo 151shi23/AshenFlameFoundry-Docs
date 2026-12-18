@@ -259,7 +259,7 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/system/index.html">系统工具与进阶玩法</a><span class="sep" aria-hidden="true">/</span><a href="../../local/system/index.html#power">启动器与玩机</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">基岩版启动器</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">开始前准备</a><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#deep">重点讲解</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>基岩版启动器</h1>
 <p class="lead">托管 Minecraft 基岩版（com.mojang.minecraftpe）作为独立游戏进程启动，加载 MagicLoader 渲染引擎与光影包：内置 55 个渲染通道（光追、反射、体积光、PBR）的完整光影、光追增强、原版外观与性能优化，可导入 ZIP 光影包。</p>
@@ -267,6 +267,7 @@
 <div class="doc-meta">
   <span><a href="index.html">系统工具与进阶玩法</a> › <a href="index.html#power">启动器与玩机</a></span>
   <span class="meta-tag">本地工具 · 需 Android 10+ · 需已装基岩版</span>
+  <span class="featured-tag">重点讲解</span>
   <code>magicloader</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「基岩版启动器」。被云端临时关闭时提示「基岩版启动器已被云端关闭」。</div></div>
@@ -277,11 +278,13 @@
   <a href="../../errors/index.html">遇到报错</a>
 </div>
 <h2 id="requires">开始前准备</h2>
-<ul class="req-list"><li>需要 Android 10 或更高版本（否则提示「基岩版启动器需要 Android 10 或更高版本」）。</li><li>需要本机已安装 <code>com.mojang.minecraftpe</code>（基岩版）；未装会提示「请先安装 com.mojang.minecraftpe，再返回这里检查。」。</li></ul><h2 id="steps">一步一步做</h2>
+<ul class="req-list"><li>需要 Android 10 或更高版本（否则提示「基岩版启动器需要 Android 10 或更高版本」）。</li><li>需要本机已安装 <code>com.mojang.minecraftpe</code>（基岩版）；未装会提示「请先安装 com.mojang.minecraftpe，再返回这里检查。」。</li></ul><h2 id="scenes">什么时候用</h2>
+<ul class="chain-list"><li><b>在手机上跑基岩版并加载光影</b>：托管 com.mojang.minecraftpe 启动，内置 55+ 光影包、可导入 ZIP。</li></ul><h2 id="steps">一步一步做</h2>
 <ol class="steps"><li>「首页」先做宿主检查：点「启动游戏」或「重新检查」，状态显示「正在检查宿主」「正在读取已安装游戏信息…」；检查通过后才会允许启动。</li><li>「设置」页可看/改当前配置：渲染注入（开启）、刷新率（读取中）、兼容模式等；点「启动设置」调整，改动在下一次启动生效。</li><li>「光影」页选择当前光影包：内置「完整光影」（55 个渲染通道：光追、反射、体积光、PBR）、「光追增强」（在原版画面上叠加光追，需要设备支持硬件光追）、「原版外观」（不启用任何光影通道，仅加速绘制）、「性能优化」（动态调整分辨率/阴影保帧率，不改变画面风格），以及导入的光影包（「自定义光影」，效果以包内 composite 为准；无法判定的显示「未知效果」）。</li><li>对外部光影包可点「导入 ZIP」选择文件，或点「刷新外部目录」发现已安装的光影包；选择后提示「选择后下一次启动游戏生效。带「完整光影 / 光追增强」标签的包才会改变画面。」。</li><li>点「启动游戏」以独立游戏进程启动（当前配置为注入开启时加载渲染引擎与所选光影）。</li><li>「诊断」页可「刷新诊断」「复制诊断」「抓取原生日志（Bedrock C++）」「导出游戏原生库（libminecraftpe.so）」（复制到应用外部 <code>files</code> 目录，提示已导出路径）。</li></ol><h2 id="chain">和其他功能联动</h2>
 <ul class="chain-list"><li><b>和资源广场配合</b>：光影 ZIP 从 <a href="../play/plaza.html">资源广场</a> 下载或自行准备，在启动器光影页点「导入 ZIP」。</li><li><b>排错</b>：部署 / 启动失败用 <a href="log-diagnosis.html">日志诊断</a> 取日志；进度到 <a href="../about/job-center.html">任务中心</a> 看。</li></ul><h2 id="outputs">输出与产物</h2>
 <ul><li>导出的游戏原生库：应用外部目录 <code>files/</code> 下的 <code>libminecraftpe.so</code>；外部光影包目录由「刷新外部目录」发现。</li><li>启动器配置与诊断保存在应用私有目录。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>首次使用先确认宿主已安装且检查通过，再选光影；切换光影后必须重新启动游戏才生效。</li><li>「光追增强」需要设备支持硬件光追；不支持时用「完整光影」或「性能优化」。</li><li>导入的光影包如果页内不显示效果标签，说明无法自动判定，以包内 <code>pack.ini</code> / <code>composite</code> 为准。</li><li>游戏闪退或黑屏时先在「诊断」页抓原生日志并复制，再反馈。</li></ul><h2 id="errors">常见报错</h2>
+<ul><li>首次使用先确认宿主已安装且检查通过，再选光影；切换光影后必须重新启动游戏才生效。</li><li>「光追增强」需要设备支持硬件光追；不支持时用「完整光影」或「性能优化」。</li><li>导入的光影包如果页内不显示效果标签，说明无法自动判定，以包内 <code>pack.ini</code> / <code>composite</code> 为准。</li><li>游戏闪退或黑屏时先在「诊断」页抓原生日志并复制，再反馈。</li></ul><h2 id="deep">重点讲解</h2>
+<div class="deep-wrap"><section class="deep-item"><h3>它托管了什么</h3><p>应用托管 Minecraft 基岩版（<code>com.mojang.minecraftpe</code>）作为独立游戏进程启动，加载 MagicLoader 渲染引擎与光影包；内置 55+ 光影包，也能导入自己的 ZIP。</p></section><section class="deep-item"><h3>光影怎么用</h3><p>在光影页选内置包，或点「导入 ZIP」添加自己的光影包；导入后能看到包名、描述与「内置 / 导入 / 使用中」状态。导入包无法自动判定效果时会标「未知」，以包内说明为准。</p></section><section class="deep-item"><h3>部署与排错</h3><p>部署和启动可能受远程策略限制（页面会显示具体原因）。失败时用 <a href="log-diagnosis.html">日志诊断</a> 取日志；进度与后台状态到 <a href="../about/job-center.html">任务中心</a> 看。</p></section></div><h2 id="errors">常见报错</h2>
 <div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「基岩版启动器已被云端关闭」</td><td>启动器被云端临时关闭。想恢复可发邮件到 1871915299@qq.com 或到抖音主页留言申请，恢复后自动回来，不用重装。</td></tr><tr><td class="q">「基岩版启动器需要 Android 10 或更高版本」</td><td>系统版本过低，无法使用独立进程托管。换 Android 10+ 设备。</td></tr><tr><td class="q">「请先安装 com.mojang.minecraftpe，再返回这里检查。」</td><td>本机未安装基岩版游戏。安装后点「重新检查」。</td></tr><tr><td class="q">「当前不能启动，请先检查宿主状态」</td><td>宿主检查未通过。按提示处理（安装/更新基岩版）后重新检查。</td></tr><tr><td class="q">「找不到 …」/「libminecraftpe.so 不存在」/「建目录失败：…」</td><td>导出原生库时找不到游戏安装文件或目录不可写。先确认游戏已安装并能正常启动。</td></tr><tr><td class="q">游戏启动黑屏 / 闪退</td><td>换用「原版外观」或「性能优化」测试；看「诊断」页原生日志并复制反馈。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
 <ul class="doc-list compact"><li><a href="vault.html">文件保险箱</a><span>用口令 + 本机密钥双因子加密任意文件为 .寂密 容器，或把 .寂密 解密回明文。</span></li><li><a href="sparse-file.html">稀疏文件制作器</a><span>填文件名与大小，生成一个「声明大小 = 输入值、磁盘实际占用 0 字节」的稀疏文件：只改文件头的长度字段，不写任何数据。</span></li><li><a href="log-diagnosis.html">日志诊断</a><span>把日志包（zip）或单个 .log / .txt 扔进来：自动识别来源（MC / 安卓 / Windows / Linux / …</span></li><li><a href="security-guard.html">安全守护</a><span>检测「没人碰屏幕但界面自己在动」：远程操控 / 自动点击器一露头就进入 Lockdown，先只切断嫌疑应用自己的联网。</span></li><li><a href="astrbot.html">AstrBot 机器人</a><span>在手机内一键部署并运行 AstrBot（电脑最新版）+ QQ 桥（NapCat / SnowLuma 两条桥共用同一个 Linu…</span></li></ul>
 </article>
@@ -297,7 +300,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">开始前准备</a><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#deep">重点讲解</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

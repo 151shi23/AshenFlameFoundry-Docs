@@ -259,7 +259,7 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/media/index.html">素材、转换与影音</a><span class="sep" aria-hidden="true">/</span><a href="../../local/media/index.html#visual">图像与视频</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">视频剪辑</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">开始前准备</a><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>视频剪辑</h1>
 <p class="lead">OpenCut 离线剪辑器（内嵌网页）：多轨时间轴、文字描边阴影、出入场动画、导出视频/图片/纯音频。贴纸、3D 模型、语音转写模型等素材走「剪辑素材包」单独下载，下载一次后可离线使用。</p>
@@ -267,6 +267,7 @@
 <div class="doc-meta">
   <span><a href="index.html">素材、转换与影音</a> › <a href="index.html#visual">图像与视频</a></span>
   <span class="meta-tag">白名单功能 · 需先下载素材</span>
+  
   <code>opencut</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 → 白名单功能 →「视频剪辑」。</div></div>
@@ -277,7 +278,8 @@
   <a href="../../errors/index.html">遇到报错</a>
 </div>
 <h2 id="requires">开始前准备</h2>
-<ul class="req-list"><li>首次使用需要下载「剪辑素材包」（体积较大，可先在页内下载）；APK 内置素材的老版本可直接用。</li><li>需要存储空间存放素材与导出文件。</li></ul><h2 id="steps">一步一步做</h2>
+<ul class="req-list"><li>首次使用需要下载「剪辑素材包」（体积较大，可先在页内下载）；APK 内置素材的老版本可直接用。</li><li>需要存储空间存放素材与导出文件。</li></ul><h2 id="scenes">什么时候用</h2>
+<ul class="chain-list"><li><b>在手机上多轨剪辑</b>：文字描边阴影、出入场动画，导出视频 / 图片 / 纯音频。</li></ul><h2 id="steps">一步一步做</h2>
 <ol class="steps"><li>进入后页面显示「剪辑素材：APK 内置 / 未安装 / v… · 点此检查更新」。未安装时弹出素材说明（体积、来源），点「下载」等待完成（可取消），完成后提示「素材已就绪」；需要更新时会有「更新 / 稍后」。</li><li>素材就绪后进入 OpenCut 编辑器：多轨时间轴、切割、字幕与文字样式、出入场动画与转场，具体操作以页内界面为准。</li><li>导出：编辑器通过原生桥分片写入（<code>videoBegin / videoChunk / videoEnd</code>），完成后「成品收进相册」：视频进 <code>Movies/OpenCut</code>，图片进 <code>Pictures/OpenCut</code>，纯音频导出进 <code>Music/OpenCut</code>。</li><li>检查更新：点素材栏的「点此检查更新」；有新版会提示「剪辑素材有新版本」，可「更新」或「稍后」。</li></ol><h2 id="chain">和其他功能联动</h2>
 <ul class="chain-list"><li><b>素材来源</b>：贴纸 / 图片可来自 <a href="photocraft.html">修图</a>，动态素材用 <a href="gif-workbench.html">GIF 工具</a>。</li></ul><h2 id="outputs">输出与产物</h2>
 <ul><li>导出成品：系统相册 <code>Movies/OpenCut</code>（视频）、<code>Pictures/OpenCut</code>（图片）、<code>Music/OpenCut</code>（音频）；相册写不进时退回应用目录并触发媒体扫描。</li><li>下载版素材目录：应用私有 <code>files/assets/opencut/</code>（APK 内置版本在安装包的 <code>assets/opencut/</code>）。</li></ul><h2 id="tips">实用技巧</h2>
@@ -297,7 +299,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">开始前准备</a><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

@@ -259,7 +259,7 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/media/index.html">素材、转换与影音</a><span class="sep" aria-hidden="true">/</span><a href="../../local/media/index.html#visual">图像与视频</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">PhotoCraft 修图</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">开始前准备</a><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>PhotoCraft 修图</h1>
 <p class="lead">Rust 引擎的完整修图软件：图层、选区、画笔、调色、曲线、滤镜，原生渲染，全离线；应用内含入口壳与能力检查，实际编辑界面由内置引擎提供。</p>
@@ -267,6 +267,7 @@
 <div class="doc-meta">
   <span><a href="index.html">素材、转换与影音</a> › <a href="index.html#visual">图像与视频</a></span>
   <span class="meta-tag">本地工具 · 需 arm64</span>
+  
   <code>photocraft</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「PhotoCraft 修图」。</div></div>
@@ -277,7 +278,8 @@
   <a href="../../errors/index.html">遇到报错</a>
 </div>
 <h2 id="requires">开始前准备</h2>
-<ul class="req-list"><li>仅 64 位 ARM（arm64-v8a）：其他架构会提示不支持；依赖内置原生库与 PhotoCraft 引擎随包资源。</li></ul><h2 id="steps">一步一步做</h2>
+<ul class="req-list"><li>仅 64 位 ARM（arm64-v8a）：其他架构会提示不支持；依赖内置原生库与 PhotoCraft 引擎随包资源。</li></ul><h2 id="scenes">什么时候用</h2>
+<ul class="chain-list"><li><b>需要图层 / 选区 / 曲线等完整修图</b>：Rust 引擎的离线修图软件。</li></ul><h2 id="steps">一步一步做</h2>
 <ol class="steps"><li>进入后先做 arm64 检查，不支持会直接提示；支持则启动「PhotoCraft 引擎」界面（原生渲染）。</li><li>在引擎界面里导入照片，按引擎提供的工具（图层、选区、画笔、调色、曲线、滤镜）编辑，具体操作以该界面为准。</li><li>编辑完导出图片（由引擎自行保存），退出后回到工具箱。</li></ol><h2 id="chain">和其他功能联动</h2>
 <ul class="chain-list"><li><b>素材来源</b>：先用 <a href="landscape-enhance.html">风景增强</a> 自动调色，或用 <a href="gif-workbench.html">GIF 拆帧</a> 拿单帧。</li><li><b>产物</b>：像素风图也可以交给 <a href="../model/png-to-model.html">图片转模型</a>。</li></ul><h2 id="outputs">输出与产物</h2>
 <ul><li>由 PhotoCraft 引擎导出的图片保存位置以引擎界面提示为准；若需要从相册选图，按系统文件选择器提示授权。</li></ul><h2 id="tips">实用技巧</h2>
@@ -297,7 +299,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">开始前准备</a><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

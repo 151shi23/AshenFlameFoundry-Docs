@@ -259,7 +259,7 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html">模型与 3D 创作</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html#anim">动画与渲染</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">AI 动画助手</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">开始前准备</a><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>AI 动画助手</h1>
 <p class="lead">用自然语言描述动画逻辑，调用你自己填的 OpenAI 兼容对话接口生成产物：Blockbench / 基岩版动画 JSON、Snowstorm 粒子 JSON 或纯 Molang 表达式；API 端点、模型名与 Key 只保存在本机。</p>
@@ -267,6 +267,7 @@
 <div class="doc-meta">
   <span><a href="index.html">模型与 3D 创作</a> › <a href="index.html#anim">动画与渲染</a></span>
   <span class="meta-tag">本地工具 · 需自备 API</span>
+  
   <code>ai</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「AI 动画助手」。</div></div>
@@ -277,7 +278,8 @@
   <a href="../../errors/index.html">遇到报错</a>
 </div>
 <h2 id="requires">开始前准备</h2>
-<ul class="req-list"><li>需自备 OpenAI 兼容的 API 端点、模型名与 Key（保存在本机偏好里）；未填会提示「请先填 API 端点、模型名与 Key（只保存在本机）」。</li><li>生成需要联网访问你填的端点。</li></ul><h2 id="steps">一步一步做</h2>
+<ul class="req-list"><li>需自备 OpenAI 兼容的 API 端点、模型名与 Key（保存在本机偏好里）；未填会提示「请先填 API 端点、模型名与 Key（只保存在本机）」。</li><li>生成需要联网访问你填的端点。</li></ul><h2 id="scenes">什么时候用</h2>
+<ul class="chain-list"><li><b>不会手写动画 JSON</b>：用自然语言描述，调用你填的 AI 接口生成动画或粒子 JSON。</li></ul><h2 id="steps">一步一步做</h2>
 <ol class="steps"><li>选择「目标产物」：Blockbench / 基岩版 动画 JSON、Snowstorm / 基岩版 粒子 JSON，或纯 Molang 表达式。</li><li>填写 API 端点、模型名、Key（只存本机）；填写「短名」（如 <code>logo</code>）与「循环时长（秒）」（0.5～30，默认 3）。</li><li>在「动画逻辑描述」里写自然语言，例如「logo 上下浮动并缓慢自转，边缘升起金色粒子光环，颜色由白渐变到金」。</li><li>点生成：状态显示「正在调用 API 生成…」，完成后显示「生成完成 ✓（可复制或保存）」；返回不是合法 JSON 时会提示「注意：返回不是合法 JSON（已原样显示，可手动修）」，失败显示「失败：…」。</li><li>点「复制结果」或「保存结果」带走产物；动画 JSON 放资源包 <code>animations/</code> 或在 Blockbench 里 Animation → Import Animations 导入，粒子 JSON 存为 <code>particles/<短名>.particle.json</code> 用 <code>/particle <identifier> ~ ~ ~</code> 播放。</li></ol><h2 id="chain">和其他功能联动</h2>
 <ul class="chain-list"><li><b>产物给谁用</b>：动画 JSON 交给 <a href="blockbench.html">Blockbench</a>，粒子 JSON 交给 <a href="snowstorm.html">粒子编辑器</a>。</li><li><b>模型来源</b>：先用 <a href="../world/save-to-model.html">存档转模型</a> 或 <a href="png-to-model.html">图片转模型</a> 拿到模型。</li></ul><h2 id="outputs">输出与产物</h2>
 <ul><li>保存的产物：<code>内部存储/Download/MinewaysMobile/AI动画/</code>（Android 8/9 写应用外部目录 <code>files/AI动画/</code>）。</li></ul><h2 id="tips">实用技巧</h2>
@@ -297,7 +299,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">开始前准备</a><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

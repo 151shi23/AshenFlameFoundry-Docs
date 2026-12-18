@@ -259,7 +259,7 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/world/index.html">存档与世界</a><span class="sep" aria-hidden="true">/</span><a href="../../local/world/index.html#engineer">工程与修复</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">文件修复</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>文件修复</h1>
 <p class="lead">自动识别并修复 P3D 工程包（2.0 / 3.0）、通用 ZIP、图片、音频、JSON、OBJ / MTL 与 Blockbench 导出物。流程是选文件 → 体检 → 修复 / 强制修复 → 查看报告与产物。</p>
@@ -267,6 +267,7 @@
 <div class="doc-meta">
   <span><a href="index.html">存档与世界</a> › <a href="index.html#engineer">工程与修复</a></span>
   <span class="meta-tag">本地工具 · 多格式</span>
+  
   <code>repair</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「文件修复」。</div></div>
@@ -276,7 +277,8 @@
   <a href="../../start/glossary.html">有不懂的词</a>
   <a href="../../errors/index.html">遇到报错</a>
 </div>
-<h2 id="steps">一步一步做</h2>
+<h2 id="scenes">什么时候用</h2>
+<ul class="chain-list"><li><b>文件打不开 / 提示损坏</b>：先体检再修：P3D 工程包、ZIP、图片、音频、JSON、OBJ / MTL、Blockbench 导出物都支持。</li><li><b>修存档后导出</b>：修复后拿到含 <code>level.dat</code> 的目录，就能用存档转模型。</li></ul><h2 id="steps">一步一步做</h2>
 <ol class="steps"><li>点「选择文件」，在系统文件选择器里选中要修的对象（压缩包、P3D 工程包、图片、音频、BB 导出文件等）。选好后信息区显示文件名、大小与「点「开始修复」开始。」。</li><li>可选的「P3D 转 2.0：开 / 关」开关：开启时会把 P3D 3.0 工程顺带转成 2.0 输出；默认「开」。</li><li>点「开始修复」。信息区先显示「正在体检（识别类型 · 校验结构 · 核对数据）…」，由内核判断健康状态。</li><li>体检发现损坏：直接显示体检摘要并「正在修复…」；体检没发现损坏：弹出标题为「本文件未损坏」的对话框，可点「强制修复」按「最大数据保留」执行（压缩包 / P3D 条目一个不删、内容逐字节保留；图片 / 音频 / JSON / OBJ / MTL 完整时给原始字节副本，最多纠正扩展名），或「取消」保持原样。</li><li>修复完成后信息区显示体检摘要与「— 修复 —」报告，下方列出产物；提示「修复完成」或「强制修复完成（最大数据保留）」，没修好会提示「没能修复（看报告）」。</li><li>产物列表可点「分享 / 导出」把修复结果发出去；页面底部提示产物目录 <code>Android/data/com.mineways/files/repair/</code>。</li></ol><h2 id="chain">和其他功能联动</h2>
 <ul class="chain-list"><li><b>修好再打开</b>：OBJ / MTL 修好后用 <a href="../model/3d-preview.html">3D 预览</a> 看；Blockbench / P3D 工程修好后用对应工具打开。</li><li><b>修存档再导出</b>：存档类文件修复后，拿到含 <code>level.dat</code> 的目录就能用 <a href="save-to-model.html">存档转模型</a>。</li></ul><h2 id="outputs">输出与产物</h2>
 <ul><li>修复产物：<code>Android/data/com.mineways/files/repair/</code>（文件管理器可能看不到该目录，用页面里的「分享 / 导出」取出）。</li><li>修复报告直接显示在信息区，可长按选中复制。</li></ul><h2 id="tips">实用技巧</h2>
@@ -296,7 +298,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

@@ -259,7 +259,7 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/world/index.html">存档与世界</a><span class="sep" aria-hidden="true">/</span><a href="../../local/world/index.html#engineer">工程与修复</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">P3D 工程工具</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#deep">重点讲解</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>P3D 工程工具</h1>
 <p class="lead">处理 Prisma3D 工程包（.prisma）：识别版本与内容、修复 3.0 的 60 4B 改头、解包、导出数据结构报告、3.0 转 2.0、转 OBJ、转 Blockbench（静态 / 骨骼 / 骨骼轴心归零）。</p>
@@ -267,6 +267,7 @@
 <div class="doc-meta">
   <span><a href="index.html">存档与世界</a> › <a href="index.html#engineer">工程与修复</a></span>
   <span class="meta-tag">本地工具 · Prisma3D</span>
+  <span class="featured-tag">重点讲解</span>
   <code>p3d</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「P3D 工程工具」。</div></div>
@@ -276,11 +277,13 @@
   <a href="../../start/glossary.html">有不懂的词</a>
   <a href="../../errors/index.html">遇到报错</a>
 </div>
-<h2 id="steps">一步一步做</h2>
+<h2 id="scenes">什么时候用</h2>
+<ul class="chain-list"><li><b>Prisma3D 工程打不开或要转格式</b>：修复头部、解包、转 OBJ、转 Blockbench。</li><li><b>3.0 工程要被 2.0 打开</b>：用「转 2.0 工程包」。</li></ul><h2 id="steps">一步一步做</h2>
 <ol class="steps"><li>点「选择 .prisma 工程包」选文件（单文件上限 256MB）。读取后识别结果区显示「已识别：… 个条目」与版本信息；不是可识别包时提示「这个文件不是可识别的 P3D 工程包：…」。</li><li>按目的点下方按钮（每个按钮都会进后台任务并写进度/结果，处理在本地完成）：</li><li>「转 OBJ 模型（含贴图）」：把工程里全部网格合成 <code>model.obj</code>（附 <code>model.mtl</code> 与贴图），写到 <code>Download/P3D/obj/</code>；包里没有可识别工程数据时会提示「包里没有可识别的工程数据（2.0 要有 .proj，3.0 要有 project.proj + *.pobject）」。</li><li>「修复头部另存」：把 3.0 的 60 4B 头改成标准 50 4B ZIP，产物写到 <code>Download/P3D/</code>，可直接用 MT 管理器或电脑解压看贴图和数据。</li><li>「解包到 Download」：按原目录结构把全部条目导出到 <code>Download/P3D/<工程名>/</code>（含 <code>res/</code> 贴图），显示条目数与失败数。</li><li>「导出数据报告」：把工程内部 MessagePack 结构树导成 txt，写到 <code>Download/P3D/report/</code>，用于跨版本字段核对；解析失败会写明原因。</li><li>「转 2.0 工程包」：只有 3.0 工程需要，2.0 工程会提示「只有 3.0 的工程包需要转 2.0（2.0 工程 3.0 本来就能直接打开）」。</li><li>转 Blockbench 有三个出口，都输出自包含 <code>.bbmodel</code>（贴图内嵌）到 <code>Download/P3D/bb/</code>：「转 Blockbench 静态版」把世界位置烘进顶点、没有组变换，最不容易出问题；「转 Blockbench 骨骼版」每个部件一条可摆姿势的组骨、关节位置写进组轴心；「骨骼版·轴心归零」骨骼树一样但组轴心全为零，某些 Blockbench 版本把 origin 当位移导致整包偏移时用它。蒙皮网格已按导出姿态烘焙（头发四肢贴回身体），不搬蒙皮权重与动画 clip；灯光转成 locator 记号。</li></ol><h2 id="chain">和其他功能联动</h2>
 <ul class="chain-list"><li><b>工程从哪来</b>：Prisma3D 里做的动画工程（<code>.prisma</code>）可以拿到本页处理；想让「存档转模型」导出的模型导入 Prisma3D 不过曝，在导出选项打开「适配 Prisma3D」。</li><li><b>转出的 OBJ 怎么用</b>：转出的 OBJ 可用 <a href="../model/3d-preview.html">3D 预览</a> 查看或放进 Blender。</li><li><b>转出的 Blockbench 文件</b>：可在 <a href="../model/blockbench.html">Blockbench</a> 里继续改。</li></ul><h2 id="outputs">输出与产物</h2>
 <ul><li><code>内部存储/Download/P3D/</code>：修复版、解包目录、2.0 转换包；<code>Download/P3D/obj/</code>：OBJ + MTL + 贴图；<code>Download/P3D/bb/</code>：<code>.bbmodel</code>；<code>Download/P3D/report/</code>：数据报告 txt。</li><li>每个动作完成后页面会弹出结果提示（如「完成，去 Download/P3D/ 取文件」「OBJ 已导出：… → Download/P3D/obj/」「Blockbench 文件已写到 Download/P3D/bb/」）。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>2.0 和 3.0 都能直接转 OBJ 与 Blockbench；只有 3.0 需要转 2.0。</li><li>Blockbench 打开骨骼版整体偏移时，换成「骨骼版·轴心归零」导出。</li><li>修复 3.0 头部只改头部标记、不动内容数据，产出物可当普通 ZIP 排查内部结构。</li></ul><h2 id="errors">常见报错</h2>
+<ul><li>2.0 和 3.0 都能直接转 OBJ 与 Blockbench；只有 3.0 需要转 2.0。</li><li>Blockbench 打开骨骼版整体偏移时，换成「骨骼版·轴心归零」导出。</li><li>修复 3.0 头部只改头部标记、不动内容数据，产出物可当普通 ZIP 排查内部结构。</li></ul><h2 id="deep">重点讲解</h2>
+<div class="deep-wrap"><section class="deep-item"><h3>先识别再动手</h3><p>选 <code>.prisma</code> 工程包（单文件上限 256 MB）后，结果区会显示识别到的条目数与版本。识别失败通常是文件不是 Prisma3D 工程或已损坏，可以先试「修复头部另存」。</p></section><section class="deep-item"><h3>转 OBJ 与 Blockbench 的差别</h3><p>「转 OBJ 模型（含贴图）」把全部网格合成 <code>model.obj</code>，配 <code>model.mtl</code> 和贴图写到 <code>Download/P3D/obj/</code>。</p><ul><li><b>静态版</b>：世界位置烘进顶点、没有组变换，最不容易出问题。</li><li><b>骨骼版</b>：每个部件一条可摆姿势的骨骼，关节位置写进组轴心。</li><li><b>骨骼版 · 轴心归零</b>：某些 Blockbench 版本把 origin 当位移导致整包偏移时用它。</li></ul></section><section class="deep-item"><h3>修复 / 解包 / 报告</h3><p>「修复头部另存」把 3.0 的 60 4B 头改成标准 50 4B ZIP 头，写到 <code>Download/P3D/</code>；「解包到 Download」按原目录导出全部条目（含 <code>res/</code> 贴图）；「导出数据报告」把 MessagePack 结构树导成 txt，用于跨版本字段核对。</p></section><section class="deep-item"><h3>能力边界</h3><p>转 Blockbench 是「按导出姿态烘焙」：蒙皮网格已经贴回身体，<b>不搬蒙皮权重与动画 clip</b>，灯光转成 locator 记号。动画请留在 Prisma3D 里做。3.0 工程需要给 2.0 用时才点「转 2.0 工程包」。</p></section></div><h2 id="errors">常见报错</h2>
 <div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「这个文件不是可识别的 P3D 工程包：…」</td><td>文件不是 Prisma3D 工程包，或头部与数据都损坏。可先用「文件修复」的强制修复，或确认来源文件完整。</td></tr><tr><td class="q">「文件太大（上限 256MB）」</td><td>单文件超过 256MB 被拒。压缩包内若有大贴图可先手动解包再处理。</td></tr><tr><td class="q">「写入失败（检查存储空间）」</td><td>下载目录不可写或存储空间不足。清理空间后重试。</td></tr><tr><td class="q">「包里没有可识别的工程数据（2.0 要有 .proj，3.0 要有 project.proj + *.pobject）」</td><td>包结构不完整或不是有效工程。先解包看内部文件，必要时用「文件修复」。</td></tr><tr><td class="q">转 Blockbench 后没有动画</td><td>该工具只导出模型与骨骼树，不搬蒙皮权重与动画 clip，这是内核能力边界。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
 <ul class="doc-list compact"><li><a href="save-to-model.html">存档转模型</a><span>把 Java 版存档（含自动解密的网易存档）离线导出成带贴图的 OBJ / MTL 模型。</span></li><li><a href="bedrock-to-java.html">存档格式转换</a><span>内置 Chunker 内核，离线互转 Java 版与基岩版存档。</span></li><li><a href="netease-decrypt.html">网易存档解密</a><span>扫描本机网易版《我的世界》存档（普通读取或 Shizuku 提权）。</span></li><li><a href="real-world.html">真实世界生成</a><span>内置交叉编译的 Arnis 内核（libarnis.so）：用真实地图数据（OSM 建筑 / 道路 / 水系 + 高程瓦片）在手…</span></li><li><a href="file-repair.html">文件修复</a><span>自动识别并修复 P3D 工程包（2.0 / 3.0）、通用 ZIP、图片、音频、JSON、OBJ / MTL 与 Blockbe…</span></li></ul>
 </article>
@@ -296,7 +299,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#deep">重点讲解</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

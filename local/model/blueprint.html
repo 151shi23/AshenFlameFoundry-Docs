@@ -259,7 +259,7 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html">模型与 3D 创作</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html#preview">预览与陈列</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">蓝图中心</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>蓝图中心</h1>
 <p class="lead">内嵌网页版蓝图中心：导入 Java / 基岩的建筑文件（<code>.schematic</code>、<code>.litematic</code>、<code>.mcstructure</code> 等），在手机上转着看三维预览、尺寸与方块构成，不用先装进存档；报告与结构文件可保存到下载目录。</p>
@@ -267,6 +267,7 @@
 <div class="doc-meta">
   <span><a href="index.html">模型与 3D 创作</a> › <a href="index.html#preview">预览与陈列</a></span>
   <span class="meta-tag">本地工具 · 内嵌网页</span>
+  
   <code>blueprint</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「蓝图中心」。</div></div>
@@ -276,7 +277,8 @@
   <a href="../../start/glossary.html">有不懂的词</a>
   <a href="../../errors/index.html">遇到报错</a>
 </div>
-<h2 id="steps">一步一步做</h2>
+<h2 id="scenes">什么时候用</h2>
+<ul class="chain-list"><li><b>查看 .schematic / .litematic 建筑</b>：导入蓝图在手机上转着看三层结构。</li></ul><h2 id="steps">一步一步做</h2>
 <ol class="steps"><li>进入后加载内嵌网页（显示「正在启动蓝图中心…」，失败会提示「蓝图中心加载失败：…」）。</li><li>在网页里导入建筑文件：页内导入按钮会拉起系统文件选择器（不按扩展名过滤，<code>.schematic</code> / <code>.litematic</code> / <code>.mcstructure</code> 都能选），选完后把内容交给网页解析；导入后即可旋转查看三维预览、查看尺寸与方块构成（具体操作以页内界面为准）。</li><li>页内需要保存时，文字报告与结构文件会经原生桥写入下载目录：报告以 <code>.txt</code> 保存并提示「已保存：…」，二进制结构文件（单个 <code>.mcstructure</code> 或打包 <code>.zip</code>）同样提示保存路径。</li><li>返回键行为：网页处于详情视图时退回库列表，列表页再按返回退出本工具。</li></ol><h2 id="chain">和其他功能联动</h2>
 <ul class="chain-list"><li><b>建筑文件 → 坐标参考</b>：导入 <code>.schematic</code> / <code>.litematic</code> 等看建筑结构，把位置记下来，再到 <a href="../world/save-to-model.html">存档转模型</a> 框范围导出。</li></ul><h2 id="outputs">输出与产物</h2>
 <ul><li>保存的报告（<code>.txt</code>）与结构文件（<code>.mcstructure</code> / <code>.zip</code>）：<code>内部存储/Download/MinewaysMobile/蓝图/</code>，Toast 显示「已保存：路径」。</li></ul><h2 id="tips">实用技巧</h2>
@@ -296,7 +298,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

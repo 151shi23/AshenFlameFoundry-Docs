@@ -259,7 +259,7 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html">模型与 3D 创作</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html#build">建模与转换</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">YSM 解密</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">开始前准备</a><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>YSM 解密</h1>
 <p class="lead">用 YSM 解析内核（仅 arm64-v8a）解密 <code>.ysm</code> 模型，还原成可编辑的工程文件（含贴图等），可打包 zip 或分享；可能被云端临时关闭。</p>
@@ -267,6 +267,7 @@
 <div class="doc-meta">
   <span><a href="index.html">模型与 3D 创作</a> › <a href="index.html#build">建模与转换</a></span>
   <span class="meta-tag">本地工具 · 需 arm64</span>
+  
   <code>ysm</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「YSM 解密」。</div></div>
@@ -277,7 +278,8 @@
   <a href="../../errors/index.html">遇到报错</a>
 </div>
 <h2 id="requires">开始前准备</h2>
-<ul class="req-list"><li>仅 64 位 ARM（arm64-v8a）：其他架构会提示「当前设备不支持（仅 arm64-v8a）」。</li></ul><h2 id="steps">一步一步做</h2>
+<ul class="req-list"><li>仅 64 位 ARM（arm64-v8a）：其他架构会提示「当前设备不支持（仅 arm64-v8a）」。</li></ul><h2 id="scenes">什么时候用</h2>
+<ul class="chain-list"><li><b>拿到 .ysm 模型想编辑</b>：解密成可编辑工程（含贴图），可打包 zip 或分享。</li></ul><h2 id="steps">一步一步做</h2>
 <ol class="steps"><li>进入时准备内核（「正在准备 YSM 解析内核…」），就绪后显示工具栏「工具箱 / YSM 解密」与文件状态「未选择」。</li><li>点「选择 .ysm」选文件（「正在读取…」）；完成后识别版本并显示，未识别会提示「YSM 版本未识别」或「读取版本失败：…」。</li><li>点「解密」。进度显示「正在解密…」，完成后显示「完成 N 个文件 / 大小」，产物写到应用目录 <code>files/ysm/</code>。</li><li>需要带走时点「打包 zip」生成压缩包（「已打包 …」），再点「分享」发送；打包/分享失败会给出原因。</li></ol><h2 id="chain">和其他功能联动</h2>
 <ul class="chain-list"><li><b>解密后怎么用</b>：还原出的工程可用 <a href="blockbench.html">Blockbench</a> 打开编辑，或经 <a href="../media/format-convert.html">格式转换</a> 换成别的模型格式。</li></ul><h2 id="outputs">输出与产物</h2>
 <ul><li>解密产物：<code>Android/data/com.mineways/files/ysm/</code>（工程目录结构）；打包 zip 与缓存也在应用目录内，用「分享」取出。</li></ul><h2 id="tips">实用技巧</h2>
@@ -297,7 +299,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">开始前准备</a><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

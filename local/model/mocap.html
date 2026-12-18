@@ -259,7 +259,7 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html">模型与 3D 创作</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html#anim">动画与渲染</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">动作捕捉</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">开始前准备</a><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>动作捕捉</h1>
 <p class="lead">把手机画面里的人变成 Blockbench / 基岩版动画：相机 33 关节点实时解算成五骨骼 <code>.animation.json</code>，也可用 CSV 解算、编辑或预览 JSON；另有单设备旋转矢量传感器模式（手持物品动作），并可同时导出 Blender BVH。</p>
@@ -267,6 +267,7 @@
 <div class="doc-meta">
   <span><a href="index.html">模型与 3D 创作</a> › <a href="index.html#anim">动画与渲染</a></span>
   <span class="meta-tag">本地工具 · 相机 + 传感器</span>
+  
   <code>mocap</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「动作捕捉」。</div></div>
@@ -277,7 +278,8 @@
   <a href="../../errors/index.html">遇到报错</a>
 </div>
 <h2 id="requires">开始前准备</h2>
-<ul class="req-list"><li>实时采集需要相机权限；单设备传感器模式需要设备有旋转矢量传感器（没有会提示「这台设备没有旋转矢量传感器，无法做单设备动捕」）。</li><li>首次使用会准备本地模型资源（<code>mocap-models</code> 资源包），离线运行。</li></ul><h2 id="steps">一步一步做</h2>
+<ul class="req-list"><li>实时采集需要相机权限；单设备传感器模式需要设备有旋转矢量传感器（没有会提示「这台设备没有旋转矢量传感器，无法做单设备动捕」）。</li><li>首次使用会准备本地模型资源（<code>mocap-models</code> 资源包），离线运行。</li></ul><h2 id="scenes">什么时候用</h2>
+<ul class="chain-list"><li><b>把人的动作录成 Minecraft 动画</b>：摄像头 33 关节点实时解算成骨骼动画。</li></ul><h2 id="steps">一步一步做</h2>
 <ol class="steps"><li>「实时采集」：点「开始实时采集」并允许相机权限。页面提示「对准全身，人占画面高 60% 以上。先看骨架是否稳定（红线=被遮挡/不可见），再开始录制。」，录制后停止即可生成。</li><li>「已有文件」：可读入 CSV 解算，或读入已有 <code>.animation.json</code> 直接编辑/预览；状态会显示读到多少帧。</li><li>「单设备传感器」：展开后点「开始校准 + 采集」，把手机当角色手里的武器/物品，先静止 2 秒校准，再按提示做动作；可勾「手机倒装（顶端朝肩 / 髋）」，结束时点「停止并生成 JSON」。</li><li>在「生成设置」里调整：跳跃位移写进 <code>body.position</code>、手指细分（手掌 + 五指）、超高精度（逐帧 / 3 位小数）、平滑插值（catmullrom）、覆盖前序动画、不循环时保持末帧、同时导出 Blender BVH（6 骨骼）、动画名（如 <code>walk</code>）、是否循环。</li><li>不做相机采集也可点「模型自检（不用相机）」验证本地模型与推理是否正常。</li><li>生成完成后状态显示帧数、骨骼、时长、重采样率、最大角速度与断档次数等；点「打开输出目录」查看产物。</li></ol><h2 id="chain">和其他功能联动</h2>
 <ul class="chain-list"><li><b>动作给谁用</b>：动画 JSON 可导入 <a href="blockbench.html">Blockbench</a> / 基岩版动画；模型用 <a href="../world/save-to-model.html">存档转模型</a> 导出，按 <a href="../../start/t-prisma.html">Prisma3D 动画</a> 路线做动画。</li></ul><h2 id="outputs">输出与产物</h2>
 <ul><li>动画文件：<code>Android/data/com.mineways/files/mocap/</code> 下的 <code>mocap_<名称>_<时间>.animation.json</code>（传感器模式为 <code>mocap_sensor_<肢体>_<时间>.animation.json</code>）；勾选 BVH 时同目录另有 <code>.bvh</code>。</li><li>编辑/解算用的中间文件在应用缓存 <code>cache/mocap_in.csv</code>、<code>cache/mocap_edit_in.json</code>。</li></ul><h2 id="tips">实用技巧</h2>
@@ -297,7 +299,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">开始前准备</a><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

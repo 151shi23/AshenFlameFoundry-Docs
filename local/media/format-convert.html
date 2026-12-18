@@ -259,7 +259,7 @@
     <main class="content" id="content">
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../base/index.html">基础</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/media/index.html">素材、转换与影音</a><span class="sep" aria-hidden="true">/</span><a href="../../local/media/index.html#convert">格式与材质包</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">格式转换</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">开始前准备</a><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>格式转换</h1>
 <p class="lead">图片、音频、模型互转：页签分「图片 / 音频 / 模型」，选中文件后只列出这个文件真能转的目标格式；支持 PMX → GLB、.blend、OBJ、STL 等，产物留在应用目录并可分享导出。</p>
@@ -267,6 +267,7 @@
 <div class="doc-meta">
   <span><a href="index.html">素材、转换与影音</a> › <a href="index.html#convert">格式与材质包</a></span>
   <span class="meta-tag">本地工具 · 多引擎</span>
+  
   <code>fmtconv</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「格式转换」。</div></div>
@@ -277,7 +278,8 @@
   <a href="../../errors/index.html">遇到报错</a>
 </div>
 <h2 id="requires">开始前准备</h2>
-<ul class="req-list"><li>部分目标格式依赖外部引擎（如 ffmpeg / Blender 组件），列表里会标「不支持 / 现在不可用」，点「去装组件」按提示安装后再用。</li><li>被云端临时关闭时页面会提示「格式转换已被云端关闭」。</li></ul><h2 id="steps">一步一步做</h2>
+<ul class="req-list"><li>部分目标格式依赖外部引擎（如 ffmpeg / Blender 组件），列表里会标「不支持 / 现在不可用」，点「去装组件」按提示安装后再用。</li><li>被云端临时关闭时页面会提示「格式转换已被云端关闭」。</li></ul><h2 id="scenes">什么时候用</h2>
+<ul class="chain-list"><li><b>图片 / 音频 / 模型换格式</b>：选中文件后只列出它真能转的目标格式，如 PMX → GLB、OBJ → STL。</li></ul><h2 id="steps">一步一步做</h2>
 <ol class="steps"><li>在顶部切换「图片 / 音频 / 模型」页签。</li><li>点「选择文件」选源文件（PMX 的贴图请和 <code>.pmx</code> 一起打成 zip）；「说明」区会显示该文件的可用目标格式与限制，可点「收起」。</li><li>在「目标格式」里点选一项（选文件后这里只列这个文件真能转的）；若该项显示「现在不可用」，点旁边的「去装组件」或按提示安装组件。</li><li>点「开始转换」。状态显示「正在转换…」与任务标题「格式转换 · 文件名」，完成后显示已生成的产物与校验结果；失败会写明原因与「产物校验没通过」明细。</li><li>结果区可点「分享 / 导出」发送产物，或按页面显示的目录去取文件。</li></ol><h2 id="chain">和其他功能联动</h2>
 <ul class="chain-list"><li><b>和导出模型配合</b>：<a href="../world/save-to-model.html">存档转模型</a> 导出的 OBJ 可以在这里转成 GLB / STL 等格式；转出的 OBJ 也能用 <a href="../model/3d-preview.html">3D 预览</a> 查看。</li><li><b>和材质包配合</b>：基岩 / Java 材质包互转用专门的 <a href="bedrock-pack-to-java.html">基岩材质包转 Java</a> 与 <a href="java-pack-to-bedrock.html">Java 材质包转基岩</a>。</li></ul><h2 id="outputs">输出与产物</h2>
 <ul><li>产物目录：<code>Android/data/com.mineways/files/convert/</code>（页面会显示「产物目录：Android/data/…」；Android 8/9 等特殊情况写入应用内部 <code>files/convert</code>）。</li><li>结果区显示产物文件名、大小与校验结论（图片 / 音频 / GLB / FBX / OBJ 等会检查文件头与内容）。</li></ul><h2 id="tips">实用技巧</h2>
@@ -297,7 +299,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">开始前准备</a><a href="#scenes">什么时候用</a><a href="#steps">一步一步做</a><a href="#chain">和其他功能联动</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

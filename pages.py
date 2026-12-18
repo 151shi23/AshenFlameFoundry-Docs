@@ -1462,63 +1462,81 @@ PAGES["advanced/ui-theme.html"] = {
 
 PAGES["plugin/overview.html"] = {
     "title": "插件机制概览",
-    "desc": "插件系统已实现：网页功能、站点合集、主题包、内容包与受限注入；含安全边界与当前版本限制。",
-    "plain": "插件就是一个小 zip 包：放一个清单文件和网页，导入后工具箱里就多出你的功能入口，不用改 App 也不用等发版。",
-    "toc": [("what", "插件能做什么"), ("kinds", "四种形态"), ("how", "安装与运行模型"), ("boundary", "安全边界"), ("limits", "当前版本的限制"), ("start", "从哪开始")],
+    "desc": "插件系统已实现：网页功能、站点合集、主题包、内容包、注入、宿主能力桥、后台任务、定时任务、原生 dex/so 与插件互调；最高自由度扩展。",
+    "plain": "插件就是一个小 zip 包：放一个清单文件和网页（或 dex/so 原生代码），导入后工具箱里就多出你的功能入口、站点、主题，甚至能改宿主页面、跑后台任务、定时执行，不用改 App 也不用等发版。",
+    "toc": [("what", "插件能做什么"), ("kinds", "扩展形态"), ("how", "安装与运行模型"), ("freedom", "最高自由度能力矩阵"), ("boundary", "仍然保留的硬边界"), ("limits", "数值上限"), ("start", "从哪开始")],
     "html": """
 <h1>插件机制概览</h1>
-<p class="lead">插件系统已经在应用里开放（入口：关于 → 快捷入口 → 插件中心）。只装可信来源的包。</p>
+<p class="lead">插件系统已经在应用里开放（入口：关于 → 快捷入口 → 插件中心）。设计目标是「能力上限极大、自由度最高」：除篡改宿主完整性的少数核心外，插件几乎能做子应用能做的一切。</p>
 
 <h2 id="what">插件能做什么</h2>
-<p>第三方作者不改应用代码、不重新发版，就能给工具箱补充功能或内容：</p>
 <ul>
-  <li>在首页多出一个工具卡（点开是插件自己的网页）。</li>
-  <li>在在线工具里多出几个站点。</li>
-  <li>在插件中心选一个主题包，插件页跟随主题配色。</li>
-  <li>附带内容包（JSON / 文本等数据）与页面注入样式 / 脚本。</li>
+  <li>在首页多出工具卡（点开是插件自己的网页，HTML/CSS/JS/WebGL 全开放）。</li>
+  <li>在在线工具里多出站点；在插件中心提供主题包；附带任意内容包数据。</li>
+  <li>用 <code>window.AFFPlugin</code> 调宿主 40+ 能力：文件、网络、剪贴板、通知、确认框、宿主工具、设备信息、插件数据目录等。</li>
+  <li>带 <code>dex/so</code> 的原生插件在独立 <code>:plugin</code> 进程运行，可提交后台任务、注册定时任务、接收启动事件。</li>
+  <li>CSS/JS 注入全部 WebView 页面；主题包全局生效；元数据覆盖可改宿主条目标题与描述。</li>
 </ul>
 
-<h2 id="kinds">四种形态</h2>
+<h2 id="kinds">扩展形态</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>形态</th><th>在清单里写</th><th>效果</th></tr></thead>
 <tbody>
 <tr><td>网页功能</td><td><code>contributes.tools</code></td><td>首页工具卡 + 关于页快捷入口；点开进入插件页（带来源条）</td></tr>
 <tr><td>站点合集</td><td><code>contributes.sites</code></td><td>在线工具列表新增站点</td></tr>
-<tr><td>主题包</td><td><code>contributes.theme</code></td><td>插件中心出现主题选项；插件页能读到当前主题色</td></tr>
-<tr><td>内容包 / 注入</td><td><code>contributes.content</code>、<code>contributes.inject</code></td><td>数据文件供插件读取；CSS / JS 注入插件页</td></tr>
+<tr><td>主题包</td><td><code>contributes.theme</code></td><td>插件中心选择后<b>全局生效</b>：色板、圆角、间距、字体、玻璃、卡片样式</td></tr>
+<tr><td>内容包</td><td><code>contributes.content</code></td><td>数据文件供插件读取（<code>pluginReadFile</code>）</td></tr>
+<tr><td>页面注入</td><td><code>contributes.inject</code></td><td>CSS / JS 注入插件页与 16 个宿主 WebView 页（<code>web:*</code>）</td></tr>
+<tr><td>元数据覆盖</td><td><code>contributes.overrides</code></td><td>覆盖内置/插件条目的标题与描述</td></tr>
+<tr><td>原生能力</td><td><code>native</code> + dex/so</td><td>独立进程执行；可接后台任务、定时任务、启动钩子、插件互调</td></tr>
 </tbody>
 </table></div>
 
 <h2 id="how">安装与运行模型</h2>
 <ol class="steps">
-  <li><b>安装</b>：在插件中心点「导入插件（.zip）」，选包后做 sha256、敏感静态扫描、解压校验，通过才落盘。</li>
-  <li><b>运行（网页插件）</b>：主进程的插件页用 WebView 加载 <code>file://</code> 入口页，通过 <code>window.AFFPlugin</code> 调用宿主能力。</li>
-  <li><b>运行（带 dex/so 的原生插件）</b>：在独立的 <code>:plugin</code> 进程里加载，宿主用 AIDL 调用；插件崩溃不影响主应用。</li>
-  <li><b>管控</b>：插件系统可被云端关闭、单个插件可被云端停用、命中的插件会被远程下架清理。</li>
+  <li><b>安装</b>：在插件中心点「导入插件（.zip）」，选包后做 sha256、敏感符号静态扫描、解压校验，通过才落盘。</li>
+  <li><b>运行（网页插件）</b>：主进程插件页用 WebView 加载 <code>file://</code> 入口页，通过 <code>window.AFFPlugin</code> 调用宿主能力。</li>
+  <li><b>运行（原生插件）</b>：在独立 <code>:plugin</code> 进程里加载 dex/so，宿主用 AIDL 调用；插件崩溃不影响主应用。</li>
+  <li><b>管控</b>：插件系统可被云端关闭、单插件可被云端停用、命中的插件会被远程下架清理。</li>
 </ol>
 
-<h2 id="boundary">安全边界</h2>
+<h2 id="freedom">最高自由度能力矩阵</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>能力面</th><th>插件能做什么</th></tr></thead>
+<tbody>
+<tr><td>自定义界面</td><td>任意 HTML/CSS/JS：ES module、localStorage、WebGL、Canvas、音视频，file:// 全权限加载</td></tr>
+<tr><td>宿主能力桥</td><td><code>window.AFFPlugin</code> 40+ 方法：存储、文件读写、HTTP(S)、请求头、剪贴板、通知、确认框、宿主工具、插件互调、设备信息、振动、打开链接、主题</td></tr>
+<tr><td>原生代码</td><td>任意 dex + so（JNI/OpenCV/FFmpeg/自研引擎），独立进程，AIDL 调用，单次 300 秒</td></tr>
+<tr><td>后台与定时</td><td>任务中心提交（进度/结果/取消/通知）；定时任务最小 15 分钟，开机自动重排；启动事件 <code>event:app_start</code></td></tr>
+<tr><td>注入宿主页面</td><td>CSS/JS 注入插件页 + 全部 16 个内置 WebView 宿主页（在线工具、Blockbench、OpenCut、皮肤工作室、粒子、蓝图等）</td></tr>
+<tr><td>改宿主外观</td><td>主题包全局覆盖：色板、圆角、间距、字体、字号、玻璃、卡片样式、图标着色</td></tr>
+<tr><td>改宿主条目</td><td><code>overrides</code> 覆盖标题与描述（云控优先级更高）</td></tr>
+<tr><td>联动宿主功能</td><td><code>hostTools()</code> 查询宿主可用功能；<code>openTool(key, extras)</code> 直接打开并传参</td></tr>
+<tr><td>插件互调</td><td><code>callPlugin(id, method, args)</code> 经宿主中转调用其它插件原生入口</td></tr>
+<tr><td>自由数据与文件</td><td>插件专属数据目录可建子目录、读写、列目录、删除（64MB/文件）；SAF 选文件 64MB；写公共下载目录（含子目录）64MB</td></tr>
+<tr><td>自由网络</td><td><code>fetch</code> / <code>fetchWithHeaders</code>：http/https 均可、自定义请求头、响应 64MB</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="boundary">仍然保留的硬边界</h2>
 <ul>
   <li><b>不能碰宿主核心</b>：插件（含原生 dex）引用云控、更新闸门、签名伪装、解密核心的符号会被静态扫描直接拒装；即使漏了，运行时类加载器也会拒绝加载宿主包。</li>
   <li><b>权限透明</b>：清单声明权限，能力桥每次调用复核；未声明的能力返回 <code>PERM_DENIED</code>。</li>
   <li><b>不绕过签名与更新</b>：插件不能修改 APK 签名、更新策略与更新闸门。</li>
-  <li><b>可停用可卸载</b>：停用后入口消失；卸载可同时清掉插件数据。</li>
+  <li><b>可停用可卸载</b>：停用后入口消失；卸载会清掉插件数据、定时任务与偏好。</li>
 </ul>
 
-<h2 id="limits">当前版本的限制</h2>
+<h2 id="limits">数值上限</h2>
 <ul>
-  <li>一个包最大 200 MB、最多 4000 个文件；最多安装 50 个插件；原生库只支持 <code>arm64-v8a</code>。</li>
-  <li>原生插件入口类只约定一个静态方法 <code>public static String invoke(String method, String args)</code>，宿主通过 <code>:plugin</code> 进程调用，单次超时 30 秒。</li>
-  <li>注入目前只作用于插件页（宿主其它 WebView 页面的注入为后续扩展）。</li>
-  <li>主题包当前作用于插件页配色与插件页读取的色板；应用全局界面令牌覆盖为后续扩展。</li>
-  <li>内容包可被读取，尚未接入全局搜索。</li>
-  <li>插件商店未做；只支持本地 zip 导入。</li>
+  <li>包 2 GB、解压后 4 GB、20 万个文件；最多安装 500 个插件。</li>
+  <li>单次传输 64 MB；原生调用单次 300 秒（连接 30 秒）；通知每日 2000 条；定时最小 15 分钟；任务中心全局并发 2。</li>
+  <li>原生 ABI 不设白名单（由插件自带 so 与设备实际 ABI 决定）；插件专属数据目录不设总配额。</li>
 </ul>
 
 <h2 id="start">从哪开始</h2>
 <ul>
   <li>照着 <a href="manifest.html">插件清单规范</a> 写 <code>manifest.json</code>。</li>
-  <li>能力接口见 <a href="api.html">插件 API 参考</a>；生命周期见 <a href="lifecycle.html">生命周期与权限</a>。</li>
+  <li>能力接口见 <a href="api.html">插件 API 参考</a>；生命周期与权限见 <a href="lifecycle.html">生命周期与权限</a>。</li>
   <li>打包和导入见 <a href="publish.html">打包与发布</a>；示例包在仓库的 <code>plugin-sample/</code>，成品 zip 在 <code>产物/plugin-sample-fourinone.zip</code>。</li>
   <li>有问题发邮件到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>。</li>
 </ul>
@@ -1528,7 +1546,7 @@ PAGES["plugin/manifest.html"] = {
     "title": "插件清单规范",
     "desc": "manifest.json 的字段说明、示例与实际校验规则（当前版本已实现）。",
     "plain": "清单就是插件的身份证：写明它是谁、入口在哪、要什么权限、往工具箱里加什么。",
-    "toc": [("what", "清单是什么"), ("fields", "字段说明"), ("example", "完整示例"), ("rules", "校验规则"), ("contrib", "contributes 可写什么")],
+    "toc": [("what", "清单是什么"), ("fields", "字段说明"), ("example", "完整示例"), ("rules", "校验与上限"), ("contrib", "contributes 可写什么")],
     "html": """
 <h1>插件清单规范</h1>
 <p class="lead">插件根目录必须有一个 <code>manifest.json</code>。宿主先解析并校验清单，通过才允许安装。</p>
@@ -1550,11 +1568,11 @@ PAGES["plugin/manifest.html"] = {
 <tr><td><code>description</code></td><td>否</td><td>一句话说明</td></tr>
 <tr><td><code>author</code></td><td>否</td><td><code>{"name":"作者","homepage":"https://..."}</code></td></tr>
 <tr><td><code>permissions</code></td><td>否</td><td>能力声明，见 <a href="api.html">API</a> 与 <a href="lifecycle.html">权限</a></td></tr>
-<tr><td><code>native</code></td><td>否</td><td><code>{"service":"插件入口类","libs":["libs/libx.so"],"abi":["arm64-v8a"]}</code></td></tr>
+<tr><td><code>native</code></td><td>否</td><td><code>{"service":"插件入口类","libs":["libs/libx.so"],"abi":["arm64-v8a"]}</code>；ABI 不设白名单</td></tr>
 <tr><td><code>screenOrientation</code></td><td>否</td><td><code>auto</code>（默认）/ <code>portrait</code> / <code>landscape</code></td></tr>
 <tr><td><code>hideSourceBar</code></td><td>否</td><td>默认 false；true 时插件页不显示来源条</td></tr>
 <tr><td><code>depends</code></td><td>否</td><td>依赖声明（当前仅保存，不做依赖检查）</td></tr>
-<tr><td><code>contributes</code></td><td>否</td><td>贡献内容：tools / sites / theme / content / inject</td></tr>
+<tr><td><code>contributes</code></td><td>否</td><td>贡献内容：tools / sites / theme / content / inject / overrides</td></tr>
 </tbody>
 </table></div>
 
@@ -1574,16 +1592,18 @@ PAGES["plugin/manifest.html"] = {
     "sites": [{ "title": "某素材站", "desc": "...", "url": "https://...", "cat": "w_sinc" }],
     "theme": { "file": "themes/seed.json", "name": "示例主题" },
     "content": [{ "key": "tutorial", "title": "教程合集", "file": "data/tutorial.json" }],
-    "inject": [{ "pages": ["plugin"], "css": "inject/a.css", "js": "inject/a.js" }]
+    "overrides": [{ "target": "save-to-model", "title": "存档转模型（增强）", "desc": "由插件补充说明" }],
+    "inject": [{ "pages": ["plugin", "web:*"], "css": "inject/a.css", "js": "inject/a.js" }]
   }
 }</code></pre>
 
-<h2 id="rules">校验规则</h2>
+<h2 id="rules">校验与上限</h2>
 <ul>
   <li><code>id</code> 不匹配规则、<code>name</code> 空、<code>version</code> 不是数字版本 → 拒装并提示具体原因。</li>
   <li><code>entry</code> 不能是绝对路径或含 <code>..</code>；包内必须存在该文件。</li>
-  <li><code>native.service</code> 不能以 <code>com.mineways.</code> 开头；<code>native.abi</code> 只允许 <code>arm64-v8a</code>。</li>
-  <li>包大小 ≤ 200 MB、文件数 ≤ 4000、解压后总量 ≤ 200 MB；含 <code>..</code> 或绝对路径的条目（zip slip）→ 拒装。</li>
+  <li><code>native.service</code> 不能以 <code>com.mineways.</code> 开头；<code>native.abi</code> 不限制（按声明与设备实际 ABI 加载）。</li>
+  <li>包大小 ≤ 2 GB、文件数 ≤ 200000、解压后总量 ≤ 4 GB；含 <code>..</code> 或绝对路径的条目（zip slip）→ 拒装。</li>
+  <li>最多安装 500 个插件；同 id 降级需要强制覆盖。</li>
 </ul>
 
 <h2 id="contrib">contributes 可写什么</h2>
@@ -1592,17 +1612,18 @@ PAGES["plugin/manifest.html"] = {
 <tbody>
 <tr><td><code>tools</code></td><td><code>[{key,title,desc}]</code></td><td>生成网页功能入口，点开进入插件页</td></tr>
 <tr><td><code>sites</code></td><td><code>[{title,desc,url,cat}]</code></td><td>在线工具站点；<code>cat</code> 缺省 <code>w_sinc</code></td></tr>
-<tr><td><code>theme</code></td><td><code>{file,name}</code></td><td>主题包 JSON（accent/background/surface/textPrimary/textSecondary/textTertiary/radius/gap/glassStrength/fontSize）</td></tr>
-<tr><td><code>content</code></td><td><code>[{key,title,file}]</code></td><td>内容包文件</td></tr>
-<tr><td><code>inject</code></td><td><code>[{pages,css,js}]</code></td><td>注入页面；<code>pages</code> 写 <code>["plugin"]</code> 或 <code>["web:*"]</code></td></tr>
+<tr><td><code>theme</code></td><td><code>{file,name}</code></td><td>主题包 JSON；选中后全局生效（色板/圆角/间距/字体/字号/玻璃/卡片样式）</td></tr>
+<tr><td><code>content</code></td><td><code>[{key,title,file}]</code></td><td>内容包文件，插件用 <code>pluginReadFile</code> 读取</td></tr>
+<tr><td><code>overrides</code></td><td><code>[{target,title,desc}]</code></td><td>覆盖内置/插件条目的标题与描述（云控优先级更高）</td></tr>
+<tr><td><code>inject</code></td><td><code>[{pages,css,js}]</code></td><td>注入页面；<code>pages</code> 可用 <code>["plugin"]</code>、<code>["web:*"]</code>、<code>["*"]</code>、<code>["web:blockbench"]</code> 等；单文件 ≤ 8MB</td></tr>
 </tbody>
 </table></div>
 """,
 }
 PAGES["plugin/lifecycle.html"] = {
     "title": "生命周期与权限",
-    "desc": "插件从导入、校验、安装、启停、运行到卸载的完整流程，以及权限模型与崩溃兜底。",
-    "toc": [("install", "安装流水线"), ("enable", "启停与开关"), ("run", "运行与进程"), ("crash", "崩溃兜底"), ("remove", "卸载与清理"), ("perm", "权限模型")],
+    "desc": "插件从导入、校验、安装、启停、运行到卸载的完整流程，以及权限模型、后台任务、定时任务与崩溃兜底。",
+    "toc": [("install", "安装流水线"), ("enable", "启停与开关"), ("run", "运行与进程"), ("bg", "后台任务、定时与事件"), ("crash", "崩溃兜底"), ("remove", "卸载与清理"), ("perm", "权限模型")],
     "html": """
 <h1>生命周期与权限</h1>
 <p class="lead">插件的一生：选包 → 校验 → 安装 → 启停 → 运行 → 卸载。每一步失败都有明确提示。</p>
@@ -1610,19 +1631,19 @@ PAGES["plugin/lifecycle.html"] = {
 <h2 id="install">安装流水线</h2>
 <ol class="steps">
   <li>插件中心点「导入插件（.zip）」，系统文件选择器选包。</li>
-  <li>把包复制到缓存并限制 ≤ 200 MB，计算 SHA-256。</li>
-  <li>静态扫描包内 dex / so：命中宿主敏感符号（云控、更新闸门、签名、解密核心、危险反射等）直接拒装并列出命中项。</li>
+  <li>把包复制到缓存并限制 ≤ 2 GB，计算 SHA-256。</li>
+  <li>静态扫描包内 dex / so（单文件 ≤ 256 MB，分块扫描）：命中宿主敏感符号（云控、更新闸门、签名、解密核心、危险反射等）直接拒装并列出命中项。</li>
   <li>读取根目录 <code>manifest.json</code> 并校验；检查版本（同 id 不允许降级，除非强制覆盖）。</li>
-  <li>解压到临时目录：拒绝 <code>..</code> / 绝对路径（zip slip），限制 4000 文件 / 200 MB；确认 <code>entry</code>、<code>icon</code>、<code>native.libs</code> 存在。</li>
+  <li>解压到临时目录：拒绝 <code>..</code> / 绝对路径（zip slip），限制 200000 文件 / 4 GB；确认 <code>entry</code>、<code>icon</code>、<code>native.libs</code> 存在。</li>
   <li>删旧目录后原子落位到 <code>files/plugins/&lt;id&gt;/</code>，写 <code>registry.json</code>；只保留最新版本。</li>
   <li>应用启动时清理 <code>.tmp_</code> 残留，兜底安装中断。</li>
 </ol>
 
 <h2 id="enable">启停与开关</h2>
 <ul>
-  <li><b>用户启停</b>：插件中心每条有「启用 / 停用」，停用后首页卡片与关于页入口立即消失；重新启用恢复。</li>
+  <li><b>用户启停</b>：插件中心每条有「启用 / 停用」，停用后首页卡片、关于页入口、站点、注入、主题一并失效；重新启用恢复。</li>
   <li><b>云端开关</b>：插件系统总开关关闭时插件入口与插件中心全部消失；单插件也可被云端停用。</li>
-  <li><b>远程下架</b>：云端黑名单命中的插件会被删除目录、清理数据并记入本地黑名单，恢复后不会自动回来（管理页会留「已被云端下架」记录）。</li>
+  <li><b>远程下架</b>：云端黑名单命中的插件会被删除目录、清理数据与定时任务并记入本地黑名单，恢复后不会自动回来（管理页会留「已被云端下架」记录）。</li>
   <li><b>安装时清黑名单</b>：重新导入同一插件会解除它的本地黑名单。</li>
 </ul>
 
@@ -1630,11 +1651,18 @@ PAGES["plugin/lifecycle.html"] = {
 <div class="table-wrap"><table>
 <thead><tr><th>类型</th><th>进程</th><th>加载方式</th></tr></thead>
 <tbody>
-<tr><td>网页功能 / 站点 / 主题 / 内容包</td><td>主进程</td><td>插件页 WebView 加载 <code>file://</code> 入口；能力经 <code>window.AFFPlugin</code></td></tr>
+<tr><td>网页功能 / 站点 / 主题 / 内容包 / 注入</td><td>主进程</td><td>插件页 WebView 加载 <code>file://</code> 入口；能力经 <code>window.AFFPlugin</code></td></tr>
 <tr><td>带 <code>native</code> 的插件</td><td><code>:plugin</code> 独立进程</td><td><code>PluginProcessService</code> 用受限 <code>DexClassLoader</code> 加载插件入口类，宿主 AIDL 调用</td></tr>
 </tbody>
 </table></div>
-<p>原生入口类需提供 <code>public static String invoke(String method, String args)</code>，单次调用超时 30 秒；崩溃只影响 <code>:plugin</code> 进程。</p>
+<p>原生入口类需提供 <code>public static String invoke(String method, String args)</code>，单次调用超时 300 秒（连接等待 30 秒）；崩溃只影响 <code>:plugin</code> 进程。原生库按 manifest <code>native.libs</code> 声明，ABI 不设白名单。</p>
+
+<h2 id="bg">后台任务、定时与事件</h2>
+<ul>
+  <li><b>后台任务</b>：插件调用 <code>submitJob(title, method, args)</code> 提交任务中心，执行时在后台线程调用原生入口；进度/结果/取消/完成通知走任务中心统一体系；单次 300 秒。</li>
+  <li><b>定时任务</b>：<code>schedule(intervalMin, method, args)</code> 注册，最小 15 分钟；AlarmManager 到点在后台调用原生入口；开机与覆盖安装后自动重排；卸载/停用自动清理。用 <code>unschedule(id)</code> 取消。</li>
+  <li><b>启动事件</b>：应用启动时向所有已启用且带原生入口的插件异步派发 <code>invoke("event:app_start", "")</code>，每个插件独立线程，不阻塞启动。</li>
+</ul>
 
 <h2 id="crash">崩溃兜底</h2>
 <ul>
@@ -1645,38 +1673,39 @@ PAGES["plugin/lifecycle.html"] = {
 
 <h2 id="remove">卸载与清理</h2>
 <ul>
-  <li>插件中心点「卸载」并确认：删除插件目录、注册表记录与插件自己的偏好数据（<code>aff_plugin_&lt;id&gt;</code>）。</li>
-  <li>卸载不影响主应用与其他插件；写进公共目录的文件不自动删除。</li>
+  <li>插件中心点「卸载」并确认：删除插件目录、注册表记录、定时任务、插件数据目录（<code>files/plugin_data/&lt;flagId&gt;/</code>）与插件自己的偏好数据（<code>aff_plugin_&lt;id&gt;</code>）。</li>
+  <li>卸载不影响主应用与其他插件；写进公共下载目录的文件不自动删除。</li>
 </ul>
 
 <h2 id="perm">权限模型</h2>
-<p>清单 <code>permissions</code> 声明后，页面里的每次能力调用都会再复核一次；未声明返回 <code>PERM_DENIED</code>。</p>
+<p>清单 <code>permissions</code> 声明后，页面里的每次能力调用都会再复核一次；未声明返回 <code>PERM_DENIED</code>。基础能力（存储、主题、确认框、宿主工具、任务/定时、插件数据目录等）无需权限。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>权限</th><th>对应能力</th></tr></thead>
 <tbody>
-<tr><td>（无需）</td><td><code>getInfo</code>、<code>theme</code>、<code>storageGet/Set/Remove</code>、<code>toast</code>、<code>log</code>、<code>cloudGet</code></td></tr>
-<tr><td><code>storage.read</code></td><td><code>pickFile</code>（系统选择器选文件，读入 ≤ 8MB）</td></tr>
-<tr><td><code>storage.write</code></td><td><code>saveFile</code>（写入 <code>Download/MinewaysMobile/插件/插件名/</code>）</td></tr>
+<tr><td>（无需）</td><td><code>getInfo</code>、<code>theme</code>、<code>storageGet/Set/Remove</code>、<code>toast</code>、<code>log</code>、<code>confirm</code>、<code>cloudGet</code>、<code>hostTools</code>、<code>openTool</code>、<code>callPlugin</code>、<code>deviceInfo</code>、<code>vibrate</code>、<code>openUrl</code>、<code>submitJob</code>、<code>schedule</code>、<code>unschedule</code>、<code>pluginReadFile/WriteFile/ListFiles/DeleteFile</code></td></tr>
+<tr><td><code>storage.read</code></td><td><code>pickFile</code>（系统选择器选文件，读入 ≤ 64MB）</td></tr>
+<tr><td><code>storage.write</code></td><td><code>saveFile</code>（写入 <code>Download/MinewaysMobile/插件/插件名/</code>，支持子目录，单次 ≤ 64MB）</td></tr>
 <tr><td><code>share</code></td><td><code>share</code>（系统分享文本）</td></tr>
-<tr><td><code>clipboard</code></td><td><code>copy</code>（写剪贴板）</td></tr>
-<tr><td><code>notify</code></td><td><code>notify</code>（独立通知渠道，每日最多 20 条）</td></tr>
-<tr><td><code>network</code></td><td><code>fetch</code>（宿主代理转发，仅 HTTPS，单次 ≤ 8MB）</td></tr>
+<tr><td><code>clipboard</code></td><td><code>copy</code> / <code>clipboardGet</code>（写/读剪贴板）</td></tr>
+<tr><td><code>notify</code></td><td><code>notify</code>（独立通知渠道，每日最多 2000 条）</td></tr>
+<tr><td><code>network</code></td><td><code>fetch</code> / <code>fetchWithHeaders</code>（宿主代理转发，http/https 均可，单次 ≤ 64MB）</td></tr>
 </tbody>
 </table></div>
 """,
 }
 PAGES["plugin/api.html"] = {
     "title": "插件 API 参考",
-    "desc": "插件页可用的 window.AFFPlugin 能力清单：信息、存储、文件、分享、通知、网络与云控读取，全部带权限与限制。",
-    "toc": [("init", "怎么用"), ("basic", "基础信息与存储"), ("device", "文件 / 分享 / 通知"), ("net", "网络"), ("cloud", "云控读取"), ("native", "原生插件入口"), ("limits", "限制汇总")],
+    "desc": "插件页可用的 window.AFFPlugin 全量能力：信息、存储、文件、分享、通知、网络、确认框、后台任务、定时任务、宿主工具、插件互调、设备信息与云控读取。",
+    "toc": [("init", "怎么用"), ("basic", "基础信息与存储"), ("device", "文件 / 分享 / 通知 / 系统"), ("net", "网络"), ("host", "宿主能力与插件互调"), ("jobs", "后台任务与定时"), ("files", "插件专属数据目录"), ("cloud", "云控读取"), ("native", "原生插件入口"), ("limits", "带上限与限制")],
     "html": """
 <h1>插件 API 参考</h1>
-<p class="lead">插件页里用 <code>window.AFFPlugin</code> 调宿主能力。所有方法同步返回（JS 桥线程执行），失败返回错误码。</p>
+<p class="lead">插件页里用 <code>window.AFFPlugin</code> 调宿主能力。所有方法同步返回（JS 桥线程执行），失败返回错误码 JSON。</p>
 
 <h2 id="init">怎么用</h2>
 <pre><code>var info = JSON.parse(window.AFFPlugin.getInfo());
 window.AFFPlugin.storageSet('note', 'hello');
-window.AFFPlugin.toast('已保存');</code></pre>
+window.AFFPlugin.toast('已保存');
+var tools = JSON.parse(window.AFFPlugin.hostTools());</code></pre>
 <p>页面还会收到宿主推送的 <code>window.__AFF_THEME__ = {dark:true, accent:'#rrggbb'}</code>，可在自己的页面里跟随深浅色。</p>
 
 <h2 id="basic">基础信息与存储</h2>
@@ -1684,24 +1713,29 @@ window.AFFPlugin.toast('已保存');</code></pre>
 <thead><tr><th>方法</th><th>权限</th><th>说明</th></tr></thead>
 <tbody>
 <tr><td><code>getInfo()</code></td><td>无</td><td>返回 JSON 字符串：<code>{ok,id,name,version,theme}</code></td></tr>
-<tr><td><code>theme()</code></td><td>无</td><td>返回当前主题：<code>{dark,accent,text,bg}</code>；选了主题包时 accent 用主题色</td></tr>
+<tr><td><code>theme()</code></td><td>无</td><td>返回当前主题：<code>{dark,accent,text,bg}</code>；选了主题包时 accent 用主题色并带 <code>pluginTheme</code></td></tr>
 <tr><td><code>storageGet(key)</code></td><td>无</td><td>返回 JSON 字符串：<code>{ok,value}</code>（不存在时 value 为 null）</td></tr>
 <tr><td><code>storageSet(key, value)</code></td><td>无</td><td>写入插件自己的偏好（<code>aff_plugin_&lt;id&gt;</code>），返回 boolean</td></tr>
 <tr><td><code>storageRemove(key)</code></td><td>无</td><td>删除一个键，返回 boolean</td></tr>
 <tr><td><code>toast(msg)</code></td><td>无</td><td>宿主风格提示</td></tr>
+<tr><td><code>confirm(title, message)</code></td><td>无</td><td>宿主风格确认框，同步返回 <code>{"ok":true,"value":true|false}</code>（最长等 600 秒）</td></tr>
 <tr><td><code>log(msg)</code></td><td>无</td><td>写 logcat，tag 为 <code>MwPlugin:&lt;id&gt;</code></td></tr>
 </tbody>
 </table></div>
 
-<h2 id="device">文件 / 分享 / 通知</h2>
+<h2 id="device">文件 / 分享 / 通知 / 系统</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>方法</th><th>权限</th><th>说明</th></tr></thead>
 <tbody>
-<tr><td><code>pickFile(mime)</code></td><td><code>storage.read</code></td><td>打开系统文件选择器；选中后返回 JSON 字符串：<code>{ok,name,size,base64}</code>（≤ 8MB）；取消返回 <code>{"ok":false,"code":"CANCELLED"}</code></td></tr>
-<tr><td><code>saveFile(name, base64)</code></td><td><code>storage.write</code></td><td>把 base64 解码写入 <code>Download/MinewaysMobile/插件/&lt;插件名&gt;/name</code>；返回 <code>{ok,path}</code></td></tr>
+<tr><td><code>pickFile(mime)</code></td><td><code>storage.read</code></td><td>系统文件选择器；返回 <code>{ok,name,size,base64}</code>（≤ 64MB，等待最长 600 秒）；取消返回 <code>{"ok":false,"code":"CANCELLED"}</code></td></tr>
+<tr><td><code>saveFile(name, base64)</code></td><td><code>storage.write</code></td><td>写 <code>Download/MinewaysMobile/插件/&lt;插件名&gt;/name</code>，<b>name 可带子目录</b>（如 <code>tex/a.png</code>），≤ 64MB；返回 <code>{ok,path,size}</code></td></tr>
 <tr><td><code>share(text)</code></td><td><code>share</code></td><td>系统分享文本，返回 boolean</td></tr>
 <tr><td><code>copy(text)</code></td><td><code>clipboard</code></td><td>写入剪贴板，返回 boolean</td></tr>
-<tr><td><code>notify(title, body)</code></td><td><code>notify</code></td><td>独立通知渠道 <code>plugin_&lt;id&gt;</code>；每日最多 20 条，超出返回 false</td></tr>
+<tr><td><code>clipboardGet()</code></td><td><code>clipboard</code></td><td>读取剪贴板文本（无内容返回空串）</td></tr>
+<tr><td><code>notify(title, body)</code></td><td><code>notify</code></td><td>独立通知渠道 <code>plugin_&lt;id&gt;</code>；每日最多 2000 条，超出返回 false</td></tr>
+<tr><td><code>vibrate(ms)</code></td><td>无</td><td>振动 1–5000 毫秒，返回 boolean</td></tr>
+<tr><td><code>openUrl(url)</code></td><td>无</td><td>用系统浏览器打开 http/https/mailto/tel，返回 boolean</td></tr>
+<tr><td><code>deviceInfo()</code></td><td>无</td><td>返回 <code>{ok,model,brand,manufacturer,sdk,release,abis,versionName,versionCode,package,dark}</code></td></tr>
 </tbody>
 </table></div>
 
@@ -1709,10 +1743,42 @@ window.AFFPlugin.toast('已保存');</code></pre>
 <div class="table-wrap"><table>
 <thead><tr><th>方法</th><th>权限</th><th>说明</th></tr></thead>
 <tbody>
-<tr><td><code>fetch(url, method, body)</code></td><td><code>network</code></td><td>宿主代理转发，<b>仅 https://</b>；单次返回 ≤ 8MB。返回 JSON 字符串：<code>{ok,status,body}</code>；错误返回 <code>{ok:false,code:"ONLY_HTTPS"/"NETWORK"/"TOO_LARGE"}</code></td></tr>
+<tr><td><code>fetch(url, method, body)</code></td><td><code>network</code></td><td>宿主代理转发，<b>http/https 均可</b>；连接 30 秒、读取 120 秒；响应 ≤ 64MB。返回 <code>{ok,status,body}</code>；错误返回 <code>{"ok":false,"code":"NETWORK"|"TOO_LARGE"|"ONLY_HTTP"}</code></td></tr>
+<tr><td><code>fetchWithHeaders(url, method, body, headersJson)</code></td><td><code>network</code></td><td>同上，追加自定义请求头，例如 <code>{"Authorization":"Bearer x","X-Api-Key":"..."}</code></td></tr>
 </tbody>
 </table></div>
-<p class="note">未实现的预留能力（当前调用返回错误，不要在插件里依赖）：任务中心提交、定时任务。</p>
+
+<h2 id="host">宿主能力与插件互调</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>方法</th><th>权限</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>hostTools()</code></td><td>无</td><td>列出宿主当前可用本地功能：<code>{ok,tools:[{key,title,desc,flag}]}</code></td></tr>
+<tr><td><code>openTool(key, argsJson)</code></td><td>无</td><td>打开宿主本地功能；<code>argsJson</code> 作为 Intent extras 合并。返回 <code>{ok}</code> 或 <code>NOT_FOUND / DISABLED</code></td></tr>
+<tr><td><code>callPlugin(pluginId, method, args)</code></td><td>无</td><td>经宿主中转调用其它插件的原生入口，返回其字符串结果</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="jobs">后台任务与定时</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>方法</th><th>权限</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>submitJob(title, method, args)</code></td><td>无</td><td>提交任务中心；后台调用原生入口，单次 300 秒；返回 <code>{ok,id}</code> 或 <code>NO_NATIVE / JOB_DENIED</code></td></tr>
+<tr><td><code>schedule(intervalMin, method, args)</code></td><td>无</td><td>注册定时任务（最小 15 分钟，开机重排）；返回 <code>{ok,id}</code> 或 <code>NO_NATIVE</code></td></tr>
+<tr><td><code>unschedule(id)</code></td><td>无</td><td>取消定时任务，返回 boolean</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="files">插件专属数据目录</h2>
+<p>位置 <code>Android/data/com.mineways/files/plugin_data/&lt;flagId&gt;/</code>，无需权限，可建子目录，单文件 ≤ 64MB，不设总配额。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>方法</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>pluginWriteFile(relPath, base64)</code></td><td>写入文件（自动建父目录）；返回 <code>{ok,size}</code></td></tr>
+<tr><td><code>pluginReadFile(relPath)</code></td><td>读取文件；返回 <code>{ok,size,base64}</code> 或 <code>NOT_FOUND / TOO_LARGE</code></td></tr>
+<tr><td><code>pluginListFiles()</code></td><td>递归列出文件：<code>{ok,files:[{path,size}]}</code>（最多 5000 条）</td></tr>
+<tr><td><code>pluginDeleteFile(relPath)</code></td><td>删除文件或目录，返回 boolean</td></tr>
+</tbody>
+</table></div>
 
 <h2 id="cloud">云控读取</h2>
 <div class="table-wrap"><table>
@@ -1728,19 +1794,21 @@ public final class Entry {
     // 宿主在 :plugin 进程里反射调用；method/args 由宿主侧传入
     public static String invoke(String method, String args) {
         if ("ping".equals(method)) return "pong";
+        if ("event:app_start".equals(method)) { /* 应用启动钩子 */ return "ok"; }
         return "";
     }
 }</code></pre>
 <ul>
   <li>清单里写 <code>native.service</code> 为该类全名，dex 放在插件根目录（<code>classes.dex</code> 或 <code>plugin.dex</code>），so 放 <code>libs/</code> 并在 <code>native.libs</code> 声明。</li>
-  <li>类加载恨不得用宿主包：<code>com.mineways.*</code> 会在运行时被类加载器拒绝。</li>
+  <li>类加载器拒绝 <code>com.mineways.*</code> 宿主包；只允许加载插件自己目录下的 so。</li>
+  <li>入口类也可响应事件：<code>event:app_start</code>（应用启动）、任务与定时调用的自定义 <code>method</code>。</li>
 </ul>
 
-<h2 id="limits">限制汇总</h2>
+<h2 id="limits">带上限与限制</h2>
 <ul>
-  <li>单次传输 ≤ 8MB；<code>fetch</code> 只能 HTTPS；通知每日 20 条。</li>
-  <li>原生调用单次超时 30 秒；崩溃 5 分钟内 3 次自动停用。</li>
-  <li>桥方法都在后台线程同步执行，不要在页面里并发狂调。</li>
+  <li>单次传输 ≤ 64MB；<code>fetch</code> 支持 http/https，单次响应 ≤ 64MB；通知每日 2000 条。</li>
+  <li>原生调用单次超时 300 秒（连接 30 秒）；崩溃 5 分钟内 3 次自动停用。</li>
+  <li>桥方法都在后台线程同步执行，不要在页面里并发狂调；<code>confirm</code> / <code>pickFile</code> 会阻塞等待用户操作。</li>
 </ul>
 """,
 }
@@ -1765,13 +1833,13 @@ PAGES["plugin/publish.html"] = {
 │  ├─ a.css                # 可选：注入
 │  └─ a.js
 ├─ classes.dex             # 可选：原生插件
-└─ libs/libcore.so         # 可选：原生 so（仅 arm64-v8a）</code></pre>
+└─ libs/libcore.so         # 可选：原生 so（ABI 不限）</code></pre>
 
 <h2 id="sample">示例包</h2>
 <ul>
   <li>应用仓库里的 <code>plugin-sample/</code> 是源码目录；打包好的四合一示例在 <code>产物/plugin-sample-fourinone.zip</code>。</li>
   <li>它同时演示：一个网页工具（示例工具）、一个站点、一个主题（示例主题）、一个内容包，以及一条只作用于插件页的注入。</li>
-  <li>可以直接导入手机看效果，再改成自己的。</li>
+  <li>可以直接导入手机看效果，再改成自己的；新能力（宿主工具、任务、定时、数据目录）按 <a href="api.html">API</a> 在页面脚本里调用即可。</li>
 </ul>
 
 <h2 id="zip">打包步骤</h2>
@@ -1785,9 +1853,9 @@ PAGES["plugin/publish.html"] = {
 <h2 id="install">导入到手机</h2>
 <ol class="steps">
   <li>把 zip 传到手机。</li>
-  <li>应用：关于 → 快捷入口 → 插件中心 → 「导入插件（.zip）」→ 选包。</li>
+  <li>应用：关于 → 快捷入口 → 插件中心 →「导入插件（.zip）」→ 选包。</li>
   <li>等待安装结果弹窗：成功会显示插件名与版本；失败会写明原因（如敏感符号拒装、zip slip、缺少入口）。</li>
-  <li>导入后首页工具卡 / 在线工具站点 / 插件中心主题选项随即出现。</li>
+  <li>导入后首页工具卡 / 在线工具站点 / 插件中心主题选项随即出现；带原生入口的插件还会收到 <code>event:app_start</code>。</li>
 </ol>
 
 <h2 id="version">版本与更新</h2>
@@ -1811,10 +1879,10 @@ PAGES["plugin/review.html"] = {
     "toc": [("scan", "静态扫描拒装"), ("runtime", "运行时拦截"), ("perm", "权限最小化"), ("inject", "注入注意"), ("check", "发布前自查")],
     "html": """
 <h1>安全与审核规范</h1>
-<p class="lead">插件系统允许原生代码与宽松 WebView，但有几条硬边界：碰云控、更新闸门、签名、解密核心的包直接拒装。</p>
+<p class="lead">插件系统在能力上给到最高自由度（网页、原生、注入、主题、后台、定时、宿主工具），只保留一条硬边界：不能篡改宿主完整性（云控、更新闸门、签名、解密核心）。</p>
 
 <h2 id="scan">静态扫描拒装</h2>
-<p>安装时扫描包内所有 dex / so 的字符串，命中下列符号即拒装（并列出命中项）：</p>
+<p>安装时扫描包内所有 dex / so 的字符串（单文件 ≤ 256MB，分块扫描），命中下列符号即拒装（并列出命中项）：</p>
 <div class="table-wrap"><table>
 <thead><tr><th>类别</th><th>命中示例</th></tr></thead>
 <tbody>
@@ -1830,20 +1898,20 @@ PAGES["plugin/review.html"] = {
 <h2 id="runtime">运行时拦截</h2>
 <ul>
   <li>原生插件在独立 <code>:plugin</code> 进程，用专用 <code>DexClassLoader</code>：<code>com.mineways.*</code> 一律加载不到。</li>
-  <li>原生库只允许插件自己目录下的 <code>lib/</code>；<code>native.abi</code> 只允许 <code>arm64-v8a</code>。</li>
-  <li>单次原生调用超时 30 秒；崩溃 5 分钟 3 次自动停用。</li>
+  <li>原生库只允许插件自己目录下的 <code>lib/</code>；ABI 不设白名单，由声明与设备决定。</li>
+  <li>单次原生调用超时 300 秒；崩溃 5 分钟 3 次自动停用。</li>
 </ul>
 
 <h2 id="perm">权限最小化</h2>
 <ul>
-  <li>只声明真正用到的权限：不声明 <code>network</code> 就不能联网（且只能走宿主 https 代理）；不声明 <code>notify</code> 就不能发通知。</li>
-  <li><code>storage.read</code> 只能通过系统选择器读用户主动选的文件；<code>storage.write</code> 只能写 <code>Download/MinewaysMobile/插件/插件名/</code>。</li>
-  <li><code>cloudGet</code> 只允许读自己前缀的云控键。</li>
+  <li>只声明真正用到的权限：不声明 <code>network</code> 就不能联网；不声明 <code>notify</code> 就不能发通知；不声明 <code>clipboard</code> 就不能读写剪贴板。</li>
+  <li><code>storage.read</code> 只能通过系统选择器读用户主动选的文件；<code>storage.write</code> 只能写 <code>Download/MinewaysMobile/插件/插件名/</code>（可建子目录）。</li>
+  <li><code>cloudGet</code> 只允许读自己前缀的云控键；插件专属数据目录只限自己目录内的路径（拒绝 <code>..</code> 越界）。</li>
 </ul>
 
 <h2 id="inject">注入注意</h2>
 <ul>
-  <li>当前注入只作用于插件页（不注入宿主其他页面）；<code>pages</code> 写 <code>["plugin"]</code> 或 <code>["web:*"]</code>。</li>
+  <li>注入作用于插件页与全部 16 个内置 WebView 宿主页（<code>pages</code> 写 <code>["plugin"]</code>、<code>["web:*"]</code>、<code>["*"]</code> 或具体 <code>["web:blockbench"]</code>）；单文件 ≤ 8MB。</li>
   <li>注入内容内联执行、不做哈希；同一注入连续失败 3 次会被熔断，不影响插件本体。</li>
   <li>不要用注入伪装宿主界面诱导用户点按；来源条默认显示，插件不应依赖隐藏来源条来误导。</li>
 </ul>
@@ -1854,7 +1922,7 @@ PAGES["plugin/review.html"] = {
   <li><code>id</code> 唯一且为小写反向域名；<code>version</code> 数字；<code>entry</code> 文件存在。</li>
   <li><code>permissions</code> 只列用到的；页面里每次调用都判断返回值的 <code>ok</code>。</li>
   <li>没有引用宿主类与敏感 API（原生插件尤其注意）。</li>
-  <li>在真机上导入测试：工具卡、站点、主题选项能出现；停用后入口消失；卸载后数据清除。</li>
+  <li>在真机上导入测试：工具卡、站点、主题、注入、宿主工具、任务/定时能工作；停用后入口消失；卸载后数据与定时任务清除。</li>
 </ol>
 """,
 }

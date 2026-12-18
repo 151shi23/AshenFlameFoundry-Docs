@@ -409,7 +409,7 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-start">开始</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">插件清单规范</span></nav>
 <article class="doc">
 <h1>插件清单规范</h1>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#what">清单是什么</a><a href="#fields">字段说明</a><a href="#example">完整示例</a><a href="#rules">校验规则</a><a href="#contrib">contributes 可写什么</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#what">清单是什么</a><a href="#fields">字段说明</a><a href="#example">完整示例</a><a href="#rules">校验与上限</a><a href="#contrib">contributes 可写什么</a></div></details>
 <p class="lead">插件根目录必须有一个 <code>manifest.json</code>。宿主先解析并校验清单，通过才允许安装。</p>
 
 <div class="plain-talk"><span class="pt-k">说人话</span><p>清单就是插件的身份证：写明它是谁、入口在哪、要什么权限、往工具箱里加什么。</p></div>
@@ -430,11 +430,11 @@
 <tr><td><code>description</code></td><td>否</td><td>一句话说明</td></tr>
 <tr><td><code>author</code></td><td>否</td><td><code>{"name":"作者","homepage":"https://..."}</code></td></tr>
 <tr><td><code>permissions</code></td><td>否</td><td>能力声明，见 <a href="api.html">API</a> 与 <a href="lifecycle.html">权限</a></td></tr>
-<tr><td><code>native</code></td><td>否</td><td><code>{"service":"插件入口类","libs":["libs/libx.so"],"abi":["arm64-v8a"]}</code></td></tr>
+<tr><td><code>native</code></td><td>否</td><td><code>{"service":"插件入口类","libs":["libs/libx.so"],"abi":["arm64-v8a"]}</code>；ABI 不设白名单</td></tr>
 <tr><td><code>screenOrientation</code></td><td>否</td><td><code>auto</code>（默认）/ <code>portrait</code> / <code>landscape</code></td></tr>
 <tr><td><code>hideSourceBar</code></td><td>否</td><td>默认 false；true 时插件页不显示来源条</td></tr>
 <tr><td><code>depends</code></td><td>否</td><td>依赖声明（当前仅保存，不做依赖检查）</td></tr>
-<tr><td><code>contributes</code></td><td>否</td><td>贡献内容：tools / sites / theme / content / inject</td></tr>
+<tr><td><code>contributes</code></td><td>否</td><td>贡献内容：tools / sites / theme / content / inject / overrides</td></tr>
 </tbody>
 </table></div></div>
 
@@ -454,16 +454,18 @@
     "sites": [{ "title": "某素材站", "desc": "...", "url": "https://...", "cat": "w_sinc" }],
     "theme": { "file": "themes/seed.json", "name": "示例主题" },
     "content": [{ "key": "tutorial", "title": "教程合集", "file": "data/tutorial.json" }],
-    "inject": [{ "pages": ["plugin"], "css": "inject/a.css", "js": "inject/a.js" }]
+    "overrides": [{ "target": "save-to-model", "title": "存档转模型（增强）", "desc": "由插件补充说明" }],
+    "inject": [{ "pages": ["plugin", "web:*"], "css": "inject/a.css", "js": "inject/a.js" }]
   }
 }</code></pre>
 
-<h2 id="rules">校验规则</h2>
+<h2 id="rules">校验与上限</h2>
 <ul>
   <li><code>id</code> 不匹配规则、<code>name</code> 空、<code>version</code> 不是数字版本 → 拒装并提示具体原因。</li>
   <li><code>entry</code> 不能是绝对路径或含 <code>..</code>；包内必须存在该文件。</li>
-  <li><code>native.service</code> 不能以 <code>com.mineways.</code> 开头；<code>native.abi</code> 只允许 <code>arm64-v8a</code>。</li>
-  <li>包大小 ≤ 200 MB、文件数 ≤ 4000、解压后总量 ≤ 200 MB；含 <code>..</code> 或绝对路径的条目（zip slip）→ 拒装。</li>
+  <li><code>native.service</code> 不能以 <code>com.mineways.</code> 开头；<code>native.abi</code> 不限制（按声明与设备实际 ABI 加载）。</li>
+  <li>包大小 ≤ 2 GB、文件数 ≤ 200000、解压后总量 ≤ 4 GB；含 <code>..</code> 或绝对路径的条目（zip slip）→ 拒装。</li>
+  <li>最多安装 500 个插件；同 id 降级需要强制覆盖。</li>
 </ul>
 
 <h2 id="contrib">contributes 可写什么</h2>
@@ -472,9 +474,10 @@
 <tbody>
 <tr><td><code>tools</code></td><td><code>[{key,title,desc}]</code></td><td>生成网页功能入口，点开进入插件页</td></tr>
 <tr><td><code>sites</code></td><td><code>[{title,desc,url,cat}]</code></td><td>在线工具站点；<code>cat</code> 缺省 <code>w_sinc</code></td></tr>
-<tr><td><code>theme</code></td><td><code>{file,name}</code></td><td>主题包 JSON（accent/background/surface/textPrimary/textSecondary/textTertiary/radius/gap/glassStrength/fontSize）</td></tr>
-<tr><td><code>content</code></td><td><code>[{key,title,file}]</code></td><td>内容包文件</td></tr>
-<tr><td><code>inject</code></td><td><code>[{pages,css,js}]</code></td><td>注入页面；<code>pages</code> 写 <code>["plugin"]</code> 或 <code>["web:*"]</code></td></tr>
+<tr><td><code>theme</code></td><td><code>{file,name}</code></td><td>主题包 JSON；选中后全局生效（色板/圆角/间距/字体/字号/玻璃/卡片样式）</td></tr>
+<tr><td><code>content</code></td><td><code>[{key,title,file}]</code></td><td>内容包文件，插件用 <code>pluginReadFile</code> 读取</td></tr>
+<tr><td><code>overrides</code></td><td><code>[{target,title,desc}]</code></td><td>覆盖内置/插件条目的标题与描述（云控优先级更高）</td></tr>
+<tr><td><code>inject</code></td><td><code>[{pages,css,js}]</code></td><td>注入页面；<code>pages</code> 可用 <code>["plugin"]</code>、<code>["web:*"]</code>、<code>["*"]</code>、<code>["web:blockbench"]</code> 等；单文件 ≤ 8MB</td></tr>
 </tbody>
 </table></div></div>
 </article>
@@ -489,7 +492,7 @@
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#what">清单是什么</a><a href="#fields">字段说明</a><a href="#example">完整示例</a><a href="#rules">校验规则</a><a href="#contrib">contributes 可写什么</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#what">清单是什么</a><a href="#fields">字段说明</a><a href="#example">完整示例</a><a href="#rules">校验与上限</a><a href="#contrib">contributes 可写什么</a></details>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

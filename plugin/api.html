@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>插件 API 参考 · AshenFlame Foundry 文档</title>
-<meta name="description" content="插件页可用的 window.AFFPlugin 能力清单：信息、存储、文件、分享、通知、网络与云控读取，全部带权限与限制。">
+<meta name="description" content="插件页可用的 window.AFFPlugin 全量能力：信息、存储、文件、分享、通知、网络、确认框、后台任务、定时任务、宿主工具、插件互调、设备信息与云控读取。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="插件 API 参考">
-<meta property="og:description" content="插件页可用的 window.AFFPlugin 能力清单：信息、存储、文件、分享、通知、网络与云控读取，全部带权限与限制。">
+<meta property="og:description" content="插件页可用的 window.AFFPlugin 全量能力：信息、存储、文件、分享、通知、网络、确认框、后台任务、定时任务、宿主工具、插件互调、设备信息与云控读取。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "插件 API 参考", "description": "插件页可用的 window.AFFPlugin 能力清单：信息、存储、文件、分享、通知、网络与云控读取，全部带权限与限制。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "参考", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-ref"}, {"@type": "ListItem", "position": 5, "name": "插件 API 参考", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "插件 API 参考", "description": "插件页可用的 window.AFFPlugin 全量能力：信息、存储、文件、分享、通知、网络、确认框、后台任务、定时任务、宿主工具、插件互调、设备信息与云控读取。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "参考", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-ref"}, {"@type": "ListItem", "position": 5, "name": "插件 API 参考", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -409,13 +409,14 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-ref">参考</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">插件 API 参考</span></nav>
 <article class="doc">
 <h1>插件 API 参考</h1>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#init">怎么用</a><a href="#basic">基础信息与存储</a><a href="#device">文件 / 分享 / 通知</a><a href="#net">网络</a><a href="#cloud">云控读取</a><a href="#native">原生插件入口</a><a href="#limits">限制汇总</a></div></details>
-<p class="lead">插件页里用 <code>window.AFFPlugin</code> 调宿主能力。所有方法同步返回（JS 桥线程执行），失败返回错误码。</p>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#init">怎么用</a><a href="#basic">基础信息与存储</a><a href="#device">文件 / 分享 / 通知 / 系统</a><a href="#net">网络</a><a href="#host">宿主能力与插件互调</a><a href="#jobs">后台任务与定时</a><a href="#files">插件专属数据目录</a><a href="#cloud">云控读取</a><a href="#native">原生插件入口</a><a href="#limits">带上限与限制</a></div></details>
+<p class="lead">插件页里用 <code>window.AFFPlugin</code> 调宿主能力。所有方法同步返回（JS 桥线程执行），失败返回错误码 JSON。</p>
 
 <h2 id="init">怎么用</h2>
 <pre><code>var info = JSON.parse(window.AFFPlugin.getInfo());
 window.AFFPlugin.storageSet('note', 'hello');
-window.AFFPlugin.toast('已保存');</code></pre>
+window.AFFPlugin.toast('已保存');
+var tools = JSON.parse(window.AFFPlugin.hostTools());</code></pre>
 <p>页面还会收到宿主推送的 <code>window.__AFF_THEME__ = {dark:true, accent:'#rrggbb'}</code>，可在自己的页面里跟随深浅色。</p>
 
 <h2 id="basic">基础信息与存储</h2>
@@ -423,24 +424,29 @@ window.AFFPlugin.toast('已保存');</code></pre>
 <thead><tr><th>方法</th><th>权限</th><th>说明</th></tr></thead>
 <tbody>
 <tr><td><code>getInfo()</code></td><td>无</td><td>返回 JSON 字符串：<code>{ok,id,name,version,theme}</code></td></tr>
-<tr><td><code>theme()</code></td><td>无</td><td>返回当前主题：<code>{dark,accent,text,bg}</code>；选了主题包时 accent 用主题色</td></tr>
+<tr><td><code>theme()</code></td><td>无</td><td>返回当前主题：<code>{dark,accent,text,bg}</code>；选了主题包时 accent 用主题色并带 <code>pluginTheme</code></td></tr>
 <tr><td><code>storageGet(key)</code></td><td>无</td><td>返回 JSON 字符串：<code>{ok,value}</code>（不存在时 value 为 null）</td></tr>
 <tr><td><code>storageSet(key, value)</code></td><td>无</td><td>写入插件自己的偏好（<code>aff_plugin_&lt;id&gt;</code>），返回 boolean</td></tr>
 <tr><td><code>storageRemove(key)</code></td><td>无</td><td>删除一个键，返回 boolean</td></tr>
 <tr><td><code>toast(msg)</code></td><td>无</td><td>宿主风格提示</td></tr>
+<tr><td><code>confirm(title, message)</code></td><td>无</td><td>宿主风格确认框，同步返回 <code>{"ok":true,"value":true|false}</code>（最长等 600 秒）</td></tr>
 <tr><td><code>log(msg)</code></td><td>无</td><td>写 logcat，tag 为 <code>MwPlugin:&lt;id&gt;</code></td></tr>
 </tbody>
 </table></div></div>
 
-<h2 id="device">文件 / 分享 / 通知</h2>
+<h2 id="device">文件 / 分享 / 通知 / 系统</h2>
 <div class="table-wrap"><div class="table-wrap"><table>
 <thead><tr><th>方法</th><th>权限</th><th>说明</th></tr></thead>
 <tbody>
-<tr><td><code>pickFile(mime)</code></td><td><code>storage.read</code></td><td>打开系统文件选择器；选中后返回 JSON 字符串：<code>{ok,name,size,base64}</code>（≤ 8MB）；取消返回 <code>{"ok":false,"code":"CANCELLED"}</code></td></tr>
-<tr><td><code>saveFile(name, base64)</code></td><td><code>storage.write</code></td><td>把 base64 解码写入 <code>Download/MinewaysMobile/插件/&lt;插件名&gt;/name</code>；返回 <code>{ok,path}</code></td></tr>
+<tr><td><code>pickFile(mime)</code></td><td><code>storage.read</code></td><td>系统文件选择器；返回 <code>{ok,name,size,base64}</code>（≤ 64MB，等待最长 600 秒）；取消返回 <code>{"ok":false,"code":"CANCELLED"}</code></td></tr>
+<tr><td><code>saveFile(name, base64)</code></td><td><code>storage.write</code></td><td>写 <code>Download/MinewaysMobile/插件/&lt;插件名&gt;/name</code>，<b>name 可带子目录</b>（如 <code>tex/a.png</code>），≤ 64MB；返回 <code>{ok,path,size}</code></td></tr>
 <tr><td><code>share(text)</code></td><td><code>share</code></td><td>系统分享文本，返回 boolean</td></tr>
 <tr><td><code>copy(text)</code></td><td><code>clipboard</code></td><td>写入剪贴板，返回 boolean</td></tr>
-<tr><td><code>notify(title, body)</code></td><td><code>notify</code></td><td>独立通知渠道 <code>plugin_&lt;id&gt;</code>；每日最多 20 条，超出返回 false</td></tr>
+<tr><td><code>clipboardGet()</code></td><td><code>clipboard</code></td><td>读取剪贴板文本（无内容返回空串）</td></tr>
+<tr><td><code>notify(title, body)</code></td><td><code>notify</code></td><td>独立通知渠道 <code>plugin_&lt;id&gt;</code>；每日最多 2000 条，超出返回 false</td></tr>
+<tr><td><code>vibrate(ms)</code></td><td>无</td><td>振动 1–5000 毫秒，返回 boolean</td></tr>
+<tr><td><code>openUrl(url)</code></td><td>无</td><td>用系统浏览器打开 http/https/mailto/tel，返回 boolean</td></tr>
+<tr><td><code>deviceInfo()</code></td><td>无</td><td>返回 <code>{ok,model,brand,manufacturer,sdk,release,abis,versionName,versionCode,package,dark}</code></td></tr>
 </tbody>
 </table></div></div>
 
@@ -448,10 +454,42 @@ window.AFFPlugin.toast('已保存');</code></pre>
 <div class="table-wrap"><div class="table-wrap"><table>
 <thead><tr><th>方法</th><th>权限</th><th>说明</th></tr></thead>
 <tbody>
-<tr><td><code>fetch(url, method, body)</code></td><td><code>network</code></td><td>宿主代理转发，<b>仅 https://</b>；单次返回 ≤ 8MB。返回 JSON 字符串：<code>{ok,status,body}</code>；错误返回 <code>{ok:false,code:"ONLY_HTTPS"/"NETWORK"/"TOO_LARGE"}</code></td></tr>
+<tr><td><code>fetch(url, method, body)</code></td><td><code>network</code></td><td>宿主代理转发，<b>http/https 均可</b>；连接 30 秒、读取 120 秒；响应 ≤ 64MB。返回 <code>{ok,status,body}</code>；错误返回 <code>{"ok":false,"code":"NETWORK"|"TOO_LARGE"|"ONLY_HTTP"}</code></td></tr>
+<tr><td><code>fetchWithHeaders(url, method, body, headersJson)</code></td><td><code>network</code></td><td>同上，追加自定义请求头，例如 <code>{"Authorization":"Bearer x","X-Api-Key":"..."}</code></td></tr>
 </tbody>
 </table></div></div>
-<p class="note">未实现的预留能力（当前调用返回错误，不要在插件里依赖）：任务中心提交、定时任务。</p>
+
+<h2 id="host">宿主能力与插件互调</h2>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>方法</th><th>权限</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>hostTools()</code></td><td>无</td><td>列出宿主当前可用本地功能：<code>{ok,tools:[{key,title,desc,flag}]}</code></td></tr>
+<tr><td><code>openTool(key, argsJson)</code></td><td>无</td><td>打开宿主本地功能；<code>argsJson</code> 作为 Intent extras 合并。返回 <code>{ok}</code> 或 <code>NOT_FOUND / DISABLED</code></td></tr>
+<tr><td><code>callPlugin(pluginId, method, args)</code></td><td>无</td><td>经宿主中转调用其它插件的原生入口，返回其字符串结果</td></tr>
+</tbody>
+</table></div></div>
+
+<h2 id="jobs">后台任务与定时</h2>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>方法</th><th>权限</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>submitJob(title, method, args)</code></td><td>无</td><td>提交任务中心；后台调用原生入口，单次 300 秒；返回 <code>{ok,id}</code> 或 <code>NO_NATIVE / JOB_DENIED</code></td></tr>
+<tr><td><code>schedule(intervalMin, method, args)</code></td><td>无</td><td>注册定时任务（最小 15 分钟，开机重排）；返回 <code>{ok,id}</code> 或 <code>NO_NATIVE</code></td></tr>
+<tr><td><code>unschedule(id)</code></td><td>无</td><td>取消定时任务，返回 boolean</td></tr>
+</tbody>
+</table></div></div>
+
+<h2 id="files">插件专属数据目录</h2>
+<p>位置 <code>Android/data/com.mineways/files/plugin_data/&lt;flagId&gt;/</code>，无需权限，可建子目录，单文件 ≤ 64MB，不设总配额。</p>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>方法</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>pluginWriteFile(relPath, base64)</code></td><td>写入文件（自动建父目录）；返回 <code>{ok,size}</code></td></tr>
+<tr><td><code>pluginReadFile(relPath)</code></td><td>读取文件；返回 <code>{ok,size,base64}</code> 或 <code>NOT_FOUND / TOO_LARGE</code></td></tr>
+<tr><td><code>pluginListFiles()</code></td><td>递归列出文件：<code>{ok,files:[{path,size}]}</code>（最多 5000 条）</td></tr>
+<tr><td><code>pluginDeleteFile(relPath)</code></td><td>删除文件或目录，返回 boolean</td></tr>
+</tbody>
+</table></div></div>
 
 <h2 id="cloud">云控读取</h2>
 <div class="table-wrap"><div class="table-wrap"><table>
@@ -467,19 +505,21 @@ public final class Entry {
     // 宿主在 :plugin 进程里反射调用；method/args 由宿主侧传入
     public static String invoke(String method, String args) {
         if ("ping".equals(method)) return "pong";
+        if ("event:app_start".equals(method)) { /* 应用启动钩子 */ return "ok"; }
         return "";
     }
 }</code></pre>
 <ul>
   <li>清单里写 <code>native.service</code> 为该类全名，dex 放在插件根目录（<code>classes.dex</code> 或 <code>plugin.dex</code>），so 放 <code>libs/</code> 并在 <code>native.libs</code> 声明。</li>
-  <li>类加载恨不得用宿主包：<code>com.mineways.*</code> 会在运行时被类加载器拒绝。</li>
+  <li>类加载器拒绝 <code>com.mineways.*</code> 宿主包；只允许加载插件自己目录下的 so。</li>
+  <li>入口类也可响应事件：<code>event:app_start</code>（应用启动）、任务与定时调用的自定义 <code>method</code>。</li>
 </ul>
 
-<h2 id="limits">限制汇总</h2>
+<h2 id="limits">带上限与限制</h2>
 <ul>
-  <li>单次传输 ≤ 8MB；<code>fetch</code> 只能 HTTPS；通知每日 20 条。</li>
-  <li>原生调用单次超时 30 秒；崩溃 5 分钟内 3 次自动停用。</li>
-  <li>桥方法都在后台线程同步执行，不要在页面里并发狂调。</li>
+  <li>单次传输 ≤ 64MB；<code>fetch</code> 支持 http/https，单次响应 ≤ 64MB；通知每日 2000 条。</li>
+  <li>原生调用单次超时 300 秒（连接 30 秒）；崩溃 5 分钟内 3 次自动停用。</li>
+  <li>桥方法都在后台线程同步执行，不要在页面里并发狂调；<code>confirm</code> / <code>pickFile</code> 会阻塞等待用户操作。</li>
 </ul>
 </article>
     </main>
@@ -493,7 +533,7 @@ public final class Entry {
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#init">怎么用</a><a href="#basic">基础信息与存储</a><a href="#device">文件 / 分享 / 通知</a><a href="#net">网络</a><a href="#cloud">云控读取</a><a href="#native">原生插件入口</a><a href="#limits">限制汇总</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#init">怎么用</a><a href="#basic">基础信息与存储</a><a href="#device">文件 / 分享 / 通知 / 系统</a><a href="#net">网络</a><a href="#host">宿主能力与插件互调</a><a href="#jobs">后台任务与定时</a><a href="#files">插件专属数据目录</a><a href="#cloud">云控读取</a><a href="#native">原生插件入口</a><a href="#limits">带上限与限制</a></details>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

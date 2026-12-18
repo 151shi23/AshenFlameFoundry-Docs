@@ -425,13 +425,13 @@
 │  ├─ a.css                # 可选：注入
 │  └─ a.js
 ├─ classes.dex             # 可选：原生插件
-└─ libs/libcore.so         # 可选：原生 so（仅 arm64-v8a）</code></pre>
+└─ libs/libcore.so         # 可选：原生 so（ABI 不限）</code></pre>
 
 <h2 id="sample">示例包</h2>
 <ul>
   <li>应用仓库里的 <code>plugin-sample/</code> 是源码目录；打包好的四合一示例在 <code>产物/plugin-sample-fourinone.zip</code>。</li>
   <li>它同时演示：一个网页工具（示例工具）、一个站点、一个主题（示例主题）、一个内容包，以及一条只作用于插件页的注入。</li>
-  <li>可以直接导入手机看效果，再改成自己的。</li>
+  <li>可以直接导入手机看效果，再改成自己的；新能力（宿主工具、任务、定时、数据目录）按 <a href="api.html">API</a> 在页面脚本里调用即可。</li>
 </ul>
 
 <h2 id="zip">打包步骤</h2>
@@ -445,9 +445,9 @@
 <h2 id="install">导入到手机</h2>
 <ol class="steps">
   <li>把 zip 传到手机。</li>
-  <li>应用：关于 → 快捷入口 → 插件中心 → 「导入插件（.zip）」→ 选包。</li>
+  <li>应用：关于 → 快捷入口 → 插件中心 →「导入插件（.zip）」→ 选包。</li>
   <li>等待安装结果弹窗：成功会显示插件名与版本；失败会写明原因（如敏感符号拒装、zip slip、缺少入口）。</li>
-  <li>导入后首页工具卡 / 在线工具站点 / 插件中心主题选项随即出现。</li>
+  <li>导入后首页工具卡 / 在线工具站点 / 插件中心主题选项随即出现；带原生入口的插件还会收到 <code>event:app_start</code>。</li>
 </ol>
 
 <h2 id="version">版本与更新</h2>

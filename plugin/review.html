@@ -410,10 +410,10 @@
 <article class="doc">
 <h1>安全与审核规范</h1>
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#scan">静态扫描拒装</a><a href="#runtime">运行时拦截</a><a href="#perm">权限最小化</a><a href="#inject">注入注意</a><a href="#check">发布前自查</a></div></details>
-<p class="lead">插件系统允许原生代码与宽松 WebView，但有几条硬边界：碰云控、更新闸门、签名、解密核心的包直接拒装。</p>
+<p class="lead">插件系统在能力上给到最高自由度（网页、原生、注入、主题、后台、定时、宿主工具），只保留一条硬边界：不能篡改宿主完整性（云控、更新闸门、签名、解密核心）。</p>
 
 <h2 id="scan">静态扫描拒装</h2>
-<p>安装时扫描包内所有 dex / so 的字符串，命中下列符号即拒装（并列出命中项）：</p>
+<p>安装时扫描包内所有 dex / so 的字符串（单文件 ≤ 256MB，分块扫描），命中下列符号即拒装（并列出命中项）：</p>
 <div class="table-wrap"><div class="table-wrap"><table>
 <thead><tr><th>类别</th><th>命中示例</th></tr></thead>
 <tbody>
@@ -429,20 +429,20 @@
 <h2 id="runtime">运行时拦截</h2>
 <ul>
   <li>原生插件在独立 <code>:plugin</code> 进程，用专用 <code>DexClassLoader</code>：<code>com.mineways.*</code> 一律加载不到。</li>
-  <li>原生库只允许插件自己目录下的 <code>lib/</code>；<code>native.abi</code> 只允许 <code>arm64-v8a</code>。</li>
-  <li>单次原生调用超时 30 秒；崩溃 5 分钟 3 次自动停用。</li>
+  <li>原生库只允许插件自己目录下的 <code>lib/</code>；ABI 不设白名单，由声明与设备决定。</li>
+  <li>单次原生调用超时 300 秒；崩溃 5 分钟 3 次自动停用。</li>
 </ul>
 
 <h2 id="perm">权限最小化</h2>
 <ul>
-  <li>只声明真正用到的权限：不声明 <code>network</code> 就不能联网（且只能走宿主 https 代理）；不声明 <code>notify</code> 就不能发通知。</li>
-  <li><code>storage.read</code> 只能通过系统选择器读用户主动选的文件；<code>storage.write</code> 只能写 <code>Download/MinewaysMobile/插件/插件名/</code>。</li>
-  <li><code>cloudGet</code> 只允许读自己前缀的云控键。</li>
+  <li>只声明真正用到的权限：不声明 <code>network</code> 就不能联网；不声明 <code>notify</code> 就不能发通知；不声明 <code>clipboard</code> 就不能读写剪贴板。</li>
+  <li><code>storage.read</code> 只能通过系统选择器读用户主动选的文件；<code>storage.write</code> 只能写 <code>Download/MinewaysMobile/插件/插件名/</code>（可建子目录）。</li>
+  <li><code>cloudGet</code> 只允许读自己前缀的云控键；插件专属数据目录只限自己目录内的路径（拒绝 <code>..</code> 越界）。</li>
 </ul>
 
 <h2 id="inject">注入注意</h2>
 <ul>
-  <li>当前注入只作用于插件页（不注入宿主其他页面）；<code>pages</code> 写 <code>["plugin"]</code> 或 <code>["web:*"]</code>。</li>
+  <li>注入作用于插件页与全部 16 个内置 WebView 宿主页（<code>pages</code> 写 <code>["plugin"]</code>、<code>["web:*"]</code>、<code>["*"]</code> 或具体 <code>["web:blockbench"]</code>）；单文件 ≤ 8MB。</li>
   <li>注入内容内联执行、不做哈希；同一注入连续失败 3 次会被熔断，不影响插件本体。</li>
   <li>不要用注入伪装宿主界面诱导用户点按；来源条默认显示，插件不应依赖隐藏来源条来误导。</li>
 </ul>
@@ -453,7 +453,7 @@
   <li><code>id</code> 唯一且为小写反向域名；<code>version</code> 数字；<code>entry</code> 文件存在。</li>
   <li><code>permissions</code> 只列用到的；页面里每次调用都判断返回值的 <code>ok</code>。</li>
   <li>没有引用宿主类与敏感 API（原生插件尤其注意）。</li>
-  <li>在真机上导入测试：工具卡、站点、主题选项能出现；停用后入口消失；卸载后数据清除。</li>
+  <li>在真机上导入测试：工具卡、站点、主题、注入、宿主工具、任务/定时能工作；停用后入口消失；卸载后数据与定时任务清除。</li>
 </ol>
 </article>
     </main>

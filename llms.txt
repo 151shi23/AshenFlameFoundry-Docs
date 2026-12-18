@@ -245,12 +245,12 @@
 - 入口页：https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html
 
 #### 开始 — 插件能做什么、清单怎么写
-- [插件机制概览](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/overview.html): 插件系统已实现：网页功能、站点合集、主题包、内容包与受限注入；含安全边界与当前版本限制。
+- [插件机制概览](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/overview.html): 插件系统已实现：网页功能、站点合集、主题包、内容包、注入、宿主能力桥、后台任务、定时任务、原生 dex/so 与插件互调；最高自由度扩展。
 - [插件清单规范](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/manifest.html): manifest.json 的字段说明、示例与实际校验规则（当前版本已实现）。
 
 #### 参考 — 生命周期、权限与能力接口
-- [生命周期与权限](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/lifecycle.html): 插件从导入、校验、安装、启停、运行到卸载的完整流程，以及权限模型与崩溃兜底。
-- [插件 API 参考](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html): 插件页可用的 window.AFFPlugin 能力清单：信息、存储、文件、分享、通知、网络与云控读取，全部带权限与限制。
+- [生命周期与权限](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/lifecycle.html): 插件从导入、校验、安装、启停、运行到卸载的完整流程，以及权限模型、后台任务、定时任务与崩溃兜底。
+- [插件 API 参考](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html): 插件页可用的 window.AFFPlugin 全量能力：信息、存储、文件、分享、通知、网络、确认框、后台任务、定时任务、宿主工具、插件互调、设备信息与云控读取。
 
 #### 发布 — 打包、发布与审核
 - [打包与发布](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/publish.html): 插件 zip 的目录结构、示例包位置、打包步骤、导入方法与版本规则。

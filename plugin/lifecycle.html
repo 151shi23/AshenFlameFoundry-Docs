@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>生命周期与权限 · AshenFlame Foundry 文档</title>
-<meta name="description" content="插件从导入、校验、安装、启停、运行到卸载的完整流程，以及权限模型与崩溃兜底。">
+<meta name="description" content="插件从导入、校验、安装、启停、运行到卸载的完整流程，以及权限模型、后台任务、定时任务与崩溃兜底。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/lifecycle.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="生命周期与权限">
-<meta property="og:description" content="插件从导入、校验、安装、启停、运行到卸载的完整流程，以及权限模型与崩溃兜底。">
+<meta property="og:description" content="插件从导入、校验、安装、启停、运行到卸载的完整流程，以及权限模型、后台任务、定时任务与崩溃兜底。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/lifecycle.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "生命周期与权限", "description": "插件从导入、校验、安装、启停、运行到卸载的完整流程，以及权限模型与崩溃兜底。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/lifecycle.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "参考", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-ref"}, {"@type": "ListItem", "position": 5, "name": "生命周期与权限", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/lifecycle.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "生命周期与权限", "description": "插件从导入、校验、安装、启停、运行到卸载的完整流程，以及权限模型、后台任务、定时任务与崩溃兜底。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/lifecycle.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "参考", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-ref"}, {"@type": "ListItem", "position": 5, "name": "生命周期与权限", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/lifecycle.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -409,25 +409,25 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-ref">参考</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">生命周期与权限</span></nav>
 <article class="doc">
 <h1>生命周期与权限</h1>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#install">安装流水线</a><a href="#enable">启停与开关</a><a href="#run">运行与进程</a><a href="#crash">崩溃兜底</a><a href="#remove">卸载与清理</a><a href="#perm">权限模型</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#install">安装流水线</a><a href="#enable">启停与开关</a><a href="#run">运行与进程</a><a href="#bg">后台任务、定时与事件</a><a href="#crash">崩溃兜底</a><a href="#remove">卸载与清理</a><a href="#perm">权限模型</a></div></details>
 <p class="lead">插件的一生：选包 → 校验 → 安装 → 启停 → 运行 → 卸载。每一步失败都有明确提示。</p>
 
 <h2 id="install">安装流水线</h2>
 <ol class="steps">
   <li>插件中心点「导入插件（.zip）」，系统文件选择器选包。</li>
-  <li>把包复制到缓存并限制 ≤ 200 MB，计算 SHA-256。</li>
-  <li>静态扫描包内 dex / so：命中宿主敏感符号（云控、更新闸门、签名、解密核心、危险反射等）直接拒装并列出命中项。</li>
+  <li>把包复制到缓存并限制 ≤ 2 GB，计算 SHA-256。</li>
+  <li>静态扫描包内 dex / so（单文件 ≤ 256 MB，分块扫描）：命中宿主敏感符号（云控、更新闸门、签名、解密核心、危险反射等）直接拒装并列出命中项。</li>
   <li>读取根目录 <code>manifest.json</code> 并校验；检查版本（同 id 不允许降级，除非强制覆盖）。</li>
-  <li>解压到临时目录：拒绝 <code>..</code> / 绝对路径（zip slip），限制 4000 文件 / 200 MB；确认 <code>entry</code>、<code>icon</code>、<code>native.libs</code> 存在。</li>
+  <li>解压到临时目录：拒绝 <code>..</code> / 绝对路径（zip slip），限制 200000 文件 / 4 GB；确认 <code>entry</code>、<code>icon</code>、<code>native.libs</code> 存在。</li>
   <li>删旧目录后原子落位到 <code>files/plugins/&lt;id&gt;/</code>，写 <code>registry.json</code>；只保留最新版本。</li>
   <li>应用启动时清理 <code>.tmp_</code> 残留，兜底安装中断。</li>
 </ol>
 
 <h2 id="enable">启停与开关</h2>
 <ul>
-  <li><b>用户启停</b>：插件中心每条有「启用 / 停用」，停用后首页卡片与关于页入口立即消失；重新启用恢复。</li>
+  <li><b>用户启停</b>：插件中心每条有「启用 / 停用」，停用后首页卡片、关于页入口、站点、注入、主题一并失效；重新启用恢复。</li>
   <li><b>云端开关</b>：插件系统总开关关闭时插件入口与插件中心全部消失；单插件也可被云端停用。</li>
-  <li><b>远程下架</b>：云端黑名单命中的插件会被删除目录、清理数据并记入本地黑名单，恢复后不会自动回来（管理页会留「已被云端下架」记录）。</li>
+  <li><b>远程下架</b>：云端黑名单命中的插件会被删除目录、清理数据与定时任务并记入本地黑名单，恢复后不会自动回来（管理页会留「已被云端下架」记录）。</li>
   <li><b>安装时清黑名单</b>：重新导入同一插件会解除它的本地黑名单。</li>
 </ul>
 
@@ -435,11 +435,18 @@
 <div class="table-wrap"><div class="table-wrap"><table>
 <thead><tr><th>类型</th><th>进程</th><th>加载方式</th></tr></thead>
 <tbody>
-<tr><td>网页功能 / 站点 / 主题 / 内容包</td><td>主进程</td><td>插件页 WebView 加载 <code>file://</code> 入口；能力经 <code>window.AFFPlugin</code></td></tr>
+<tr><td>网页功能 / 站点 / 主题 / 内容包 / 注入</td><td>主进程</td><td>插件页 WebView 加载 <code>file://</code> 入口；能力经 <code>window.AFFPlugin</code></td></tr>
 <tr><td>带 <code>native</code> 的插件</td><td><code>:plugin</code> 独立进程</td><td><code>PluginProcessService</code> 用受限 <code>DexClassLoader</code> 加载插件入口类，宿主 AIDL 调用</td></tr>
 </tbody>
 </table></div></div>
-<p>原生入口类需提供 <code>public static String invoke(String method, String args)</code>，单次调用超时 30 秒；崩溃只影响 <code>:plugin</code> 进程。</p>
+<p>原生入口类需提供 <code>public static String invoke(String method, String args)</code>，单次调用超时 300 秒（连接等待 30 秒）；崩溃只影响 <code>:plugin</code> 进程。原生库按 manifest <code>native.libs</code> 声明，ABI 不设白名单。</p>
+
+<h2 id="bg">后台任务、定时与事件</h2>
+<ul>
+  <li><b>后台任务</b>：插件调用 <code>submitJob(title, method, args)</code> 提交任务中心，执行时在后台线程调用原生入口；进度/结果/取消/完成通知走任务中心统一体系；单次 300 秒。</li>
+  <li><b>定时任务</b>：<code>schedule(intervalMin, method, args)</code> 注册，最小 15 分钟；AlarmManager 到点在后台调用原生入口；开机与覆盖安装后自动重排；卸载/停用自动清理。用 <code>unschedule(id)</code> 取消。</li>
+  <li><b>启动事件</b>：应用启动时向所有已启用且带原生入口的插件异步派发 <code>invoke("event:app_start", "")</code>，每个插件独立线程，不阻塞启动。</li>
+</ul>
 
 <h2 id="crash">崩溃兜底</h2>
 <ul>
@@ -450,22 +457,22 @@
 
 <h2 id="remove">卸载与清理</h2>
 <ul>
-  <li>插件中心点「卸载」并确认：删除插件目录、注册表记录与插件自己的偏好数据（<code>aff_plugin_&lt;id&gt;</code>）。</li>
-  <li>卸载不影响主应用与其他插件；写进公共目录的文件不自动删除。</li>
+  <li>插件中心点「卸载」并确认：删除插件目录、注册表记录、定时任务、插件数据目录（<code>files/plugin_data/&lt;flagId&gt;/</code>）与插件自己的偏好数据（<code>aff_plugin_&lt;id&gt;</code>）。</li>
+  <li>卸载不影响主应用与其他插件；写进公共下载目录的文件不自动删除。</li>
 </ul>
 
 <h2 id="perm">权限模型</h2>
-<p>清单 <code>permissions</code> 声明后，页面里的每次能力调用都会再复核一次；未声明返回 <code>PERM_DENIED</code>。</p>
+<p>清单 <code>permissions</code> 声明后，页面里的每次能力调用都会再复核一次；未声明返回 <code>PERM_DENIED</code>。基础能力（存储、主题、确认框、宿主工具、任务/定时、插件数据目录等）无需权限。</p>
 <div class="table-wrap"><div class="table-wrap"><table>
 <thead><tr><th>权限</th><th>对应能力</th></tr></thead>
 <tbody>
-<tr><td>（无需）</td><td><code>getInfo</code>、<code>theme</code>、<code>storageGet/Set/Remove</code>、<code>toast</code>、<code>log</code>、<code>cloudGet</code></td></tr>
-<tr><td><code>storage.read</code></td><td><code>pickFile</code>（系统选择器选文件，读入 ≤ 8MB）</td></tr>
-<tr><td><code>storage.write</code></td><td><code>saveFile</code>（写入 <code>Download/MinewaysMobile/插件/插件名/</code>）</td></tr>
+<tr><td>（无需）</td><td><code>getInfo</code>、<code>theme</code>、<code>storageGet/Set/Remove</code>、<code>toast</code>、<code>log</code>、<code>confirm</code>、<code>cloudGet</code>、<code>hostTools</code>、<code>openTool</code>、<code>callPlugin</code>、<code>deviceInfo</code>、<code>vibrate</code>、<code>openUrl</code>、<code>submitJob</code>、<code>schedule</code>、<code>unschedule</code>、<code>pluginReadFile/WriteFile/ListFiles/DeleteFile</code></td></tr>
+<tr><td><code>storage.read</code></td><td><code>pickFile</code>（系统选择器选文件，读入 ≤ 64MB）</td></tr>
+<tr><td><code>storage.write</code></td><td><code>saveFile</code>（写入 <code>Download/MinewaysMobile/插件/插件名/</code>，支持子目录，单次 ≤ 64MB）</td></tr>
 <tr><td><code>share</code></td><td><code>share</code>（系统分享文本）</td></tr>
-<tr><td><code>clipboard</code></td><td><code>copy</code>（写剪贴板）</td></tr>
-<tr><td><code>notify</code></td><td><code>notify</code>（独立通知渠道，每日最多 20 条）</td></tr>
-<tr><td><code>network</code></td><td><code>fetch</code>（宿主代理转发，仅 HTTPS，单次 ≤ 8MB）</td></tr>
+<tr><td><code>clipboard</code></td><td><code>copy</code> / <code>clipboardGet</code>（写/读剪贴板）</td></tr>
+<tr><td><code>notify</code></td><td><code>notify</code>（独立通知渠道，每日最多 2000 条）</td></tr>
+<tr><td><code>network</code></td><td><code>fetch</code> / <code>fetchWithHeaders</code>（宿主代理转发，http/https 均可，单次 ≤ 64MB）</td></tr>
 </tbody>
 </table></div></div>
 </article>
@@ -480,7 +487,7 @@
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#install">安装流水线</a><a href="#enable">启停与开关</a><a href="#run">运行与进程</a><a href="#crash">崩溃兜底</a><a href="#remove">卸载与清理</a><a href="#perm">权限模型</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#install">安装流水线</a><a href="#enable">启停与开关</a><a href="#run">运行与进程</a><a href="#bg">后台任务、定时与事件</a><a href="#crash">崩溃兜底</a><a href="#remove">卸载与清理</a><a href="#perm">权限模型</a></details>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

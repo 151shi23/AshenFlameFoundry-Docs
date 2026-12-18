@@ -30,6 +30,18 @@
 - [基岩转 Java](https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-convert.html): 把基岩版世界转换成 Java 版世界，再继续导出 OBJ 的完整路径。
 - [网易存档](https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-netease.html): 扫描网易版加密存档、解密导出副本，再转成 OBJ 模型的路径。
 
+### 实用教程
+下载慢、GitHub 打不开、装不上、找不到文件……常见麻烦的解决步骤
+- [下载慢 / 下载失败](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-slow-download.html): 安装包、更新、资源广场、开源商店与站内下载太慢或失败时的排查顺序与提速办法。
+- [GitHub 访问不了](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-github-access.html): 手机打不开 GitHub、下载不了 Release、资源广场或开源商店加载失败时，应用里哪些功能有兜底、哪些可以自己解决。
+- [安装失败与解析包错误](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-install-fail.html): 安装时提示「解析包错误」「应用未安装」「签名不一致」或安装后闪退，按提示对号入座处理。
+- [找不到导出的文件](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-find-files.html): 导出、转换、修图后的文件在哪：三步定位法、各功能产物位置速查、Android/data 进不去怎么办。
+- [手机空间不足怎么清](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-free-space.html): 用存储中心看清缓存与产物占用，按顺序清理，不误删导出的成果。
+- [存档目录怎么选](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-find-save.html): 找不到 level.dat？分不清 Java、基岩和网易存档？这一页教你把目录选对。
+- [Shizuku 从零安装](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-shizuku.html): 哪些功能需要 Shizuku、怎么安装、无线调试或 ADB 怎么启动服务、怎么给工具箱授权。
+- [模型导出后怎么打开](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-import-3d.html): 导出的 OBJ 模型怎么在手机和电脑上打开、贴图丢失怎么办、模型太大卡顿怎么处理。
+- [更新提示与覆盖安装](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-update.html): 启动时的更新提示是什么意思、能不能跳过、怎么下载安装新版、更新后数据会不会丢。
+
 ### 词典与问答
 看不懂的词、最常见的疑问
 - [术语表](https://151shi23.github.io/AshenFlameFoundry-Docs/start/glossary.html): 文档里常见名词的通俗解释：存档、level.dat、region、db、OBJ、材质包、Shizuku、arm64、任务中心等。

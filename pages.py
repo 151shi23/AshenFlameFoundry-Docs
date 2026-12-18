@@ -568,7 +568,11 @@ PAGES["start/faq.html"] = {
 <h3>为什么有些功能要 Shizuku？</h3>
 <p>访问 <code>Android/data</code> 里的存档、全盘扫描音乐、Blender 渲染等需要更高权限，安卓只允许通过 Shizuku 借到。不授权只影响这几个功能。安装方法见 <a href="{p}start/permissions.html">权限与 Shizuku</a>。</p>
 <h3>提示更新，一定要装吗？</h3>
-<p>一般只是提示，可以直接关掉继续用旧版；只有开发者标记为强制更新时才会拦截启动。</p>
+<p>一般只是提示，可以直接关掉继续用旧版；只有开发者标记为强制更新时才会拦截启动。详见 <a href="{p}start/t-update.html">更新提示与覆盖安装</a>。</p>
+<h3>下载很慢 / 打不开 GitHub 怎么办？</h3>
+<p>看 <a href="{p}start/t-slow-download.html">下载慢 / 下载失败怎么办</a> 和 <a href="{p}start/t-github-access.html">GitHub 访问不了怎么办</a>。离线功能不受影响。</p>
+<h3>安装失败 / 找不到导出的文件 / 空间不足？</h3>
+<p>分别看 <a href="{p}start/t-install-fail.html">安装失败与解析包错误</a>、<a href="{p}start/t-find-files.html">找不到导出的文件</a>、<a href="{p}start/t-free-space.html">手机空间不足怎么清理</a>。</p>
 
 <h2 id="data">文件与数据</h2>
 <h3>会改坏我的存档吗？</h3>
@@ -1538,5 +1542,531 @@ PAGES["contribute/contact.html"] = {
   <li>功能建议不一定会全部实现，但都会看；被采纳的会在更新说明里致谢。</li>
   <li>涉及资源版权、隐私或违规内容的反馈会优先核实。</li>
 </ul>
+""",
+}
+
+# ───────────────────────────────────────────── 新手上路 · 实用教程
+
+PAGES["start/t-slow-download.html"] = {
+    "title": "下载慢 / 下载失败怎么办",
+    "desc": "安装包、更新、资源广场、开源商店与站内下载太慢或失败时的排查顺序与提速办法。",
+    "toc": [("which", "先分清是哪种下载"), ("common", "通用五招"), ("apk", "安装包与更新下载慢"), ("plaza", "资源广场下载慢 / 被限次"), ("big", "Blender 环境等大文件"), ("site", "在线工具站内下载"), ("still", "还是不行")],
+    "html": """
+<h1>下载慢 / 下载失败怎么办</h1>
+<p class="lead">先别急着删应用重装。不同地方的下载走的是不同通道，原因和办法也不一样——先对号入座，再按顺序试。</p>
+
+<h2 id="which">先分清是哪种下载</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>你正在下载什么</th><th>从哪下</th><th>常见卡点</th></tr></thead>
+<tbody>
+<tr><td>安装包 / 应用更新</td><td>GitHub Release 的下载链接（浏览器或系统下载器）</td><td>GitHub 直连不稳定，速度忽快忽慢或直接失败</td></tr>
+<tr><td>资源广场的资源</td><td>应用内下载，自动在直连与镜像之间择优</td><td>被下载次数限制拦住；网络差时单源慢</td></tr>
+<tr><td>开源商店的 APK</td><td>应用内从 GitHub 下载</td><td>GitHub 不稳定、匿名接口限流</td></tr>
+<tr><td>Blender 环境、素材包等大文件</td><td>应用内下载器（多镜像 + 分段 + 断点续传）</td><td>中途断网；空间不足</td></tr>
+<tr><td>在线工具里的文件</td><td>第三方站点自己的下载</td><td>站点本身慢或限制，和工具箱无关</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="common">通用五招（先做这五个）</h2>
+<ol class="steps">
+  <li><strong>换网络对比</strong>：Wi-Fi 和手机流量互换试一次；Wi-Fi 尽量连 5G 频段（名字通常带 5G），离路由近一点。</li>
+  <li><strong>重置网络</strong>：开飞行模式 10 秒再关掉，让手机重新拿一次 DNS 和线路。</li>
+  <li><strong>留够空间</strong>：安装包约 200 MB，下载过程还要临时空间；剩余空间不足会下到一半失败。</li>
+  <li><strong>别让系统掐后台</strong>：下载时保持应用在前台，关掉省电模式；把应用加入电池「不受限制」白名单。</li>
+  <li><strong>断点续传别重来</strong>：应用内大文件下载中断后，重新点一次会从断点接着下，不要卸载重装。</li>
+</ol>
+
+<h2 id="apk">安装包与更新下载慢</h2>
+<ol class="steps">
+  <li>更新提示里的下载按钮打开的是 GitHub 的下载页或直链。如果页面打不开，先看 <a href="{p}start/t-github-access.html">GitHub 访问不了怎么办</a>。</li>
+  <li>用手机自带浏览器或支持断点续传的下载器下载，比在应用内点开更稳；下载完再点安装。</li>
+  <li>直链太慢时，可以在链接前面加镜像前缀再访问：
+    <ul>
+      <li><code>https://gh-proxy.com/</code> + 原始链接</li>
+      <li><code>https://ghfast.top/</code> + 原始链接</li>
+    </ul>
+    例如原链接是 <code>https://github.com/…/AshenFlameFoundry-5.61.apk</code>，就改成 <code>https://gh-proxy.com/https://github.com/…/AshenFlameFoundry-5.61.apk</code>。</li>
+  <li>镜像偶尔也会抽风：换一个前缀、换网络、过几分钟重试，通常就能下完。</li>
+  <li>下载完先看文件大小是否正常（200 MB 左右）；明显偏小就是没下完，删掉重下。</li>
+</ol>
+
+<h2 id="plaza">资源广场下载慢 / 被限次</h2>
+<ul>
+  <li><b>提示「下载次数已达上限（每 N 分钟 N 次）」</b>：这是防止刷流量的限制，同一台设备和同一网络各算一份。等提示里的时间过去再下；不要反复狂点。</li>
+  <li><b>提示「预览次数已达上限」</b>：预览和正式下载分开计数，同理等窗口过去即可。</li>
+  <li><b>下载很慢或卡住</b>：应用会自动在直连和镜像之间探测、失败自动换源。点重试一次，或换 Wi-Fi / 流量。</li>
+  <li><b>下载失败</b>：先看空间够不够；再看资源详情里的文件大小，下完的文件大小对不上就是没下完。</li>
+</ul>
+
+<h2 id="big">Blender 环境等大文件</h2>
+<ul>
+  <li>应用内的下载器会同时探测多个镜像、按最快的分段并行下载，并校验文件哈希；中途断网后重试会从断点继续。</li>
+  <li>下载期间尽量别切走太久，避免系统限制后台网络。</li>
+  <li>提示「安装失败（镜像不通？）」时：换网络重试，或在页面里的「镜像设置」换一组镜像地址。</li>
+</ul>
+
+<h2 id="site">在线工具站内下载</h2>
+<ul>
+  <li>在线工具里的下载由那个网站自己提供，慢或失败先换网络重试，或换一个同类站点。</li>
+  <li>站点需要登录 / 验证码时按站点提示操作；下载完成后回到对应本地功能继续处理。</li>
+</ul>
+
+<h2 id="still">还是不行</h2>
+<ul>
+  <li>测一下别的应用下载是否也慢：如果都慢，是当前网络的问题，换网络或等一会儿。</li>
+  <li>确认没开省电模式、流量节省或第三方限速软件。</li>
+  <li>把「下载的是什么、在哪一步失败、提示原文、网络环境」发到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>。</li>
+</ul>
+""",
+}
+
+PAGES["start/t-github-access.html"] = {
+    "title": "GitHub 访问不了怎么办",
+    "desc": "手机打不开 GitHub、下载不了 Release、资源广场或开源商店加载失败时，应用里哪些功能有兜底、哪些可以自己解决。",
+    "toc": [("why", "为什么会这样"), ("affect", "会影响哪些功能"), ("browser", "浏览器打不开的解决办法"), ("download", "下载 GitHub 文件的办法"), ("dont", "不建议的做法"), ("still", "还是不行")],
+    "html": """
+<h1>GitHub 访问不了怎么办</h1>
+<p class="lead">工具箱的安装包、更新说明、资源广场目录和开源商店都放在 GitHub 上。国内网络访问 GitHub 经常不稳定，打不开、很慢、下到一半断了都算正常现象。先看这一页，大多数情况不用折腾。</p>
+
+<h2 id="why">为什么会这样</h2>
+<ul>
+  <li>GitHub 的网页、接口、文件直链（raw）和 Release 附件在国内网络下经常超时或被重置。</li>
+  <li>同一时间不同运营商、不同地区表现差别很大；今天不通明天可能就好了。</li>
+  <li>这不是应用坏了，也不是你手机的问题。</li>
+</ul>
+
+<h2 id="affect">会影响哪些功能（以及应用的兜底）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>场景</th><th>打不开时会怎样</th><th>你该怎么做</th></tr></thead>
+<tbody>
+<tr><td>启动时检查更新</td><td>自动依次尝试 GitHub 接口、仓库里的 <code>policy.json</code> 与镜像；都失败就按放行处理，照常使用</td><td>不用管，正常进入即可</td></tr>
+<tr><td>公告 / 更新说明</td><td>按顺序尝试多个来源（含镜像），失败就用上次缓存</td><td>联网后过一会儿会自动刷新</td></tr>
+<tr><td>资源广场</td><td>目录有镜像地址与上一份完整快照兜底；下载会在直连与镜像间自动择优</td><td>重试一次，或换网络</td></tr>
+<tr><td>开源商店</td><td>有本地缓存；匿名接口可能限流</td><td>稍后重试或换网络</td></tr>
+<tr><td>「投稿」「去 GitHub 看看」等外链</td><td>在浏览器里打开，页面可能加载不出来</td><td>见下面的浏览器办法，或直接发邮件</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="browser">浏览器打不开的解决办法</h2>
+<ol class="steps">
+  <li><strong>换网络</strong>：Wi-Fi 和手机流量互换试一次，很多时候换一下就能打开。</li>
+  <li><strong>重置网络</strong>：开飞行模式 10 秒再关掉；或重启浏览器再试。</li>
+  <li><strong>改私人 DNS（可选）</strong>：系统设置 → 网络和互联网 → 私人 DNS，填 <code>dns.alidns.com</code> 或 <code>dot.pub</code>；不行就改回「自动」。（不同品牌手机路径略有差异，Android 9 以上才有。）</li>
+  <li><strong>换入口</strong>：用 GitHub 官方 App 打开仓库；或用手机浏览器的「桌面版网站」模式再试。</li>
+  <li><strong>用镜像访问</strong>：
+    <ul>
+      <li>网页 / Release 页面：在地址前加 <code>https://gh-proxy.com/</code> 或 <code>https://ghfast.top/</code>，例如 <code>https://gh-proxy.com/https://github.com/151shi23/AshenFlameFoundry</code>。</li>
+      <li>仓库里的文本 / JSON 文件：用 jsDelivr，例如 <code>https://cdn.jsdelivr.net/gh/151shi23/AshenFlameFoundry@main/policy.json</code>（只适合仓库文件，Release 附件不能用）。</li>
+    </ul>
+  </li>
+</ol>
+
+<h2 id="download">下载 GitHub 文件的办法</h2>
+<ul>
+  <li><b>Release 附件（APK 等）</b>：给下载直链加镜像前缀（见上）；或用支持断点续传的下载器多试几次。</li>
+  <li><b>实在下不动</b>：让能访问的朋友帮忙下载后通过网盘或聊天工具发给你；文件本身不区分渠道，装的是同一个包。</li>
+  <li><b>下载完核对大小</b>：明显偏小就是没下完，删掉重来。</li>
+  <li><b>资源投稿 / 网站推荐</b>：GitHub 打不开不影响反馈——直接发邮件到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>，见 <a href="{p}advanced/publish-resource.html">上架资源</a> 与 <a href="{p}advanced/submit-site.html">推荐收录在线网站</a>。</li>
+</ul>
+
+<h2 id="dont">不建议的做法</h2>
+<ul>
+  <li>不要安装来路不明的「加速器」「破解工具」，有安全风险。</li>
+  <li>不要为了访问 GitHub 关闭系统安全校验或随意改 hosts（需要 root，且很快失效）。</li>
+  <li>不要因为更新检查失败就卸载重装——检查失败会自动放行，应用可以照常使用。</li>
+</ul>
+
+<h2 id="still">还是不行</h2>
+<ul>
+  <li>离线功能完全不受影响：导出、转换、建模、修图等都可以照常用。</li>
+  <li>隔一段时间或换个地点再试；GitHub 的连通性会自己恢复。</li>
+  <li>如果是某个页面提示异常，把截图和提示原文发到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>。</li>
+</ul>
+""",
+}
+
+PAGES["start/t-install-fail.html"] = {
+    "title": "安装失败与解析包错误",
+    "desc": "安装时提示「解析包错误」「应用未安装」「签名不一致」或安装后闪退，按提示对号入座处理。",
+    "toc": [("table", "先看提示"), ("steps", "通用排查步骤"), ("block", "被系统拦截"), ("crash", "装上了但闪退"), ("cover", "覆盖安装要注意什么")],
+    "html": """
+<h1>安装失败与解析包错误</h1>
+<p class="lead">安装失败大多不是手机坏了，而是包没下完、空间不够、架构不对或者签名对不上。照着提示逐条排查就行。</p>
+
+<h2 id="table">先看提示</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>系统提示</th><th>通常原因</th><th>怎么办</th></tr></thead>
+<tbody>
+<tr><td>解析包错误 / 解析软件包时出现问题</td><td>安装包没下完整或已损坏</td><td>删掉重新下载，核对文件大小（约 200 MB）；换网络或换下载方式</td></tr>
+<tr><td>应用未安装 / 安装失败</td><td>空间不足、签名冲突、系统拦截，或旧版本残留</td><td>先看下面「通用排查步骤」</td></tr>
+<tr><td>签名不一致 / 与已安装应用冲突</td><td>手机上已有一个同包名但不同证书的版本</td><td>先备份需要的数据，再卸载旧版，装新版</td></tr>
+<tr><td>无法安装 / 此应用与您的手机不兼容</td><td>系统低于 Android 8.0，或处理器不是 64 位 ARM</td><td>本应用只支持 Android 8.0+ 的 arm64 设备，无法绕过</td></tr>
+<tr><td>安装被阻止 / 发现风险</td><td>未知来源限制、纯净模式或安全检测</td><td>见下面「被系统拦截」</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="steps">通用排查步骤</h2>
+<ol class="steps">
+  <li><strong>核对文件大小</strong>：到文件管理器看安装包大小，和下载页显示的对不上就是没下完。删掉重下。</li>
+  <li><strong>留出空间</strong>：安装过程需要额外空间，至少留 1 GB 以上。</li>
+  <li><strong>重新下载</strong>：换 Wi-Fi / 流量，或按 <a href="{p}start/t-slow-download.html">下载慢 / 下载失败</a> 的办法下载。</li>
+  <li><strong>允许安装未知应用</strong>：系统设置 → 应用 → 特殊权限 → 安装未知应用，给浏览器或文件管理器放行。</li>
+  <li><strong>确认不是旧包</strong>：如果之前装过别的渠道的同名应用，先备份数据再卸载旧版。</li>
+</ol>
+
+<h2 id="block">被系统拦截</h2>
+<ul>
+  <li><b>纯净模式 / 安全检测（华为、小米、OPPO、vivo 等）</b>：按弹窗提示选择「继续安装」「仍要安装」或临时关闭纯净模式；安装完可以再打开。</li>
+  <li><b>Play 保护机制</b>：提示「未知开发者」时选择「仍然安装」。</li>
+  <li><b>安装按钮点不动</b>：检查是否开了护眼 / 悬浮窗遮挡了按钮，关掉悬浮球再点。</li>
+  <li><b>企业管控 / 学生模式</b>：被系统策略禁止安装应用，需要先解除管控。</li>
+</ul>
+
+<h2 id="crash">装上了但闪退</h2>
+<ol class="steps">
+  <li>彻底退出应用（从最近任务划掉）再打开一次。</li>
+  <li>到系统设置 → 应用 → 本应用 → 存储，先「清除缓存」再试（不要点「清除数据」，会清掉偏好与任务历史）。</li>
+  <li>更新系统 WebView：部分页面依赖系统网页内核，版本太老会白屏或闪退。</li>
+  <li>打开「关于 → 诊断与日志」看最近错误；崩溃会记录到 <code>logs/last-error.txt</code>，下次启动可能弹出来。</li>
+  <li>还是闪退：把机型和系统版本、操作步骤、日志发到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>。</li>
+</ol>
+
+<h2 id="cover">覆盖安装要注意什么</h2>
+<ul>
+  <li>新版本沿用同一张签名证书，可以直接覆盖安装，<b>不用先卸载</b>，设置与任务历史会保留。</li>
+  <li>公共下载目录 <code>Download/MinewaysMobile/</code> 里的导出文件不受安装 / 卸载影响，但应用私有目录里的原始产物（<code>files/exports/</code> 等）卸载后会清空——要保留请先分享或复制出来。</li>
+  <li>提示更新时如果下载的包装不上，按上面的步骤检查文件大小和空间。</li>
+</ul>
+""",
+}
+
+PAGES["start/t-find-files.html"] = {
+    "title": "找不到导出的文件？",
+    "desc": "导出、转换、修图后的文件在哪：三步定位法、各功能产物位置速查、Android/data 进不去怎么办。",
+    "toc": [("three", "三步定位法"), ("where", "产物位置速查"), ("why", "为什么文件管理器里找不到"), ("private", "怎么取出应用私有目录里的文件")],
+    "html": """
+<h1>找不到导出的文件？</h1>
+<p class="lead">导出成功但不知道文件在哪，先按这三步找，九成都能找到。</p>
+
+<h2 id="three">三步定位法</h2>
+<ol class="steps">
+  <li><strong>看结果区</strong>：导出 / 转换完成后，页面结果区或弹窗里会写出完整路径（例如「已导出 ZIP：…」）。先照着路径找。</li>
+  <li><strong>先看公共下载目录</strong>：<code>内部存储/Download/MinewaysMobile/</code>，文件管理器里直接可见；不少功能的成品都会放到这里。</li>
+  <li><strong>再看应用私有目录</strong>：<code>Android/data/com.mineways/files/</code> 下的 <code>exports/</code>、<code>converted/</code>、<code>convert/</code> 等。Android 11 以后文件管理器默认进不去，回到功能页面点「分享 / 导出」取出，或到「关于 → 快捷入口 → 存储中心」看占用与路径说明。</li>
+</ol>
+
+<h2 id="where">产物位置速查</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>功能</th><th>产物在哪</th><th>怎么取</th></tr></thead>
+<tbody>
+<tr><td>存档转模型</td><td>ZIP 在 <code>Download/MinewaysMobile/</code>；原始 OBJ / MTL / tex 在 <code>files/exports/</code></td><td>文件管理器直接看；或页面「预览模型」「分享结果」</td></tr>
+<tr><td>基岩 ⇄ Java 转换</td><td><code>files/converted/world/</code>（转换出的世界）</td><td>转换页「打开输出目录」或「去导出模型」</td></tr>
+<tr><td>网易存档解密</td><td><code>Download/MinewaysMobile/网易存档/</code></td><td>文件管理器直接看；解密完成会自动设为当前世界</td></tr>
+<tr><td>格式转换 / 材质包转换</td><td>结果区显示的路径（<code>files/convert/</code> 或 <code>Download/</code> 下对应目录）</td><td>结果区按钮「打开输出目录」「分享」</td></tr>
+<tr><td>P3D 工程工具</td><td><code>Download/P3D/</code></td><td>文件管理器直接看</td></tr>
+<tr><td>文件保险箱</td><td><code>Download/文件保险箱/</code></td><td>文件管理器直接看</td></tr>
+<tr><td>真实世界 / 像素地图 / 稀疏文件 / 通用资源提取</td><td><code>Download/MinewaysMobile/</code> 下对应子目录</td><td>文件管理器直接看；结果区也会写路径</td></tr>
+<tr><td>GIF / 修图 / 剪辑导出 / 动作捕捉</td><td>结果区或完成提示里会写完整路径</td><td>看结果区；或在对应页面点分享</td></tr>
+<tr><td>日志与任务历史</td><td><code>files/logs/</code>、<code>files/jobs/jobs.json</code></td><td>「关于 → 诊断与日志」「关于 → 快捷入口 → 任务中心」</td></tr>
+</tbody>
+</table></div>
+<p>更完整的目录地图见 <a href="{p}start/storage.html">数据与文件位置</a>。</p>
+
+<h2 id="why">为什么文件管理器里找不到</h2>
+<ul>
+  <li><b>存在应用私有目录</b>：Android 11+ 限制了 <code>Android/data</code> 的访问，普通文件管理器看不到；用应用内分享 / 导出。</li>
+  <li><b>文件管理器没刷新</b>：下拉刷新，或退出文件管理器重进；部分机型要等几秒才显示新文件。</li>
+  <li><b>同名文件被覆盖</b>：同一功能的同名产物会覆盖旧的；需要保留就先改名或先复制走。</li>
+  <li><b>ZIP 在导出时被关掉了</b>：导出选项里 ZIP 开关关闭时只生成 <code>files/exports/</code> 里的原始产物，不生成 ZIP。</li>
+  <li><b>找错了目录</b>：有些功能写到 <code>Download/</code> 下自己的子目录（如 <code>Download/P3D/</code>），不一定在 <code>Download/MinewaysMobile/</code>。</li>
+</ul>
+
+<h2 id="private">怎么取出应用私有目录里的文件</h2>
+<ul>
+  <li><b>首选页面按钮</b>：各功能页的「分享」「导出」「打开输出目录」会通过系统分享 / 文件选择器把文件交给你，可以存到网盘、聊天工具或公共目录。</li>
+  <li><b>存储中心</b>：看得到各目录占用与说明；清缓存只清缓存目录，不会动导出产物。</li>
+  <li><b>系统文件选择器</b>：部分机型在「选择目录」界面里允许直接进入 <code>Android/data</code>，可以先把文件复制到 <code>Download</code>。</li>
+  <li><b>进阶</b>：用 Shizuku 提权后的文件管理器，或电脑 ADB 拉取（适合大文件）；普通用户优先用分享按钮。</li>
+</ul>
+""",
+}
+
+PAGES["start/t-free-space.html"] = {
+    "title": "手机空间不足怎么清理",
+    "desc": "用存储中心看清缓存与产物占用，按顺序清理，不误删导出的成果。",
+    "toc": [("look", "先看是谁占了空间"), ("order", "按顺序清理"), ("big", "常见占用大户"), ("safe", "哪些能删、哪些别删"), ("move", "把文件转移出去")],
+    "html": """
+<h1>手机空间不足怎么清理</h1>
+<p class="lead">先别乱删。工具箱的「存储中心」会把缓存和产物分开统计，照着清最安全。</p>
+
+<h2 id="look">先看是谁占了空间</h2>
+<ol class="steps">
+  <li>打开「关于 → 快捷入口 → 存储中心」。</li>
+  <li>等「正在统计…」结束，顶部会显示：本机共占用多少（缓存多少 · 产物与数据多少）、可用空间与总空间。</li>
+  <li>下面两块清单分别列出「缓存（可清理）」和「产物与数据（不会清理）」的子目录、文件数和大小。</li>
+</ol>
+
+<h2 id="order">按顺序清理</h2>
+<ol class="steps">
+  <li><strong>先清缓存</strong>：点「清理缓存 · 大小」，确认后提示「已释放 X」。清理只作用于缓存目录（图片、音频、临时转换、预览缓存），导出产物和下载文件不会被删。</li>
+  <li><strong>再清公共下载目录</strong>：到 <code>Download/MinewaysMobile/</code>，把已经导入电脑或不再需要的导出 ZIP、地图、网易存档副本删掉。</li>
+  <li><strong>清不用的转换结果</strong>：<code>files/converted/world/</code> 里的旧转换世界、<code>files/exports/</code> 里的旧 OBJ / 贴图，可以重新导出，不需要长期留。</li>
+  <li><strong>清下载的素材</strong>：音乐缓存、素材包、Blender 环境等，不用了就在对应页面或存储中心说明的目录里删。</li>
+  <li><strong>重新扫描</strong>：回到存储中心点「重新扫描」看还剩多少。</li>
+</ol>
+
+<h2 id="big">常见占用大户</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>占空间的东西</th><th>说明</th><th>能删吗</th></tr></thead>
+<tbody>
+<tr><td>导出的 OBJ + 贴图 / ZIP</td><td>范围越大、贴图模式越细（单独纹理）体积越大</td><td>能，导入电脑后删</td></tr>
+<tr><td>基岩 ⇄ Java 转换出的世界</td><td>相当于完整存一份世界</td><td>能，导出完 OBJ 后删</td></tr>
+<tr><td>真实世界地图</td><td>瓦片多时占用大</td><td>能，不用了删</td></tr>
+<tr><td>预览缓存 / 图片缓存</td><td>存储中心里的「缓存」</td><td>能，一键清理</td></tr>
+<tr><td>音乐下载与缓存</td><td>无损音乐单首就几十 MB</td><td>能，按需删</td></tr>
+<tr><td>Blender 环境</td><td>几百 MB 到 1 GB 以上</td><td>不渲染了可以删，下次用再装</td></tr>
+<tr><td>网易存档解密副本</td><td><code>Download/MinewaysMobile/网易存档/</code></td><td>能，原存档不受影响</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="safe">哪些能删、哪些别删</h2>
+<ul>
+  <li><b>放心删</b>：缓存目录、<code>Download/MinewaysMobile/</code> 里已备份的成品、旧转换结果、旧导出。</li>
+  <li><b>别乱删</b>：<code>files/world/world</code>（当前工作世界，删了要重新选存档）、<code>files/jobs/jobs.json</code>（任务历史，删了记录清空）、<code>files/logs/</code>（反馈问题时有用）。</li>
+  <li><b>删之前确认</b>：原存档还在不在；成品有没有复制到电脑或网盘。</li>
+</ul>
+
+<h2 id="move">把文件转移出去</h2>
+<ul>
+  <li>大文件优先转到电脑：用数据线拷贝 <code>Download/MinewaysMobile/</code>；私有目录里的用页面「分享」发到聊天工具或网盘。</li>
+  <li>转移完再回存储中心确认占用下降；缓存会按需重新生成，不影响使用。</li>
+</ul>
+""",
+}
+
+PAGES["start/t-find-save.html"] = {
+    "title": "存档目录怎么选",
+    "desc": "找不到 level.dat？分不清 Java、基岩和网易存档？这一页教你把目录选对。",
+    "toc": [("rule", "一句口诀"), ("where", "存档通常在哪"), ("steps", "选择器怎么点"), ("msg", "提示对照"), ("zip", "存档是压缩包怎么办")],
+    "html": """
+<h1>存档目录怎么选</h1>
+<p class="lead">选存档只认一个标志：<b>文件夹里要有 <code>level.dat</code></b>。选到这一层，剩下的应用会自己判断。</p>
+
+<h2 id="rule">一句口诀</h2>
+<ul>
+  <li>同时有 <code>level.dat</code> 和 <code>region/</code> → <b>Java 版存档</b>，可以直接导出模型。</li>
+  <li>同时有 <code>level.dat</code> 和 <code>db/</code> → <b>基岩版存档</b>，要先转成 Java 版。</li>
+  <li>网易版存档是加密的 → 用「网易存档解密」扫描导出副本。</li>
+</ul>
+
+<h2 id="where">存档通常在哪</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>版本</th><th>常见位置</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>Java 版（手机启动器）</td><td>启动器目录下的 <code>saves/&lt;世界名&gt;/</code>，或 <code>.minecraft/saves/&lt;世界名&gt;/</code></td><td>含 <code>level.dat</code>、<code>region/</code>；世界名文件夹就是存档根目录</td></tr>
+<tr><td>基岩版</td><td><code>Android/data/com.mojang.minecraftpe/files/games/com.mojang/minecraftWorlds/&lt;世界ID&gt;/</code>，或 <code>games/com.mojang/minecraftWorlds/&lt;世界ID&gt;/</code></td><td>含 <code>level.dat</code>、<code>db/</code>；世界 ID 是数字字母串，不是显示名</td></tr>
+<tr><td>网易版</td><td>网易客户端的私有目录</td><td>普通方式看不到也读不了，用「网易存档解密」页扫描</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="steps">选择器怎么点</h2>
+<ol class="steps">
+  <li>在功能页点「选择存档目录」，系统会打开文件夹选择器。</li>
+  <li>一层层进入，直到看到 <code>level.dat</code> 所在的文件夹（Java 版同层还有 <code>region</code> 文件夹，基岩版有 <code>db</code> 文件夹）。</li>
+  <li>确认当前就在这一层，点「使用此文件夹 / 选择当前文件夹」。</li>
+  <li>回到应用，结果区显示「世界目录已就绪」并列出存档信息，就选对了。</li>
+</ol>
+<div class="callout"><b>看不到 <code>Android/data</code>？</b>Android 11 以后系统限制了访问：可以先用 Shizuku 提权扫描（网易存档页有入口），或把整个世界文件夹复制到 <code>Download</code> 这类可见目录再选。也可以在应用提示「选错层级」时看它给出的判断。</div>
+
+<h2 id="msg">提示对照</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>看到提示</th><th>说明</th><th>怎么做</th></tr></thead>
+<tbody>
+<tr><td>这层目录里没有 level.dat</td><td>选到了上级目录或世界内部子目录</td><td>再往里或往外找，选到有 <code>level.dat</code> 的那一层</td></tr>
+<tr><td>检测到 db/，是基岩版存档</td><td>只有 <code>db/</code> 没有 <code>region/</code></td><td>先去「基岩 → Java 转换」转成 Java 版，或用页面上的「去转换」</td></tr>
+<tr><td>缺少 region/</td><td>可能是选高了，或不是完整的 Java 存档</td><td>确认选的是世界文件夹本身，不是 <code>saves/</code> 总目录</td></tr>
+<tr><td>网易加密 / 解密未完成</td><td>网易存档还没解密</td><td>到「网易存档解密」导出副本，再选副本目录</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="zip">存档是压缩包怎么办</h2>
+<ol class="steps">
+  <li>先用文件管理器 / 解压工具把压缩包解压到 <code>Download</code> 等可见目录。</li>
+  <li>看解压出来的结构：如果多套了一层文件夹，进到含 <code>level.dat</code> 的那一层。</li>
+  <li>再按上面的步骤选目录。</li>
+</ol>
+<p>选好之后的操作见 <a href="{p}start/flow-model.html">存档转模型</a> 或 <a href="{p}start/flow-convert.html">基岩转 Java</a>。</p>
+""",
+}
+
+PAGES["start/t-shizuku.html"] = {
+    "title": "Shizuku 从零安装与授权",
+    "desc": "哪些功能需要 Shizuku、怎么安装、无线调试或 ADB 怎么启动服务、怎么给工具箱授权。",
+    "toc": [("what", "它是什么、哪些功能要用"), ("install", "安装"), ("start", "启动服务"), ("auth", "回到工具箱授权"), ("stop", "服务停了怎么办"), ("safe", "安全提醒")],
+    "html": """
+<h1>Shizuku 从零安装与授权</h1>
+<p class="lead">Shizuku 是一个帮你「临时借 ADB 权限」的工具。只有少数功能需要它，不装完全不影响其他功能。</p>
+
+<h2 id="what">它是什么、哪些功能要用</h2>
+<p>安卓对应用访问别的应用目录、系统设置管得很严。Shizuku 通过无线调试或电脑 ADB 启动一个服务，让应用在得到你允许后执行少量高权限操作。需要它的功能：</p>
+<ul>
+  <li>网易存档提权扫描（访问 <code>Android/data</code> 里的存档）</li>
+  <li>Blender 渲染（安装环境、执行渲染）</li>
+  <li>本地播放器全盘扫描（找深藏在私有目录里的音频）</li>
+  <li>AstrBot 机器人部署</li>
+  <li>棱镜玩机的一键锁屏、写设置等</li>
+  <li>安全守护的部分自愈操作</li>
+</ul>
+
+<h2 id="install">第 1 步 · 安装</h2>
+<ol class="steps">
+  <li>在应用商店搜索「Shizuku」安装（开发者 RikkaApps），或从官方 GitHub 仓库下载安装。</li>
+  <li>安装后打开 Shizuku，按首页提示查看服务状态（通常是「未运行」）。</li>
+</ol>
+
+<h2 id="start">第 2 步 · 启动服务</h2>
+<p><b>方式 A：无线调试（Android 11 及以上，不需要电脑）</b></p>
+<ol class="steps">
+  <li>系统设置 → 关于手机 → 连续点「版本号」打开开发者选项。</li>
+  <li>开发者选项里打开「无线调试」（手机需连 Wi-Fi）。</li>
+  <li>回到 Shizuku，点「通过无线调试启动」，按应用内向导操作：在通知栏的无线调试配对通知里拿到配对码，输入到 Shizuku 的配对框。</li>
+  <li>配对成功后点启动，首页状态变成「正在运行」即可。</li>
+</ol>
+<p><b>方式 B：电脑 ADB（Android 8–10 或无线调试不可用时）</b></p>
+<ol class="steps">
+  <li>电脑安装 ADB 工具，手机用数据线连电脑并打开「USB 调试」。</li>
+  <li>按 Shizuku 应用内「通过连接电脑启动」的提示，在电脑终端执行官方启动命令：<br><code>adb shell sh /storage/emulated/0/Android/data/moe.shizuku.privileged.api/start.sh</code></li>
+  <li>执行成功后 Shizuku 显示「正在运行」。</li>
+</ol>
+
+<h2 id="auth">第 3 步 · 回到工具箱授权</h2>
+<ol class="steps">
+  <li>打开需要 Shizuku 的功能（例如「网易存档解密」），页面会弹出授权请求。</li>
+  <li>点允许；如果之前拒绝过，到 Shizuku 应用里的「已授权应用」列表里给本应用打开开关。</li>
+  <li>回到功能页重试一次即可。</li>
+</ol>
+
+<h2 id="stop">服务停了怎么办</h2>
+<ul>
+  <li>重启手机、关闭无线调试或系统清理后台后，Shizuku 服务会停止——这是正常现象。</li>
+  <li>重新打开 Shizuku 再启动一次（无线调试方式通常几秒就好），不需要重装。</li>
+  <li>提示「未授权 / 服务未运行」时，先确认 Shizuku 首页显示「正在运行」，再回应用重试。</li>
+</ul>
+
+<h2 id="safe">安全提醒</h2>
+<ul>
+  <li>只从官方渠道（应用商店或 RikkaApps 官方仓库）安装 Shizuku。</li>
+  <li>只给信任的应用授权；不用相关功能时可以直接停止 Shizuku 服务。</li>
+  <li>Shizuku 只是借权限，不会替应用上传数据；工具箱的本地功能仍然在手机本地处理。</li>
+</ul>
+""",
+}
+
+PAGES["start/t-import-3d.html"] = {
+    "title": "模型导出后怎么打开",
+    "desc": "导出的 OBJ 模型怎么在手机和电脑上打开、贴图丢失怎么办、模型太大卡顿怎么处理。",
+    "toc": [("unzip", "先解压，别只拿 OBJ"), ("phone", "在手机上打开"), ("pc", "在电脑上打开"), ("texture", "贴图丢了怎么办"), ("slow", "模型太大 / 打开很卡")],
+    "html": """
+<h1>模型导出后怎么打开</h1>
+<p class="lead">导出得到的是一个压缩包（ZIP），里面是 OBJ 模型、MTL 材质和贴图文件夹。三者要放在一起才能正确显示贴图。</p>
+
+<h2 id="unzip">先解压，别只拿 OBJ</h2>
+<ol class="steps">
+  <li>到 <code>Download/MinewaysMobile/</code> 找到 <code>mineways_export-时间.zip</code>。</li>
+  <li>用文件管理器解压到一个文件夹，确认里面有：
+    <ul>
+      <li><code>mineways_export.obj</code>（模型形状）</li>
+      <li><code>mineways_export.mtl</code>（材质定义）</li>
+      <li><code>tex/</code> 文件夹（贴图图片）</li>
+    </ul>
+  </li>
+  <li>保持这三个在同一目录，不要改名，也不要单独把 OBJ 发走——只发 OBJ 会没有贴图。</li>
+</ol>
+
+<h2 id="phone">在手机上打开</h2>
+<ul>
+  <li><b>应用内 3D 预览</b>：在「存档转模型」页点「预览模型（自动贴图）」，或在「3D 预览」功能里打开最近一次导出 / 选择 ZIP，切线框、看贴图、自动旋转都在里面。</li>
+  <li><b>Prisma3D</b>：导入 OBJ 做动画。导出前在「导出选项」里打开「适配 Prisma3D」，可以避免模型过曝。</li>
+  <li><b>其他 3D 查看器</b>：支持 OBJ 的手机查看器都能打开，记得把贴图目录一起放进去。</li>
+</ul>
+
+<h2 id="pc">在电脑上打开</h2>
+<ul>
+  <li><b>Blender</b>：文件 → 导入 → Wavefront (.obj)，选中 <code>.obj</code> 文件；确认勾选了「按 MTL 导入材质」，贴图会自动按 <code>tex/</code> 相对路径找到。导入后如果模型特别小或方向不对，在导入面板调整缩放与坐标轴（Y 向上 / Z 向上）。</li>
+  <li><b>其他软件</b>：3ds Max、Maya、C4D 等支持 OBJ 的软件同理，导入时把 <code>.mtl</code> 和 <code>tex/</code> 放在同目录。</li>
+  <li><b>只查看不改</b>：Windows 自带的 3D 查看器或在线 OBJ 查看器也能打开，但贴图支持不一定完整。</li>
+</ul>
+
+<h2 id="texture">贴图丢了怎么办</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>现象</th><th>原因</th><th>解决</th></tr></thead>
+<tbody>
+<tr><td>模型是白的 / 灰的</td><td>只复制了 OBJ，没带 MTL 和 tex 目录</td><td>把整个解压文件夹一起移动或导入</td></tr>
+<tr><td>提示找不到贴图</td><td>MTL 里的路径和实际文件位置不一致，或改过文件名</td><td>恢复原目录结构与文件名；不要重命名 <code>tex/</code></td></tr>
+<tr><td>电脑上能看到贴图、手机上看不到</td><td>查看器不支持 MTL 或相对路径</td><td>换支持 OBJ+MTL 的查看器，或用应用内 3D 预览</td></tr>
+<tr><td>贴图错位 / 花掉</td><td>导出时贴图模式选得不对，或自定义材质包没对上</td><td>重新导出，材质与纹理先选默认的「整幅大图」再试</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="slow">模型太大 / 打开很卡</h2>
+<ul>
+  <li><b>缩小导出范围</b>：只框住建筑，不要整张地图。</li>
+  <li><b>开启面数简化</b>：合并共面，模型明显变小，细节要求高时再关。</li>
+  <li><b>选面剔除方案</b>：默认「标准」即可；不需要被遮挡的面就保持默认。</li>
+  <li><b>贴图模式</b>：「单独纹理」会产生很多小图，文件数量多；一般用默认的整幅大图更省事。</li>
+  <li><b>分区导出</b>：超大建筑分几块导出，在电脑里再合并。</li>
+</ul>
+""",
+}
+
+PAGES["start/t-update.html"] = {
+    "title": "更新提示与覆盖安装",
+    "desc": "启动时的更新提示是什么意思、能不能跳过、怎么下载安装新版、更新后数据会不会丢。",
+    "toc": [("gate", "启动时的两种提示"), ("skip", "提示更新能不能跳过"), ("do", "怎么更新"), ("keep", "覆盖安装会丢数据吗"), ("after", "更新之后")],
+    "html": """
+<h1>更新提示与覆盖安装</h1>
+<p class="lead">启动时如果检测到新版本，会按更新说明的写法给出提示：大多数时候只是提醒，可以直接跳过；只有开发者标记为强制更新时才会拦截启动。</p>
+
+<h2 id="gate">启动时的两种提示</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>提示</th><th>行为</th><th>你该怎么做</th></tr></thead>
+<tbody>
+<tr><td>提示更新（普通）</td><td>告诉你新版本有什么变化，可以直接关闭继续用旧版</td><td>想更新就点下载；不想更新就关掉</td></tr>
+<tr><td>强制更新</td><td>拦截启动，必须安装新版才能进入</td><td>按提示下载安装新版</td></tr>
+</tbody>
+</table></div>
+<ul>
+  <li>更新信息会优先联网获取；网络不通时会读取备用策略文件，仍然失败就按放行处理，不会把你拦在门外。</li>
+  <li>检查更新失败不代表应用坏了，可以照常使用离线功能。</li>
+</ul>
+
+<h2 id="skip">提示更新能不能跳过</h2>
+<ul>
+  <li>可以。提示更新时直接关闭弹窗或按返回，就能继续用当前版本。</li>
+  <li>建议还是尽量更新：新版本通常修复了问题和兼容性。</li>
+</ul>
+
+<h2 id="do">怎么更新</h2>
+<ol class="steps">
+  <li>在更新提示里点下载，会打开新版本的下载链接（GitHub Release）。</li>
+  <li>下载慢或打不开：看 <a href="{p}start/t-slow-download.html">下载慢 / 下载失败</a> 与 <a href="{p}start/t-github-access.html">GitHub 访问不了</a>。</li>
+  <li>下载完成后直接点安装包安装，<b>不需要先卸载旧版</b>。</li>
+  <li>安装失败：看 <a href="{p}start/t-install-fail.html">安装失败与解析包错误</a>。</li>
+</ol>
+
+<h2 id="keep">覆盖安装会丢数据吗</h2>
+<ul>
+  <li><b>不会丢</b>：应用设置、任务历史、偏好都保留；公共下载目录 <code>Download/MinewaysMobile/</code> 里的导出文件不受影响。</li>
+  <li><b>注意</b>：只有「卸载重装」才会清空应用私有目录（<code>files/exports/</code>、<code>files/converted/</code>、日志与任务记录）。遇到安装问题优先覆盖安装或重新下载，不要直接卸载。</li>
+  <li>如果确实要卸载（例如签名冲突），先把重要产物通过页面「分享 / 导出」或复制到 <code>Download</code>。</li>
+</ul>
+
+<h2 id="after">更新之后</h2>
+<ol class="steps">
+  <li>打开「关于」页，看顶部身份卡显示的版本号是不是新版。</li>
+  <li>首次启动稍慢是正常现象（要重建缓存、检查配置）。</li>
+  <li>如果发现某个入口不见了，可能是该功能被临时下架，不是更新弄丢了；恢复后会自动回来。</li>
+  <li>更新后遇到问题：带版本号、操作步骤和日志反馈到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>。</li>
+</ol>
 """,
 }

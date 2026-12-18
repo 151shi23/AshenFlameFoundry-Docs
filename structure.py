@@ -105,6 +105,17 @@ START_GROUPS = [
         ("基岩转 Java", "start/flow-convert.html"),
         ("网易存档", "start/flow-netease.html"),
     ]),
+    ("start-tutorials", "实用教程", "下载慢、GitHub 打不开、装不上、找不到文件……常见麻烦的解决步骤", [
+        ("下载慢 / 下载失败", "start/t-slow-download.html"),
+        ("GitHub 访问不了", "start/t-github-access.html"),
+        ("安装失败与解析包错误", "start/t-install-fail.html"),
+        ("找不到导出的文件", "start/t-find-files.html"),
+        ("手机空间不足怎么清", "start/t-free-space.html"),
+        ("存档目录怎么选", "start/t-find-save.html"),
+        ("Shizuku 从零安装", "start/t-shizuku.html"),
+        ("模型导出后怎么打开", "start/t-import-3d.html"),
+        ("更新提示与覆盖安装", "start/t-update.html"),
+    ]),
     ("start-help", "词典与问答", "看不懂的词、最常见的疑问", [
         ("术语表", "start/glossary.html"),
         ("常见问题", "start/faq.html"),

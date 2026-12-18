@@ -551,11 +551,15 @@ def build_home():
     quick = [
         ("存档转模型", "把 Java 存档导出成带贴图的 OBJ", "local/world/save-to-model.html"),
         ("基岩转 Java", "基岩版存档先转 Java 再导出", "start/flow-convert.html"),
+        ("下载慢 / 下载失败", "换网络、镜像与断点续传", "start/t-slow-download.html"),
+        ("GitHub 访问不了", "浏览器打不开、下载不了怎么办", "start/t-github-access.html"),
+        ("安装失败", "解析包错误、签名冲突与系统拦截", "start/t-install-fail.html"),
+        ("找不到导出的文件", "三步定位与产物位置速查", "start/t-find-files.html"),
         ("上架资源", "把地图、模型、材质投稿到资源广场", "advanced/publish-resource.html"),
         ("推荐收录网站", "把你觉得好用的站点推荐过来", "advanced/submit-site.html"),
         ("新增本地功能", "开发者一条声明接入新功能", "advanced/local-feature.html"),
-        ("任务中心", "看进度、取消、重试后台任务", "local/about/job-center.html"),
         ("术语表", "不认识的词在这里查", "start/glossary.html"),
+        ("常见问题", "第一次用最常问的十个问题", "start/faq.html"),
         ("联系与反馈", "邮箱、反馈模板与响应说明", "contribute/contact.html"),
     ]
     quick_html = "".join(
@@ -589,7 +593,7 @@ def build_home():
 </section>
 
 <section class="home-block">
-  <div class="block-head"><h2>常用入口</h2><p>被问得最多的八个页面。</p></div>
+  <div class="block-head"><h2>常用入口</h2><p>被问得最多的几个页面。</p></div>
   <div class="quick-grid">{quick_html}</div>
 </section>
 

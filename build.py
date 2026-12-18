@@ -521,6 +521,7 @@ def page_shell(rel_path, title, desc, body, toc=None, active="", jsonld=None, ed
 <meta property="og:url" content="{esc(abs_url(rel_path))}">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<meta name="msvalidate.01" content="213AA91B19479FCCCD53052372A404ED">
 <link rel="icon" type="image/png" sizes="32x32" href="{prefix}assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="{prefix}assets/favicon-64.png">
 <link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png">

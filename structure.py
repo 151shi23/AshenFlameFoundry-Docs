@@ -3,6 +3,10 @@
 
 导航树、面包屑、上一页 / 下一页、目录索引、llms.txt 全部由这份结构生成。
 新增文档时：在 pages.py 写页面，再在下面的分组里加一条即可。
+
+约定：
+- 每个分组是 (id, 标题, 一句话说明, [(页面标题, 页面路径), ...])。
+- 「插件开发」是预留分类：页面已建好骨架，等插件机制正式开放后再补细节。
 """
 
 # 本地功能：小分类（子分类）→ 功能 slug
@@ -64,7 +68,6 @@ WEB_GROUPS = [
 ]
 
 # 报错排查：小分类分组 → 全局报错分组（按 GLOBAL_ERRORS 下标）
-# (slug, 分组标题, 一句话说明)
 ERROR_GROUPS = [
     ("startup", "启动与权限", "安装、更新闸门、权限申请与 Shizuku", [
         ("install", "安装与启动", 0),
@@ -85,21 +88,60 @@ ERROR_GROUPS = [
     ]),
 ]
 
-# 开始使用：小分类分组
+# 新手上路：小分类分组
 START_GROUPS = [
-    ("start-basics", "基础", [
-        ("概览", "index.html"),
+    ("start-guide", "入门", "先认识它，再动手装", [
+        ("这是什么", "start/what-is.html"),
+        ("5 分钟上手", "start/quickstart.html"),
         ("安装与更新", "start/install.html"),
         ("界面与导航", "start/ui.html"),
     ]),
-    ("start-setup", "配置", [
-        ("权限与兼容", "start/permissions.html"),
+    ("start-setup", "配置", "权限、文件位置，一次配好", [
+        ("权限与 Shizuku", "start/permissions.html"),
         ("数据与文件位置", "start/storage.html"),
     ]),
-    ("start-flows", "上手流程", [
+    ("start-flows", "跟着做", "三条最常见的使用路线，照着点就行", [
         ("存档转模型", "start/flow-model.html"),
         ("基岩转 Java", "start/flow-convert.html"),
         ("网易存档", "start/flow-netease.html"),
+    ]),
+    ("start-help", "词典与问答", "看不懂的词、最常见的疑问", [
+        ("术语表", "start/glossary.html"),
+        ("常见问题", "start/faq.html"),
+    ]),
+]
+
+# 进阶与发布：小分类分组
+ADVANCED_GROUPS = [
+    ("adv-collect", "资源与收录", "把资源上架到资源广场，或推荐一个好用的网站", [
+        ("上架资源（投稿流程）", "advanced/publish-resource.html"),
+        ("资源条目与协议字段", "advanced/resource-schema.html"),
+        ("推荐收录在线网站", "advanced/submit-site.html"),
+    ]),
+    ("adv-release", "发版", "从改版本号到签名出包、写更新说明", [
+        ("版本发布流程", "advanced/release.html"),
+    ]),
+    ("adv-dev", "二次开发", "本地功能层、任务中心、统一 Kit 与主题令牌", [
+        ("新增 / 下架本地功能", "advanced/local-feature.html"),
+        ("接入任务中心", "advanced/jobcenter-dev.html"),
+        ("统一层 Kit", "advanced/kits.html"),
+        ("界面与主题令牌", "advanced/ui-theme.html"),
+    ]),
+]
+
+# 插件开发（预留分类）：小分类分组
+PLUGIN_GROUPS = [
+    ("plugin-start", "开始", "插件机制的方向与边界（预留）", [
+        ("插件机制概览", "plugin/overview.html"),
+        ("插件清单规范（草案）", "plugin/manifest.html"),
+    ]),
+    ("plugin-ref", "参考", "生命周期、权限与接口草案", [
+        ("生命周期与权限", "plugin/lifecycle.html"),
+        ("插件 API 参考（草案）", "plugin/api.html"),
+    ]),
+    ("plugin-publish", "发布", "打包、发布与审核", [
+        ("打包与发布", "plugin/publish.html"),
+        ("审核规范", "plugin/review.html"),
     ]),
 ]
 
@@ -111,14 +153,17 @@ CONTRIBUTE_GROUPS = [
     ]),
     ("project", "关于项目", [
         ("署名与许可", "contribute/credits.html"),
+        ("联系与反馈", "contribute/contact.html"),
     ]),
 ]
 
 # 大分类简介（首页与分区索引使用）
 SECTION_DESC = {
-    "start": "安装、界面、权限与三条推荐上手路径。",
+    "start": "第一次用先看这里：这是什么、怎么装、怎么点，以及三条最常见的使用路线。",
     "local": "50 个本机功能，按 6 个小分类、16 个子分类组织，每项一页。",
     "online": "132 个在线站点，分 3 组、11 类，附原始链接。",
+    "advanced": "面向维护者与创作者：上架资源、推荐收录网站、发版流程与二次开发接口。",
+    "plugin": "预留分类：插件机制尚未开放，这里先放规划、草案与接入约定。",
     "errors": "按现象查原因：9 个分组覆盖常见报错与处理办法。",
-    "contribute": "如何修改文档、写作规范、署名口径与许可。",
+    "contribute": "如何修改文档、写作规范、署名口径、联系方式与许可。",
 }

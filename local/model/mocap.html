@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "动作捕捉", "description": "把手机画面里的人变成 Blockbench / 基岩版动画：相机 33 关节点实时解算成五骨骼 .animation.json，也可用 CSV 解算、编辑或预览 JSON；另有单设备旋转矢量传感器模式（手持物品动作），并可同时导出 Blender BVH。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/mocap.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "模型与 3D 创作 / 动画与渲染", "keywords": ["动作捕捉", "mocap", "模型与 3D 创作", "动画与渲染", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "模型与 3D 创作", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html"}, {"@type": "ListItem", "position": 4, "name": "动画与渲染", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html#anim"}, {"@type": "ListItem", "position": 5, "name": "动作捕捉", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/mocap.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "动作捕捉", "description": "把手机画面里的人变成 Blockbench / 基岩版动画：相机 33 关节点实时解算成五骨骼 .animation.json，也可用 CSV 解算、编辑或预览 JSON；另有单设备旋转矢量传感器模式（手持物品动作），并可同时导出 Blender BVH。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/mocap.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "模型与 3D 创作 / 动画与渲染", "keywords": ["动作捕捉", "mocap", "模型与 3D 创作", "动画与渲染", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "模型与 3D 创作", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html"}, {"@type": "ListItem", "position": 4, "name": "动画与渲染", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html#anim"}, {"@type": "ListItem", "position": 5, "name": "动作捕捉", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/mocap.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -29,7 +29,7 @@
     <span class="brand-name">AshenFlame Foundry</span>
     <span class="brand-sub">文档</span>
   </a>
-  <nav class="topnav" aria-label="主导航"><a class="topnav-link" href="../../index.html">开始使用</a><a class="topnav-link is-active" href="../../local/index.html">本地功能</a><a class="topnav-link" href="../../online/index.html">在线工具</a><a class="topnav-link" href="../../errors/index.html">报错排查</a><a class="topnav-link" href="../../contribute/index.html">参与贡献</a></nav>
+  <nav class="topnav" aria-label="主导航"><a class="topnav-link" href="../../start/index.html">新手上路</a><a class="topnav-link is-active" href="../../local/index.html">功能手册</a><a class="topnav-link" href="../../online/index.html">在线工具</a><a class="topnav-link" href="../../advanced/index.html">进阶与发布</a><a class="topnav-link" href="../../plugin/index.html">插件开发</a><a class="topnav-link" href="../../errors/index.html">报错排查</a><a class="topnav-link" href="../../contribute/index.html">参与贡献</a></nav>
   <div class="topbar-spacer"></div>
   <div class="search" role="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
@@ -46,27 +46,33 @@
   <aside class="sidebar" id="sidebar" aria-label="文档目录">
     <nav class="nav" aria-label="文档导航">
 <div class="nav-sec">
-<a class="nav-sec-link" href="../../index.html">开始使用</a>
-<details class="nav-group"><summary><span class="sg-title">基础</span></summary>
+<a class="nav-sec-link" href="../../start/index.html">新手上路</a>
+<details class="nav-group"><summary><span class="sg-title">入门</span></summary>
 <div class="nav-group-body">
-<a class="nav-link" href="../../index.html">概览</a>
+<a class="nav-link" href="../../start/what-is.html">这是什么</a>
+<a class="nav-link" href="../../start/quickstart.html">5 分钟上手</a>
 <a class="nav-link" href="../../start/install.html">安装与更新</a>
 <a class="nav-link" href="../../start/ui.html">界面与导航</a>
 </div></details>
 <details class="nav-group"><summary><span class="sg-title">配置</span></summary>
 <div class="nav-group-body">
-<a class="nav-link" href="../../start/permissions.html">权限与兼容</a>
+<a class="nav-link" href="../../start/permissions.html">权限与 Shizuku</a>
 <a class="nav-link" href="../../start/storage.html">数据与文件位置</a>
 </div></details>
-<details class="nav-group"><summary><span class="sg-title">上手流程</span></summary>
+<details class="nav-group"><summary><span class="sg-title">跟着做</span></summary>
 <div class="nav-group-body">
 <a class="nav-link" href="../../start/flow-model.html">存档转模型</a>
 <a class="nav-link" href="../../start/flow-convert.html">基岩转 Java</a>
 <a class="nav-link" href="../../start/flow-netease.html">网易存档</a>
 </div></details>
+<details class="nav-group"><summary><span class="sg-title">词典与问答</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../start/glossary.html">术语表</a>
+<a class="nav-link" href="../../start/faq.html">常见问题</a>
+</div></details>
 </div>
 <div class="nav-sec">
-<a class="nav-sec-link" href="../../local/index.html">本地功能手册</a>
+<a class="nav-sec-link" href="../../local/index.html">功能手册</a>
 <details class="nav-group"><summary><span class="sg-title">存档与世界</span><span class="nav-count">8</span></summary>
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
@@ -176,6 +182,44 @@
 </div></details>
 </div>
 <div class="nav-sec">
+<a class="nav-sec-link" href="../../advanced/index.html">进阶与发布</a>
+<details class="nav-group"><summary><span class="sg-title">资源与收录</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../advanced/publish-resource.html">上架资源（投稿流程）</a>
+<a class="nav-link" href="../../advanced/resource-schema.html">资源条目与协议字段</a>
+<a class="nav-link" href="../../advanced/submit-site.html">推荐收录在线网站</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">发版</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../advanced/release.html">版本发布流程</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">二次开发</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../advanced/local-feature.html">新增 / 下架本地功能</a>
+<a class="nav-link" href="../../advanced/jobcenter-dev.html">接入任务中心</a>
+<a class="nav-link" href="../../advanced/kits.html">统一层 Kit</a>
+<a class="nav-link" href="../../advanced/ui-theme.html">界面与主题令牌</a>
+</div></details>
+</div>
+<div class="nav-sec">
+<a class="nav-sec-link" href="../../plugin/index.html">插件开发<span class="nav-tag">预留</span></a>
+<details class="nav-group"><summary><span class="sg-title">开始</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../plugin/overview.html">插件机制概览</a>
+<a class="nav-link" href="../../plugin/manifest.html">插件清单规范（草案）</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">参考</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../plugin/lifecycle.html">生命周期与权限</a>
+<a class="nav-link" href="../../plugin/api.html">插件 API 参考（草案）</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">发布</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../plugin/publish.html">打包与发布</a>
+<a class="nav-link" href="../../plugin/review.html">审核规范</a>
+</div></details>
+</div>
+<div class="nav-sec">
 <a class="nav-sec-link" href="../../errors/index.html">报错排查</a>
 <details class="nav-group"><summary><span class="sg-title">启动与权限</span></summary>
 <div class="nav-group-body">
@@ -209,12 +253,14 @@
 <details class="nav-group"><summary><span class="sg-title">关于项目</span></summary>
 <div class="nav-group-body">
 <a class="nav-link" href="../../contribute/credits.html">署名与许可</a>
+<a class="nav-link" href="../../contribute/contact.html">联系与反馈</a>
 </div></details>
 </div>
 </nav>
     <div class="side-cta">
       <div class="side-cta-title">参与改进</div>
       <a href="../../contribute/index.html">贡献指南</a>
+      <a href="../../contribute/contact.html">联系与反馈</a>
       <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener">修改此界面</a>
       <a href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener">GitHub 仓库</a>
     </div>
@@ -222,8 +268,8 @@
   <div class="content-col">
     <main class="content" id="content">
 
-<nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html">模型与 3D 创作</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html#anim">动画与渲染</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">动作捕捉</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html">模型与 3D 创作</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html#anim">动画与渲染</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">动作捕捉</span></nav>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>动作捕捉</h1>
 <p class="lead">把手机画面里的人变成 Blockbench / 基岩版动画：相机 33 关节点实时解算成五骨骼 <code>.animation.json</code>，也可用 CSV 解算、编辑或预览 JSON；另有单设备旋转矢量传感器模式（手持物品动作），并可同时导出 Blender BVH。</p>
@@ -233,8 +279,14 @@
   <code>mocap</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「动作捕捉」。</div></div>
-<h2 id="requires">前提条件</h2>
-<ul class="req-list"><li>实时采集需要相机权限；单设备传感器模式需要设备有旋转矢量传感器（没有会提示「这台设备没有旋转矢量传感器，无法做单设备动捕」）。</li><li>首次使用会准备本地模型资源（<code>mocap-models</code> 资源包），离线运行。</li></ul><h2 id="steps">操作步骤</h2>
+<div class="beginner-bar">
+  <span>第一次用这个功能？</span>
+  <a href="../../start/quickstart.html">先看 5 分钟上手</a>
+  <a href="../../start/glossary.html">有不懂的词</a>
+  <a href="../../errors/index.html">遇到报错</a>
+</div>
+<h2 id="requires">开始前准备</h2>
+<ul class="req-list"><li>实时采集需要相机权限；单设备传感器模式需要设备有旋转矢量传感器（没有会提示「这台设备没有旋转矢量传感器，无法做单设备动捕」）。</li><li>首次使用会准备本地模型资源（<code>mocap-models</code> 资源包），离线运行。</li></ul><h2 id="steps">一步一步做</h2>
 <ol class="steps"><li>「实时采集」：点「开始实时采集」并允许相机权限。页面提示「对准全身，人占画面高 60% 以上。先看骨架是否稳定（红线=被遮挡/不可见），再开始录制。」，录制后停止即可生成。</li><li>「已有文件」：可读入 CSV 解算，或读入已有 <code>.animation.json</code> 直接编辑/预览；状态会显示读到多少帧。</li><li>「单设备传感器」：展开后点「开始校准 + 采集」，把手机当角色手里的武器/物品，先静止 2 秒校准，再按提示做动作；可勾「手机倒装（顶端朝肩 / 髋）」，结束时点「停止并生成 JSON」。</li><li>在「生成设置」里调整：跳跃位移写进 <code>body.position</code>、手指细分（手掌 + 五指）、超高精度（逐帧 / 3 位小数）、平滑插值（catmullrom）、覆盖前序动画、不循环时保持末帧、同时导出 Blender BVH（6 骨骼）、动画名（如 <code>walk</code>）、是否循环。</li><li>不做相机采集也可点「模型自检（不用相机）」验证本地模型与推理是否正常。</li><li>生成完成后状态显示帧数、骨骼、时长、重采样率、最大角速度与断档次数等；点「打开输出目录」查看产物。</li></ol><h2 id="outputs">输出与产物</h2>
 <ul><li>动画文件：<code>Android/data/com.mineways/files/mocap/</code> 下的 <code>mocap_<名称>_<时间>.animation.json</code>（传感器模式为 <code>mocap_sensor_<肢体>_<时间>.animation.json</code>）；勾选 BVH 时同目录另有 <code>.bvh</code>。</li><li>编辑/解算用的中间文件在应用缓存 <code>cache/mocap_in.csv</code>、<code>cache/mocap_edit_in.json</code>。</li></ul><h2 id="tips">实用技巧</h2>
 <ul><li>拍摄时全身入画、距离 1.5～2.5 米、光线均匀，骨架红线越少结果越稳。</li><li>生成后提示「生成成功但规范自检未通过」说明关键帧/骨骼结构可能有小问题，可先拿进 Blockbench 或游戏里验证，再调生成设置。</li><li>单设备模式校准 2 秒内必须静止，否则姿态基准会歪。</li><li>超高精度与手指细分会显著增大 JSON 体积，不追求细节就关掉。</li></ul><h2 id="errors">常见报错</h2>
@@ -245,7 +297,7 @@
     </main>
     <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../../local/model/ysm-decrypt.html"><span>上一页</span>YSM 解密</a><a class="pager-next" href="../../local/model/ai-animation.html"><span>下一页</span>AI 动画助手</a></nav>
     <footer class="page-foot">
-      <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
+      <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/model.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
@@ -253,7 +305,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

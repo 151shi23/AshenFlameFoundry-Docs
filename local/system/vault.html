@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "文件保险箱", "description": "用口令 + 本机密钥双因子加密任意文件为 .寂密 容器，或把 .寂密 解密回明文；密码学全程离线（Argon2id），密钥只保存在本机，可导出迁移。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/vault.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "系统工具与进阶玩法 / 文件与存储", "keywords": ["文件保险箱", "vault", "系统工具与进阶玩法", "文件与存储", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "系统工具与进阶玩法", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html"}, {"@type": "ListItem", "position": 4, "name": "文件与存储", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html#files"}, {"@type": "ListItem", "position": 5, "name": "文件保险箱", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/vault.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "文件保险箱", "description": "用口令 + 本机密钥双因子加密任意文件为 .寂密 容器，或把 .寂密 解密回明文；密码学全程离线（Argon2id），密钥只保存在本机，可导出迁移。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/vault.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "系统工具与进阶玩法 / 文件与存储", "keywords": ["文件保险箱", "vault", "系统工具与进阶玩法", "文件与存储", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "系统工具与进阶玩法", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html"}, {"@type": "ListItem", "position": 4, "name": "文件与存储", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html#files"}, {"@type": "ListItem", "position": 5, "name": "文件保险箱", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/vault.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -29,7 +29,7 @@
     <span class="brand-name">AshenFlame Foundry</span>
     <span class="brand-sub">文档</span>
   </a>
-  <nav class="topnav" aria-label="主导航"><a class="topnav-link" href="../../index.html">开始使用</a><a class="topnav-link is-active" href="../../local/index.html">本地功能</a><a class="topnav-link" href="../../online/index.html">在线工具</a><a class="topnav-link" href="../../errors/index.html">报错排查</a><a class="topnav-link" href="../../contribute/index.html">参与贡献</a></nav>
+  <nav class="topnav" aria-label="主导航"><a class="topnav-link" href="../../start/index.html">新手上路</a><a class="topnav-link is-active" href="../../local/index.html">功能手册</a><a class="topnav-link" href="../../online/index.html">在线工具</a><a class="topnav-link" href="../../advanced/index.html">进阶与发布</a><a class="topnav-link" href="../../plugin/index.html">插件开发</a><a class="topnav-link" href="../../errors/index.html">报错排查</a><a class="topnav-link" href="../../contribute/index.html">参与贡献</a></nav>
   <div class="topbar-spacer"></div>
   <div class="search" role="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
@@ -46,27 +46,33 @@
   <aside class="sidebar" id="sidebar" aria-label="文档目录">
     <nav class="nav" aria-label="文档导航">
 <div class="nav-sec">
-<a class="nav-sec-link" href="../../index.html">开始使用</a>
-<details class="nav-group"><summary><span class="sg-title">基础</span></summary>
+<a class="nav-sec-link" href="../../start/index.html">新手上路</a>
+<details class="nav-group"><summary><span class="sg-title">入门</span></summary>
 <div class="nav-group-body">
-<a class="nav-link" href="../../index.html">概览</a>
+<a class="nav-link" href="../../start/what-is.html">这是什么</a>
+<a class="nav-link" href="../../start/quickstart.html">5 分钟上手</a>
 <a class="nav-link" href="../../start/install.html">安装与更新</a>
 <a class="nav-link" href="../../start/ui.html">界面与导航</a>
 </div></details>
 <details class="nav-group"><summary><span class="sg-title">配置</span></summary>
 <div class="nav-group-body">
-<a class="nav-link" href="../../start/permissions.html">权限与兼容</a>
+<a class="nav-link" href="../../start/permissions.html">权限与 Shizuku</a>
 <a class="nav-link" href="../../start/storage.html">数据与文件位置</a>
 </div></details>
-<details class="nav-group"><summary><span class="sg-title">上手流程</span></summary>
+<details class="nav-group"><summary><span class="sg-title">跟着做</span></summary>
 <div class="nav-group-body">
 <a class="nav-link" href="../../start/flow-model.html">存档转模型</a>
 <a class="nav-link" href="../../start/flow-convert.html">基岩转 Java</a>
 <a class="nav-link" href="../../start/flow-netease.html">网易存档</a>
 </div></details>
+<details class="nav-group"><summary><span class="sg-title">词典与问答</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../start/glossary.html">术语表</a>
+<a class="nav-link" href="../../start/faq.html">常见问题</a>
+</div></details>
 </div>
 <div class="nav-sec">
-<a class="nav-sec-link" href="../../local/index.html">本地功能手册</a>
+<a class="nav-sec-link" href="../../local/index.html">功能手册</a>
 <details class="nav-group"><summary><span class="sg-title">存档与世界</span><span class="nav-count">8</span></summary>
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
@@ -176,6 +182,44 @@
 </div></details>
 </div>
 <div class="nav-sec">
+<a class="nav-sec-link" href="../../advanced/index.html">进阶与发布</a>
+<details class="nav-group"><summary><span class="sg-title">资源与收录</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../advanced/publish-resource.html">上架资源（投稿流程）</a>
+<a class="nav-link" href="../../advanced/resource-schema.html">资源条目与协议字段</a>
+<a class="nav-link" href="../../advanced/submit-site.html">推荐收录在线网站</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">发版</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../advanced/release.html">版本发布流程</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">二次开发</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../advanced/local-feature.html">新增 / 下架本地功能</a>
+<a class="nav-link" href="../../advanced/jobcenter-dev.html">接入任务中心</a>
+<a class="nav-link" href="../../advanced/kits.html">统一层 Kit</a>
+<a class="nav-link" href="../../advanced/ui-theme.html">界面与主题令牌</a>
+</div></details>
+</div>
+<div class="nav-sec">
+<a class="nav-sec-link" href="../../plugin/index.html">插件开发<span class="nav-tag">预留</span></a>
+<details class="nav-group"><summary><span class="sg-title">开始</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../plugin/overview.html">插件机制概览</a>
+<a class="nav-link" href="../../plugin/manifest.html">插件清单规范（草案）</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">参考</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../plugin/lifecycle.html">生命周期与权限</a>
+<a class="nav-link" href="../../plugin/api.html">插件 API 参考（草案）</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">发布</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../plugin/publish.html">打包与发布</a>
+<a class="nav-link" href="../../plugin/review.html">审核规范</a>
+</div></details>
+</div>
+<div class="nav-sec">
 <a class="nav-sec-link" href="../../errors/index.html">报错排查</a>
 <details class="nav-group"><summary><span class="sg-title">启动与权限</span></summary>
 <div class="nav-group-body">
@@ -209,12 +253,14 @@
 <details class="nav-group"><summary><span class="sg-title">关于项目</span></summary>
 <div class="nav-group-body">
 <a class="nav-link" href="../../contribute/credits.html">署名与许可</a>
+<a class="nav-link" href="../../contribute/contact.html">联系与反馈</a>
 </div></details>
 </div>
 </nav>
     <div class="side-cta">
       <div class="side-cta-title">参与改进</div>
       <a href="../../contribute/index.html">贡献指南</a>
+      <a href="../../contribute/contact.html">联系与反馈</a>
       <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener">修改此界面</a>
       <a href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener">GitHub 仓库</a>
     </div>
@@ -222,8 +268,8 @@
   <div class="content-col">
     <main class="content" id="content">
 
-<nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/system/index.html">系统工具与进阶玩法</a><span class="sep" aria-hidden="true">/</span><a href="../../local/system/index.html#files">文件与存储</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">文件保险箱</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/system/index.html">系统工具与进阶玩法</a><span class="sep" aria-hidden="true">/</span><a href="../../local/system/index.html#files">文件与存储</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">文件保险箱</span></nav>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>文件保险箱</h1>
 <p class="lead">用口令 + 本机密钥双因子加密任意文件为 <code>.寂密</code> 容器，或把 <code>.寂密</code> 解密回明文；密码学全程离线（Argon2id），密钥只保存在本机，可导出迁移。</p>
@@ -232,9 +278,15 @@
   <span class="meta-tag">本地工具 · 口令 + 密钥双因子</span>
   <code>vault</code>
 </div>
-<div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「文件保险箱」。云控 <code>vault_on=0</code> 时提示「文件保险箱已被云端关闭」。</div></div>
-<h2 id="requires">前提条件</h2>
-<ul class="req-list"><li>必须先生成或导入密钥；只记得口令、没有密钥也打不开。换手机前要先用「导出」把密钥带走。</li><li>口令至少 8 位；标准强度 Argon2id 32 MiB × 3，强力强度 256 MiB × 6（抗暴力更强，老机可能卡几十秒）。</li></ul><h2 id="steps">操作步骤</h2>
+<div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「文件保险箱」。被云端临时关闭时提示「文件保险箱已被云端关闭」。</div></div>
+<div class="beginner-bar">
+  <span>第一次用这个功能？</span>
+  <a href="../../start/quickstart.html">先看 5 分钟上手</a>
+  <a href="../../start/glossary.html">有不懂的词</a>
+  <a href="../../errors/index.html">遇到报错</a>
+</div>
+<h2 id="requires">开始前准备</h2>
+<ul class="req-list"><li>必须先生成或导入密钥；只记得口令、没有密钥也打不开。换手机前要先用「导出」把密钥带走。</li><li>口令至少 8 位；标准强度 Argon2id 32 MiB × 3，强力强度 256 MiB × 6（抗暴力更强，老机可能卡几十秒）。</li></ul><h2 id="steps">一步一步做</h2>
 <ol class="steps"><li>顶部切换「加密」或「解密」模式。先处理密钥：点「生成新密钥」（会提示「换密钥后，之前用旧密钥加密的文件只能用旧密钥打开…」，确认后显示新密钥指纹），或用「导入」导入已有密钥；也可用「导出」保存密钥文件（丢密钥=打不开）。</li><li>填写「口令」（至少 8 位，建议一句话）和「再输一次，确认没打错」；选强度「标准」或「强力（更慢）」。</li><li>点「选择文件」选要加密的文件（或要解密的 <code>.寂密</code> 容器）；载入后提示「已载入文件，输入口令后点「开始加密」」/「已载入容器，输入口令后点「开始解密」」。</li><li>点「开始加密」或「开始解密」，处理中显示进度并可取消；完成后显示结果与产物路径，可「分享 / 导出」。</li></ol><h2 id="outputs">输出与产物</h2>
 <ul><li>加密产物：<code>内部存储/Download/文件保险箱/</code> 下的 <code><文件名>.寂密</code>。</li><li>解密产物：<code>内部存储/Download/文件保险箱/解密/</code> 下的明文文件。</li></ul><h2 id="tips">实用技巧</h2>
 <ul><li>密钥与口令都要保管好：两者缺一不可，丢了无法找回。</li><li>强力强度适合重要文件；老机型可能卡几十秒，属正常。</li><li>导出密钥后请存到离线安全的地方，不要和加密文件放同一台设备。</li><li>加密/解密在后台进行，可取消；结果区会依次追加报告，结束时显示「完成」「已取消」或「失败：…」。</li></ul><h2 id="errors">常见报错</h2>
@@ -245,7 +297,7 @@
     </main>
     <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../../local/system/index.html"><span>上一页</span>系统工具与进阶玩法</a><a class="pager-next" href="../../local/system/sparse-file.html"><span>下一页</span>稀疏文件制作器</a></nav>
     <footer class="page-foot">
-      <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
+      <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/system.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
@@ -253,7 +305,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

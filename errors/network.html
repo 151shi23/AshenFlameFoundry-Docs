@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/network.html", "mainEntity": [{"@type": "Question", "name": "开源商店加载失败 / 限流", "acceptedAnswer": {"@type": "Answer", "text": "GitHub 公开 API 有匿名限流。稍后重试或换网络；已加载数据有本地缓存。"}}, {"@type": "Question", "name": "真实世界生成取数失败", "acceptedAnswer": {"@type": "Answer", "text": "地图瓦片/Overpass 镜像不可达。换镜像、切网络或开加速后重试。"}}, {"@type": "Question", "name": "在线资源/公告/更新检查失败", "acceptedAnswer": {"@type": "Answer", "text": "应用对更新与公告都有本地/静态兜底（policy.json、缓存公告）；失败时按旧缓存显示。网络恢复后自然刷新。"}}, {"@type": "Question", "name": "云控把某个功能下架了", "acceptedAnswer": {"@type": "Answer", "text": "功能入口与页面同时受云控布尔开关（如 jobcenter_on / inbox_on / storage_on / sparse_on / plaza_on / phrase_on 等）控制；开关为 0 时入口消失并提示已关闭，等配置恢复即可。"}}], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "报错排查", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/index.html"}, {"@type": "ListItem", "position": 3, "name": "文件与媒体", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/index.html#media"}, {"@type": "ListItem", "position": 4, "name": "网络与在线功能", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/network.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/network.html", "mainEntity": [{"@type": "Question", "name": "开源商店加载失败 / 限流", "acceptedAnswer": {"@type": "Answer", "text": "GitHub 公开 API 有匿名限流。稍后重试或换网络；已加载数据有本地缓存。"}}, {"@type": "Question", "name": "真实世界生成取数失败", "acceptedAnswer": {"@type": "Answer", "text": "地图瓦片/Overpass 镜像不可达。换镜像、切网络或开加速后重试。"}}, {"@type": "Question", "name": "在线资源/公告/更新检查失败", "acceptedAnswer": {"@type": "Answer", "text": "应用对更新与公告都有本地/静态兜底（policy.json、缓存公告）；失败时按旧缓存显示。网络恢复后自然刷新。"}}, {"@type": "Question", "name": "某个功能不见了 / 提示已被云端关闭", "acceptedAnswer": {"@type": "Answer", "text": "功能可能被开发者远程临时关闭：入口消失，或点进去提示已关闭。等恢复后自动回来，不需要重装。"}}], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "报错排查", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/index.html"}, {"@type": "ListItem", "position": 3, "name": "文件与媒体", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/index.html#media"}, {"@type": "ListItem", "position": 4, "name": "网络与在线功能", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/network.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -29,7 +29,7 @@
     <span class="brand-name">AshenFlame Foundry</span>
     <span class="brand-sub">文档</span>
   </a>
-  <nav class="topnav" aria-label="主导航"><a class="topnav-link" href="../index.html">开始使用</a><a class="topnav-link" href="../local/index.html">本地功能</a><a class="topnav-link" href="../online/index.html">在线工具</a><a class="topnav-link is-active" href="../errors/index.html">报错排查</a><a class="topnav-link" href="../contribute/index.html">参与贡献</a></nav>
+  <nav class="topnav" aria-label="主导航"><a class="topnav-link" href="../start/index.html">新手上路</a><a class="topnav-link" href="../local/index.html">功能手册</a><a class="topnav-link" href="../online/index.html">在线工具</a><a class="topnav-link" href="../advanced/index.html">进阶与发布</a><a class="topnav-link" href="../plugin/index.html">插件开发</a><a class="topnav-link is-active" href="../errors/index.html">报错排查</a><a class="topnav-link" href="../contribute/index.html">参与贡献</a></nav>
   <div class="topbar-spacer"></div>
   <div class="search" role="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
@@ -46,27 +46,33 @@
   <aside class="sidebar" id="sidebar" aria-label="文档目录">
     <nav class="nav" aria-label="文档导航">
 <div class="nav-sec">
-<a class="nav-sec-link" href="../index.html">开始使用</a>
-<details class="nav-group"><summary><span class="sg-title">基础</span></summary>
+<a class="nav-sec-link" href="../start/index.html">新手上路</a>
+<details class="nav-group"><summary><span class="sg-title">入门</span></summary>
 <div class="nav-group-body">
-<a class="nav-link" href="../index.html">概览</a>
+<a class="nav-link" href="../start/what-is.html">这是什么</a>
+<a class="nav-link" href="../start/quickstart.html">5 分钟上手</a>
 <a class="nav-link" href="../start/install.html">安装与更新</a>
 <a class="nav-link" href="../start/ui.html">界面与导航</a>
 </div></details>
 <details class="nav-group"><summary><span class="sg-title">配置</span></summary>
 <div class="nav-group-body">
-<a class="nav-link" href="../start/permissions.html">权限与兼容</a>
+<a class="nav-link" href="../start/permissions.html">权限与 Shizuku</a>
 <a class="nav-link" href="../start/storage.html">数据与文件位置</a>
 </div></details>
-<details class="nav-group"><summary><span class="sg-title">上手流程</span></summary>
+<details class="nav-group"><summary><span class="sg-title">跟着做</span></summary>
 <div class="nav-group-body">
 <a class="nav-link" href="../start/flow-model.html">存档转模型</a>
 <a class="nav-link" href="../start/flow-convert.html">基岩转 Java</a>
 <a class="nav-link" href="../start/flow-netease.html">网易存档</a>
 </div></details>
+<details class="nav-group"><summary><span class="sg-title">词典与问答</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../start/glossary.html">术语表</a>
+<a class="nav-link" href="../start/faq.html">常见问题</a>
+</div></details>
 </div>
 <div class="nav-sec">
-<a class="nav-sec-link" href="../local/index.html">本地功能手册</a>
+<a class="nav-sec-link" href="../local/index.html">功能手册</a>
 <details class="nav-group"><summary><span class="sg-title">存档与世界</span><span class="nav-count">8</span></summary>
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
@@ -176,6 +182,44 @@
 </div></details>
 </div>
 <div class="nav-sec">
+<a class="nav-sec-link" href="../advanced/index.html">进阶与发布</a>
+<details class="nav-group"><summary><span class="sg-title">资源与收录</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../advanced/publish-resource.html">上架资源（投稿流程）</a>
+<a class="nav-link" href="../advanced/resource-schema.html">资源条目与协议字段</a>
+<a class="nav-link" href="../advanced/submit-site.html">推荐收录在线网站</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">发版</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../advanced/release.html">版本发布流程</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">二次开发</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../advanced/local-feature.html">新增 / 下架本地功能</a>
+<a class="nav-link" href="../advanced/jobcenter-dev.html">接入任务中心</a>
+<a class="nav-link" href="../advanced/kits.html">统一层 Kit</a>
+<a class="nav-link" href="../advanced/ui-theme.html">界面与主题令牌</a>
+</div></details>
+</div>
+<div class="nav-sec">
+<a class="nav-sec-link" href="../plugin/index.html">插件开发<span class="nav-tag">预留</span></a>
+<details class="nav-group"><summary><span class="sg-title">开始</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../plugin/overview.html">插件机制概览</a>
+<a class="nav-link" href="../plugin/manifest.html">插件清单规范（草案）</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">参考</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../plugin/lifecycle.html">生命周期与权限</a>
+<a class="nav-link" href="../plugin/api.html">插件 API 参考（草案）</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">发布</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../plugin/publish.html">打包与发布</a>
+<a class="nav-link" href="../plugin/review.html">审核规范</a>
+</div></details>
+</div>
+<div class="nav-sec">
 <a class="nav-sec-link" href="../errors/index.html">报错排查</a>
 <details class="nav-group"><summary><span class="sg-title">启动与权限</span></summary>
 <div class="nav-group-body">
@@ -209,12 +253,14 @@
 <details class="nav-group"><summary><span class="sg-title">关于项目</span></summary>
 <div class="nav-group-body">
 <a class="nav-link" href="../contribute/credits.html">署名与许可</a>
+<a class="nav-link" href="../contribute/contact.html">联系与反馈</a>
 </div></details>
 </div>
 </nav>
     <div class="side-cta">
       <div class="side-cta-title">参与改进</div>
       <a href="../contribute/index.html">贡献指南</a>
+      <a href="../contribute/contact.html">联系与反馈</a>
       <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener">修改此界面</a>
       <a href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener">GitHub 仓库</a>
     </div>
@@ -226,14 +272,14 @@
 <article class="doc">
 <h1>网络与在线功能</h1>
 <p class="lead">存储、网络与音视频渲染。共 4 条。</p>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">开源商店加载失败 / 限流</td><td>GitHub 公开 API 有匿名限流。稍后重试或换网络；已加载数据有本地缓存。</td></tr><tr><td class="q">真实世界生成取数失败</td><td>地图瓦片/Overpass 镜像不可达。换镜像、切网络或开加速后重试。</td></tr><tr><td class="q">在线资源/公告/更新检查失败</td><td>应用对更新与公告都有本地/静态兜底（policy.json、缓存公告）；失败时按旧缓存显示。网络恢复后自然刷新。</td></tr><tr><td class="q">云控把某个功能下架了</td><td>功能入口与页面同时受云控布尔开关（如 jobcenter_on / inbox_on / storage_on / sparse_on / plaza_on / phrase_on 等）控制；开关为 0 时入口消失并提示已关闭，等配置恢复即可。</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">开源商店加载失败 / 限流</td><td>GitHub 公开 API 有匿名限流。稍后重试或换网络；已加载数据有本地缓存。</td></tr><tr><td class="q">真实世界生成取数失败</td><td>地图瓦片/Overpass 镜像不可达。换镜像、切网络或开加速后重试。</td></tr><tr><td class="q">在线资源/公告/更新检查失败</td><td>应用对更新与公告都有本地/静态兜底（policy.json、缓存公告）；失败时按旧缓存显示。网络恢复后自然刷新。</td></tr><tr><td class="q">某个功能不见了 / 提示已被云端关闭</td><td>功能可能被开发者远程临时关闭：入口消失，或点进去提示已关闭。等恢复后自动回来，不需要重装。</td></tr></tbody></table></div>
 <p class="note">没有你要找的报错？回到 <a href="index.html">报错排查</a> 看其他分组，或带上日志反馈。</p>
 </article>
 
     </main>
     <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../errors/storage.html"><span>上一页</span>文件与存储</a><a class="pager-next" href="../errors/media.html"><span>下一页</span>音频、视频与渲染</a></nav>
     <footer class="page-foot">
-      <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../contribute/credits.html">署名与许可</a></div>
+      <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/content.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>

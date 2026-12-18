@@ -1,31 +1,41 @@
 # AshenFlame Foundry 文档
 
-> AshenFlame Foundry（烬火工具箱）官方文档：50 个本地功能与 132 个在线工具的使用步骤、产物位置与报错处理。基于源码整理，静态 HTML 可直接抓取。
+> AshenFlame Foundry（烬火工具箱）官方文档：新手上路、50 个本地功能与 132 个在线工具的使用步骤、上架资源与推荐网站、发版流程、插件开发（预留）与报错处理。基于源码整理，静态 HTML 可直接抓取。
 
 - 站点：https://151shi23.github.io/AshenFlameFoundry-Docs/
 - 仓库：https://github.com/151shi23/AshenFlameFoundry-Docs
 - 主开发：151shi23（个人移植开发工具，不属于任何团队与组织）
 - 贡献者：AshenFlame·赤犹、AshenFlame·ZERO寂零、WINDQI
+- 联系邮箱：1871915299@qq.com
 
-## 开始使用
+## 新手上路
 
-- 分区首页：https://151shi23.github.io/AshenFlameFoundry-Docs/index.html
+- 分区首页：https://151shi23.github.io/AshenFlameFoundry-Docs/start/index.html
 
-### 基础
-- [概览](https://151shi23.github.io/AshenFlameFoundry-Docs/index.html): 文档总览：五大分区入口与文档目录。
+### 入门
+先认识它，再动手装
+- [这是什么](https://151shi23.github.io/AshenFlameFoundry-Docs/start/what-is.html): 第一次打开工具箱先看这一页：它是什么、能做什么、不能做什么、本地功能和在线工具有什么区别。
+- [5 分钟上手](https://151shi23.github.io/AshenFlameFoundry-Docs/start/quickstart.html): 从安装到完成第一个任务：选设备、安装、认界面、跑通一次导出，以及遇到问题怎么查。
 - [安装与更新](https://151shi23.github.io/AshenFlameFoundry-Docs/start/install.html): AshenFlame Foundry 的系统要求、覆盖安装、更新闸门规则与版本号说明。
 - [界面与导航](https://151shi23.github.io/AshenFlameFoundry-Docs/start/ui.html): AshenFlame Foundry 的首页页签、搜索、关于页二级菜单、入口规则与主题。
 
 ### 配置
-- [权限与兼容](https://151shi23.github.io/AshenFlameFoundry-Docs/start/permissions.html): AshenFlame Foundry 需要哪些权限、用在哪里，以及 Shizuku 的安装与授权方式。
+权限、文件位置，一次配好
+- [权限与 Shizuku](https://151shi23.github.io/AshenFlameFoundry-Docs/start/permissions.html): AshenFlame Foundry 需要哪些权限、用在哪里，以及 Shizuku 的安装与授权方式。
 - [数据与文件位置](https://151shi23.github.io/AshenFlameFoundry-Docs/start/storage.html): AshenFlame Foundry 的产物、缓存、日志与任务历史分别保存在哪里，怎么取出与清理。
 
-### 上手流程
+### 跟着做
+三条最常见的使用路线，照着点就行
 - [存档转模型](https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-model.html): 用四条指令完成 Java 版存档到带贴图 OBJ 模型的导出。
 - [基岩转 Java](https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-convert.html): 把基岩版世界转换成 Java 版世界，再继续导出 OBJ 的完整路径。
 - [网易存档](https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-netease.html): 扫描网易版加密存档、解密导出副本，再转成 OBJ 模型的路径。
 
-## 本地功能手册
+### 词典与问答
+看不懂的词、最常见的疑问
+- [术语表](https://151shi23.github.io/AshenFlameFoundry-Docs/start/glossary.html): 文档里常见名词的通俗解释：存档、level.dat、region、db、OBJ、材质包、Shizuku、arm64、任务中心等。
+- [常见问题](https://151shi23.github.io/AshenFlameFoundry-Docs/start/faq.html): 新手最常问的问题：收费吗、要联网吗、会不会改存档、支持什么设备、怎么反馈问题。
+
+## 功能手册
 
 - 分区首页：https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html
 
@@ -71,6 +81,46 @@
 - [视频 / 图片素材](https://151shi23.github.io/AshenFlameFoundry-Docs/online/w_stock.html): 免版权视频、照片、音效，剪短片时补素材
 - [社区 / 下载](https://151shi23.github.io/AshenFlameFoundry-Docs/online/w_comm.html): 中文社区、资源站、官网
 
+## 进阶与发布
+
+- 分区首页：https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/index.html
+
+### 资源与收录
+把资源上架到资源广场，或推荐一个好用的网站
+- [上架资源（投稿流程）](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/publish-resource.html): 怎么把地图、模型、材质、附加包、皮肤等资源上架到资源广场：准备材料、投稿、建 Release、写条目、过校验。
+- [资源条目与协议字段](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/resource-schema.html): 资源广场数据格式参考：items.json 条目、模型协议对象、15 个大分类与 35 个小分类、云盘字段与校验规则。
+- [推荐收录在线网站](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/submit-site.html): 怎么把一个好用的 Minecraft 相关网站推荐给工具箱收录：收录标准、推荐方式、收录后在哪看到。
+
+### 发版
+从改版本号到签名出包、写更新说明
+- [版本发布流程](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/release.html): 从改版本号、写更新说明、构建签名到发布 Release 的完整步骤与自检清单。
+
+### 二次开发
+本地功能层、任务中心、统一 Kit 与主题令牌
+- [新增 / 下架本地功能](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/local-feature.html): 本地功能层用法：一条声明搞定入口、图标、云控开关与本地开关，不用再改四处。
+- [接入任务中心](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/jobcenter-dev.html): 把耗时操作接进统一后台任务调度中心：提交任务、报进度、响应取消、登记重试工厂。
+- [统一层 Kit](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/kits.html): FeedbackKit（提示与对话框）、ShareKit（复制与分享）、StorageCenter（占用统计与清缓存）的接口与约定。
+- [界面与主题令牌](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/ui-theme.html): Compose 用 MwTokens，View 用 MwViews；深浅色、强调色与圆角如何统一，以及压在强调色上的文字怎么取色。
+
+## 插件开发
+
+- 分区首页：https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html
+
+### 开始
+插件机制的方向与边界（预留）
+- [插件机制概览](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/overview.html): 插件开发分类的入口页：插件想解决什么、可能的形态、已经确定的安全边界与推进节奏。
+- [插件清单规范（草案）](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/manifest.html): 预留分类：插件清单 manifest 的草案字段说明与示例，最终以正式版为准。
+
+### 参考
+生命周期、权限与接口草案
+- [生命周期与权限](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/lifecycle.html): 预留分类：插件从安装到卸载的生命周期，以及权限模型的草案。
+- [插件 API 参考（草案）](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html): 预留分类：插件可用的宿主能力草案——页面注册、存储、网络、分享、任务与事件。
+
+### 发布
+打包、发布与审核
+- [打包与发布](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/publish.html): 预留分类：插件打包结构、版本规则、提交流程的草案。
+- [审核规范](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/review.html): 预留分类：插件上架前的审核清单、禁止行为与下架申诉。
+
 ## 报错排查
 
 - 分区首页：https://151shi23.github.io/AshenFlameFoundry-Docs/errors/index.html
@@ -106,9 +156,11 @@
 
 ### 关于项目
 - [署名与许可](https://151shi23.github.io/AshenFlameFoundry-Docs/contribute/credits.html): AshenFlame Foundry 文档主开发与贡献者署名，以及文档许可与取材说明。
+- [联系与反馈](https://151shi23.github.io/AshenFlameFoundry-Docs/contribute/contact.html): 联系开发者与反馈问题的方式：邮箱、GitHub 仓库、反馈模板与响应说明。
 
 ## 机器可读
 
 - [search.json](https://151shi23.github.io/AshenFlameFoundry-Docs/search.json): 全站搜索索引（标题 / 分类路径 / 关键词 / URL）
 - [sitemap.xml](https://151shi23.github.io/AshenFlameFoundry-Docs/sitemap.xml): 全部页面 URL
 - [robots.txt](https://151shi23.github.io/AshenFlameFoundry-Docs/robots.txt): 允许全站抓取
+- 联系邮箱：1871915299@qq.com

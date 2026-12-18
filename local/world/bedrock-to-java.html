@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "存档格式转换", "description": "内置 Chunker 内核，离线互转 Java 版与基岩版存档。页面卡片名「基岩 → Java 转换」，进入后标题是「存档格式转换」；工作方式是先把选中的存档复制到应用私有目录再转换，不动原始存档。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/bedrock-to-java.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "存档与世界 / 存档导入与转换", "keywords": ["存档格式转换", "tools", "存档与世界", "存档导入与转换", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "存档与世界", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html"}, {"@type": "ListItem", "position": 4, "name": "存档导入与转换", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html#import"}, {"@type": "ListItem", "position": 5, "name": "存档格式转换", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/bedrock-to-java.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "存档格式转换", "description": "内置 Chunker 内核，离线互转 Java 版与基岩版存档。页面卡片名「基岩 → Java 转换」，进入后标题是「存档格式转换」；工作方式是先把选中的存档复制到应用私有目录再转换，不动原始存档。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/bedrock-to-java.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "存档与世界 / 存档导入与转换", "keywords": ["存档格式转换", "tools", "存档与世界", "存档导入与转换", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "存档与世界", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html"}, {"@type": "ListItem", "position": 4, "name": "存档导入与转换", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html#import"}, {"@type": "ListItem", "position": 5, "name": "存档格式转换", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/bedrock-to-java.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -29,7 +29,7 @@
     <span class="brand-name">AshenFlame Foundry</span>
     <span class="brand-sub">文档</span>
   </a>
-  <nav class="topnav" aria-label="主导航"><a class="topnav-link" href="../../index.html">开始使用</a><a class="topnav-link is-active" href="../../local/index.html">本地功能</a><a class="topnav-link" href="../../online/index.html">在线工具</a><a class="topnav-link" href="../../errors/index.html">报错排查</a><a class="topnav-link" href="../../contribute/index.html">参与贡献</a></nav>
+  <nav class="topnav" aria-label="主导航"><a class="topnav-link" href="../../start/index.html">新手上路</a><a class="topnav-link is-active" href="../../local/index.html">功能手册</a><a class="topnav-link" href="../../online/index.html">在线工具</a><a class="topnav-link" href="../../advanced/index.html">进阶与发布</a><a class="topnav-link" href="../../plugin/index.html">插件开发</a><a class="topnav-link" href="../../errors/index.html">报错排查</a><a class="topnav-link" href="../../contribute/index.html">参与贡献</a></nav>
   <div class="topbar-spacer"></div>
   <div class="search" role="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
@@ -46,27 +46,33 @@
   <aside class="sidebar" id="sidebar" aria-label="文档目录">
     <nav class="nav" aria-label="文档导航">
 <div class="nav-sec">
-<a class="nav-sec-link" href="../../index.html">开始使用</a>
-<details class="nav-group"><summary><span class="sg-title">基础</span></summary>
+<a class="nav-sec-link" href="../../start/index.html">新手上路</a>
+<details class="nav-group"><summary><span class="sg-title">入门</span></summary>
 <div class="nav-group-body">
-<a class="nav-link" href="../../index.html">概览</a>
+<a class="nav-link" href="../../start/what-is.html">这是什么</a>
+<a class="nav-link" href="../../start/quickstart.html">5 分钟上手</a>
 <a class="nav-link" href="../../start/install.html">安装与更新</a>
 <a class="nav-link" href="../../start/ui.html">界面与导航</a>
 </div></details>
 <details class="nav-group"><summary><span class="sg-title">配置</span></summary>
 <div class="nav-group-body">
-<a class="nav-link" href="../../start/permissions.html">权限与兼容</a>
+<a class="nav-link" href="../../start/permissions.html">权限与 Shizuku</a>
 <a class="nav-link" href="../../start/storage.html">数据与文件位置</a>
 </div></details>
-<details class="nav-group"><summary><span class="sg-title">上手流程</span></summary>
+<details class="nav-group"><summary><span class="sg-title">跟着做</span></summary>
 <div class="nav-group-body">
 <a class="nav-link" href="../../start/flow-model.html">存档转模型</a>
 <a class="nav-link" href="../../start/flow-convert.html">基岩转 Java</a>
 <a class="nav-link" href="../../start/flow-netease.html">网易存档</a>
 </div></details>
+<details class="nav-group"><summary><span class="sg-title">词典与问答</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../start/glossary.html">术语表</a>
+<a class="nav-link" href="../../start/faq.html">常见问题</a>
+</div></details>
 </div>
 <div class="nav-sec">
-<a class="nav-sec-link" href="../../local/index.html">本地功能手册</a>
+<a class="nav-sec-link" href="../../local/index.html">功能手册</a>
 <details class="nav-group" open><summary><span class="sg-title">存档与世界</span><span class="nav-count">8</span></summary>
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
@@ -176,6 +182,44 @@
 </div></details>
 </div>
 <div class="nav-sec">
+<a class="nav-sec-link" href="../../advanced/index.html">进阶与发布</a>
+<details class="nav-group"><summary><span class="sg-title">资源与收录</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../advanced/publish-resource.html">上架资源（投稿流程）</a>
+<a class="nav-link" href="../../advanced/resource-schema.html">资源条目与协议字段</a>
+<a class="nav-link" href="../../advanced/submit-site.html">推荐收录在线网站</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">发版</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../advanced/release.html">版本发布流程</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">二次开发</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../advanced/local-feature.html">新增 / 下架本地功能</a>
+<a class="nav-link" href="../../advanced/jobcenter-dev.html">接入任务中心</a>
+<a class="nav-link" href="../../advanced/kits.html">统一层 Kit</a>
+<a class="nav-link" href="../../advanced/ui-theme.html">界面与主题令牌</a>
+</div></details>
+</div>
+<div class="nav-sec">
+<a class="nav-sec-link" href="../../plugin/index.html">插件开发<span class="nav-tag">预留</span></a>
+<details class="nav-group"><summary><span class="sg-title">开始</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../plugin/overview.html">插件机制概览</a>
+<a class="nav-link" href="../../plugin/manifest.html">插件清单规范（草案）</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">参考</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../plugin/lifecycle.html">生命周期与权限</a>
+<a class="nav-link" href="../../plugin/api.html">插件 API 参考（草案）</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">发布</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../plugin/publish.html">打包与发布</a>
+<a class="nav-link" href="../../plugin/review.html">审核规范</a>
+</div></details>
+</div>
+<div class="nav-sec">
 <a class="nav-sec-link" href="../../errors/index.html">报错排查</a>
 <details class="nav-group"><summary><span class="sg-title">启动与权限</span></summary>
 <div class="nav-group-body">
@@ -209,12 +253,14 @@
 <details class="nav-group"><summary><span class="sg-title">关于项目</span></summary>
 <div class="nav-group-body">
 <a class="nav-link" href="../../contribute/credits.html">署名与许可</a>
+<a class="nav-link" href="../../contribute/contact.html">联系与反馈</a>
 </div></details>
 </div>
 </nav>
     <div class="side-cta">
       <div class="side-cta-title">参与改进</div>
       <a href="../../contribute/index.html">贡献指南</a>
+      <a href="../../contribute/contact.html">联系与反馈</a>
       <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener">修改此界面</a>
       <a href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener">GitHub 仓库</a>
     </div>
@@ -222,8 +268,8 @@
   <div class="content-col">
     <main class="content" id="content">
 
-<nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/world/index.html">存档与世界</a><span class="sep" aria-hidden="true">/</span><a href="../../local/world/index.html#import">存档导入与转换</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">存档格式转换</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/world/index.html">存档与世界</a><span class="sep" aria-hidden="true">/</span><a href="../../local/world/index.html#import">存档导入与转换</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">存档格式转换</span></nav>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>存档格式转换</h1>
 <p class="lead">内置 Chunker 内核，离线互转 Java 版与基岩版存档。页面卡片名「基岩 → Java 转换」，进入后标题是「存档格式转换」；工作方式是先把选中的存档复制到应用私有目录再转换，不动原始存档。</p>
@@ -233,8 +279,14 @@
   <code>tools</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「基岩 → Java 转换」；也可在「存档转模型」页点「基岩版？去转换」。</div></div>
-<h2 id="requires">前提条件</h2>
-<ul class="req-list"><li>输入目录必须含 <code>level.dat</code>：基岩版同时有 <code>db/</code>，Java 版同时有 <code>region/</code>。</li><li>网易加密存档在载入时会自动解密副本，并在结果区注明解密了多少个文件。</li></ul><h2 id="steps">操作步骤</h2>
+<div class="beginner-bar">
+  <span>第一次用这个功能？</span>
+  <a href="../../start/quickstart.html">先看 5 分钟上手</a>
+  <a href="../../start/glossary.html">有不懂的词</a>
+  <a href="../../errors/index.html">遇到报错</a>
+</div>
+<h2 id="requires">开始前准备</h2>
+<ul class="req-list"><li>输入目录必须含 <code>level.dat</code>：基岩版同时有 <code>db/</code>，Java 版同时有 <code>region/</code>。</li><li>网易加密存档在载入时会自动解密副本，并在结果区注明解密了多少个文件。</li></ul><h2 id="steps">一步一步做</h2>
 <ol class="steps"><li>在「1 · 输入存档」卡点「选择要转换的存档目录」，进入存档文件夹选到含 <code>level.dat</code> 的那一层。应用会把目录复制到 <code>files/convert_src/world</code>（后台线程执行），结果区依次显示「已选择目录，正在读取存档文件…」「已载入存档「名称」，共读取 N 个文件。」（网易加密会附「已解密 N 个文件」）。</li><li>在「2 · 目标格式」卡的「转换为」下拉框选目标版本；列表由 Chunker 内核实际支持的输出格式生成。基岩版存档（<code>db/</code>）选 Java 版目标，Java 版存档（<code>region/</code>）选基岩版目标。</li><li>点「3 · 转换」卡的「开始转换」。结果区先显示「正在准备转换（首次使用会解压内置映射，稍等）…」，随后进度条按百分比推进、文字显示「转换进度：N%」。</li><li>转换过程中会出现「取消转换」按钮，点它会把请求标记为取消，内核返回后结果区显示「转换已取消。」并恢复按钮。</li><li>成功后结果区显示内核返回的信息，并出现两个按钮：「去导出模型」把 <code>converted/world</code> 带入「存档转模型」页并刷新存档信息（输出世界不存在时会提示「输出世界还不存在，请先完成一次转换」）；「打开输出目录」用系统应用打开 <code>converted/world</code>。</li></ol><h2 id="outputs">输出与产物</h2>
 <ul><li>转换结果：<code>Android/data/com.mineways/files/converted/world/</code>（含 <code>level.dat</code>、<code>region/</code> 或 <code>db/</code>、<code>data/</code> 等目标版本结构）。</li><li>失败时结果区给出原因，同时由报错通道落盘并弹可选中对话框；可在任务中心看到该次任务记录。</li></ul><h2 id="tips">实用技巧</h2>
 <ul><li>转换在后台线程执行，切到别的应用不会中断；大型世界耗时取决于区块数量，留足存储空间。</li><li>转完直接点「去导出模型」，不用再手动选一次存档：页面会把路径填进那个输入框并刷新世界信息。</li><li>同名输出目录 <code>converted/world</code> 每次转换会覆盖旧结果，需要保留旧转换结果请先自行复制出去。</li></ul><h2 id="errors">常见报错</h2>
@@ -245,7 +297,7 @@
     </main>
     <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../../local/world/save-to-model.html"><span>上一页</span>存档转模型</a><a class="pager-next" href="../../local/world/netease-decrypt.html"><span>下一页</span>网易存档解密</a></nav>
     <footer class="page-foot">
-      <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
+      <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/world.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
@@ -253,7 +305,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">前提条件</a><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#requires">开始前准备</a><a href="#steps">一步一步做</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

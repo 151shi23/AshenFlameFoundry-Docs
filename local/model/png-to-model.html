@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "图片转模型", "description": "把像素图（PNG）转成自包含的 .bbmodel：前景像素变成立方体，同色相邻像素自动合并避免方块过多，UV 与像素一一对应，贴图原样内嵌；保存时同时写出 .obj / .mtl / .png。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/png-to-model.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "模型与 3D 创作 / 建模与转换", "keywords": ["图片转模型", "png2model", "模型与 3D 创作", "建模与转换", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "模型与 3D 创作", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html"}, {"@type": "ListItem", "position": 4, "name": "建模与转换", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html#build"}, {"@type": "ListItem", "position": 5, "name": "图片转模型", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/png-to-model.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "图片转模型", "description": "把像素图（PNG）转成自包含的 .bbmodel：前景像素变成立方体，同色相邻像素自动合并避免方块过多，UV 与像素一一对应，贴图原样内嵌；保存时同时写出 .obj / .mtl / .png。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/png-to-model.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "模型与 3D 创作 / 建模与转换", "keywords": ["图片转模型", "png2model", "模型与 3D 创作", "建模与转换", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "模型与 3D 创作", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html"}, {"@type": "ListItem", "position": 4, "name": "建模与转换", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html#build"}, {"@type": "ListItem", "position": 5, "name": "图片转模型", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/png-to-model.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -29,7 +29,7 @@
     <span class="brand-name">AshenFlame Foundry</span>
     <span class="brand-sub">文档</span>
   </a>
-  <nav class="topnav" aria-label="主导航"><a class="topnav-link" href="../../index.html">开始使用</a><a class="topnav-link is-active" href="../../local/index.html">本地功能</a><a class="topnav-link" href="../../online/index.html">在线工具</a><a class="topnav-link" href="../../errors/index.html">报错排查</a><a class="topnav-link" href="../../contribute/index.html">参与贡献</a></nav>
+  <nav class="topnav" aria-label="主导航"><a class="topnav-link" href="../../start/index.html">新手上路</a><a class="topnav-link is-active" href="../../local/index.html">功能手册</a><a class="topnav-link" href="../../online/index.html">在线工具</a><a class="topnav-link" href="../../advanced/index.html">进阶与发布</a><a class="topnav-link" href="../../plugin/index.html">插件开发</a><a class="topnav-link" href="../../errors/index.html">报错排查</a><a class="topnav-link" href="../../contribute/index.html">参与贡献</a></nav>
   <div class="topbar-spacer"></div>
   <div class="search" role="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
@@ -46,27 +46,33 @@
   <aside class="sidebar" id="sidebar" aria-label="文档目录">
     <nav class="nav" aria-label="文档导航">
 <div class="nav-sec">
-<a class="nav-sec-link" href="../../index.html">开始使用</a>
-<details class="nav-group"><summary><span class="sg-title">基础</span></summary>
+<a class="nav-sec-link" href="../../start/index.html">新手上路</a>
+<details class="nav-group"><summary><span class="sg-title">入门</span></summary>
 <div class="nav-group-body">
-<a class="nav-link" href="../../index.html">概览</a>
+<a class="nav-link" href="../../start/what-is.html">这是什么</a>
+<a class="nav-link" href="../../start/quickstart.html">5 分钟上手</a>
 <a class="nav-link" href="../../start/install.html">安装与更新</a>
 <a class="nav-link" href="../../start/ui.html">界面与导航</a>
 </div></details>
 <details class="nav-group"><summary><span class="sg-title">配置</span></summary>
 <div class="nav-group-body">
-<a class="nav-link" href="../../start/permissions.html">权限与兼容</a>
+<a class="nav-link" href="../../start/permissions.html">权限与 Shizuku</a>
 <a class="nav-link" href="../../start/storage.html">数据与文件位置</a>
 </div></details>
-<details class="nav-group"><summary><span class="sg-title">上手流程</span></summary>
+<details class="nav-group"><summary><span class="sg-title">跟着做</span></summary>
 <div class="nav-group-body">
 <a class="nav-link" href="../../start/flow-model.html">存档转模型</a>
 <a class="nav-link" href="../../start/flow-convert.html">基岩转 Java</a>
 <a class="nav-link" href="../../start/flow-netease.html">网易存档</a>
 </div></details>
+<details class="nav-group"><summary><span class="sg-title">词典与问答</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../start/glossary.html">术语表</a>
+<a class="nav-link" href="../../start/faq.html">常见问题</a>
+</div></details>
 </div>
 <div class="nav-sec">
-<a class="nav-sec-link" href="../../local/index.html">本地功能手册</a>
+<a class="nav-sec-link" href="../../local/index.html">功能手册</a>
 <details class="nav-group"><summary><span class="sg-title">存档与世界</span><span class="nav-count">8</span></summary>
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
@@ -176,6 +182,44 @@
 </div></details>
 </div>
 <div class="nav-sec">
+<a class="nav-sec-link" href="../../advanced/index.html">进阶与发布</a>
+<details class="nav-group"><summary><span class="sg-title">资源与收录</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../advanced/publish-resource.html">上架资源（投稿流程）</a>
+<a class="nav-link" href="../../advanced/resource-schema.html">资源条目与协议字段</a>
+<a class="nav-link" href="../../advanced/submit-site.html">推荐收录在线网站</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">发版</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../advanced/release.html">版本发布流程</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">二次开发</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../advanced/local-feature.html">新增 / 下架本地功能</a>
+<a class="nav-link" href="../../advanced/jobcenter-dev.html">接入任务中心</a>
+<a class="nav-link" href="../../advanced/kits.html">统一层 Kit</a>
+<a class="nav-link" href="../../advanced/ui-theme.html">界面与主题令牌</a>
+</div></details>
+</div>
+<div class="nav-sec">
+<a class="nav-sec-link" href="../../plugin/index.html">插件开发<span class="nav-tag">预留</span></a>
+<details class="nav-group"><summary><span class="sg-title">开始</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../plugin/overview.html">插件机制概览</a>
+<a class="nav-link" href="../../plugin/manifest.html">插件清单规范（草案）</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">参考</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../plugin/lifecycle.html">生命周期与权限</a>
+<a class="nav-link" href="../../plugin/api.html">插件 API 参考（草案）</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">发布</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../plugin/publish.html">打包与发布</a>
+<a class="nav-link" href="../../plugin/review.html">审核规范</a>
+</div></details>
+</div>
+<div class="nav-sec">
 <a class="nav-sec-link" href="../../errors/index.html">报错排查</a>
 <details class="nav-group"><summary><span class="sg-title">启动与权限</span></summary>
 <div class="nav-group-body">
@@ -209,12 +253,14 @@
 <details class="nav-group"><summary><span class="sg-title">关于项目</span></summary>
 <div class="nav-group-body">
 <a class="nav-link" href="../../contribute/credits.html">署名与许可</a>
+<a class="nav-link" href="../../contribute/contact.html">联系与反馈</a>
 </div></details>
 </div>
 </nav>
     <div class="side-cta">
       <div class="side-cta-title">参与改进</div>
       <a href="../../contribute/index.html">贡献指南</a>
+      <a href="../../contribute/contact.html">联系与反馈</a>
       <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener">修改此界面</a>
       <a href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener">GitHub 仓库</a>
     </div>
@@ -222,8 +268,8 @@
   <div class="content-col">
     <main class="content" id="content">
 
-<nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html">模型与 3D 创作</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html#build">建模与转换</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">图片转模型</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html">模型与 3D 创作</a><span class="sep" aria-hidden="true">/</span><a href="../../local/model/index.html#build">建模与转换</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">图片转模型</span></nav>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">一步一步做</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>图片转模型</h1>
 <p class="lead">把像素图（PNG）转成自包含的 <code>.bbmodel</code>：前景像素变成立方体，同色相邻像素自动合并避免方块过多，UV 与像素一一对应，贴图原样内嵌；保存时同时写出 <code>.obj / .mtl / .png</code>。</p>
@@ -233,7 +279,13 @@
   <code>png2model</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「图片转模型」。</div></div>
-<h2 id="steps">操作步骤</h2>
+<div class="beginner-bar">
+  <span>第一次用这个功能？</span>
+  <a href="../../start/quickstart.html">先看 5 分钟上手</a>
+  <a href="../../start/glossary.html">有不懂的词</a>
+  <a href="../../errors/index.html">遇到报错</a>
+</div>
+<h2 id="steps">一步一步做</h2>
 <ol class="steps"><li>点「选择像素图（PNG）」选一张纯色背景的像素图；选到 JPEG 会提示「请改用 PNG：JPEG 的压缩噪点会让背景判定失真」。载入后状态显示「已载入 宽×高，点「开始转换」」。</li><li>填写「模型名（同时作为贴图与文件名）」；「背景容差（默认 12）」控制透明背景判定的 alpha 阈值（有效 0～441，会记住上次值）；需要时勾「锐化轮廓（剔除抗锯齿的混色像素）」。alpha 低于阈值的像素（包括「透明白」0x00FFFFFF）一律视为透明背景。</li><li>点「开始转换」。状态先显示「正在转换…」，完成后显示像素尺寸、前景像素数、合并后的方块数、背景与透明像素数、产物大小；方块过多会提示「注意：N 个方块偏多，用 Blockbench 打开会明显变慢甚至卡住，建议改用更小的像素图」；原图超出轻量预算会自动缩小再转换并在状态里说明。</li><li>点「保存到下载」写出产物；需要发给别人时点「分享 .bbmodel」。</li></ol><h2 id="outputs">输出与产物</h2>
 <ul><li>Android 10+：<code>内部存储/Download/MinewaysMobile/png转模型/</code> 下同时保存 <code>模型名.bbmodel</code>、<code>模型名.obj</code>、<code>模型名.mtl</code>、<code>模型名.png</code>，提示「已保存到 下载/MinewaysMobile/png转模型/…」。</li><li>Android 8/9：保存到应用外部目录 <code>files/png转模型/</code>，提示里给出绝对路径。</li></ul><h2 id="tips">实用技巧</h2>
 <ul><li>像素图建议用纯色背景 + 锐利边缘，容差保持默认 12 即可；背景复杂时调大容差或勾锐化轮廓。</li><li>图越大方块越多：方块数上万时 Blockbench 会卡，尽量用 64×64 以内的像素图。</li><li>转出的 <code>.bbmodel</code> 贴图内嵌，单文件就能用 Blockbench 打开；<code>.obj/.mtl/.png</code> 供其他三维软件使用。</li></ul><h2 id="errors">常见报错</h2>
@@ -244,7 +296,7 @@
     </main>
     <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../../local/model/blueprint.html"><span>上一页</span>蓝图中心</a><a class="pager-next" href="../../local/model/bb-to-obj.html"><span>下一页</span>bb 模型转 OBJ</a></nav>
     <footer class="page-foot">
-      <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
+      <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/model.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
@@ -252,7 +304,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">一步一步做</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

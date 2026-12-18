@@ -1,19 +1,22 @@
 # AshenFlame Foundry 文档
 
-AshenFlame Foundry（烬火工具箱）官方文档站点。覆盖 50 个本地功能与 132 个在线工具，按源码整理：怎么用、产物在哪、报错怎么解。
+AshenFlame Foundry（烬火工具箱）官方文档站点。覆盖 50 个本地功能与 132 个在线工具，按源码整理：新手上路、怎么用、产物在哪、怎么上架资源、报错怎么解。
 
 - 在线阅读：https://151shi23.github.io/AshenFlameFoundry-Docs/
 - 应用仓库：https://github.com/151shi23/AshenFlameFoundry
+- 联系与投稿：1871915299@qq.com
 
 ## 文档结构
 
 | 大分类 | 内容 |
 |---|---|
-| 开始使用 | 安装与更新、界面与导航、权限与兼容、数据与文件位置、三条上手流程 |
-| 本地功能手册 | 50 个功能，6 个小分类、16 个子分类 |
+| 新手上路 | 这是什么、5 分钟上手、安装与更新、界面与导航、权限与 Shizuku、文件位置、三条上手流程、术语表、常见问题 |
+| 功能手册 | 50 个功能，6 个小分类、16 个子分类 |
 | 在线工具 | 132 个站点，3 组 11 类 |
+| 进阶与发布 | 上架资源（投稿流程）、资源条目与协议字段、推荐收录在线网站、版本发布流程、本地功能层、任务中心接入、统一层 Kit、界面与主题令牌 |
+| 插件开发（预留） | 插件机制概览、清单规范草案、生命周期与权限、API 草案、打包发布、审核规范 |
 | 报错排查 | 9 个分组，按现象查原因 |
-| 参与贡献 | 贡献指南、写作规范、署名与许可 |
+| 参与贡献 | 贡献指南、写作规范、署名与许可、联系与反馈 |
 
 目录层级（大分类 → 小分类 → 子分类 → 页面）定义在 `structure.py`。
 
@@ -28,7 +31,7 @@ python -m http.server 8000
 
 ## 贡献
 
-欢迎提 Issue / PR 修正错误、补充报错处理或为新增功能写页面，规范见 [https://151shi23.github.io/AshenFlameFoundry-Docs/contribute/index.html](https://151shi23.github.io/AshenFlameFoundry-Docs/contribute/index.html) 与 `CONTRIBUTING.md`。
+欢迎提 Issue / PR 修正错误、补充报错处理或为新增功能写页面，规范见 [https://151shi23.github.io/AshenFlameFoundry-Docs/contribute/index.html](https://151shi23.github.io/AshenFlameFoundry-Docs/contribute/index.html) 与 `CONTRIBUTING.md`。也可以直接发邮件到 1871915299@qq.com。
 
 ## 署名
 

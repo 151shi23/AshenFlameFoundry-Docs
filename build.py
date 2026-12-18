@@ -18,7 +18,7 @@ from urllib.parse import quote
 from content import CATEGORIES, TOOLS, GLOBAL_ERRORS
 from pages import PAGES
 from structure import (LOCAL_SUBS, WEB_GROUPS, ERROR_GROUPS, START_GROUPS,
-                       CONTRIBUTE_GROUPS, SECTION_DESC)
+                       ADVANCED_GROUPS, PLUGIN_GROUPS, CONTRIBUTE_GROUPS, SECTION_DESC)
 
 ROOT = Path(__file__).resolve().parent
 SITE_URL = "https://151shi23.github.io/AshenFlameFoundry-Docs"
@@ -26,6 +26,7 @@ REPO_URL = "https://github.com/151shi23/AshenFlameFoundry-Docs"
 MAIN_REPO_URL = "https://github.com/151shi23/AshenFlameFoundry"
 SITE_NAME = "AshenFlame Foundry 文档"
 VERSION_LABEL = "v5.61"
+CONTACT_EMAIL = "1871915299@qq.com"
 
 CONTRIBUTORS = [
     ("151shi23", "主开发", "个人移植开发工具，不属于任何团队与组织；移植（桌面版 Mineways → 安卓）与全部实现均由开发者本人主导。", "https://github.com/151shi23"),
@@ -104,23 +105,30 @@ def abs_url(path):
 
 # ── 导航树：大分类 → 小分类 → 子分类 → 页面 ─────────────────────────
 
+def page_node(title, path):
+    pg = PAGES.get(path, {})
+    return {"title": title, "path": path, "desc": pg.get("desc", "")}
+
+
+def group_nodes(groups):
+    out = []
+    for gid, gtitle, gdesc, pages in groups:
+        out.append({"id": gid, "title": gtitle, "desc": gdesc,
+                    "children": [page_node(t, p) for t, p in pages]})
+    return out
+
+
 def nav_tree():
     tree = []
 
-    # 1 开始使用
+    # 1 新手上路
     tree.append({
-        "id": "start", "title": "开始使用", "path": "index.html",
+        "id": "start", "title": "新手上路", "path": "start/index.html",
         "desc": SECTION_DESC["start"],
-        "children": [
-            {"id": gid, "title": gtitle, "children": [
-                {"title": t, "path": p,
-                 "desc": PAGES[p]["desc"] if p in PAGES else ("文档总览：五大分区入口与文档目录。" if p == "index.html" else "")}
-                for t, p in pages]}
-            for gid, gtitle, pages in START_GROUPS
-        ],
+        "children": group_nodes(START_GROUPS),
     })
 
-    # 2 本地功能手册
+    # 2 功能手册
     local_children = []
     for c in CATEGORIES:
         subs = SUBS_BY_CAT[c["id"]]
@@ -135,7 +143,7 @@ def nav_tree():
                 for sid, stitle, sdesc, slugs in subs
             ],
         })
-    tree.append({"id": "local", "title": "本地功能手册", "path": "local/index.html",
+    tree.append({"id": "local", "title": "功能手册", "path": "local/index.html",
                  "desc": SECTION_DESC["local"], "children": local_children})
 
     # 3 在线工具
@@ -151,7 +159,15 @@ def nav_tree():
     tree.append({"id": "online", "title": "在线工具", "path": "online/index.html",
                  "desc": SECTION_DESC["online"], "children": online_children})
 
-    # 4 报错排查
+    # 4 进阶与发布
+    tree.append({"id": "advanced", "title": "进阶与发布", "path": "advanced/index.html",
+                 "desc": SECTION_DESC["advanced"], "children": group_nodes(ADVANCED_GROUPS)})
+
+    # 5 插件开发（预留）
+    tree.append({"id": "plugin", "title": "插件开发", "path": "plugin/index.html",
+                 "desc": SECTION_DESC["plugin"], "reserved": True, "children": group_nodes(PLUGIN_GROUPS)})
+
+    # 6 报错排查
     err_children = []
     for gid, gtitle, gdesc, leaves in ERR_SECTION:
         err_children.append({"id": gid, "title": gtitle, "desc": gdesc, "children": [
@@ -160,11 +176,11 @@ def nav_tree():
     tree.append({"id": "errors", "title": "报错排查", "path": "errors/index.html",
                  "desc": SECTION_DESC["errors"], "children": err_children})
 
-    # 5 参与贡献
+    # 7 参与贡献
     con_children = []
     for gid, gtitle, pages in CONTRIBUTE_GROUPS:
         con_children.append({"id": gid, "title": gtitle, "children": [
-            {"title": t, "path": p, "desc": PAGES[p]["desc"]} for t, p in pages]})
+            page_node(t, p) for t, p in pages]})
     tree.append({"id": "contribute", "title": "参与贡献", "path": "contribute/index.html",
                  "desc": SECTION_DESC["contribute"], "children": con_children})
     return tree
@@ -234,7 +250,8 @@ def sidebar_html(active, prefix):
     for sec in NAV:
         out.append('<div class="nav-sec">')
         sec_active = active == sec.get("path")
-        out.append(f'<a class="nav-sec-link{" is-active" if sec_active else ""}" href="{prefix}{sec["path"]}">{esc(sec["title"])}</a>')
+        res = '<span class="nav-tag">预留</span>' if sec.get("reserved") else ""
+        out.append(f'<a class="nav-sec-link{" is-active" if sec_active else ""}" href="{prefix}{sec["path"]}">{esc(sec["title"])}{res}</a>')
         for g in sec["children"]:
             open_attr = " open" if contains_path(g, active) else ""
             badge = f'<span class="nav-count">{esc(g["badge"])}</span>' if g.get("badge") else ""
@@ -349,30 +366,38 @@ def toc_mobile(toc):
 
 
 TOP_NAV = [
-    ("开始使用", "index.html"),
-    ("本地功能", "local/index.html"),
+    ("新手上路", "start/index.html"),
+    ("功能手册", "local/index.html"),
     ("在线工具", "online/index.html"),
+    ("进阶与发布", "advanced/index.html"),
+    ("插件开发", "plugin/index.html"),
     ("报错排查", "errors/index.html"),
     ("参与贡献", "contribute/index.html"),
 ]
 
+_SEC_BY_PREFIX = {
+    "start": "start/index.html",
+    "local": "local/index.html",
+    "online": "online/index.html",
+    "advanced": "advanced/index.html",
+    "plugin": "plugin/index.html",
+    "errors": "errors/index.html",
+    "contribute": "contribute/index.html",
+}
+
 
 def top_section(active):
-    if active == "index.html" or active.startswith("start/"):
-        return "index.html"
-    for _, p in TOP_NAV[1:]:
-        if active.startswith(p.split("/")[0] + "/"):
-            return p
-    return ""
+    seg = (active or "").split("/")[0]
+    return _SEC_BY_PREFIX.get(seg, "")
 
 
 def toc_key(active):
-    if active == "index.html" or active.startswith("start/"):
-        return "index.html"
+    if active == "index.html":
+        return ""
     return top_section(active)
 
 
-def page_shell(rel_path, title, desc, body, toc=None, active="", jsonld=None, edit_source="build.py"):
+def page_shell(rel_path, title, desc, body, toc=None, active="", jsonld=None, edit_source="build.py", wide=False):
     depth = rel_path.count("/")
     prefix = "../" * depth
     active = active or rel_path
@@ -384,6 +409,7 @@ def page_shell(rel_path, title, desc, body, toc=None, active="", jsonld=None, ed
     mobile_toc = toc_mobile(toc)
     if mobile_toc and "<article" in body:
         body = body.replace("<article", mobile_toc + "\n<article", 1)
+    main_cls = "content content-wide" if wide else "content"
 
     nav_links = "".join(
         f'<a class="topnav-link{" is-active" if key == toc_key(active) else ""}" href="{prefix}{key}">{esc(label)}</a>'
@@ -444,17 +470,18 @@ def page_shell(rel_path, title, desc, body, toc=None, active="", jsonld=None, ed
     <div class="side-cta">
       <div class="side-cta-title">参与改进</div>
       <a href="{prefix}contribute/index.html">贡献指南</a>
+      <a href="{prefix}contribute/contact.html">联系与反馈</a>
       <a href="{REPO_URL}/edit/main/assets/style.css" target="_blank" rel="noopener">修改此界面</a>
       <a href="{REPO_URL}" target="_blank" rel="noopener">GitHub 仓库</a>
     </div>
   </aside>
   <div class="content-col">
-    <main class="content" id="content">
+    <main class="{main_cls}" id="content">
 {body}
     </main>
     {prev_next_html(active, prefix)}
     <footer class="page-foot">
-      <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="{prefix}contribute/credits.html">署名与许可</a></div>
+      <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> · <a href="{prefix}contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
         <a href="{edit_url}" target="_blank" rel="noopener">{ICON['edit']}修改此页</a>
         <a href="{REPO_URL}/edit/main/assets/style.css" target="_blank" rel="noopener">{ICON['edit']}修改此界面</a>
@@ -476,73 +503,170 @@ def page_shell(rel_path, title, desc, body, toc=None, active="", jsonld=None, ed
 
 # ── 首页 ───────────────────────────────────────────────────────────
 
+HOME_ICONS = {
+    "book": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/></svg>',
+    "globe": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>',
+    "rocket": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 2 5.5 5.5 5.5 9.5L15 16H9l-2.5-3.5C6.5 8.5 8.5 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 4-1.5M15 16l2 4-4-1.5"/></svg>',
+    "puzzle": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4h4v2.2a1.8 1.8 0 1 0 3.6 0V4H20v4h-2.2a1.8 1.8 0 1 0 0 3.6H20V20h-4v-2.2a1.8 1.8 0 1 0-3.6 0V20H4v-4h2.2a1.8 1.8 0 1 0 0-3.6H4V4h6z"/></svg>',
+    "alert": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 15.5H3z"/><path d="M12 10v4.2M12 17.2v.3"/></svg>',
+    "users": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M17.5 14.4c2 .7 3.5 2.6 3.5 5.1"/></svg>',
+}
+
+
 def build_home():
-    n_start = len({x["path"] for x in flatten(NAV[0])})
-    n_local = len({x["path"] for x in flatten(NAV[1])})
-    n_online = len({x["path"] for x in flatten(NAV[2])})
-    n_err = len({x["path"] for x in flatten(NAV[3])})
-    n_con = len({x["path"] for x in flatten(NAV[4])})
-    counts = {"start": n_start, "local": n_local, "online": n_online, "errors": n_err, "contribute": n_con}
+    counts = {sec["id"]: len({x["path"] for x in flatten(sec)}) for sec in NAV}
+    n_tool_cats = len(CATEGORIES)
+    n_web_cats = len(WEB_CATS)
 
-    secs = []
-    for sec in NAV:
-        secs.append(
-            f'<a class="sec-row" href="{sec["path"]}">'
-            f'<div class="sec-main"><h2>{esc(sec["title"])}<span class="sec-meta">{counts[sec["id"]]} 篇</span></h2>'
-            f'<p>{esc(sec["desc"])}</p></div>'
-            f'<span class="sec-arrow" aria-hidden="true">→</span></a>')
+    steps = [
+        ("1", "先认识它", "start/what-is.html", "它是什么、能做什么、本地功能和在线工具有什么区别。", "约 2 分钟"),
+        ("2", "5 分钟上手", "start/quickstart.html", "从安装到跑通第一个功能，每一步只写点哪里、看到什么。", "约 5 分钟"),
+        ("3", "跟着做一遍", "start/flow-model.html", "三条最常见路线：存档转模型、基岩转 Java、网易存档解密。", "按需查看"),
+    ]
+    steps_html = "".join(
+        f'<li class="start-card"><span class="step-no">{n}</span><h3><a href="{href}">{esc(title)}</a></h3>'
+        f'<p>{esc(desc)}</p><span class="step-meta">{esc(meta)}</span></li>'
+        for n, title, href, desc, meta in steps)
 
-    dirs = []
-    for sec in NAV:
-        col = [f'<div class="dir-col"><h3><a href="{sec["path"]}">{esc(sec["title"])}</a></h3>']
-        for g in sec["children"]:
-            if g.get("path") and not g.get("sub"):
-                col.append(f'<div class="dir-row"><a class="dir-strong" href="{g["path"]}">{esc(g["title"])}</a>'
-                           + (f'<span class="dir-n">{esc(g["badge"])}</span>' if g.get("badge") else "") + "</div>")
-            else:
-                links = []
-                for ch in g.get("children", []):
-                    for leaf in flatten(ch):
-                        links.append(f'<a href="{leaf["path"]}">{esc(leaf["title"])}</a>')
-                col.append(f'<div class="dir-row"><span class="dir-label">{esc(g["title"])}</span>'
-                           f'<div class="dir-links">{"".join(links)}</div></div>')
-        col.append("</div>")
-        dirs.append("".join(col))
+    cards = [
+        ("book", "功能手册", f"{len(TOOLS)} 个功能 · {n_tool_cats} 类", "local/index.html",
+         "50 个本机功能，每个一页：入口、步骤、选项、产物位置与常见报错。"),
+        ("globe", "在线工具", f"{len(WEB_SITES)} 个站点 · {n_web_cats} 类", "online/index.html",
+         "皮肤、模型、材质、建筑、命令、素材与社区，附原始链接。"),
+        ("rocket", "进阶与发布", f"{counts['advanced']} 篇", "advanced/index.html",
+         "上架资源、推荐收录网站、发版流程，以及本地功能层与任务中心等开发接口。"),
+        ("puzzle", "插件开发", f"{counts['plugin']} 篇 · 预留", "plugin/index.html",
+         "预留分类：插件机制的规划、清单与接口草案。"),
+        ("alert", "报错排查", "9 组常见问题", "errors/index.html",
+         "按现象查原因：安装、权限、存档、导出、转换、存储、网络与媒体。"),
+        ("users", "参与贡献", f"{counts['contribute']} 篇", "contribute/index.html",
+         "怎么改文档、写作规范、署名与许可，以及联系与反馈。"),
+    ]
+    cards_html = "".join(
+        f'<a class="section-card" href="{href}"><span class="sc-icon">{HOME_ICONS[icon]}</span>'
+        f'<h3>{esc(title)}<span class="sc-meta">{esc(meta)}</span></h3><p>{esc(desc)}</p>'
+        f'<span class="sc-go">进入<span aria-hidden="true">→</span></span></a>'
+        for icon, title, meta, href, desc in cards)
+
+    quick = [
+        ("存档转模型", "把 Java 存档导出成带贴图的 OBJ", "local/world/save-to-model.html"),
+        ("基岩转 Java", "基岩版存档先转 Java 再导出", "start/flow-convert.html"),
+        ("上架资源", "把地图、模型、材质投稿到资源广场", "advanced/publish-resource.html"),
+        ("推荐收录网站", "把你觉得好用的站点推荐过来", "advanced/submit-site.html"),
+        ("新增本地功能", "开发者一条声明接入新功能", "advanced/local-feature.html"),
+        ("任务中心", "看进度、取消、重试后台任务", "local/about/job-center.html"),
+        ("术语表", "不认识的词在这里查", "start/glossary.html"),
+        ("联系与反馈", "邮箱、反馈模板与响应说明", "contribute/contact.html"),
+    ]
+    quick_html = "".join(
+        f'<a class="quick-item" href="{href}"><b>{esc(title)}</b><span>{esc(desc)}</span></a>'
+        for title, desc, href in quick)
 
     body = f"""
-<section class="hero">
-  {logo_img("", "hero-logo", 52, "AshenFlame Foundry 图标")}
-  <h1>AshenFlame Foundry 文档</h1>
-  <p class="lead">烬火工具箱的官方使用文档。{len(TOOLS)} 个本地功能、{len(WEB_SITES)} 个在线工具，按源码逐个整理：入口在哪、怎么操作、产物落在哪、报错怎么处理。</p>
-  <div class="hero-actions">
-    <a class="btn primary" href="start/install.html">开始安装</a>
-    <a class="btn" href="local/index.html">本地功能手册</a>
-    <a class="btn" href="errors/index.html">报错排查</a>
+<section class="home-hero">
+  <div class="home-hero-top">
+    {logo_img("", "home-logo", 56, "AshenFlame Foundry 图标")}
+    <div class="home-hero-text">
+      <p class="eyebrow">官方文档 · {VERSION_LABEL}</p>
+      <h1>AshenFlame Foundry 文档</h1>
+      <p class="lead">烬火工具箱的使用文档。第一次用从「新手上路」开始；想找某个功能看「功能手册」；想上架资源、推荐网站或参与开发，看「进阶与发布」。</p>
+    </div>
+  </div>
+  <div class="home-hero-actions">
+    <a class="btn primary" href="start/what-is.html">我是新手，从这里开始</a>
+    <a class="btn" href="local/index.html">按功能查找</a>
   </div>
 </section>
 
-<div class="home-index">
-{"".join(secs)}
-</div>
+<section class="home-block">
+  <div class="block-head"><h2>第一次用？按这个顺序</h2><p>三步走完，就知道怎么找功能、怎么操作、出了问题去哪查。</p></div>
+  <ol class="start-steps">{steps_html}</ol>
+</section>
 
-<h2 id="directory">文档目录</h2>
-<div class="dir-grid">{"".join(dirs)}</div>
+<section class="home-block">
+  <div class="block-head"><h2>文档分区</h2><p>按你要做的事选一个分区。</p></div>
+  <div class="section-grid">{cards_html}</div>
+</section>
+
+<section class="home-block">
+  <div class="block-head"><h2>常用入口</h2><p>被问得最多的八个页面。</p></div>
+  <div class="quick-grid">{quick_html}</div>
+</section>
 
 <div class="home-note">
-  <p><b>给 AI 与爬虫</b>：每个页面都有独立 URL、<code>TechArticle</code> 与 <code>BreadcrumbList</code> 结构化数据、语义化标题层级与 <code>meta description</code>，正文不依赖 JavaScript。另提供 <a href="llms.txt">llms.txt</a>、<a href="sitemap.xml">sitemap.xml</a> 与 <a href="search.json">search.json</a>。</p>
-  <p><b>署名</b>：主开发 <a href="https://github.com/151shi23" target="_blank" rel="noopener">151shi23</a>（个人移植开发工具，不属于任何团队与组织）· 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI。详见 <a href="contribute/credits.html">署名与许可</a>。</p>
-  <p><b>参与改进</b>：欢迎直接到 GitHub <a href="{REPO_URL}/edit/main/assets/style.css" target="_blank" rel="noopener">修改此界面</a>、<a href="{REPO_URL}/edit/main/pages.py" target="_blank" rel="noopener">修改文档</a> 或 <a href="{REPO_URL}/issues/new" target="_blank" rel="noopener">提 Issue</a>。</p>
+  <p><b>联系与反馈</b>：<a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> · <a href="contribute/contact.html">反馈模板</a> · <a href="contribute/credits.html">署名与许可</a></p>
+  <p><b>给 AI 与爬虫</b>：每个页面都有独立 URL、结构化数据与 <code>meta description</code>，正文不依赖 JavaScript；另提供 <a href="llms.txt">llms.txt</a>、<a href="sitemap.xml">sitemap.xml</a> 与 <a href="search.json">search.json</a>。</p>
 </div>
 """
     jsonld = {
         "@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "url": SITE_URL + "/",
         "inLanguage": "zh-CN",
-        "description": "AshenFlame Foundry 工具箱官方文档：本地功能与在线工具的使用步骤、产物位置与报错处理。",
+        "description": "AshenFlame Foundry 工具箱官方文档：新手上路、本地功能与在线工具的使用步骤、上架资源与发版、报错处理。",
         "author": {"@type": "Person", "name": "151shi23"},
     }
     page_shell("index.html", "文档首页",
-               f"AshenFlame Foundry 官方文档：{len(TOOLS)} 个本地功能与 {len(WEB_SITES)} 个在线工具的使用、产物与报错处理。",
-               body, active="index.html", jsonld=jsonld, edit_source="build.py")
+               f"AshenFlame Foundry 官方文档：{len(TOOLS)} 个本地功能与 {len(WEB_SITES)} 个在线工具的使用、上架资源、发版与报错处理。",
+               body, active="index.html", jsonld=jsonld, edit_source="build.py", wide=True)
+
+
+LANDING = {
+    "start": {
+        "eyebrow": "新手上路",
+        "title": "第一次用？从这里开始",
+        "lead": "先弄明白它是什么，再按步骤装好、跑通第一个功能；遇到不认识的词或疑问，最后两页能兜底。",
+        "cta": ("直接看 5 分钟上手", "start/quickstart.html"),
+    },
+    "advanced": {
+        "eyebrow": "进阶与发布",
+        "title": "上架、发版与二次开发",
+        "lead": "面向资源作者、站长与维护者：怎么把资源上架到资源广场、怎么推荐网站被收录、新版本怎么发、新功能怎么接。",
+        "cta": ("先看上架资源", "advanced/publish-resource.html"),
+    },
+    "plugin": {
+        "eyebrow": "预留分类",
+        "title": "插件开发（预留）",
+        "lead": "插件机制尚未在正式版开放。这里先放规划、安全边界、清单与接口草案，正式开放后再补全细节。",
+        "cta": ("看插件机制概览", "plugin/overview.html"),
+    },
+}
+
+
+def build_landing(sec_id):
+    sec = next(s for s in NAV if s["id"] == sec_id)
+    meta = LANDING[sec_id]
+    rel = sec["path"]
+    prefix = "../"
+    blocks = []
+    for g in sec["children"]:
+        cards = "".join(
+            f'<a class="landing-card" href="{ch["path"][len(sec_id) + 1:]}"><h3>{esc(ch["title"])}</h3>'
+            f'<p>{esc(ch.get("desc") or "")}</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a>'
+            for ch in g.get("children", []) if ch.get("path"))
+        blocks.append(f'<section class="landing-group" id="{g.get("id", "")}">'
+                      f'<h2>{esc(g["title"])}</h2>'
+                      + (f'<p class="cat-desc">{esc(g["desc"])}</p>' if g.get("desc") else "")
+                      + f'<div class="landing-grid">{cards}</div></section>')
+    notice = ""
+    if sec.get("reserved"):
+        notice = ('<div class="callout reserved-note"><b>预留分类：</b>插件机制尚未在正式版开放，'
+                  '以下页面为规划与草案，字段和接口都可能调整。有想法或想参与内测，发邮件到 '
+                  f'<a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>（主题写「插件机制」）。</div>')
+    body = f"""
+{breadcrumb_html(rel, prefix)}
+<article class="doc landing">
+<p class="eyebrow">{esc(meta["eyebrow"])}</p>
+<h1>{esc(meta["title"])}</h1>
+<p class="lead">{esc(meta["lead"])}</p>
+{notice}
+<div class="hero-actions"><a class="btn primary" href="{meta["cta"][1][len(sec_id) + 1:]}">{esc(meta["cta"][0])}</a></div>
+{''.join(blocks)}
+</article>
+"""
+    page_shell(rel, meta["title"], meta["lead"], body, toc=None, active=rel,
+               edit_source="structure.py", wide=True,
+               jsonld={"@context": "https://schema.org", "@type": "CollectionPage", "name": meta["title"],
+                       "description": meta["lead"], "url": abs_url(rel), "inLanguage": "zh-CN",
+                       "breadcrumb": dict({"@context": "https://schema.org"}, **breadcrumb_ld(rel))})
 
 
 # ── 静态页（pages.py） ─────────────────────────────────────────────
@@ -625,9 +749,9 @@ def build_tool_page(t):
     sid, stitle, sdesc = SLUG_TO_SUB[t["slug"]]
     rel = f"local/{cat['id']}/{t['slug']}.html"
     prefix = "../../"
-    toc = [("steps", "操作步骤")]
+    toc = [("steps", "一步一步做")]
     if t.get("requires"):
-        toc.insert(0, ("requires", "前提条件"))
+        toc.insert(0, ("requires", "开始前准备"))
     if t.get("options"):
         toc.append(("options", "选项说明"))
     toc += [("outputs", "输出与产物"), ("tips", "实用技巧"), ("errors", "常见报错"), ("related", "相关功能")]
@@ -645,8 +769,8 @@ def build_tool_page(t):
     parts = []
     if t.get("requires"):
         req = "".join(f"<li>{mdcode(x)}</li>" for x in t["requires"])
-        parts.append(section("requires", "前提条件", f'<ul class="req-list">{req}</ul>'))
-    parts.append(section("steps", "操作步骤", f'<ol class="steps">{steps}</ol>'))
+        parts.append(section("requires", "开始前准备", f'<ul class="req-list">{req}</ul>'))
+    parts.append(section("steps", "一步一步做", f'<ol class="steps">{steps}</ol>'))
     if t.get("options"):
         rows = "".join(f'<tr><td class="q">{mdcode(k)}</td><td>{mdcode(v)}</td></tr>' for k, v in t["options"])
         parts.append(section("options", "选项说明",
@@ -674,6 +798,12 @@ def build_tool_page(t):
   <code>{esc(t["key"])}</code>
 </div>
 <div class="entry"><span class="entry-k">入口</span><div class="entry-v">{mdcode(t["entry"])}</div></div>
+<div class="beginner-bar">
+  <span>第一次用这个功能？</span>
+  <a href="{prefix}start/quickstart.html">先看 5 分钟上手</a>
+  <a href="{prefix}start/glossary.html">有不懂的词</a>
+  <a href="{prefix}errors/index.html">遇到报错</a>
+</div>
 {''.join(parts)}
 </article>
 """
@@ -811,7 +941,8 @@ def build_404():
   <p class="lead">链接可能已经调整。从下面的入口继续：</p>
   <div class="hero-actions">
     <a class="btn primary" href="index.html">文档首页</a>
-    <a class="btn" href="local/index.html">本地功能手册</a>
+    <a class="btn" href="start/index.html">新手上路</a>
+    <a class="btn" href="local/index.html">功能手册</a>
     <a class="btn" href="errors/index.html">报错排查</a>
   </div>
 </div>
@@ -861,6 +992,10 @@ def build_indexes():
             pg = PAGES.get(path)
             if pg:
                 kw += [strip_tags(mdcode(pg["desc"]))]
+            else:
+                for sec in NAV:
+                    if sec["path"] == path:
+                        kw += [sec["title"], sec["desc"]]
         search.append({"t": n["title"], "c": cat_path, "k": " ".join(kw), "u": path})
     (ROOT / "search.json").write_text(json.dumps(search, ensure_ascii=False), encoding="utf-8")
 
@@ -868,12 +1003,13 @@ def build_indexes():
     lines = [
         f"# {SITE_NAME}",
         "",
-        "> AshenFlame Foundry（烬火工具箱）官方文档：50 个本地功能与 132 个在线工具的使用步骤、产物位置与报错处理。基于源码整理，静态 HTML 可直接抓取。",
+        "> AshenFlame Foundry（烬火工具箱）官方文档：新手上路、50 个本地功能与 132 个在线工具的使用步骤、上架资源与推荐网站、发版流程、插件开发（预留）与报错处理。基于源码整理，静态 HTML 可直接抓取。",
         "",
         f"- 站点：{SITE_URL}/",
         f"- 仓库：{REPO_URL}",
         "- 主开发：151shi23（个人移植开发工具，不属于任何团队与组织）",
         "- 贡献者：AshenFlame·赤犹、AshenFlame·ZERO寂零、WINDQI",
+        f"- 联系邮箱：{CONTACT_EMAIL}",
         "",
     ]
     for sec in NAV:
@@ -907,27 +1043,31 @@ def build_indexes():
     lines += ["## 机器可读", "",
               f"- [search.json]({SITE_URL}/search.json): 全站搜索索引（标题 / 分类路径 / 关键词 / URL）",
               f"- [sitemap.xml]({SITE_URL}/sitemap.xml): 全部页面 URL",
-              f"- [robots.txt]({SITE_URL}/robots.txt): 允许全站抓取", ""]
+              f"- [robots.txt]({SITE_URL}/robots.txt): 允许全站抓取",
+              f"- 联系邮箱：{CONTACT_EMAIL}", ""]
     (ROOT / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
 
 
 def build_repo_meta():
     readme = f"""# {SITE_NAME}
 
-AshenFlame Foundry（烬火工具箱）官方文档站点。覆盖 {len(TOOLS)} 个本地功能与 {len(WEB_SITES)} 个在线工具，按源码整理：怎么用、产物在哪、报错怎么解。
+AshenFlame Foundry（烬火工具箱）官方文档站点。覆盖 {len(TOOLS)} 个本地功能与 {len(WEB_SITES)} 个在线工具，按源码整理：新手上路、怎么用、产物在哪、怎么上架资源、报错怎么解。
 
 - 在线阅读：{SITE_URL}/
 - 应用仓库：{MAIN_REPO_URL}
+- 联系与投稿：{CONTACT_EMAIL}
 
 ## 文档结构
 
 | 大分类 | 内容 |
 |---|---|
-| 开始使用 | 安装与更新、界面与导航、权限与兼容、数据与文件位置、三条上手流程 |
-| 本地功能手册 | {len(TOOLS)} 个功能，{len(CATEGORIES)} 个小分类、{sum(len(v) for v in SUBS_BY_CAT.values())} 个子分类 |
+| 新手上路 | 这是什么、5 分钟上手、安装与更新、界面与导航、权限与 Shizuku、文件位置、三条上手流程、术语表、常见问题 |
+| 功能手册 | {len(TOOLS)} 个功能，{len(CATEGORIES)} 个小分类、{sum(len(v) for v in SUBS_BY_CAT.values())} 个子分类 |
 | 在线工具 | {len(WEB_SITES)} 个站点，3 组 {len(WEB_CATS)} 类 |
+| 进阶与发布 | 上架资源（投稿流程）、资源条目与协议字段、推荐收录在线网站、版本发布流程、本地功能层、任务中心接入、统一层 Kit、界面与主题令牌 |
+| 插件开发（预留） | 插件机制概览、清单规范草案、生命周期与权限、API 草案、打包发布、审核规范 |
 | 报错排查 | {len(GLOBAL_ERRORS)} 个分组，按现象查原因 |
-| 参与贡献 | 贡献指南、写作规范、署名与许可 |
+| 参与贡献 | 贡献指南、写作规范、署名与许可、联系与反馈 |
 
 目录层级（大分类 → 小分类 → 子分类 → 页面）定义在 `structure.py`。
 
@@ -942,7 +1082,7 @@ python -m http.server 8000
 
 ## 贡献
 
-欢迎提 Issue / PR 修正错误、补充报错处理或为新增功能写页面，规范见 [{SITE_URL}/contribute/index.html]({SITE_URL}/contribute/index.html) 与 `CONTRIBUTING.md`。
+欢迎提 Issue / PR 修正错误、补充报错处理或为新增功能写页面，规范见 [{SITE_URL}/contribute/index.html]({SITE_URL}/contribute/index.html) 与 `CONTRIBUTING.md`。也可以直接发邮件到 {CONTACT_EMAIL}。
 
 ## 署名
 
@@ -958,10 +1098,12 @@ python -m http.server 8000
 
 完整说明见在线版：{SITE_URL}/contribute/index.html
 
+联系方式：{CONTACT_EMAIL}
+
 ## 快速流程
 
 1. Fork 本仓库并克隆。
-2. 改内容源：本地功能改 `content.py`，静态页改 `pages.py`，目录结构改 `structure.py`。
+2. 改内容源：本地功能改 `catalog/<分类>.py`，全局报错改 `content.py`，静态页改 `pages.py`，目录结构改 `structure.py`。
 3. 运行 `python build.py` 重新生成站点。
 4. 本地预览：`python -m http.server 8000`。
 5. 提 PR，说明修改依据（源码位置或复现步骤）。
@@ -969,10 +1111,12 @@ python -m http.server 8000
 ## 规范
 
 - 内容以应用源码为准，不照抄旧说明、不猜测。
+- 面向新手写：先说这一页能帮你做成什么，再写「点哪里、看到什么」。
 - 步骤写清按钮名与预期结果；产物写完整路径或取出方式。
 - 报错按「现象 → 原因 → 做法」写；简体中文、无 emoji。
 - 不改生成的 HTML，只改内容源与 `assets/`。
 - 保留已有页面路径，避免外部链接失效。
+- 不写云端配置（云控规则）相关内容。
 """
     (ROOT / "CONTRIBUTING.md").write_text(contrib, encoding="utf-8")
     lic = ROOT / "LICENSE"
@@ -1002,7 +1146,7 @@ SOFTWARE.
 
 
 def clean_generated():
-    for d in ("tools", "online", "start", "local", "errors", "contribute"):
+    for d in ("tools", "online", "start", "local", "advanced", "plugin", "errors", "contribute"):
         p = ROOT / d
         if p.exists():
             shutil.rmtree(p)
@@ -1015,6 +1159,8 @@ def clean_generated():
 def main():
     clean_generated()
     build_home()
+    for sec_id in ("start", "advanced", "plugin"):
+        build_landing(sec_id)
     build_static_pages()
     build_local_index()
     for c in CATEGORIES:

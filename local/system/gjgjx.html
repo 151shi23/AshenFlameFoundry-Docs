@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>搞机工具箱 · AshenFlame Foundry 文档</title>
-<meta name="description" content="搞机工具箱：ADB 图形化玩机（离线网页版 + 原生 USB 桥）：设备信息、应用管理、安装推送、显示控制、终端等；网页打包在本地，USB 连机受云控单独控制。">
+<meta name="description" content="搞机工具箱：ADB 图形化玩机（离线网页版 + 原生 USB 桥）：设备信息、应用管理、安装推送、显示控制、终端等；网页打包在本地，USB 连机可能被云端单独关闭。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/gjgjx.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="搞机工具箱">
-<meta property="og:description" content="搞机工具箱：ADB 图形化玩机（离线网页版 + 原生 USB 桥）：设备信息、应用管理、安装推送、显示控制、终端等；网页打包在本地，USB 连机受云控单独控制。">
+<meta property="og:description" content="搞机工具箱：ADB 图形化玩机（离线网页版 + 原生 USB 桥）：设备信息、应用管理、安装推送、显示控制、终端等；网页打包在本地，USB 连机可能被云端单独关闭。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/gjgjx.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "搞机工具箱", "description": "ADB 图形化玩机（离线网页版 + 原生 USB 桥）：设备信息、应用管理、安装推送、显示控制、终端等；网页打包在本地，USB 连机受云控单独控制。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/gjgjx.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "系统工具与进阶玩法 / 启动器与玩机", "keywords": ["搞机工具箱", "gjgjx", "系统工具与进阶玩法", "启动器与玩机", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "本地功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "系统工具与进阶玩法", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html"}, {"@type": "ListItem", "position": 4, "name": "启动器与玩机", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html#power"}, {"@type": "ListItem", "position": 5, "name": "搞机工具箱", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/gjgjx.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "搞机工具箱", "description": "ADB 图形化玩机（离线网页版 + 原生 USB 桥）：设备信息、应用管理、安装推送、显示控制、终端等；网页打包在本地，USB 连机可能被云端单独关闭。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/gjgjx.html", "author": {"@type": "Person", "name": "151shi23"}, "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"}, "articleSection": "系统工具与进阶玩法 / 启动器与玩机", "keywords": ["搞机工具箱", "gjgjx", "系统工具与进阶玩法", "启动器与玩机", "使用教程"], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "功能手册", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html"}, {"@type": "ListItem", "position": 3, "name": "系统工具与进阶玩法", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html"}, {"@type": "ListItem", "position": 4, "name": "启动器与玩机", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html#power"}, {"@type": "ListItem", "position": 5, "name": "搞机工具箱", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/gjgjx.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -29,7 +29,7 @@
     <span class="brand-name">AshenFlame Foundry</span>
     <span class="brand-sub">文档</span>
   </a>
-  <nav class="topnav" aria-label="主导航"><a class="topnav-link" href="../../index.html">开始使用</a><a class="topnav-link is-active" href="../../local/index.html">本地功能</a><a class="topnav-link" href="../../online/index.html">在线工具</a><a class="topnav-link" href="../../errors/index.html">报错排查</a><a class="topnav-link" href="../../contribute/index.html">参与贡献</a></nav>
+  <nav class="topnav" aria-label="主导航"><a class="topnav-link" href="../../start/index.html">新手上路</a><a class="topnav-link is-active" href="../../local/index.html">功能手册</a><a class="topnav-link" href="../../online/index.html">在线工具</a><a class="topnav-link" href="../../advanced/index.html">进阶与发布</a><a class="topnav-link" href="../../plugin/index.html">插件开发</a><a class="topnav-link" href="../../errors/index.html">报错排查</a><a class="topnav-link" href="../../contribute/index.html">参与贡献</a></nav>
   <div class="topbar-spacer"></div>
   <div class="search" role="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
@@ -46,27 +46,33 @@
   <aside class="sidebar" id="sidebar" aria-label="文档目录">
     <nav class="nav" aria-label="文档导航">
 <div class="nav-sec">
-<a class="nav-sec-link" href="../../index.html">开始使用</a>
-<details class="nav-group"><summary><span class="sg-title">基础</span></summary>
+<a class="nav-sec-link" href="../../start/index.html">新手上路</a>
+<details class="nav-group"><summary><span class="sg-title">入门</span></summary>
 <div class="nav-group-body">
-<a class="nav-link" href="../../index.html">概览</a>
+<a class="nav-link" href="../../start/what-is.html">这是什么</a>
+<a class="nav-link" href="../../start/quickstart.html">5 分钟上手</a>
 <a class="nav-link" href="../../start/install.html">安装与更新</a>
 <a class="nav-link" href="../../start/ui.html">界面与导航</a>
 </div></details>
 <details class="nav-group"><summary><span class="sg-title">配置</span></summary>
 <div class="nav-group-body">
-<a class="nav-link" href="../../start/permissions.html">权限与兼容</a>
+<a class="nav-link" href="../../start/permissions.html">权限与 Shizuku</a>
 <a class="nav-link" href="../../start/storage.html">数据与文件位置</a>
 </div></details>
-<details class="nav-group"><summary><span class="sg-title">上手流程</span></summary>
+<details class="nav-group"><summary><span class="sg-title">跟着做</span></summary>
 <div class="nav-group-body">
 <a class="nav-link" href="../../start/flow-model.html">存档转模型</a>
 <a class="nav-link" href="../../start/flow-convert.html">基岩转 Java</a>
 <a class="nav-link" href="../../start/flow-netease.html">网易存档</a>
 </div></details>
+<details class="nav-group"><summary><span class="sg-title">词典与问答</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../start/glossary.html">术语表</a>
+<a class="nav-link" href="../../start/faq.html">常见问题</a>
+</div></details>
 </div>
 <div class="nav-sec">
-<a class="nav-sec-link" href="../../local/index.html">本地功能手册</a>
+<a class="nav-sec-link" href="../../local/index.html">功能手册</a>
 <details class="nav-group"><summary><span class="sg-title">存档与世界</span><span class="nav-count">8</span></summary>
 <div class="nav-group-body">
 <div class="nav-sub">存档导入与转换</div>
@@ -176,6 +182,44 @@
 </div></details>
 </div>
 <div class="nav-sec">
+<a class="nav-sec-link" href="../../advanced/index.html">进阶与发布</a>
+<details class="nav-group"><summary><span class="sg-title">资源与收录</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../advanced/publish-resource.html">上架资源（投稿流程）</a>
+<a class="nav-link" href="../../advanced/resource-schema.html">资源条目与协议字段</a>
+<a class="nav-link" href="../../advanced/submit-site.html">推荐收录在线网站</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">发版</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../advanced/release.html">版本发布流程</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">二次开发</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../advanced/local-feature.html">新增 / 下架本地功能</a>
+<a class="nav-link" href="../../advanced/jobcenter-dev.html">接入任务中心</a>
+<a class="nav-link" href="../../advanced/kits.html">统一层 Kit</a>
+<a class="nav-link" href="../../advanced/ui-theme.html">界面与主题令牌</a>
+</div></details>
+</div>
+<div class="nav-sec">
+<a class="nav-sec-link" href="../../plugin/index.html">插件开发<span class="nav-tag">预留</span></a>
+<details class="nav-group"><summary><span class="sg-title">开始</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../plugin/overview.html">插件机制概览</a>
+<a class="nav-link" href="../../plugin/manifest.html">插件清单规范（草案）</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">参考</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../plugin/lifecycle.html">生命周期与权限</a>
+<a class="nav-link" href="../../plugin/api.html">插件 API 参考（草案）</a>
+</div></details>
+<details class="nav-group"><summary><span class="sg-title">发布</span></summary>
+<div class="nav-group-body">
+<a class="nav-link" href="../../plugin/publish.html">打包与发布</a>
+<a class="nav-link" href="../../plugin/review.html">审核规范</a>
+</div></details>
+</div>
+<div class="nav-sec">
 <a class="nav-sec-link" href="../../errors/index.html">报错排查</a>
 <details class="nav-group"><summary><span class="sg-title">启动与权限</span></summary>
 <div class="nav-group-body">
@@ -209,12 +253,14 @@
 <details class="nav-group"><summary><span class="sg-title">关于项目</span></summary>
 <div class="nav-group-body">
 <a class="nav-link" href="../../contribute/credits.html">署名与许可</a>
+<a class="nav-link" href="../../contribute/contact.html">联系与反馈</a>
 </div></details>
 </div>
 </nav>
     <div class="side-cta">
       <div class="side-cta-title">参与改进</div>
       <a href="../../contribute/index.html">贡献指南</a>
+      <a href="../../contribute/contact.html">联系与反馈</a>
       <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener">修改此界面</a>
       <a href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener">GitHub 仓库</a>
     </div>
@@ -222,29 +268,35 @@
   <div class="content-col">
     <main class="content" id="content">
 
-<nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">本地功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/system/index.html">系统工具与进阶玩法</a><span class="sep" aria-hidden="true">/</span><a href="../../local/system/index.html#power">启动器与玩机</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">搞机工具箱</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
+<nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><span class="sep" aria-hidden="true">/</span><a href="../../local/index.html">功能手册</a><span class="sep" aria-hidden="true">/</span><a href="../../local/system/index.html">系统工具与进阶玩法</a><span class="sep" aria-hidden="true">/</span><a href="../../local/system/index.html#power">启动器与玩机</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">搞机工具箱</span></nav>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#steps">一步一步做</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></div></details>
 <article class="doc">
 <h1>搞机工具箱</h1>
-<p class="lead">ADB 图形化玩机（离线网页版 + 原生 USB 桥）：设备信息、应用管理、安装推送、显示控制、终端等；网页打包在本地，USB 连机受云控单独控制。</p>
+<p class="lead">ADB 图形化玩机（离线网页版 + 原生 USB 桥）：设备信息、应用管理、安装推送、显示控制、终端等；网页打包在本地，USB 连机可能被云端单独关闭。</p>
 <div class="doc-meta">
   <span><a href="index.html">系统工具与进阶玩法</a> › <a href="index.html#power">启动器与玩机</a></span>
   <span class="meta-tag">本地工具 · 内嵌网页 + USB 桥</span>
   <code>gjgjx</code>
 </div>
-<div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「搞机工具箱」。云控 <code>gjgjx_on=0</code> 时提示「搞机工具箱已被云端关闭」。</div></div>
-<h2 id="steps">操作步骤</h2>
-<ol class="steps"><li>进入后加载内嵌网页（离线资源），页面本身提供设备信息、应用管理、安装推送、显示控制、终端等图形化界面（具体操作以页内为准）。</li><li>页面的文件选择（选 APK 等）通过系统文件选择器返回给网页；网页内外部 https 链接会用系统浏览器打开（无浏览器会提示「没有可打开该链接的应用」）。</li><li>USB 连机：若云控关闭了 USB 功能，页面照常打开但会 Toast 提示（默认「云端已关闭 USB 连机功能」或云控自定义公告）；按页内提示用 USB 线连接并授权即可。</li></ol><h2 id="outputs">输出与产物</h2>
+<div class="entry"><span class="entry-k">入口</span><div class="entry-v">首页 → 全部 / 免费 →「搞机工具箱」。被云端临时关闭时提示「搞机工具箱已被云端关闭」。</div></div>
+<div class="beginner-bar">
+  <span>第一次用这个功能？</span>
+  <a href="../../start/quickstart.html">先看 5 分钟上手</a>
+  <a href="../../start/glossary.html">有不懂的词</a>
+  <a href="../../errors/index.html">遇到报错</a>
+</div>
+<h2 id="steps">一步一步做</h2>
+<ol class="steps"><li>进入后加载内嵌网页（离线资源），页面本身提供设备信息、应用管理、安装推送、显示控制、终端等图形化界面（具体操作以页内为准）。</li><li>页面的文件选择（选 APK 等）通过系统文件选择器返回给网页；网页内外部 https 链接会用系统浏览器打开（无浏览器会提示「没有可打开该链接的应用」）。</li><li>USB 连机：若云端关闭了 USB 功能，页面照常打开但会提示（默认「云端已关闭 USB 连机功能」或云控自定义公告）；按页内提示用 USB 线连接并授权即可。</li></ol><h2 id="outputs">输出与产物</h2>
 <ul><li>工具本身不落盘；按页内功能推送/安装的文件由页面对应操作处理。</li></ul><h2 id="tips">实用技巧</h2>
-<ul><li>离线网页版可独立查看与操作部分能力；USB 连机需要物理连接与系统授权。</li><li>云控提示 USB 被关闭时不是线或驱动坏了，而是远程策略关闭，等恢复即可。</li></ul><h2 id="errors">常见报错</h2>
-<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「搞机工具箱已被云端关闭」</td><td>云控关闭了本工具。等配置恢复后再用。</td></tr><tr><td class="q">「云端已关闭 USB 连机功能」或云控自定义公告</td><td>USB 能力被云端关闭；其他页面功能不受影响。</td></tr><tr><td class="q">「没有可打开该链接的应用」</td><td>系统没有浏览器。安装浏览器后再点外链。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
+<ul><li>离线网页版可独立查看与操作部分能力；USB 连机需要物理连接与系统授权。</li><li>提示 USB 被关闭时不是线或驱动坏了，而是远程临时关闭，等恢复即可。</li></ul><h2 id="errors">常见报错</h2>
+<div class="table-wrap"><table class="err-table"><thead><tr><th>现象 / 提示</th><th>原因与解决办法</th></tr></thead><tbody><tr><td class="q">「搞机工具箱已被云端关闭」</td><td>本工具被云端临时关闭。等恢复后再用。</td></tr><tr><td class="q">「云端已关闭 USB 连机功能」或云控自定义公告</td><td>USB 能力被云端关闭；其他页面功能不受影响。</td></tr><tr><td class="q">「没有可打开该链接的应用」</td><td>系统没有浏览器。安装浏览器后再点外链。</td></tr></tbody></table></div><p class="note">没找到你的报错？看 <a href="../../errors/index.html">报错排查</a> 总览。</p><h2 id="related">相关功能</h2>
 <ul class="doc-list compact"><li><a href="vault.html">文件保险箱</a><span>用口令 + 本机密钥双因子加密任意文件为 .寂密 容器，或把 .寂密 解密回明文。</span></li><li><a href="sparse-file.html">稀疏文件制作器</a><span>填文件名与大小，生成一个「声明大小 = 输入值、磁盘实际占用 0 字节」的稀疏文件：只改文件头的长度字段，不写任何数据。</span></li><li><a href="magicloader.html">基岩版启动器</a><span>托管 Minecraft 基岩版（com.mojang.minecraftpe）作为独立游戏进程启动。</span></li><li><a href="log-diagnosis.html">日志诊断</a><span>把日志包（zip）或单个 .log / .txt 扔进来：自动识别来源（MC / 安卓 / Windows / Linux / …</span></li><li><a href="security-guard.html">安全守护</a><span>检测「没人碰屏幕但界面自己在动」：远程操控 / 自动点击器一露头就进入 Lockdown，先只切断嫌疑应用自己的联网。</span></li></ul>
 </article>
 
     </main>
     <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../../local/system/astrbot.html"><span>上一页</span>AstrBot 机器人</a><a class="pager-next" href="../../local/system/prism.html"><span>下一页</span>棱镜玩机</a></nav>
     <footer class="page-foot">
-      <div class="foot-meta">主开发 151shi23 · 贡献者 AshenFlame·赤犹 / AshenFlame·ZERO寂零 / WINDQI · <a href="../../contribute/credits.html">署名与许可</a></div>
+      <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/catalog/system.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
@@ -252,7 +304,7 @@
       </div>
     </footer>
   </div>
-  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">操作步骤</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
+  <aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><a href="#steps">一步一步做</a><a href="#outputs">输出与产物</a><a href="#tips">实用技巧</a><a href="#errors">常见报错</a><a href="#related">相关功能</a></aside>
 </div>
 <script>window.__BASE__ = "../../";</script>
 <script src="../../assets/app.js" defer></script>

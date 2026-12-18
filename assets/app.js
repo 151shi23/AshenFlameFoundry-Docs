@@ -216,4 +216,26 @@
     }, { rootMargin: '-72px 0px -70% 0px' });
     Object.keys(map).forEach(function (id) { io.observe(document.getElementById(id)); });
   }
+
+  // ── 侧栏折叠状态：记住用户手动展开/收起，当前页链路永远展开 ─────────────
+  (function () {
+    var KEY = 'aff-docs-nav-open';
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+    var navs = document.querySelectorAll('.nav details[data-nav-key]');
+    navs.forEach(function (d) {
+      var k = d.getAttribute('data-nav-key');
+      // 当前页所在的链路：build 时已带 open + has-active，不覆盖
+      if (!d.classList.contains('has-active') && typeof saved[k] === 'boolean') {
+        d.open = saved[k];
+      }
+      d.addEventListener('toggle', function () {
+        try {
+          saved[k] = d.open;
+          localStorage.setItem(KEY, JSON.stringify(saved));
+        } catch (e) {}
+      });
+    });
+  })();
+
 })();

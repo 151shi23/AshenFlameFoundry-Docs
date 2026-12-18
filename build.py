@@ -287,35 +287,62 @@ def section_titles():
 # ── 组件 ───────────────────────────────────────────────────────────
 
 def sidebar_html(active, prefix):
+    """侧栏导航：三级都可折叠（大分类 / 小分类 / 子分类）。
+
+    每一级都是 <details>，只有「当前页所在的链路」默认展开（带 has-active 类），
+    其余默认收起 —— 一屏能看完全部分类，点开才看到叶子。
+    """
+    def act_open(node):
+        return contains_path(node, active)
+
     out = ['<nav class="nav" aria-label="文档导航">']
     for sec in NAV:
-        out.append('<div class="nav-sec">')
         sec_active = active == sec.get("path")
-        out.append(f'<a class="nav-sec-link{" is-active" if sec_active else ""}" href="{prefix}{sec["path"]}">{esc(sec["title"])}</a>')
+        sec_open = act_open(sec) or sec_active
+        key = sec.get("id") or sec.get("title", "")
+        out.append(f'<details class="nav-sec{" has-active" if sec_open else ""}" data-nav-key="sec:{esc(key)}"{" open" if sec_open else ""}>')
+        n_group = len([g for g in sec.get("children", []) if g.get("children")])
+        out.append(
+            f'<summary class="nav-sec-sum">'
+            f'<a class="nav-sec-link{" is-active" if sec_active else ""}" href="{prefix}{sec["path"]}">{esc(sec["title"])}</a>'
+            + (f'<span class="nav-count">{n_group} 组</span>' if n_group else "")
+            + '</summary>')
         for g in sec["children"]:
-            open_attr = " open" if contains_path(g, active) else ""
+            g_open = act_open(g)
+            open_attr = " open" if g_open else ""
+            gkey = g.get("id") or g.get("title", "")
             badge = f'<span class="nav-count">{esc(g["badge"])}</span>' if g.get("badge") else ""
             res = '<span class="nav-tag">预留</span>' if g.get("reserved") else ""
-            out.append(f'<details class="nav-group"{open_attr}><summary><span class="sg-title">{esc(g["title"])}{res}</span>{badge}</summary>')
+            out.append(f'<details class="nav-group{" has-active" if g_open else ""}" data-nav-key="grp:{esc(str(key))}/{esc(str(gkey))}"{open_attr}>'
+                       f'<summary><span class="sg-title">{esc(g["title"])}{res}</span>{badge}</summary>')
             out.append('<div class="nav-group-body">')
             for ch in g.get("children", []):
                 if ch.get("children"):
+                    ch_open = act_open(ch)
+                    ckey = ch.get("id") or ch.get("title", "")
+                    out.append(f'<details class="nav-subgroup{" has-active" if ch_open else ""}" data-nav-key="sub:{esc(str(key))}/{esc(str(gkey))}/{esc(str(ckey))}"{" open" if ch_open else ""}>')
+                    out.append(f'<summary class="nav-sub">{esc(ch["title"])}</summary>')
+                    out.append('<div class="nav-subgroup-body">')
                     if ch.get("path"):
                         act = " is-active" if ch["path"] == active else ""
-                        out.append(f'<a class="nav-sub-link{act}" href="{prefix}{ch["path"]}">{esc(ch["title"])}</a>')
-                    else:
-                        out.append(f'<div class="nav-sub">{esc(ch["title"])}</div>')
+                        out.append(f'<a class="nav-sub-link{act}" href="{prefix}{ch["path"]}">概览</a>')
                     for sc in ch["children"]:
                         if sc.get("children"):
-                            out.append(f'<div class="nav-sub nav-sub2">{esc(sc["title"])}</div>')
+                            sc_open = act_open(sc)
+                            skey = sc.get("id") or sc.get("title", "")
+                            out.append(f'<details class="nav-subgroup nav-subgroup2{" has-active" if sc_open else ""}" data-nav-key="sub2:{esc(str(key))}/{esc(str(gkey))}/{esc(str(ckey))}/{esc(str(skey))}"{" open" if sc_open else ""}>')
+                            out.append(f'<summary class="nav-sub nav-sub2">{esc(sc["title"])}</summary>')
+                            out.append('<div class="nav-subgroup-body">')
                             for leaf in sc["children"]:
                                 out.append(nav_link(leaf, active, prefix, "nav-link nav-leaf nav-leaf2"))
+                            out.append('</div></details>')
                         else:
                             out.append(nav_link(sc, active, prefix, "nav-link nav-leaf"))
+                    out.append('</div></details>')
                 else:
                     out.append(nav_link(ch, active, prefix))
             out.append("</div></details>")
-        out.append("</div>")
+        out.append("</details>")
     out.append("</nav>")
     return "\n".join(out)
 
@@ -411,7 +438,8 @@ def toc_html(toc):
     if not toc:
         return ""
     links = "".join(f'<a href="#{i}">{esc(label)}</a>' for i, label in toc)
-    return f'<aside class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div>{links}</aside>'
+    return (f'<details class="toc" open aria-label="本页目录">'
+            f'<summary class="toc-title">本页目录</summary>{links}</details>')
 
 
 def toc_mobile(toc):
@@ -601,26 +629,39 @@ def build_home():
         f'<span class="sc-go">进入<span aria-hidden="true">→</span></span></a>'
         for icon, title, meta, href, desc in cards)
 
-    quick = [
-        ("存档转模型", "把 Java 存档导出成带贴图的 OBJ", "local/world/save-to-model.html"),
-        ("基岩转 Java", "基岩版存档先转 Java 再导出", "start/flow-convert.html"),
-        ("下载慢 / 下载失败", "换网络、镜像与断点续传", "start/t-slow-download.html"),
-        ("GitHub 访问不了", "浏览器打不开、下载不了怎么办", "start/t-github-access.html"),
-        ("安装失败", "解析包错误、签名冲突与系统拦截", "start/t-install-fail.html"),
-        ("找不到导出的文件", "三步定位与产物位置速查", "start/t-find-files.html"),
-        ("上架资源", "把地图、模型、材质投稿到资源广场", "advanced/publish-resource.html"),
-        ("推荐收录网站", "把你觉得好用的站点推荐过来", "advanced/submit-site.html"),
-        ("新增本地功能", "开发者一条声明接入新功能", "advanced/local-feature.html"),
-        ("材质包与自定义材质", "用自己的材质导出模型", "start/t-pack.html"),
-        ("图片转模型", "把像素画变成 3D 方块模型", "start/t-png2model.html"),
-        ("资源广场怎么用", "找资源、下载限额与导入", "start/t-plaza.html"),
-        ("术语表", "不认识的词在这里查", "start/glossary.html"),
-        ("常见问题", "第一次用最常问的十个问题", "start/faq.html"),
-        ("联系与反馈", "邮箱、反馈模板与响应说明", "contribute/contact.html"),
+    quick_groups = [
+        ("上手与教程", [
+            ("存档转模型", "把 Java 存档导出成带贴图的 OBJ", "local/world/save-to-model.html"),
+            ("基岩转 Java", "基岩版存档先转 Java 再导出", "start/flow-convert.html"),
+            ("材质包与自定义材质", "用自己的材质导出模型", "start/t-pack.html"),
+            ("图片转模型", "把像素画变成 3D 方块模型", "start/t-png2model.html"),
+            ("资源广场怎么用", "找资源、下载限额与导入", "start/t-plaza.html"),
+            ("术语表", "不认识的词在这里查", "start/glossary.html"),
+        ]),
+        ("遇到问题", [
+            ("下载慢 / 下载失败", "换网络、镜像与断点续传", "start/t-slow-download.html"),
+            ("GitHub 访问不了", "浏览器打不开、下载不了怎么办", "start/t-github-access.html"),
+            ("安装失败", "解析包错误、签名冲突与系统拦截", "start/t-install-fail.html"),
+            ("找不到导出的文件", "三步定位与产物位置速查", "start/t-find-files.html"),
+            ("常见问题", "第一次用最常问的十个问题", "start/faq.html"),
+            ("联系与反馈", "邮箱、反馈模板与响应说明", "contribute/contact.html"),
+        ]),
+        ("资源与开发", [
+            ("上架资源", "把地图、模型、材质投稿到资源广场", "advanced/publish-resource.html"),
+            ("推荐收录网站", "把你觉得好用的站点推荐过来", "advanced/submit-site.html"),
+            ("新增本地功能", "开发者一条声明接入新功能", "advanced/local-feature.html"),
+            ("版本发布流程", "从改版本号到发 Release", "advanced/release.html"),
+            ("界面与主题令牌", "配色、圆角与皮肤怎么改", "advanced/ui-theme.html"),
+            ("插件开发（预留）", "机制规划与接口草案", "plugin/overview.html"),
+        ]),
     ]
     quick_html = "".join(
-        f'<a class="quick-item" href="{href}"><b>{esc(title)}</b><span>{esc(desc)}</span></a>'
-        for title, desc, href in quick)
+        f'<section class="quick-col"><h3>{esc(gname)}</h3>'
+        + "".join(
+            f'<a class="quick-item" href="{href}"><b>{esc(title)}</b><span>{esc(desc)}</span></a>'
+            for title, desc, href in items)
+        + "</section>"
+        for gname, items in quick_groups)
 
     body = f"""
 <section class="home-hero">
@@ -636,6 +677,12 @@ def build_home():
     <a class="btn primary" href="start/what-is.html">我是新手，从这里开始</a>
     <a class="btn" href="local/index.html">按功能查找</a>
   </div>
+  <ul class="home-stats">
+    <li><b>{len(TOOLS)}</b><span>本机功能</span></li>
+    <li><b>{len(WEB_SITES)}</b><span>在线工具</span></li>
+    <li><b>{counts['base']}</b><span>基础文档</span></li>
+    <li><b>{counts['dev']}</b><span>开发文档</span></li>
+  </ul>
 </section>
 
 <section class="home-block">
@@ -649,8 +696,8 @@ def build_home():
 </section>
 
 <section class="home-block">
-  <div class="block-head"><h2>常用入口</h2><p>被问得最多的几个页面。</p></div>
-  <div class="quick-grid">{quick_html}</div>
+  <div class="block-head"><h2>常用入口</h2><p>按「上手 / 遇到问题 / 资源与开发」分三组，被问得最多的页面都在这里。</p></div>
+  <div class="quick-cols">{quick_html}</div>
 </section>
 
 <div class="home-note">

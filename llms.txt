@@ -1,6 +1,6 @@
 # AshenFlame Foundry 文档
 
-> AshenFlame Foundry（烬火工具箱）官方文档，分三大分类：基础（新手上路、实用教程、50 个本地功能、132 个在线工具、报错排查）、开发（上架资源、推荐收录网站、发版构建、二次开发、插件开发预留）、贡献（贡献指南、写作规范、署名与联系）。基于源码整理，静态 HTML 可直接抓取。
+> AshenFlame Foundry（烬火工具箱）官方文档，分三大分类：基础（新手上路、实用教程、50 个本地功能、132 个在线工具、报错排查）、开发（上架资源、推荐收录网站、发版构建、二次开发、插件开发）、贡献（贡献指南、写作规范、署名与联系）。基于源码整理，静态 HTML 可直接抓取。
 
 - 站点：https://151shi23.github.io/AshenFlameFoundry-Docs/
 - 仓库：https://github.com/151shi23/AshenFlameFoundry-Docs
@@ -205,7 +205,7 @@
 
 ## 开发
 
-- 分区首页：https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html — 面向作者与维护者：上架资源、推荐收录网站、发版构建、二次开发与插件开发（预留）。
+- 分区首页：https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html — 面向作者与维护者：上架资源、推荐收录网站、发版构建、二次开发与插件开发。
 
 ### 资源与收录
 把资源上架到资源广场，或推荐一个好用的网站
@@ -240,21 +240,21 @@
 #### 界面 — 主题令牌与界面约定
 - [界面与主题令牌](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/ui-theme.html): Compose 用 MwTokens，View 用 MwViews；深浅色、强调色与圆角如何统一，以及压在强调色上的文字怎么取色。
 
-### 插件开发（预留）
-预留分类：插件机制尚未开放，这里先放规划、草案与接入约定。
+### 插件开发
+已实现：网页功能、站点合集、主题包、内容包与受限注入；含清单规范、API 与安全边界。
 - 入口页：https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html
 
-#### 开始 — 插件机制的方向与边界（预留）
-- [插件机制概览](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/overview.html): 插件开发分类的入口页：插件想解决什么、可能的形态、已经确定的安全边界与推进节奏。
-- [插件清单规范（草案）](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/manifest.html): 预留分类：插件清单 manifest 的草案字段说明与示例，最终以正式版为准。
+#### 开始 — 插件能做什么、清单怎么写
+- [插件机制概览](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/overview.html): 插件系统已实现：网页功能、站点合集、主题包、内容包与受限注入；含安全边界与当前版本限制。
+- [插件清单规范](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/manifest.html): manifest.json 的字段说明、示例与实际校验规则（当前版本已实现）。
 
-#### 参考 — 生命周期、权限与接口草案
-- [生命周期与权限](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/lifecycle.html): 预留分类：插件从安装到卸载的生命周期，以及权限模型的草案。
-- [插件 API 参考（草案）](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html): 预留分类：插件可用的宿主能力草案——页面注册、存储、网络、分享、任务与事件。
+#### 参考 — 生命周期、权限与能力接口
+- [生命周期与权限](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/lifecycle.html): 插件从导入、校验、安装、启停、运行到卸载的完整流程，以及权限模型与崩溃兜底。
+- [插件 API 参考](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html): 插件页可用的 window.AFFPlugin 能力清单：信息、存储、文件、分享、通知、网络与云控读取，全部带权限与限制。
 
 #### 发布 — 打包、发布与审核
-- [打包与发布](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/publish.html): 预留分类：插件打包结构、版本规则、提交流程的草案。
-- [审核规范](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/review.html): 预留分类：插件上架前的审核清单、禁止行为与下架申诉。
+- [打包与发布](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/publish.html): 插件 zip 的目录结构、示例包位置、打包步骤、导入方法与版本规则。
+- [审核规范](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/review.html): 插件能碰什么、不能碰什么：静态扫描拒装规则、运行时类加载拦截、权限与注入约束，以及发布前自查清单。
 
 ## 贡献
 

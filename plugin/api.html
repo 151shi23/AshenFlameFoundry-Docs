@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>插件 API 参考（草案） · AshenFlame Foundry 文档</title>
-<meta name="description" content="预留分类：插件可用的宿主能力草案——页面注册、存储、网络、分享、任务与事件。">
+<title>插件 API 参考 · AshenFlame Foundry 文档</title>
+<meta name="description" content="插件页可用的 window.AFFPlugin 能力清单：信息、存储、文件、分享、通知、网络与云控读取，全部带权限与限制。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
-<meta property="og:title" content="插件 API 参考（草案）">
-<meta property="og:description" content="预留分类：插件可用的宿主能力草案——页面注册、存储、网络、分享、任务与事件。">
+<meta property="og:title" content="插件 API 参考">
+<meta property="og:description" content="插件页可用的 window.AFFPlugin 能力清单：信息、存储、文件、分享、通知、网络与云控读取，全部带权限与限制。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "插件 API 参考（草案）", "description": "预留分类：插件可用的宿主能力草案——页面注册、存储、网络、分享、任务与事件。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "参考", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-ref"}, {"@type": "ListItem", "position": 5, "name": "插件 API 参考（草案）", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "插件 API 参考", "description": "插件页可用的 window.AFFPlugin 能力清单：信息、存储、文件、分享、通知、网络与云控读取，全部带权限与限制。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "参考", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-ref"}, {"@type": "ListItem", "position": 5, "name": "插件 API 参考", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -360,19 +360,19 @@
 <a class="nav-link nav-leaf" href="../advanced/ui-theme.html">界面与主题令牌</a>
 </div></details>
 </div></details>
-<details class="nav-group has-active" data-nav-key="grp:dev/plugin" open><summary><span class="sg-title">插件开发<span class="nav-tag">预留</span></span></summary>
+<details class="nav-group has-active" data-nav-key="grp:dev/plugin" open><summary><span class="sg-title">插件开发</span></summary>
 <div class="nav-group-body">
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-start">
 <summary class="nav-sub">开始</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/overview.html">插件机制概览</a>
-<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单规范（草案）</a>
+<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单规范</a>
 </div></details>
 <details class="nav-subgroup has-active" data-nav-key="sub:dev/plugin/plugin-ref" open>
 <summary class="nav-sub">参考</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/lifecycle.html">生命周期与权限</a>
-<a class="nav-link nav-leaf is-active" href="../plugin/api.html">插件 API 参考（草案）</a>
+<a class="nav-link nav-leaf is-active" href="../plugin/api.html">插件 API 参考</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-publish">
 <summary class="nav-sub">发布</summary>
@@ -406,52 +406,81 @@
   </aside>
   <div class="content-col">
     <main class="content" id="content">
-<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-ref">参考</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">插件 API 参考（草案）</span></nav>
+<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-ref">参考</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">插件 API 参考</span></nav>
 <article class="doc">
-<h1>插件 API 参考（草案）</h1>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#modules">能力一览</a><a href="#storage">存储</a><a href="#net">网络</a><a href="#host">宿主能力</a><a href="#events">事件</a></div></details>
-<div class="callout reserved-note"><b>预留分类：</b>插件机制尚未在正式版开放，本页是规划与草案，字段和接口都可能调整，最终以正式发布说明为准。有想法或想参与内测，发邮件到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>（主题写「插件机制」）。</div>
-<h2 id="modules">能力一览（草案）</h2>
+<h1>插件 API 参考</h1>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#init">怎么用</a><a href="#basic">基础信息与存储</a><a href="#device">文件 / 分享 / 通知</a><a href="#net">网络</a><a href="#cloud">云控读取</a><a href="#native">原生插件入口</a><a href="#limits">限制汇总</a></div></details>
+<p class="lead">插件页里用 <code>window.AFFPlugin</code> 调宿主能力。所有方法同步返回（JS 桥线程执行），失败返回错误码。</p>
+
+<h2 id="init">怎么用</h2>
+<pre><code>var info = JSON.parse(window.AFFPlugin.getInfo());
+window.AFFPlugin.storageSet('note', 'hello');
+window.AFFPlugin.toast('已保存');</code></pre>
+<p>页面还会收到宿主推送的 <code>window.__AFF_THEME__ = {dark:true, accent:'#rrggbb'}</code>，可在自己的页面里跟随深浅色。</p>
+
+<h2 id="basic">基础信息与存储</h2>
 <div class="table-wrap"><div class="table-wrap"><table>
-<thead><tr><th>模块</th><th>用途</th><th>对应权限</th></tr></thead>
+<thead><tr><th>方法</th><th>权限</th><th>说明</th></tr></thead>
 <tbody>
-<tr><td><code>storage</code></td><td>读写插件私有目录、打开系统文件选择器</td><td><code>storage.read</code> / <code>storage.write</code></td></tr>
-<tr><td><code>net</code></td><td>请求声明过的域名</td><td><code>network</code></td></tr>
-<tr><td><code>host</code></td><td>调用宿主的提示、复制、分享、打开外部链接</td><td><code>share</code> / <code>clipboard</code></td></tr>
-<tr><td><code>jobs</code></td><td>把耗时工作交给任务中心排队（可选）</td><td>—</td></tr>
-<tr><td><code>ui</code></td><td>声明式界面组件（与宿主风格一致）</td><td>—</td></tr>
+<tr><td><code>getInfo()</code></td><td>无</td><td>返回 JSON 字符串：<code>{ok,id,name,version,theme}</code></td></tr>
+<tr><td><code>theme()</code></td><td>无</td><td>返回当前主题：<code>{dark,accent,text,bg}</code>；选了主题包时 accent 用主题色</td></tr>
+<tr><td><code>storageGet(key)</code></td><td>无</td><td>返回 JSON 字符串：<code>{ok,value}</code>（不存在时 value 为 null）</td></tr>
+<tr><td><code>storageSet(key, value)</code></td><td>无</td><td>写入插件自己的偏好（<code>aff_plugin_&lt;id&gt;</code>），返回 boolean</td></tr>
+<tr><td><code>storageRemove(key)</code></td><td>无</td><td>删除一个键，返回 boolean</td></tr>
+<tr><td><code>toast(msg)</code></td><td>无</td><td>宿主风格提示</td></tr>
+<tr><td><code>log(msg)</code></td><td>无</td><td>写 logcat，tag 为 <code>MwPlugin:&lt;id&gt;</code></td></tr>
 </tbody>
 </table></div></div>
 
-<h2 id="storage">存储</h2>
-<pre><code>// 草案示意，接口名可能变化
-const v = await plugin.storage.get("lastColor");
-await plugin.storage.set("lastColor", "#1f6feb");</code></pre>
-<p>插件只能读写自己的私有键值空间与目录，不能访问主应用数据或其他插件的数据。</p>
+<h2 id="device">文件 / 分享 / 通知</h2>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>方法</th><th>权限</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>pickFile(mime)</code></td><td><code>storage.read</code></td><td>打开系统文件选择器；选中后返回 JSON 字符串：<code>{ok,name,size,base64}</code>（≤ 8MB）；取消返回 <code>{"ok":false,"code":"CANCELLED"}</code></td></tr>
+<tr><td><code>saveFile(name, base64)</code></td><td><code>storage.write</code></td><td>把 base64 解码写入 <code>Download/MinewaysMobile/插件/&lt;插件名&gt;/name</code>；返回 <code>{ok,path}</code></td></tr>
+<tr><td><code>share(text)</code></td><td><code>share</code></td><td>系统分享文本，返回 boolean</td></tr>
+<tr><td><code>copy(text)</code></td><td><code>clipboard</code></td><td>写入剪贴板，返回 boolean</td></tr>
+<tr><td><code>notify(title, body)</code></td><td><code>notify</code></td><td>独立通知渠道 <code>plugin_&lt;id&gt;</code>；每日最多 20 条，超出返回 false</td></tr>
+</tbody>
+</table></div></div>
 
 <h2 id="net">网络</h2>
-<ul>
-  <li>只能请求清单 <code>permissions</code> 或配置里声明的域名，且必须是 HTTPS。</li>
-  <li>请求失败、超时、被拦截都会返回明确错误码，由插件自行提示用户。</li>
-</ul>
-
-<h2 id="host">宿主能力</h2>
-<ul>
-  <li>提示、确认框、复制、分享统一走宿主（对应 <code>FeedbackKit</code> / <code>ShareKit</code>），保证风格与主题一致。</li>
-  <li>打开外部链接必须由用户点击触发，不能自动跳转。</li>
-  <li>任务中心接入：耗时操作可提交为后台任务，获得进度、取消与通知（接入方式与 <a href="../advanced/jobcenter-dev.html">接入任务中心</a> 的语义一致）。</li>
-</ul>
-
-<h2 id="events">事件</h2>
 <div class="table-wrap"><div class="table-wrap"><table>
-<thead><tr><th>事件</th><th>时机</th></tr></thead>
+<thead><tr><th>方法</th><th>权限</th><th>说明</th></tr></thead>
 <tbody>
-<tr><td><code>onInstall</code></td><td>首次安装并授权后</td></tr>
-<tr><td><code>onEnable</code> / <code>onDisable</code></td><td>启用 / 停用时</td></tr>
-<tr><td><code>onThemeChange</code></td><td>应用深浅色或主题变化时</td></tr>
-<tr><td><code>onUninstall</code></td><td>卸载前，用于清理</td></tr>
+<tr><td><code>fetch(url, method, body)</code></td><td><code>network</code></td><td>宿主代理转发，<b>仅 https://</b>；单次返回 ≤ 8MB。返回 JSON 字符串：<code>{ok,status,body}</code>；错误返回 <code>{ok:false,code:"ONLY_HTTPS"/"NETWORK"/"TOO_LARGE"}</code></td></tr>
 </tbody>
 </table></div></div>
+<p class="note">未实现的预留能力（当前调用返回错误，不要在插件里依赖）：任务中心提交、定时任务。</p>
+
+<h2 id="cloud">云控读取</h2>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>方法</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>cloudGet(key)</code></td><td>只允许读取 <code>plugin_&lt;flagId&gt;_*</code> 前缀的键（<code>flagId</code> 是 id 把非字母数字换成下划线），否则返回 <code>{"ok":false,"code":"PERM_DENIED"}</code>；读到空返回空串</td></tr>
+</tbody>
+</table></div></div>
+
+<h2 id="native">原生插件入口</h2>
+<pre><code>package com.example.nativeplug;
+public final class Entry {
+    // 宿主在 :plugin 进程里反射调用；method/args 由宿主侧传入
+    public static String invoke(String method, String args) {
+        if ("ping".equals(method)) return "pong";
+        return "";
+    }
+}</code></pre>
+<ul>
+  <li>清单里写 <code>native.service</code> 为该类全名，dex 放在插件根目录（<code>classes.dex</code> 或 <code>plugin.dex</code>），so 放 <code>libs/</code> 并在 <code>native.libs</code> 声明。</li>
+  <li>类加载恨不得用宿主包：<code>com.mineways.*</code> 会在运行时被类加载器拒绝。</li>
+</ul>
+
+<h2 id="limits">限制汇总</h2>
+<ul>
+  <li>单次传输 ≤ 8MB；<code>fetch</code> 只能 HTTPS；通知每日 20 条。</li>
+  <li>原生调用单次超时 30 秒；崩溃 5 分钟内 3 次自动停用。</li>
+  <li>桥方法都在后台线程同步执行，不要在页面里并发狂调。</li>
+</ul>
 </article>
     </main>
     <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/lifecycle.html"><span>上一页</span>生命周期与权限</a><a class="pager-next" href="../plugin/publish.html"><span>下一页</span>打包与发布</a></nav>
@@ -460,11 +489,11 @@ await plugin.storage.set("lastColor", "#1f6feb");</code></pre>
       <div class="foot-actions">
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/pages.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E6%8F%92%E4%BB%B6%20API%20%E5%8F%82%E8%80%83%EF%BC%88%E8%8D%89%E6%A1%88%EF%BC%89&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E6%8F%92%E4%BB%B6%20API%20%E5%8F%82%E8%80%83&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#modules">能力一览</a><a href="#storage">存储</a><a href="#net">网络</a><a href="#host">宿主能力</a><a href="#events">事件</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#init">怎么用</a><a href="#basic">基础信息与存储</a><a href="#device">文件 / 分享 / 通知</a><a href="#net">网络</a><a href="#cloud">云控读取</a><a href="#native">原生插件入口</a><a href="#limits">限制汇总</a></details>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

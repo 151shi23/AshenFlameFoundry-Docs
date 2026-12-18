@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>审核规范 · AshenFlame Foundry 文档</title>
-<meta name="description" content="预留分类：插件上架前的审核清单、禁止行为与下架申诉。">
+<title>安全与审核规范 · AshenFlame Foundry 文档</title>
+<meta name="description" content="插件能碰什么、不能碰什么：静态扫描拒装规则、运行时类加载拦截、权限与注入约束，以及发布前自查清单。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/review.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
-<meta property="og:title" content="审核规范">
-<meta property="og:description" content="预留分类：插件上架前的审核清单、禁止行为与下架申诉。">
+<meta property="og:title" content="安全与审核规范">
+<meta property="og:description" content="插件能碰什么、不能碰什么：静态扫描拒装规则、运行时类加载拦截、权限与注入约束，以及发布前自查清单。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/review.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "审核规范", "description": "预留分类：插件上架前的审核清单、禁止行为与下架申诉。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/review.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "发布", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-publish"}, {"@type": "ListItem", "position": 5, "name": "审核规范", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/review.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "安全与审核规范", "description": "插件能碰什么、不能碰什么：静态扫描拒装规则、运行时类加载拦截、权限与注入约束，以及发布前自查清单。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/review.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "发布", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-publish"}, {"@type": "ListItem", "position": 5, "name": "审核规范", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/review.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -360,19 +360,19 @@
 <a class="nav-link nav-leaf" href="../advanced/ui-theme.html">界面与主题令牌</a>
 </div></details>
 </div></details>
-<details class="nav-group has-active" data-nav-key="grp:dev/plugin" open><summary><span class="sg-title">插件开发<span class="nav-tag">预留</span></span></summary>
+<details class="nav-group has-active" data-nav-key="grp:dev/plugin" open><summary><span class="sg-title">插件开发</span></summary>
 <div class="nav-group-body">
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-start">
 <summary class="nav-sub">开始</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/overview.html">插件机制概览</a>
-<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单规范（草案）</a>
+<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单规范</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-ref">
 <summary class="nav-sub">参考</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/lifecycle.html">生命周期与权限</a>
-<a class="nav-link nav-leaf" href="../plugin/api.html">插件 API 参考（草案）</a>
+<a class="nav-link nav-leaf" href="../plugin/api.html">插件 API 参考</a>
 </div></details>
 <details class="nav-subgroup has-active" data-nav-key="sub:dev/plugin/plugin-publish" open>
 <summary class="nav-sub">发布</summary>
@@ -408,41 +408,53 @@
     <main class="content" id="content">
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-publish">发布</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">审核规范</span></nav>
 <article class="doc">
-<h1>审核规范</h1>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#check">审核清单</a><a href="#forbid">禁止行为</a><a href="#privacy">隐私与数据</a><a href="#takedown">下架与申诉</a></div></details>
-<div class="callout reserved-note"><b>预留分类：</b>插件机制尚未在正式版开放，本页是规划与草案，字段和接口都可能调整，最终以正式发布说明为准。有想法或想参与内测，发邮件到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>（主题写「插件机制」）。</div>
-<h2 id="check">审核清单</h2>
+<h1>安全与审核规范</h1>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#scan">静态扫描拒装</a><a href="#runtime">运行时拦截</a><a href="#perm">权限最小化</a><a href="#inject">注入注意</a><a href="#check">发布前自查</a></div></details>
+<p class="lead">插件系统允许原生代码与宽松 WebView，但有几条硬边界：碰云控、更新闸门、签名、解密核心的包直接拒装。</p>
+
+<h2 id="scan">静态扫描拒装</h2>
+<p>安装时扫描包内所有 dex / so 的字符串，命中下列符号即拒装（并列出命中项）：</p>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>类别</th><th>命中示例</th></tr></thead>
+<tbody>
+<tr><td>云控</td><td><code>CloudFlags</code>、<code>FeatureCatalog</code>、<code>CloudCatalog</code>、<code>FeatureGate</code></td></tr>
+<tr><td>更新闸门</td><td><code>UpdateGateActivity</code>、<code>UpdateState</code>、<code>policy.json</code>、<code>releases/latest</code></td></tr>
+<tr><td>签名 / 组件开关</td><td><code>setComponentEnabledSetting</code>、<code>GET_SIGNATURES</code>、<code>PackageManager.getPackageInfo</code></td></tr>
+<tr><td>宿主核心</td><td><code>MagicLoaderActivity</code>、<code>KgmCore</code>、<code>KgmStreamServer</code>、<code>NeteaseDecryptor</code>、<code>NeteaseSaveExporter</code>、<code>NeteaseWorldScanner</code>、<code>KugouSsa</code></td></tr>
+<tr><td>危险反射 / 二次加载</td><td><code>java.lang.Runtime</code>、<code>DexClassLoader</code>、<code>PathClassLoader</code></td></tr>
+</tbody>
+</table></div></div>
+<p>提示：插件里不要 <code>import</code> 宿主的任何类；需要宿主能力只能走 <code>window.AFFPlugin</code>（网页）或宿主 AIDL（原生）。</p>
+
+<h2 id="runtime">运行时拦截</h2>
 <ul>
-  <li><b>安全</b>不含恶意代码、原生库或越权访问；权限声明与功能相符。</li>
-  <li><b>隐私</b>不收集与功能无关的个人信息；需要联网时说明用途与域名。</li>
-  <li><b>内容</b>说明与功能一致，没有误导性标题、诱导分享或广告跳转。</li>
-  <li><b>版权</b>素材、代码、字体有明确来源与授权；不搬运他人作品。</li>
-  <li><b>质量</b>在常见手机宽度下可用；深浅色主题都能看清；不卡死、不闪退。</li>
-  <li><b>风格</b>界面遵循宿主配色与圆角约定，不使用 emoji 作为图标。</li>
+  <li>原生插件在独立 <code>:plugin</code> 进程，用专用 <code>DexClassLoader</code>：<code>com.mineways.*</code> 一律加载不到。</li>
+  <li>原生库只允许插件自己目录下的 <code>lib/</code>；<code>native.abi</code> 只允许 <code>arm64-v8a</code>。</li>
+  <li>单次原生调用超时 30 秒；崩溃 5 分钟 3 次自动停用。</li>
 </ul>
 
-<h2 id="forbid">禁止行为</h2>
+<h2 id="perm">权限最小化</h2>
 <ul>
-  <li>绕过宿主权限、签名、更新或收费 / 开放范围判定。</li>
-  <li>读取其他应用数据、插件私有目录之外的文件。</li>
-  <li>后台常驻、自启动、偷跑流量或静默下载安装其他应用。</li>
-  <li>伪装成官方功能或官方公告。</li>
-  <li>包含赌博、色情、暴力或其他违法违规内容。</li>
+  <li>只声明真正用到的权限：不声明 <code>network</code> 就不能联网（且只能走宿主 https 代理）；不声明 <code>notify</code> 就不能发通知。</li>
+  <li><code>storage.read</code> 只能通过系统选择器读用户主动选的文件；<code>storage.write</code> 只能写 <code>Download/MinewaysMobile/插件/插件名/</code>。</li>
+  <li><code>cloudGet</code> 只允许读自己前缀的云控键。</li>
 </ul>
 
-<h2 id="privacy">隐私与数据</h2>
+<h2 id="inject">注入注意</h2>
 <ul>
-  <li>插件产生的数据只保存在插件自己的目录，卸载时清理。</li>
-  <li>需要上传数据的功能必须事先说明上传内容、目的与保存期限，并默认关闭。</li>
-  <li>不得在用户不知情时收集设备标识、位置、通讯录等。</li>
+  <li>当前注入只作用于插件页（不注入宿主其他页面）；<code>pages</code> 写 <code>["plugin"]</code> 或 <code>["web:*"]</code>。</li>
+  <li>注入内容内联执行、不做哈希；同一注入连续失败 3 次会被熔断，不影响插件本体。</li>
+  <li>不要用注入伪装宿主界面诱导用户点按；来源条默认显示，插件不应依赖隐藏来源条来误导。</li>
 </ul>
 
-<h2 id="takedown">下架与申诉</h2>
-<ul>
-  <li>违反以上规则的插件会被下架，已安装用户收到停用提示。</li>
-  <li>作者可在收到通知后发邮件到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> 申诉或提交整改版本。</li>
-  <li>用户发现插件问题也可通过同一邮箱反馈。</li>
-</ul>
+<h2 id="check">发布前自查</h2>
+<ol class="steps">
+  <li>zip 根目录是 <code>manifest.json</code>，不是外层文件夹。</li>
+  <li><code>id</code> 唯一且为小写反向域名；<code>version</code> 数字；<code>entry</code> 文件存在。</li>
+  <li><code>permissions</code> 只列用到的；页面里每次调用都判断返回值的 <code>ok</code>。</li>
+  <li>没有引用宿主类与敏感 API（原生插件尤其注意）。</li>
+  <li>在真机上导入测试：工具卡、站点、主题选项能出现；停用后入口消失；卸载后数据清除。</li>
+</ol>
 </article>
     </main>
     <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/publish.html"><span>上一页</span>打包与发布</a><a class="pager-next" href="../contribute/index.html"><span>下一页</span>贡献</a></nav>
@@ -451,11 +463,11 @@
       <div class="foot-actions">
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/pages.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E5%AE%A1%E6%A0%B8%E8%A7%84%E8%8C%83&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/plugin/review.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E5%AE%89%E5%85%A8%E4%B8%8E%E5%AE%A1%E6%A0%B8%E8%A7%84%E8%8C%83&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/plugin/review.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#check">审核清单</a><a href="#forbid">禁止行为</a><a href="#privacy">隐私与数据</a><a href="#takedown">下架与申诉</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#scan">静态扫描拒装</a><a href="#runtime">运行时拦截</a><a href="#perm">权限最小化</a><a href="#inject">注入注意</a><a href="#check">发布前自查</a></details>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

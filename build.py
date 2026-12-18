@@ -216,8 +216,8 @@ def nav_tree():
             {"id": "devdev", "title": "二次开发", "desc": "本地功能层、任务中心、统一 Kit 与主题令牌",
              "children": sub_nodes(DEV_SUBS)},
             {"id": "plugin", "title": "插件开发", "path": "plugin/index.html",
-             "desc": "预留分类：插件机制尚未开放，这里先放规划、草案与接入约定。",
-             "reserved": True, "children": sub_nodes(PLUGIN_SUBS)},
+             "desc": "已实现：网页功能、站点合集、主题包、内容包与受限注入；含清单规范、API 与安全边界。",
+             "children": sub_nodes(PLUGIN_SUBS)},
         ],
     }
 
@@ -631,7 +631,7 @@ def build_home():
         ("book", "基础", f"{counts['base']} 篇 · 面向使用者", "base/index.html",
          "教程（重点，详细分类）、故障排查（每条给步骤与渠道）、功能手册（50 个本机功能）与在线工具（132 个站点）。"),
         ("rocket", "开发", f"{counts['dev']} 篇 · 面向作者与维护者", "dev/index.html",
-         "上架资源、推荐收录网站、发版与构建签名、二次开发接口，以及插件开发（预留）。"),
+         "上架资源、推荐收录网站、发版与构建签名、二次开发接口，以及插件开发。"),
         ("users", "贡献", f"{counts['contribute']} 篇 · 面向贡献者", "contribute/index.html",
          "怎么改文档、写作规范、署名口径、联系与反馈。"),
     ]
@@ -664,7 +664,7 @@ def build_home():
             ("新增本地功能", "开发者一条声明接入新功能", "advanced/local-feature.html"),
             ("版本发布流程", "从改版本号到发 Release", "advanced/release.html"),
             ("界面与主题令牌", "配色、圆角与皮肤怎么改", "advanced/ui-theme.html"),
-            ("插件开发（预留）", "机制规划与接口草案", "plugin/overview.html"),
+            ("插件开发", "网页功能、站点、主题与安全边界", "plugin/overview.html"),
         ]),
     ]
     quick_html = "".join(
@@ -682,7 +682,7 @@ def build_home():
     <div class="home-hero-text">
       <p class="eyebrow">官方文档 · {VERSION_LABEL}</p>
       <h1>AshenFlame Foundry 文档</h1>
-      <p class="lead"><span class="lead-wide">烬火工具箱的使用文档，分三大分类：<b>基础</b>（<b>教程</b>、<b>故障排查</b>、功能手册、在线工具）、<b>开发</b>（上架资源、发版、二次开发、插件开发预留）、<b>贡献</b>（改文档与联系）。教程是文档重点，按 8 个子分类组织。</span><span class="lead-narrow">烬火工具箱官方文档：教程、故障排查、功能手册与在线工具，按你要做的事分类。</span></p>
+      <p class="lead"><span class="lead-wide">烬火工具箱的使用文档，分三大分类：<b>基础</b>（<b>教程</b>、<b>故障排查</b>、功能手册、在线工具）、<b>开发</b>（上架资源、发版、二次开发、插件开发）、<b>贡献</b>（改文档与联系）。教程是文档重点，按 8 个子分类组织。</span><span class="lead-narrow">烬火工具箱官方文档：教程、故障排查、功能手册与在线工具，按你要做的事分类。</span></p>
     </div>
   </div>
   <div class="home-hero-actions">
@@ -738,7 +738,7 @@ LANDING = {
     "dev": {
         "eyebrow": "开发",
         "title": "上架、发版与二次开发",
-        "lead": "面向资源作者、站长与维护者：把资源上架到资源广场、推荐网站被收录、新版本怎么发、新功能怎么接。插件开发是预留分类。",
+        "lead": "面向资源作者、站长与维护者：把资源上架到资源广场、推荐网站被收录、新版本怎么发、新功能怎么接；插件开发已开放，可做网页功能、站点、主题与内容包。",
         "cta": ("先看上架资源", "advanced/publish-resource.html"),
     },
     "contribute": {
@@ -754,9 +754,9 @@ LANDING = {
         "cta": ("先看 5 分钟上手", "start/quickstart.html"),
     },
     "plugin": {
-        "eyebrow": "开发 · 预留",
-        "title": "插件开发（预留）",
-        "lead": "插件机制尚未在正式版开放。这里先放规划、安全边界、清单与接口草案，正式开放后再补全细节。",
+        "eyebrow": "开发 · 插件",
+        "title": "插件开发",
+        "lead": "插件系统已实现：写一个 zip（manifest.json + 网页 / 数据），导入后给工具箱加功能、站点、主题或内容包。带 dex/so 的原生插件在独立进程运行。",
         "cta": ("看插件机制概览", "plugin/overview.html"),
     },
 }
@@ -1320,7 +1320,7 @@ def build_indexes():
     lines = [
         f"# {SITE_NAME}",
         "",
-        "> AshenFlame Foundry（烬火工具箱）官方文档，分三大分类：基础（新手上路、实用教程、50 个本地功能、132 个在线工具、报错排查）、开发（上架资源、推荐收录网站、发版构建、二次开发、插件开发预留）、贡献（贡献指南、写作规范、署名与联系）。基于源码整理，静态 HTML 可直接抓取。",
+        "> AshenFlame Foundry（烬火工具箱）官方文档，分三大分类：基础（新手上路、实用教程、50 个本地功能、132 个在线工具、报错排查）、开发（上架资源、推荐收录网站、发版构建、二次开发、插件开发）、贡献（贡献指南、写作规范、署名与联系）。基于源码整理，静态 HTML 可直接抓取。",
         "",
         f"- 站点：{SITE_URL}/",
         f"- 仓库：{REPO_URL}",
@@ -1387,7 +1387,7 @@ AshenFlame Foundry（烬火工具箱）官方文档站点。覆盖 {len(TOOLS)} 
 | 开发 | 资源与收录 | 上架资源（投稿流程）、资源条目与协议字段、推荐收录在线网站 |
 | 开发 | 发版 | 版本发布流程、构建环境与编译、签名与证书管理 |
 | 开发 | 二次开发 | 新增 / 下架本地功能、接入任务中心、统一层 Kit、界面与主题令牌 |
-| 开发 | 插件开发（预留） | 插件机制概览、清单规范草案、生命周期与权限、API 草案、打包发布、审核规范 |
+| 开发 | 插件开发 | 插件机制概览、清单规范、生命周期与权限、API 参考、打包发布、安全与审核规范 |
 | 贡献 | 文档贡献 / 关于项目 | 贡献指南、写作规范、署名与许可、联系与反馈 |
 
 目录层级（大分类 → 小分类 → 子分类 → 页面）定义在 `structure.py`。

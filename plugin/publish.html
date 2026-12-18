@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>打包与发布 · AshenFlame Foundry 文档</title>
-<meta name="description" content="预留分类：插件打包结构、版本规则、提交流程的草案。">
+<meta name="description" content="插件 zip 的目录结构、示例包位置、打包步骤、导入方法与版本规则。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/publish.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="打包与发布">
-<meta property="og:description" content="预留分类：插件打包结构、版本规则、提交流程的草案。">
+<meta property="og:description" content="插件 zip 的目录结构、示例包位置、打包步骤、导入方法与版本规则。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/publish.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "打包与发布", "description": "预留分类：插件打包结构、版本规则、提交流程的草案。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/publish.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "发布", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-publish"}, {"@type": "ListItem", "position": 5, "name": "打包与发布", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/publish.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "打包与发布", "description": "插件 zip 的目录结构、示例包位置、打包步骤、导入方法与版本规则。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/publish.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "发布", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-publish"}, {"@type": "ListItem", "position": 5, "name": "打包与发布", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/publish.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -360,19 +360,19 @@
 <a class="nav-link nav-leaf" href="../advanced/ui-theme.html">界面与主题令牌</a>
 </div></details>
 </div></details>
-<details class="nav-group has-active" data-nav-key="grp:dev/plugin" open><summary><span class="sg-title">插件开发<span class="nav-tag">预留</span></span></summary>
+<details class="nav-group has-active" data-nav-key="grp:dev/plugin" open><summary><span class="sg-title">插件开发</span></summary>
 <div class="nav-group-body">
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-start">
 <summary class="nav-sub">开始</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/overview.html">插件机制概览</a>
-<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单规范（草案）</a>
+<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单规范</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-ref">
 <summary class="nav-sub">参考</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/lifecycle.html">生命周期与权限</a>
-<a class="nav-link nav-leaf" href="../plugin/api.html">插件 API 参考（草案）</a>
+<a class="nav-link nav-leaf" href="../plugin/api.html">插件 API 参考</a>
 </div></details>
 <details class="nav-subgroup has-active" data-nav-key="sub:dev/plugin/plugin-publish" open>
 <summary class="nav-sub">发布</summary>
@@ -409,43 +409,63 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-publish">发布</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">打包与发布</span></nav>
 <article class="doc">
 <h1>打包与发布</h1>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#pack">插件包结构</a><a href="#version">版本规则</a><a href="#submit">提交流程</a><a href="#update">更新与下架</a></div></details>
-<div class="callout reserved-note"><b>预留分类：</b>插件机制尚未在正式版开放，本页是规划与草案，字段和接口都可能调整，最终以正式发布说明为准。有想法或想参与内测，发邮件到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>（主题写「插件机制」）。</div>
-<h2 id="pack">插件包结构（草案）</h2>
-<pre><code>com.example.skinhelper/
-├─ manifest.json      清单（必须有）
-├─ index.html         入口页面
-├─ icon.png           图标
-├─ assets/            样式、脚本、图片等静态资源
-└─ README.md          说明（可选）</code></pre>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#layout">目录结构</a><a href="#sample">示例包</a><a href="#zip">打包步骤</a><a href="#install">导入到手机</a><a href="#version">版本与更新</a><a href="#share">分发与反馈</a></div></details>
+<p class="lead">插件就是一个 zip：根目录放 <code>manifest.json</code>，其余资源按清单里写的路径摆放。</p>
+
+<h2 id="layout">目录结构</h2>
+<pre><code>my-plugin.zip
+├─ manifest.json           # 根目录必须有
+├─ assets/
+│  └─ index.html           # entry 指向它
+├─ themes/
+│  └─ seed.json            # 可选：主题包
+├─ data/
+│  └─ tutorial.json        # 可选：内容包
+├─ inject/
+│  ├─ a.css                # 可选：注入
+│  └─ a.js
+├─ classes.dex             # 可选：原生插件
+└─ libs/libcore.so         # 可选：原生 so（仅 arm64-v8a）</code></pre>
+
+<h2 id="sample">示例包</h2>
 <ul>
-  <li>打包成 <code>.zip</code>，顶层就是插件目录，不要多套一层。</li>
-  <li>不能包含可执行文件、原生库或指向插件目录之外的路径。</li>
-  <li>包内所有文件的总大小会有上限（正式版公布）。</li>
+  <li>应用仓库里的 <code>plugin-sample/</code> 是源码目录；打包好的四合一示例在 <code>产物/plugin-sample-fourinone.zip</code>。</li>
+  <li>它同时演示：一个网页工具（示例工具）、一个站点、一个主题（示例主题）、一个内容包，以及一条只作用于插件页的注入。</li>
+  <li>可以直接导入手机看效果，再改成自己的。</li>
 </ul>
 
-<h2 id="version">版本规则</h2>
-<ul>
-  <li><code>version</code> 用「主.次.修订」三段式，更新必须递增。</li>
-  <li><code>apiVersion</code> 表示使用的接口版本；接口不兼容升级时，旧插件仍按旧接口运行或提示更新。</li>
-</ul>
-
-<h2 id="submit">提交流程（草案）</h2>
+<h2 id="zip">打包步骤</h2>
 <ol class="steps">
-  <li>自检：清单字段齐全、权限声明与实际使用一致、页面在手机宽度下可用、没有写死颜色。</li>
-  <li>发送插件包与说明到 <a href="mailto:1871915299@qq.com?subject=%E6%8F%92%E4%BB%B6%E6%8F%90%E4%BA%A4">1871915299@qq.com</a>（主题写「插件提交」），附：插件名、作者、功能说明、所需权限、测试过的应用版本。</li>
-  <li>维护者按 <a href="../plugin/review.html">审核规范</a> 检查安全、隐私、内容与版权。</li>
-  <li>通过后进入插件清单，用户可在应用内插件页安装。</li>
+  <li>新建一个文件夹，按上面的结构放 <code>manifest.json</code> 与资源。</li>
+  <li>写清单：<code>id</code> 用反向域名；<code>entry</code> 指向入口 HTML；需要能力就在 <code>permissions</code> 里写。</li>
+  <li>在文件夹<b>内部</b>全选所有文件与目录压缩成 zip（不要把外层文件夹一起压进去，<code>manifest.json</code> 必须在 zip 根目录）。</li>
+  <li>可选自检：<code>python -c "import zipfile;print(zipfile.ZipFile('my-plugin.zip').namelist())"</code> 确认第一项是 <code>manifest.json</code>。</li>
 </ol>
 
-<h2 id="update">更新与下架</h2>
+<h2 id="install">导入到手机</h2>
+<ol class="steps">
+  <li>把 zip 传到手机。</li>
+  <li>应用：关于 → 快捷入口 → 插件中心 → 「导入插件（.zip）」→ 选包。</li>
+  <li>等待安装结果弹窗：成功会显示插件名与版本；失败会写明原因（如敏感符号拒装、zip slip、缺少入口）。</li>
+  <li>导入后首页工具卡 / 在线工具站点 / 插件中心主题选项随即出现。</li>
+</ol>
+
+<h2 id="version">版本与更新</h2>
 <ul>
-  <li>更新同样走提交与审核；用户端会提示有新版本，不强制升级。</li>
-  <li>作者可随时申请下架自己的插件；发现违规的插件维护者会先下架再通知作者。</li>
+  <li>同 id 新版本直接导入即可覆盖安装（只保留最新版本目录）；降级需要强制覆盖（当前界面会提示「已有更高版本」）。</li>
+  <li>升级会保留用户的启用状态与插件存储数据。</li>
+  <li>每个插件包会记录 SHA-256，可在插件中心列表中核对版本信息。</li>
+</ul>
+
+<h2 id="share">分发与反馈</h2>
+<ul>
+  <li>没有插件商店：把 zip 放在你能控制的地方（网盘 / 聊天 / 仓库 Release），让用户手动导入。</li>
+  <li>安装时提醒用户：只装可信来源的插件——插件页跑在 WebView 里，原生插件还有独立进程，恶意包能在自己范围内做它声明的事。</li>
+  <li>需要反馈或申请收录：发邮件到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>。</li>
 </ul>
 </article>
     </main>
-    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/api.html"><span>上一页</span>插件 API 参考（草案）</a><a class="pager-next" href="../plugin/review.html"><span>下一页</span>审核规范</a></nav>
+    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/api.html"><span>上一页</span>插件 API 参考</a><a class="pager-next" href="../plugin/review.html"><span>下一页</span>审核规范</a></nav>
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
@@ -455,7 +475,7 @@
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#pack">插件包结构</a><a href="#version">版本规则</a><a href="#submit">提交流程</a><a href="#update">更新与下架</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#layout">目录结构</a><a href="#sample">示例包</a><a href="#zip">打包步骤</a><a href="#install">导入到手机</a><a href="#version">版本与更新</a><a href="#share">分发与反馈</a></details>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

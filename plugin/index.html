@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "插件开发（预留）", "description": "插件机制尚未在正式版开放。这里先放规划、安全边界、清单与接口草案，正式开放后再补全细节。", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html", "inLanguage": "zh-CN", "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}]}, "keywords": ["插件 开发 文档", "manifest 配置", "插件 API"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "插件开发", "description": "插件系统已实现：写一个 zip（manifest.json + 网页 / 数据），导入后给工具箱加功能、站点、主题或内容包。带 dex/so 的原生插件在独立进程运行。", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html", "inLanguage": "zh-CN", "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}]}, "keywords": ["插件 开发 文档", "manifest 配置", "插件 API"]}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -360,19 +360,19 @@
 <a class="nav-link nav-leaf" href="../advanced/ui-theme.html">界面与主题令牌</a>
 </div></details>
 </div></details>
-<details class="nav-group has-active" data-nav-key="grp:dev/plugin" open><summary><span class="sg-title">插件开发<span class="nav-tag">预留</span></span></summary>
+<details class="nav-group has-active" data-nav-key="grp:dev/plugin" open><summary><span class="sg-title">插件开发</span></summary>
 <div class="nav-group-body">
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-start">
 <summary class="nav-sub">开始</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/overview.html">插件机制概览</a>
-<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单规范（草案）</a>
+<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单规范</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-ref">
 <summary class="nav-sub">参考</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/lifecycle.html">生命周期与权限</a>
-<a class="nav-link nav-leaf" href="../plugin/api.html">插件 API 参考（草案）</a>
+<a class="nav-link nav-leaf" href="../plugin/api.html">插件 API 参考</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-publish">
 <summary class="nav-sub">发布</summary>
@@ -409,12 +409,12 @@
 
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">插件开发</span></nav>
 <article class="doc landing">
-<p class="eyebrow">开发 · 预留</p>
-<h1>插件开发（预留）</h1>
-<p class="lead">插件机制尚未在正式版开放。这里先放规划、安全边界、清单与接口草案，正式开放后再补全细节。</p>
-<div class="callout reserved-note"><b>预留分类：</b>插件机制尚未在正式版开放，以下页面为规划与草案，字段和接口都可能调整。有想法或想参与内测，发邮件到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>（主题写「插件机制」）。</div>
+<p class="eyebrow">开发 · 插件</p>
+<h1>插件开发</h1>
+<p class="lead">插件系统已实现：写一个 zip（manifest.json + 网页 / 数据），导入后给工具箱加功能、站点、主题或内容包。带 dex/so 的原生插件在独立进程运行。</p>
+
 <div class="hero-actions"><a class="btn primary" href="../plugin/overview.html">看插件机制概览</a></div>
-<section class="landing-group" id="plugin-start"><h2>开始</h2><p class="cat-desc">插件机制的方向与边界（预留）</p><div class="landing-grid"><a class="landing-card" href="../plugin/overview.html"><h3>插件机制概览</h3><p>插件开发分类的入口页：插件想解决什么、可能的形态、已经确定的安全边界与推进节奏。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/manifest.html"><h3>插件清单规范（草案）</h3><p>预留分类：插件清单 manifest 的草案字段说明与示例，最终以正式版为准。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a></div></section><section class="landing-group" id="plugin-ref"><h2>参考</h2><p class="cat-desc">生命周期、权限与接口草案</p><div class="landing-grid"><a class="landing-card" href="../plugin/lifecycle.html"><h3>生命周期与权限</h3><p>预留分类：插件从安装到卸载的生命周期，以及权限模型的草案。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/api.html"><h3>插件 API 参考（草案）</h3><p>预留分类：插件可用的宿主能力草案——页面注册、存储、网络、分享、任务与事件。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a></div></section><section class="landing-group" id="plugin-publish"><h2>发布</h2><p class="cat-desc">打包、发布与审核</p><div class="landing-grid"><a class="landing-card" href="../plugin/publish.html"><h3>打包与发布</h3><p>预留分类：插件打包结构、版本规则、提交流程的草案。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/review.html"><h3>审核规范</h3><p>预留分类：插件上架前的审核清单、禁止行为与下架申诉。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a></div></section>
+<section class="landing-group" id="plugin-start"><h2>开始</h2><p class="cat-desc">插件能做什么、清单怎么写</p><div class="landing-grid"><a class="landing-card" href="../plugin/overview.html"><h3>插件机制概览</h3><p>插件系统已实现：网页功能、站点合集、主题包、内容包与受限注入；含安全边界与当前版本限制。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/manifest.html"><h3>插件清单规范</h3><p>manifest.json 的字段说明、示例与实际校验规则（当前版本已实现）。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a></div></section><section class="landing-group" id="plugin-ref"><h2>参考</h2><p class="cat-desc">生命周期、权限与能力接口</p><div class="landing-grid"><a class="landing-card" href="../plugin/lifecycle.html"><h3>生命周期与权限</h3><p>插件从导入、校验、安装、启停、运行到卸载的完整流程，以及权限模型与崩溃兜底。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/api.html"><h3>插件 API 参考</h3><p>插件页可用的 window.AFFPlugin 能力清单：信息、存储、文件、分享、通知、网络与云控读取，全部带权限与限制。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a></div></section><section class="landing-group" id="plugin-publish"><h2>发布</h2><p class="cat-desc">打包、发布与审核</p><div class="landing-grid"><a class="landing-card" href="../plugin/publish.html"><h3>打包与发布</h3><p>插件 zip 的目录结构、示例包位置、打包步骤、导入方法与版本规则。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/review.html"><h3>审核规范</h3><p>插件能碰什么、不能碰什么：静态扫描拒装规则、运行时类加载拦截、权限与注入约束，以及发布前自查清单。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a></div></section>
 </article>
 
     </main>

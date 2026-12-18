@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>插件机制概览 · AshenFlame Foundry 文档</title>
-<meta name="description" content="插件开发分类的入口页：插件想解决什么、可能的形态、已经确定的安全边界与推进节奏。">
+<meta name="description" content="插件系统已实现：网页功能、站点合集、主题包、内容包与受限注入；含安全边界与当前版本限制。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/overview.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="插件机制概览">
-<meta property="og:description" content="插件开发分类的入口页：插件想解决什么、可能的形态、已经确定的安全边界与推进节奏。">
+<meta property="og:description" content="插件系统已实现：网页功能、站点合集、主题包、内容包与受限注入；含安全边界与当前版本限制。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/overview.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "插件机制概览", "description": "插件开发分类的入口页：插件想解决什么、可能的形态、已经确定的安全边界与推进节奏。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/overview.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "开始", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-start"}, {"@type": "ListItem", "position": 5, "name": "插件机制概览", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/overview.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "插件机制概览", "description": "插件系统已实现：网页功能、站点合集、主题包、内容包与受限注入；含安全边界与当前版本限制。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/overview.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "开始", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-start"}, {"@type": "ListItem", "position": 5, "name": "插件机制概览", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/overview.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -360,19 +360,19 @@
 <a class="nav-link nav-leaf" href="../advanced/ui-theme.html">界面与主题令牌</a>
 </div></details>
 </div></details>
-<details class="nav-group has-active" data-nav-key="grp:dev/plugin" open><summary><span class="sg-title">插件开发<span class="nav-tag">预留</span></span></summary>
+<details class="nav-group has-active" data-nav-key="grp:dev/plugin" open><summary><span class="sg-title">插件开发</span></summary>
 <div class="nav-group-body">
 <details class="nav-subgroup has-active" data-nav-key="sub:dev/plugin/plugin-start" open>
 <summary class="nav-sub">开始</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf is-active" href="../plugin/overview.html">插件机制概览</a>
-<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单规范（草案）</a>
+<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单规范</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-ref">
 <summary class="nav-sub">参考</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/lifecycle.html">生命周期与权限</a>
-<a class="nav-link nav-leaf" href="../plugin/api.html">插件 API 参考（草案）</a>
+<a class="nav-link nav-leaf" href="../plugin/api.html">插件 API 参考</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-publish">
 <summary class="nav-sub">发布</summary>
@@ -409,48 +409,66 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-start">开始</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">插件机制概览</span></nav>
 <article class="doc">
 <h1>插件机制概览</h1>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#why">为什么做插件</a><a href="#kinds">插件可能长什么样</a><a href="#boundary">已经确定的安全边界</a><a href="#roadmap">推进节奏</a><a href="#join">想参与怎么做</a></div></details>
-<div class="callout reserved-note"><b>预留分类：</b>插件机制尚未在正式版开放，本页是规划与草案，字段和接口都可能调整，最终以正式发布说明为准。有想法或想参与内测，发邮件到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>（主题写「插件机制」）。</div>
-<p class="lead">这个分类是为后续的插件机制预留的。先在这里把方向、边界和约定写清楚，正式开放后再补全细节。</p>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#what">插件能做什么</a><a href="#kinds">四种形态</a><a href="#how">安装与运行模型</a><a href="#boundary">安全边界</a><a href="#limits">当前版本的限制</a><a href="#start">从哪开始</a></div></details>
+<p class="lead">插件系统已经在应用里开放（入口：关于 → 快捷入口 → 插件中心）。只装可信来源的包。</p>
 
-<h2 id="why">为什么做插件</h2>
-<p>工具箱现在新增一个本地功能要发一次版本；在线站点和部分能力可以后续补充，但仍有边界。插件机制想解决的是：让第三方作者在不改应用代码、不重新发版的前提下，给工具箱补充功能或内容。</p>
-
-<h2 id="kinds">插件可能长什么样</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>形态</th><th>能做什么</th><th>例子</th></tr></thead>
-<tbody>
-<tr><td>本地功能页</td><td>用受限的网页资源实现一个工具页，挂到首页工具列表</td><td>一个自定义的材质 / 皮肤小工具</td></tr>
-<tr><td>站点合集</td><td>提供一组在线站点，出现在「在线工具」里</td><td>某个主题的创作站合集</td></tr>
-<tr><td>主题与资源包</td><td>替换界面配色、图标，或提供素材包</td><td>一套浅色主题、一套图标</td></tr>
-<tr><td>内容包</td><td>文档、教程、词库等纯数据内容</td><td>某类教程合集、命令词库</td></tr>
-</tbody>
-</table></div>
-
-<h2 id="boundary">已经确定的安全边界</h2>
+<div class="plain-talk"><span class="pt-k">说人话</span><p>插件就是一个小 zip 包：放一个清单文件和网页，导入后工具箱里就多出你的功能入口，不用改 App 也不用等发版。</p></div>
+<h2 id="what">插件能做什么</h2>
+<p>第三方作者不改应用代码、不重新发版，就能给工具箱补充功能或内容：</p>
 <ul>
-  <li><b>不下发原生代码</b>插件只包含声明、数据和受限网页资源，不能注入 so / dex，也不能修改应用本身。</li>
-  <li><b>权限透明</b>安装前展示插件需要的能力（存储读取、网络、剪贴板等），按需授权，不授权也能用不依赖它的部分。</li>
-  <li><b>可随时停用和卸载</b>停用后不留后台进程、不占入口；卸载清理插件自己的数据，不影响主应用。</li>
-  <li><b>不碰其他应用的数据</b>插件只能访问宿主开放给它的目录与接口。</li>
-  <li><b>不绕过签名与更新</b>插件不能改应用签名、更新链路或收费 / 权限判定。</li>
+  <li>在首页多出一个工具卡（点开是插件自己的网页）。</li>
+  <li>在在线工具里多出几个站点。</li>
+  <li>在插件中心选一个主题包，插件页跟随主题配色。</li>
+  <li>附带内容包（JSON / 文本等数据）与页面注入样式 / 脚本。</li>
 </ul>
 
-<h2 id="roadmap">推进节奏</h2>
+<h2 id="kinds">四种形态</h2>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>形态</th><th>在清单里写</th><th>效果</th></tr></thead>
+<tbody>
+<tr><td>网页功能</td><td><code>contributes.tools</code></td><td>首页工具卡 + 关于页快捷入口；点开进入插件页（带来源条）</td></tr>
+<tr><td>站点合集</td><td><code>contributes.sites</code></td><td>在线工具列表新增站点</td></tr>
+<tr><td>主题包</td><td><code>contributes.theme</code></td><td>插件中心出现主题选项；插件页能读到当前主题色</td></tr>
+<tr><td>内容包 / 注入</td><td><code>contributes.content</code>、<code>contributes.inject</code></td><td>数据文件供插件读取；CSS / JS 注入插件页</td></tr>
+</tbody>
+</table></div></div>
+
+<h2 id="how">安装与运行模型</h2>
 <ol class="steps">
-  <li><b>草案阶段（当前）</b>确定形态、清单格式、权限模型与审核规则，就是你现在看到的这些页面。</li>
-  <li><b>开发者预览</b>提供最小可用的加载器与示例插件，邀请少量作者试做，收集问题。</li>
-  <li><b>正式开放</b>补齐发布渠道、审核流程与文档，开放给所有作者。</li>
+  <li><b>安装</b>：在插件中心点「导入插件（.zip）」，选包后做 sha256、敏感静态扫描、解压校验，通过才落盘。</li>
+  <li><b>运行（网页插件）</b>：主进程的插件页用 WebView 加载 <code>file://</code> 入口页，通过 <code>window.AFFPlugin</code> 调用宿主能力。</li>
+  <li><b>运行（带 dex/so 的原生插件）</b>：在独立的 <code>:plugin</code> 进程里加载，宿主用 AIDL 调用；插件崩溃不影响主应用。</li>
+  <li><b>管控</b>：插件系统可被云端关闭、单个插件可被云端停用、命中的插件会被远程下架清理。</li>
 </ol>
 
-<h2 id="join">想参与怎么做</h2>
+<h2 id="boundary">安全边界</h2>
 <ul>
-  <li>有想做的插件类型、需要的接口，或者愿意参与内测：发邮件到 <a href="mailto:1871915299@qq.com?subject=%E6%8F%92%E4%BB%B6%E6%9C%BA%E5%88%B6">1871915299@qq.com</a>，主题写「插件机制」，说清楚你想做什么、需要哪些能力。</li>
-  <li>继续读：<a href="../plugin/manifest.html">插件清单规范（草案）</a>、<a href="../plugin/lifecycle.html">生命周期与权限</a>、<a href="../plugin/api.html">插件 API 参考（草案）</a>。</li>
+  <li><b>不能碰宿主核心</b>：插件（含原生 dex）引用云控、更新闸门、签名伪装、解密核心的符号会被静态扫描直接拒装；即使漏了，运行时类加载器也会拒绝加载宿主包。</li>
+  <li><b>权限透明</b>：清单声明权限，能力桥每次调用复核；未声明的能力返回 <code>PERM_DENIED</code>。</li>
+  <li><b>不绕过签名与更新</b>：插件不能修改 APK 签名、更新策略与更新闸门。</li>
+  <li><b>可停用可卸载</b>：停用后入口消失；卸载可同时清掉插件数据。</li>
+</ul>
+
+<h2 id="limits">当前版本的限制</h2>
+<ul>
+  <li>一个包最大 200 MB、最多 4000 个文件；最多安装 50 个插件；原生库只支持 <code>arm64-v8a</code>。</li>
+  <li>原生插件入口类只约定一个静态方法 <code>public static String invoke(String method, String args)</code>，宿主通过 <code>:plugin</code> 进程调用，单次超时 30 秒。</li>
+  <li>注入目前只作用于插件页（宿主其它 WebView 页面的注入为后续扩展）。</li>
+  <li>主题包当前作用于插件页配色与插件页读取的色板；应用全局界面令牌覆盖为后续扩展。</li>
+  <li>内容包可被读取，尚未接入全局搜索。</li>
+  <li>插件商店未做；只支持本地 zip 导入。</li>
+</ul>
+
+<h2 id="start">从哪开始</h2>
+<ul>
+  <li>照着 <a href="manifest.html">插件清单规范</a> 写 <code>manifest.json</code>。</li>
+  <li>能力接口见 <a href="api.html">插件 API 参考</a>；生命周期见 <a href="lifecycle.html">生命周期与权限</a>。</li>
+  <li>打包和导入见 <a href="publish.html">打包与发布</a>；示例包在仓库的 <code>plugin-sample/</code>，成品 zip 在 <code>产物/plugin-sample-fourinone.zip</code>。</li>
+  <li>有问题发邮件到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>。</li>
 </ul>
 </article>
     </main>
-    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/index.html"><span>上一页</span>插件开发</a><a class="pager-next" href="../plugin/manifest.html"><span>下一页</span>插件清单规范（草案）</a></nav>
+    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/index.html"><span>上一页</span>插件开发</a><a class="pager-next" href="../plugin/manifest.html"><span>下一页</span>插件清单规范</a></nav>
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
@@ -460,7 +478,7 @@
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#why">为什么做插件</a><a href="#kinds">插件可能长什么样</a><a href="#boundary">已经确定的安全边界</a><a href="#roadmap">推进节奏</a><a href="#join">想参与怎么做</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#what">插件能做什么</a><a href="#kinds">四种形态</a><a href="#how">安装与运行模型</a><a href="#boundary">安全边界</a><a href="#limits">当前版本的限制</a><a href="#start">从哪开始</a></details>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

@@ -1,6 +1,6 @@
 # AshenFlame Foundry 文档
 
-> AshenFlame Foundry（烬火工具箱）官方文档：新手上路、50 个本地功能与 132 个在线工具的使用步骤、上架资源与推荐网站、发版流程、插件开发（预留）与报错处理。基于源码整理，静态 HTML 可直接抓取。
+> AshenFlame Foundry（烬火工具箱）官方文档，分三大分类：基础（新手上路、实用教程、50 个本地功能、132 个在线工具、报错排查）、开发（上架资源、推荐收录网站、发版构建、二次开发、插件开发预留）、贡献（贡献指南、写作规范、署名与联系）。基于源码整理，静态 HTML 可直接抓取。
 
 - 站点：https://151shi23.github.io/AshenFlameFoundry-Docs/
 - 仓库：https://github.com/151shi23/AshenFlameFoundry-Docs
@@ -8,170 +8,260 @@
 - 贡献者：AshenFlame·赤犹、AshenFlame·ZERO寂零、WINDQI
 - 联系邮箱：1871915299@qq.com
 
-## 新手上路
+## 基础
 
-- 分区首页：https://151shi23.github.io/AshenFlameFoundry-Docs/start/index.html
+- 分区首页：https://151shi23.github.io/AshenFlameFoundry-Docs/base/index.html — 面向使用者：新手上路、实用教程、50 个本机功能、132 个在线站点与报错排查。
 
-### 入门
-先认识它，再动手装
+### 新手上路
+第一次用先看这里：这是什么、怎么装、怎么点，以及三条最常见的使用路线。
+- 入口页：https://151shi23.github.io/AshenFlameFoundry-Docs/start/index.html
+
+#### 入门 — 先认识它，再动手装
 - [这是什么](https://151shi23.github.io/AshenFlameFoundry-Docs/start/what-is.html): 第一次打开工具箱先看这一页：它是什么、能做什么、不能做什么、本地功能和在线工具有什么区别。
 - [5 分钟上手](https://151shi23.github.io/AshenFlameFoundry-Docs/start/quickstart.html): 从安装到完成第一个任务：选设备、安装、认界面、跑通一次导出，以及遇到问题怎么查。
 - [安装与更新](https://151shi23.github.io/AshenFlameFoundry-Docs/start/install.html): AshenFlame Foundry 的系统要求、覆盖安装、更新闸门规则与版本号说明。
 - [界面与导航](https://151shi23.github.io/AshenFlameFoundry-Docs/start/ui.html): AshenFlame Foundry 的首页页签、搜索、关于页二级菜单、入口规则与主题。
 
-### 配置
-权限、Shizuku、文件位置，一次配好
+#### 配置 — 权限、Shizuku、文件位置，一次配好
 - [权限与 Shizuku](https://151shi23.github.io/AshenFlameFoundry-Docs/start/permissions.html): AshenFlame Foundry 需要哪些权限、用在哪里，以及 Shizuku 的安装与授权方式。
 - [Shizuku 从零安装](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-shizuku.html): 哪些功能需要 Shizuku、怎么安装、无线调试或 ADB 怎么启动服务、怎么给工具箱授权。
 - [数据与文件位置](https://151shi23.github.io/AshenFlameFoundry-Docs/start/storage.html): AshenFlame Foundry 的产物、缓存、日志与任务历史分别保存在哪里，怎么取出与清理。
 
-### 跟着做
-三条最常见的使用路线，照着点就行
+#### 跟着做 — 三条最常见的使用路线，照着点就行
 - [存档转模型](https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-model.html): 用四条指令完成 Java 版存档到带贴图 OBJ 模型的导出。
 - [基岩转 Java](https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-convert.html): 把基岩版世界转换成 Java 版世界，再继续导出 OBJ 的完整路径。
 - [网易存档](https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-netease.html): 扫描网易版加密存档、解密导出副本，再转成 OBJ 模型的路径。
 
-### 下载与安装
-下载慢、GitHub 打不开、装不上、更新提示
+#### 词典与问答 — 看不懂的词、最常见的疑问
+- [术语表](https://151shi23.github.io/AshenFlameFoundry-Docs/start/glossary.html): 文档里常见名词的通俗解释：存档、level.dat、region、db、OBJ、材质包、Shizuku、arm64、任务中心等。
+- [常见问题](https://151shi23.github.io/AshenFlameFoundry-Docs/start/faq.html): 新手最常问的问题：收费吗、要联网吗、会不会改存档、支持什么设备、怎么反馈问题。
+
+### 实用教程
+下载慢、GitHub 打不开、装不上、找不到文件……常见麻烦的解决步骤。
+- 入口页：https://151shi23.github.io/AshenFlameFoundry-Docs/tutorials/index.html
+
+#### 下载与安装 — 下载慢、GitHub 打不开、装不上、更新提示
 - [下载慢 / 下载失败](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-slow-download.html): 安装包、更新、资源广场、开源商店与站内下载太慢或失败时的排查顺序与提速办法。
 - [GitHub 访问不了](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-github-access.html): 手机打不开 GitHub、下载不了 Release、资源广场或开源商店加载失败时，应用里哪些功能有兜底、哪些可以自己解决。
 - [安装失败与解析包错误](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-install-fail.html): 安装时提示「解析包错误」「应用未安装」「签名不一致」或安装后闪退，按提示对号入座处理。
 - [更新提示与覆盖安装](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-update.html): 启动时的更新提示是什么意思、能不能跳过、怎么下载安装新版、更新后数据会不会丢。
 
-### 文件与模型
-找不到文件、清空间、选存档、打开模型
+#### 文件与模型 — 找不到文件、清空间、选存档、打开模型
 - [找不到导出的文件](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-find-files.html): 导出、转换、修图后的文件在哪：三步定位法、各功能产物位置速查、Android/data 进不去怎么办。
 - [手机空间不足怎么清](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-free-space.html): 用存储中心看清缓存与产物占用，按顺序清理，不误删导出的成果。
 - [存档目录怎么选](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-find-save.html): 找不到 level.dat？分不清 Java、基岩和网易存档？这一页教你把目录选对。
 - [模型导出后怎么打开](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-import-3d.html): 导出的 OBJ 模型怎么在手机和电脑上打开、贴图丢失怎么办、模型太大卡顿怎么处理。
 
-### 词典与问答
-看不懂的词、最常见的疑问
-- [术语表](https://151shi23.github.io/AshenFlameFoundry-Docs/start/glossary.html): 文档里常见名词的通俗解释：存档、level.dat、region、db、OBJ、材质包、Shizuku、arm64、任务中心等。
-- [常见问题](https://151shi23.github.io/AshenFlameFoundry-Docs/start/faq.html): 新手最常问的问题：收费吗、要联网吗、会不会改存档、支持什么设备、怎么反馈问题。
+### 功能手册
+50 个本机功能，按 6 个小分类、16 个子分类组织，每项一页。
+- 入口页：https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html
 
-## 功能手册
+#### 存档与世界 — 存档导出、版本互转、网易解密、地图与工程包修复
+- 入口页：https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html
 
-- 分区首页：https://151shi23.github.io/AshenFlameFoundry-Docs/local/index.html
+##### 存档导入与转换 — 把 Java / 基岩 / 网易存档读进来并互相转换
+- [存档转模型](https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/save-to-model.html): 把 Java 版存档（含自动解密的网易存档）离线导出成带贴图的 OBJ / MTL 模型。
+- [存档格式转换](https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/bedrock-to-java.html): 内置 Chunker 内核，离线互转 Java 版与基岩版存档。
+- [网易存档解密](https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/netease-decrypt.html): 扫描本机网易版《我的世界》存档（普通读取或 Shizuku 提权），在副本上自动解密并导出到「下载/MinewaysMobile/网易存档」，原存档不会被修改。
 
-### 存档与世界（8 项）
-- 分类页：https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/index.html — 存档导出、版本互转、网易解密、地图与工程包修复
+##### 地图与生成 — 真实世界、离线种子地图与像素地图
+- [真实世界生成](https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/real-world.html): 内置交叉编译的 Arnis 内核（libarnis.so）：用真实地图数据（OSM 建筑 / 道路 / 水系 + 高程瓦片）在手机本地生成 Java 版 Minecraft 存档。
+- [离线种子地图](https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/seed-map.html): 用 cubiomes 原生内核离线计算 Java 版群系地图，并查结构、要塞、出生点、最近群系与史莱姆区块；点地图查群系，长按把它设为地图中心。
+- [像素地图存档](https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/pixelmap.html): 原生接入像素地图开放平台（goto.pixelmap.cc）的只读接口：搜索玩家公开地图、看详情，在作者开放直接下载时把地图包保存到「下载/像素地图」。
 
-### 模型与 3D 创作（14 项）
-- 分类页：https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html — 预览、建模转换、皮肤、蓝图、动作捕捉、渲染
+##### 工程与修复 — P3D 工程包与损坏文件的处理
+- [P3D 工程工具](https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/p3d-tools.html): 处理 Prisma3D 工程包（.prisma）：识别版本与内容、修复 3.0 的 60 4B 改头、解包、导出数据结构报告、3.0 转 2.0、转 OBJ、转 Blockbench（静态 /…
+- [文件修复](https://151shi23.github.io/AshenFlameFoundry-Docs/local/world/file-repair.html): 自动识别并修复 P3D 工程包（2.0 / 3.0）、通用 ZIP、图片、音频、JSON、OBJ / MTL 与 Blockbench 导出物。
 
-### 素材、转换与影音（12 项）
-- 分类页：https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/index.html — 格式转换、材质包、GIF、去标识、剪辑、修图、音频
+#### 模型与 3D 创作 — 预览、建模转换、皮肤、蓝图、动作捕捉、渲染
+- 入口页：https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/index.html
 
-### 资源、社区与娱乐（5 项）
-- 分类页：https://151shi23.github.io/AshenFlameFoundry-Docs/local/play/index.html — 资源广场、开源商店、云间列车、小游戏与展示项目
+##### 预览与陈列 — 在手机上直接看模型、摆进实景、管蓝图
+- [3D 预览](https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/3d-preview.html): 离线打开导出的 OBJ 与 MTL：单指旋转、双指缩放，自动读取同目录贴图；也可以直接选 .obj 文件，或选 ZIP 解包后预览。
+- [AR 实景摆放](https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/ar-place.html): 用摄像头把作品摆在桌面上看比例：底层是相机预览，上层是透明 WebGL 视图渲染模型，不依赖 ARCore，可拖动、缩放、旋转，并把模型与实景合成一张渲染图存进相册。
+- [蓝图中心](https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/blueprint.html): 内嵌网页版蓝图中心：导入 Java / 基岩的建筑文件（.schematic、.litematic、.mcstructure 等），在手机上转着看三维预览、尺寸与方块构成，不用先装进存档。
 
-### 系统工具与进阶玩法（8 项）
-- 分类页：https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html — 文件保险箱、稀疏文件、日志诊断、安全守护、启动器与玩机
+##### 建模与转换 — 图片转模型、模型 / 皮肤 / 资源提取
+- [图片转模型](https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/png-to-model.html): 把像素图（PNG）转成自包含的 .bbmodel：前景像素变成立方体，同色相邻像素自动合并避免方块过多，UV 与像素一一对应，贴图原样内嵌；保存时同时写出 .obj / .mtl / .png。
+- [bb 模型转 OBJ](https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/bb-to-obj.html): 调用内置的离线 Blockbench 内核，把 .bbmodel 转成 .obj + .mtl + 全部贴图；支持含网格的模型，内核界面无需你操作，全程离线。
+- [角色皮肤工作室](https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/skin-studio.html): 内嵌的皮肤编辑器：2D 像素笔刷 + 3D 实时预览，支持 64×64 / 128×128、粗细模型与镜像绘制。
+- [通用资源提取](https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/universal-extract.html): APK、压缩包、PSD、GLB、BBModel、PMX、OBJ 等容器先扫描出清单，再挑条目预览、选择性导出到「下载/容器名/」；全程离线。
+- [YSM 解密](https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/ysm-decrypt.html): 用 YSM 解析内核（仅 arm64-v8a）解密 .ysm 模型，还原成可编辑的工程文件（含贴图等），可打包 zip 或分享；可能被云端临时关闭。
 
-### 统一功能（关于页）（3 项）
-- 分类页：https://151shi23.github.io/AshenFlameFoundry-Docs/local/about/index.html — 任务中心、消息中心、存储中心：入口唯一在「关于 → 快捷入口」
+##### 动画与渲染 — 动作捕捉、动画制作、粒子与离线渲染
+- [动作捕捉](https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/mocap.html): 把手机画面里的人变成 Blockbench / 基岩版动画：相机 33 关节点实时解算成五骨骼 .animation.json，也可用 CSV 解算、编辑或预览 JSON。
+- [AI 动画助手](https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/ai-animation.html): 用自然语言描述动画逻辑，调用你自己填的 OpenAI 兼容对话接口生成产物：Blockbench / 基岩版动画 JSON、Snowstorm 粒子 JSON 或纯 Molang 表达式。
+- [Mine-imator 动画](https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/mineimator.html): 内置 Mine-imator 动画工作室（libmineimator.so + Qt5 原生引擎自绘界面）：建模、摆动作、渲染出片，全离线。
+- [Blender 渲染](https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/blender-render.html): 在手机本地跑完整 Blender：官方 glibc 引擎 + 官方 Linux 版 Blender，运行时下载安装（不进 APK），需要 Shizuku 提权。
+- [粒子编辑器](https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/snowstorm.html): 内嵌汉化版 Snowstorm 粒子编辑器（离线）：编辑基岩版粒子 JSON、实时预览，产物保存到「下载/MinewaysMobile/粒子」。
+- [Blockbench](https://151shi23.github.io/AshenFlameFoundry-Docs/local/model/blockbench.html): 把网页版 Blockbench 打包在本地离线运行。
 
-## 在线工具
+#### 素材、转换与影音 — 格式转换、材质包、GIF、去标识、剪辑、修图、音频
+- 入口页：https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/index.html
 
-- 分区首页：https://151shi23.github.io/AshenFlameFoundry-Docs/online/index.html
+##### 格式与材质包 — 通用格式转换与基岩 / Java 材质包互转
+- [格式转换](https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/format-convert.html): 图片、音频、模型互转：页签分「图片 / 音频 / 模型」，选中文件后只列出这个文件真能转的目标格式；支持 PMX → GLB、.blend、OBJ、STL 等，产物留在应用目录并可分享导出。
+- [基岩材质包转 Java](https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/bedrock-pack-to-java.html): 把基岩版 .mcpack / .zip 解包目录离线转成 Java 版材质包：贴图无损转换、动画拆帧、语言与声音处理，并附降级清单；与「Java 材质包转基岩」共用同一页面（按入口自动选方向）。
+- [Java 材质包转基岩](https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/java-pack-to-bedrock.html): 把 Java 版材质包（.zip 或已解包目录）离线转成基岩 .mcpack：改名表反查、动画帧重排成竖条、lang 与声音反写，并附降级清单；入口卡片为「Java 材质包转基岩」。
 
-### 创作与素材
-皮肤、模型、材质、像素与音乐
+##### 图像与视频 — GIF、剪辑标识、剪辑、修图与风景增强
+- [GIF 工具](https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/gif-workbench.html): GIF 工作台：视频 → GIF、拆帧 PNG、多图合成、图片旋转，以及材质动画贴图（GIF / 视频 → 垂直拼接 PNG + .mcmeta）。
+- [剪辑标识清除](https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/brand-scrub.html): 抹掉剪映 / 快影 / 必剪 等写进视频元数据的标识，不转码、画面与音频一个字节不动：只改 MP4 的元数据盒，产物另存到相册，原件不改。
+- [视频剪辑](https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/opencut.html): OpenCut 离线剪辑器（内嵌网页）：多轨时间轴、文字描边阴影、出入场动画、导出视频/图片/纯音频。
+- [风景增强](https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/landscape-enhance.html): 一张风景照自动精修：先做多尺度感知与逐块修改计划，再按场景自适应做白平衡、去雾、提亮、局部对比、OKLab 提饱和、清晰度与锐化，全程本机计算、不联网不上传。
+- [PhotoCraft 修图](https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/photocraft.html): Rust 引擎的完整修图软件：图层、选区、画笔、调色、曲线、滤镜，原生渲染，全离线；应用内含入口壳与能力检查，实际编辑界面由内置引擎提供。
+
+##### 音频播放 — 在线音乐播放器与本地无损播放器
+- [音乐播放器](https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/music-player.html): 内嵌网页音乐播放器（Meting 兼容音源）：搜索与播放、后台与锁屏续播、软件内可拖动悬浮条，可选系统悬浮条；支持自定义音源地址、导入音源脚本与下载当前歌曲。
+- [本地播放器](https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/local-player.html): 播放 KGM / KGMA / VPR 与常见音频：KGM 类在内存流里解密不落盘。
+
+##### 文本与代码 — 串词工具箱与颜色 / 格式代码
+- [串词工具箱](https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/phrase-toolbox.html): 点卡片复制串词、随机来一条，支持谐音替换、谐音表、新增、导入 txt、收藏与最近记录、批量复制/分享，以及把串词存成表情包；被云端临时关闭时入口与页面会一起下架。
+- [颜色代码](https://151shi23.github.io/AshenFlameFoundry-Docs/local/media/color-code.html): Java 与基岩版的颜色/格式代码速查：实时预览上色文字，点行复制 § 代码或 & 代码；附格式代码、自选真彩色（Java 1.16+ / 基岩部分场景）与使用小贴士。
+
+#### 资源、社区与娱乐 — 资源广场、开源商店、云间列车、小游戏与展示项目
+- 入口页：https://151shi23.github.io/AshenFlameFoundry-Docs/local/play/index.html
+
+##### 官方资源与商店 — 资源广场与开源商店
+- [资源广场](https://151shi23.github.io/AshenFlameFoundry-Docs/local/play/plaza.html): 官方精选资源目录（地图 / 人物 / 纹理 / 通用）：浏览、搜索、收藏、看排行榜/创作者/合集/每周精选与猜你喜欢，查看资源详情与模型参数、授权协议后下载或更新。
+- [开源商店](https://151shi23.github.io/AshenFlameFoundry-Docs/local/play/komi-store.html): 发现并安装 GitHub 上的开源安卓应用：热门 / 最近更新 / 已浏览 / 搜索结果，详情页看 Release 安装包、下载并安装或保存到下载；数据来自 GitHub 公开 API。
+
+##### 演示与小游戏 — 云间列车、莱茵生命终端与内置小游戏
+- [云间列车](https://151shi23.github.io/AshenFlameFoundry-Docs/local/play/cloud-train.html): 内嵌的 WebGL 实时动画「落日云海与穿云列车」：可调速度、云量、染色、曝光；页面可录制 canvas 并把视频分片经原生桥保存到相册 Movies/AshenFlameFoundry/。
+- [莱茵生命终端](https://151shi23.github.io/AshenFlameFoundry-Docs/local/play/rhine-lab.html): 明日方舟莱茵生命终端 3D 复刻：档案阵列与结构查看，全离线内嵌页面；首次进入会按需确保资源包就绪再加载页面。
+- [寂零快跑](https://151shi23.github.io/AshenFlameFoundry-Docs/local/play/mini-game.html): 内置单机跑酷小游戏：竖屏触屏操作、完全离线，进度自动保存在本机；切后台自动暂停并弹出游戏暂停菜单，退出前会确认。
+
+#### 系统工具与进阶玩法 — 文件保险箱、稀疏文件、日志诊断、安全守护、启动器与玩机
+- 入口页：https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/index.html
+
+##### 文件与存储 — 文件保险箱与稀疏文件制作器
+- [文件保险箱](https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/vault.html): 用口令 + 本机密钥双因子加密任意文件为 .寂密 容器，或把 .寂密 解密回明文；密码学全程离线（Argon2id），密钥只保存在本机，可导出迁移。
+- [稀疏文件制作器](https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/sparse-file.html): 填文件名与大小，生成一个「声明大小 = 输入值、磁盘实际占用 0 字节」的稀疏文件：只改文件头的长度字段，不写任何数据。
+
+##### 诊断与守护 — 日志诊断与安全守护
+- [日志诊断](https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/log-diagnosis.html): 把日志包（zip）或单个 .log / .txt 扔进来：自动识别来源（MC / 安卓 / Windows / Linux / macOS / Gradle 等），生成中文诊断报告。
+- [安全守护](https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/security-guard.html): 检测「没人碰屏幕但界面自己在动」：远程操控 / 自动点击器一露头就进入 Lockdown，先只切断嫌疑应用自己的联网；真人按压才确认处置。
+
+##### 启动器与玩机 — 基岩版启动器、AstrBot 与玩机工具
+- [基岩版启动器](https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/magicloader.html): 托管 Minecraft 基岩版（com.mojang.minecraftpe）作为独立游戏进程启动。
+- [AstrBot 机器人](https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/astrbot.html): 在手机内一键部署并运行 AstrBot（电脑最新版）+ QQ 桥（NapCat / SnowLuma 两条桥共用同一个 Linux QQ）：总览 / 连接 / 运维三页。
+- [搞机工具箱](https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/gjgjx.html): ADB 图形化玩机（离线网页版 + 原生 USB 桥）：设备信息、应用管理、安装推送、显示控制、终端等；网页打包在本地，USB 连机可能被云端单独关闭。
+- [棱镜玩机](https://151shi23.github.io/AshenFlameFoundry-Docs/local/system/prism.html): 按本机系统自动适配：澎湃OS / OriginOS / ColorOS 专属开关 + Android 通用项（冻结、卸载、动画速度、状态栏、演示模式、应用管理、权限审计等）。
+
+#### 统一功能（关于页） — 任务中心、消息中心、存储中心：入口唯一在「关于 → 快捷入口」
+- 入口页：https://151shi23.github.io/AshenFlameFoundry-Docs/local/about/index.html
+
+##### 统一层功能 — 任务中心、消息中心、存储中心：只从「关于 → 快捷入口」进入
+- [任务中心](https://151shi23.github.io/AshenFlameFoundry-Docs/local/about/job-center.html): 导出、转换、渲染这类长任务统一在这里排队：进行中 / 历史两块，有进度、能取消、能重试，切到后台也不丢；进程被系统回收后重启会把未完成任务标为已中断。
+- [消息中心](https://151shi23.github.io/AshenFlameFoundry-Docs/local/about/inbox.html): 把更新提示、任务动态与公告聚合在一页：更新区显示当前状态、目标版本与上次检查时间；任务动态列出最近的进行中/历史任务；公告区列出缓存公告与已读/未读标记。
+- [存储中心](https://151shi23.github.io/AshenFlameFoundry-Docs/local/about/storage-center.html): 看清本机占用：分「缓存（可清理）」与「产物与数据（不会清理）」两类统计，显示可用/总空间；一键清理缓存，只清缓存目录，导出产物和下载文件一律不动。
+
+### 在线工具
+132 个在线站点，分 3 组、11 类，附原始链接。
+- 入口页：https://151shi23.github.io/AshenFlameFoundry-Docs/online/index.html
+
+#### 创作与素材 — 皮肤、模型、材质、像素与音乐
 - [皮肤 / 头像](https://151shi23.github.io/AshenFlameFoundry-Docs/online/w_skin.html): 皮肤编辑器、皮肤库、头像渲染
 - [模型 / 粒子 / 3D](https://151shi23.github.io/AshenFlameFoundry-Docs/online/w_model.html): 方块建模、粒子、原版资源浏览
 - [材质 / 资源包](https://151shi23.github.io/AshenFlameFoundry-Docs/online/w_tex.html): 材质包生成、资源与模组平台
 - [像素 / 美术](https://151shi23.github.io/AshenFlameFoundry-Docs/online/w_art.html): 地图画、图片转方块、像素编辑器
 - [音乐 / 音符盒](https://151shi23.github.io/AshenFlameFoundry-Docs/online/w_music.html): 音符盒、红石音乐、MIDI 素材
 
-### 查询与工具箱
-自制工具站、建筑规划、命令数据与服务器
+#### 查询与工具箱 — 自制工具站、建筑规划、命令数据与服务器
 - [Sincerity 工具箱](https://151shi23.github.io/AshenFlameFoundry-Docs/online/w_sinc.html): 自制工具站 + 素材、字体、音效、模型、壁纸、生成器
 - [建筑 / 规划](https://151shi23.github.io/AshenFlameFoundry-Docs/online/w_build.html): 种子地图、配色、圆和旗帜、标题字
 - [命令 / 数据](https://151shi23.github.io/AshenFlameFoundry-Docs/online/w_cmd.html): 命令生成、JSON、ID 速查、维基
 - [服务器 / 实用](https://151shi23.github.io/AshenFlameFoundry-Docs/online/w_serv.html): 状态查询、服务器列表、插件站
 
-### 素材与社区
-免版权素材站与中文社区
+#### 素材与社区 — 免版权素材站与中文社区
 - [视频 / 图片素材](https://151shi23.github.io/AshenFlameFoundry-Docs/online/w_stock.html): 免版权视频、照片、音效，剪短片时补素材
 - [社区 / 下载](https://151shi23.github.io/AshenFlameFoundry-Docs/online/w_comm.html): 中文社区、资源站、官网
 
-## 进阶与发布
+### 报错排查
+按现象查原因：9 个分组覆盖常见报错与处理办法。
+- 入口页：https://151shi23.github.io/AshenFlameFoundry-Docs/errors/index.html
 
-- 分区首页：https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/index.html
+#### 启动与权限 — 安装、更新闸门、权限申请与 Shizuku
+- [安装与启动](https://151shi23.github.io/AshenFlameFoundry-Docs/errors/install.html): 安装、更新闸门、权限申请与 Shizuku
+- [权限与 Shizuku](https://151shi23.github.io/AshenFlameFoundry-Docs/errors/permission.html): 安装、更新闸门、权限申请与 Shizuku
+
+#### 存档与导出 — 存档识别、OBJ 导出与基岩 ⇄ Java 转换
+- [存档识别与加载](https://151shi23.github.io/AshenFlameFoundry-Docs/errors/save-load.html): 存档识别、OBJ 导出与基岩 ⇄ Java 转换
+- [导出 OBJ 与模型](https://151shi23.github.io/AshenFlameFoundry-Docs/errors/export-obj.html): 存档识别、OBJ 导出与基岩 ⇄ Java 转换
+- [存档转换（基岩 ⇄ Java）](https://151shi23.github.io/AshenFlameFoundry-Docs/errors/save-convert.html): 存档识别、OBJ 导出与基岩 ⇄ Java 转换
+
+#### 文件与媒体 — 存储、网络与音视频渲染
+- [文件与存储](https://151shi23.github.io/AshenFlameFoundry-Docs/errors/storage.html): 存储、网络与音视频渲染
+- [网络与在线功能](https://151shi23.github.io/AshenFlameFoundry-Docs/errors/network.html): 存储、网络与音视频渲染
+- [音频、视频与渲染](https://151shi23.github.io/AshenFlameFoundry-Docs/errors/media.html): 存储、网络与音视频渲染
+
+#### 反馈 — 日志与问题回报
+- [日志与问题回报](https://151shi23.github.io/AshenFlameFoundry-Docs/errors/logs.html): 日志与问题回报
+
+## 开发
+
+- 分区首页：https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html — 面向作者与维护者：上架资源、推荐收录网站、发版构建、二次开发与插件开发（预留）。
 
 ### 资源与收录
 把资源上架到资源广场，或推荐一个好用的网站
+
+#### 资源广场 — 把地图、模型、材质、附加包、皮肤上架到资源广场
 - [上架资源（投稿流程）](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/publish-resource.html): 怎么把地图、模型、材质、附加包、皮肤等资源上架到资源广场：准备材料、投稿、建 Release、写条目、过校验。
 - [资源条目与协议字段](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/resource-schema.html): 资源广场数据格式参考：items.json 条目、模型协议对象、15 个大分类与 35 个小分类、云盘字段与校验规则。
+
+#### 在线网站 — 把你觉得好用的网站推荐给工具箱收录
 - [推荐收录在线网站](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/submit-site.html): 怎么把一个好用的 Minecraft 相关网站推荐给工具箱收录：收录标准、推荐方式、收录后在哪看到。
 
 ### 发版
 从改版本号到构建、签名出包、写更新说明
+
+#### 发布 — 改版本号、写更新说明、发布 Release
 - [版本发布流程](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/release.html): 从改版本号、写更新说明、构建签名到发布 Release 的完整步骤与自检清单。
+
+#### 构建与签名 — 编译环境、增量构建与证书管理
 - [构建环境与编译](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/build-env.html): 编译 AshenFlame Foundry 需要哪些工具、工程目录结构、常用构建命令、增量构建原则与常见编译错误。
 - [签名与证书管理](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/signing.html): 为什么签名决定能不能覆盖安装、怎么生成密钥库、怎么签名与验证、证书丢了怎么办。
 
 ### 二次开发
 本地功能层、任务中心、统一 Kit 与主题令牌
+
+#### 本地功能 — 一条声明接入 / 下架本地功能
 - [新增 / 下架本地功能](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/local-feature.html): 本地功能层用法：一条声明搞定入口、图标、云控开关与本地开关，不用再改四处。
+
+#### 任务与 Kit — 后台任务调度与统一提示 / 分享 / 存储层
 - [接入任务中心](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/jobcenter-dev.html): 把耗时操作接进统一后台任务调度中心：提交任务、报进度、响应取消、登记重试工厂。
 - [统一层 Kit](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/kits.html): FeedbackKit（提示与对话框）、ShareKit（复制与分享）、StorageCenter（占用统计与清缓存）的接口与约定。
+
+#### 界面 — 主题令牌与界面约定
 - [界面与主题令牌](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/ui-theme.html): Compose 用 MwTokens，View 用 MwViews；深浅色、强调色与圆角如何统一，以及压在强调色上的文字怎么取色。
 
-## 插件开发
+### 插件开发（预留）
+预留分类：插件机制尚未开放，这里先放规划、草案与接入约定。
+- 入口页：https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html
 
-- 分区首页：https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html
-
-### 开始
-插件机制的方向与边界（预留）
+#### 开始 — 插件机制的方向与边界（预留）
 - [插件机制概览](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/overview.html): 插件开发分类的入口页：插件想解决什么、可能的形态、已经确定的安全边界与推进节奏。
 - [插件清单规范（草案）](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/manifest.html): 预留分类：插件清单 manifest 的草案字段说明与示例，最终以正式版为准。
 
-### 参考
-生命周期、权限与接口草案
+#### 参考 — 生命周期、权限与接口草案
 - [生命周期与权限](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/lifecycle.html): 预留分类：插件从安装到卸载的生命周期，以及权限模型的草案。
 - [插件 API 参考（草案）](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html): 预留分类：插件可用的宿主能力草案——页面注册、存储、网络、分享、任务与事件。
 
-### 发布
-打包、发布与审核
+#### 发布 — 打包、发布与审核
 - [打包与发布](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/publish.html): 预留分类：插件打包结构、版本规则、提交流程的草案。
 - [审核规范](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/review.html): 预留分类：插件上架前的审核清单、禁止行为与下架申诉。
 
-## 报错排查
+## 贡献
 
-- 分区首页：https://151shi23.github.io/AshenFlameFoundry-Docs/errors/index.html
-
-### 启动与权限
-安装、更新闸门、权限申请与 Shizuku
-- [安装与启动](https://151shi23.github.io/AshenFlameFoundry-Docs/errors/install.html): 安装、更新闸门、权限申请与 Shizuku
-- [权限与 Shizuku](https://151shi23.github.io/AshenFlameFoundry-Docs/errors/permission.html): 安装、更新闸门、权限申请与 Shizuku
-
-### 存档与导出
-存档识别、OBJ 导出与基岩 ⇄ Java 转换
-- [存档识别与加载](https://151shi23.github.io/AshenFlameFoundry-Docs/errors/save-load.html): 存档识别、OBJ 导出与基岩 ⇄ Java 转换
-- [导出 OBJ 与模型](https://151shi23.github.io/AshenFlameFoundry-Docs/errors/export-obj.html): 存档识别、OBJ 导出与基岩 ⇄ Java 转换
-- [存档转换（基岩 ⇄ Java）](https://151shi23.github.io/AshenFlameFoundry-Docs/errors/save-convert.html): 存档识别、OBJ 导出与基岩 ⇄ Java 转换
-
-### 文件与媒体
-存储、网络与音视频渲染
-- [文件与存储](https://151shi23.github.io/AshenFlameFoundry-Docs/errors/storage.html): 存储、网络与音视频渲染
-- [网络与在线功能](https://151shi23.github.io/AshenFlameFoundry-Docs/errors/network.html): 存储、网络与音视频渲染
-- [音频、视频与渲染](https://151shi23.github.io/AshenFlameFoundry-Docs/errors/media.html): 存储、网络与音视频渲染
-
-### 反馈
-日志与问题回报
-- [日志与问题回报](https://151shi23.github.io/AshenFlameFoundry-Docs/errors/logs.html): 日志与问题回报
-
-## 参与贡献
-
-- 分区首页：https://151shi23.github.io/AshenFlameFoundry-Docs/contribute/index.html
+- 分区首页：https://151shi23.github.io/AshenFlameFoundry-Docs/contribute/index.html — 面向文档贡献者：贡献指南、写作规范、署名口径、联系方式与许可。
 
 ### 文档贡献
-- [贡献指南](https://151shi23.github.io/AshenFlameFoundry-Docs/contribute/index.html): 如何为 AshenFlame Foundry 官方文档贡献内容：仓库结构、修改流程与自检。
+怎么改文档、写作规范
+- [贡献指南](https://151shi23.github.io/AshenFlameFoundry-Docs/contribute/guide.html): 如何为 AshenFlame Foundry 官方文档贡献内容：仓库结构、修改流程与自检。
 - [写作规范](https://151shi23.github.io/AshenFlameFoundry-Docs/contribute/style.html): 文档写作规范：以源码为准、可操作、报错写法、风格与 AI 可抓取约定。
 
 ### 关于项目
+署名口径、联系方式与许可
 - [署名与许可](https://151shi23.github.io/AshenFlameFoundry-Docs/contribute/credits.html): AshenFlame Foundry 文档主开发与贡献者署名，以及文档许可与取材说明。
 - [联系与反馈](https://151shi23.github.io/AshenFlameFoundry-Docs/contribute/contact.html): 联系开发者与反馈问题的方式：邮箱、GitHub 仓库、反馈模板与响应说明。
 

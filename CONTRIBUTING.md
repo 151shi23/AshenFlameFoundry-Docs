@@ -1,6 +1,6 @@
 # 贡献指南
 
-完整说明见在线版：https://151shi23.github.io/AshenFlameFoundry-Docs/contribute/index.html
+完整说明见在线版：https://151shi23.github.io/AshenFlameFoundry-Docs/contribute/guide.html
 
 联系方式：1871915299@qq.com
 

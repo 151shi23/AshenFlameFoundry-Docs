@@ -1,11 +1,16 @@
 # -*- coding: utf-8 -*-
 """文档结构定义（大分类 → 小分类 → 子分类 → 页面）。
 
+三个大分类：
+- 基础：面向使用者——新手上路、实用教程、功能手册、在线工具、报错排查
+- 开发：面向作者与维护者——资源与收录、发版、二次开发、插件开发（预留）
+- 贡献：面向文档贡献者——文档贡献、关于项目
+
 导航树、面包屑、上一页 / 下一页、目录索引、llms.txt 全部由这份结构生成。
 新增文档时：在 pages.py 写页面，再在下面的分组里加一条即可。
 
 约定：
-- 每个分组是 (id, 标题, 一句话说明, [(页面标题, 页面路径), ...])。
+- 子分类分组是 (id, 标题, 一句话说明, [(页面标题, 页面路径), ...])。
 - 「插件开发」是预留分类：页面已建好骨架，等插件机制正式开放后再补细节。
 """
 
@@ -57,7 +62,7 @@ LOCAL_SUBS = {
     ],
 }
 
-# 在线工具：小分类分组（大分类「在线工具」下）→ 站点分类 id
+# 在线工具：小分类分组（大分类「基础 · 在线工具」下）→ 站点分类 id
 WEB_GROUPS = [
     ("make", "创作与素材", "皮肤、模型、材质、像素与音乐",
      ["w_skin", "w_model", "w_tex", "w_art", "w_music"]),
@@ -88,8 +93,8 @@ ERROR_GROUPS = [
     ]),
 ]
 
-# 新手上路：小分类分组
-START_GROUPS = [
+# ── 基础 · 新手上路：子分类
+START_SUBS = [
     ("start-guide", "入门", "先认识它，再动手装", [
         ("这是什么", "start/what-is.html"),
         ("5 分钟上手", "start/quickstart.html"),
@@ -106,46 +111,66 @@ START_GROUPS = [
         ("基岩转 Java", "start/flow-convert.html"),
         ("网易存档", "start/flow-netease.html"),
     ]),
-    ("start-trouble", "下载与安装", "下载慢、GitHub 打不开、装不上、更新提示", [
-        ("下载慢 / 下载失败", "start/t-slow-download.html"),
-        ("GitHub 访问不了", "start/t-github-access.html"),
-        ("安装失败与解析包错误", "start/t-install-fail.html"),
-        ("更新提示与覆盖安装", "start/t-update.html"),
-    ]),
-    ("start-files", "文件与模型", "找不到文件、清空间、选存档、打开模型", [
-        ("找不到导出的文件", "start/t-find-files.html"),
-        ("手机空间不足怎么清", "start/t-free-space.html"),
-        ("存档目录怎么选", "start/t-find-save.html"),
-        ("模型导出后怎么打开", "start/t-import-3d.html"),
-    ]),
     ("start-help", "词典与问答", "看不懂的词、最常见的疑问", [
         ("术语表", "start/glossary.html"),
         ("常见问题", "start/faq.html"),
     ]),
 ]
 
-# 进阶与发布：小分类分组
-ADVANCED_GROUPS = [
-    ("adv-collect", "资源与收录", "把资源上架到资源广场，或推荐一个好用的网站", [
+# ── 基础 · 实用教程：子分类
+TUTORIAL_SUBS = [
+    ("tut-install", "下载与安装", "下载慢、GitHub 打不开、装不上、更新提示", [
+        ("下载慢 / 下载失败", "start/t-slow-download.html"),
+        ("GitHub 访问不了", "start/t-github-access.html"),
+        ("安装失败与解析包错误", "start/t-install-fail.html"),
+        ("更新提示与覆盖安装", "start/t-update.html"),
+    ]),
+    ("tut-files", "文件与模型", "找不到文件、清空间、选存档、打开模型", [
+        ("找不到导出的文件", "start/t-find-files.html"),
+        ("手机空间不足怎么清", "start/t-free-space.html"),
+        ("存档目录怎么选", "start/t-find-save.html"),
+        ("模型导出后怎么打开", "start/t-import-3d.html"),
+    ]),
+]
+
+# ── 开发 · 资源与收录：子分类
+COLLECT_SUBS = [
+    ("collect-plaza", "资源广场", "把地图、模型、材质、附加包、皮肤上架到资源广场", [
         ("上架资源（投稿流程）", "advanced/publish-resource.html"),
         ("资源条目与协议字段", "advanced/resource-schema.html"),
+    ]),
+    ("collect-site", "在线网站", "把你觉得好用的网站推荐给工具箱收录", [
         ("推荐收录在线网站", "advanced/submit-site.html"),
     ]),
-    ("adv-release", "发版", "从改版本号到构建、签名出包、写更新说明", [
+]
+
+# ── 开发 · 发版：子分类
+RELEASE_SUBS = [
+    ("release-flow", "发布", "改版本号、写更新说明、发布 Release", [
         ("版本发布流程", "advanced/release.html"),
+    ]),
+    ("release-build", "构建与签名", "编译环境、增量构建与证书管理", [
         ("构建环境与编译", "advanced/build-env.html"),
         ("签名与证书管理", "advanced/signing.html"),
     ]),
-    ("adv-dev", "二次开发", "本地功能层、任务中心、统一 Kit 与主题令牌", [
+]
+
+# ── 开发 · 二次开发：子分类
+DEV_SUBS = [
+    ("dev-feature", "本地功能", "一条声明接入 / 下架本地功能", [
         ("新增 / 下架本地功能", "advanced/local-feature.html"),
+    ]),
+    ("dev-kit", "任务与 Kit", "后台任务调度与统一提示 / 分享 / 存储层", [
         ("接入任务中心", "advanced/jobcenter-dev.html"),
         ("统一层 Kit", "advanced/kits.html"),
+    ]),
+    ("dev-ui", "界面", "主题令牌与界面约定", [
         ("界面与主题令牌", "advanced/ui-theme.html"),
     ]),
 ]
 
-# 插件开发（预留分类）：小分类分组
-PLUGIN_GROUPS = [
+# ── 开发 · 插件开发（预留）：子分类
+PLUGIN_SUBS = [
     ("plugin-start", "开始", "插件机制的方向与边界（预留）", [
         ("插件机制概览", "plugin/overview.html"),
         ("插件清单规范（草案）", "plugin/manifest.html"),
@@ -160,13 +185,13 @@ PLUGIN_GROUPS = [
     ]),
 ]
 
-# 参与贡献：小分类分组
-CONTRIBUTE_GROUPS = [
-    ("doc", "文档贡献", [
-        ("贡献指南", "contribute/index.html"),
+# ── 贡献：子分类
+CONTRIBUTE_SUBS = [
+    ("doc", "文档贡献", "怎么改文档、写作规范", [
+        ("贡献指南", "contribute/guide.html"),
         ("写作规范", "contribute/style.html"),
     ]),
-    ("project", "关于项目", [
+    ("project", "关于项目", "署名口径、联系方式与许可", [
         ("署名与许可", "contribute/credits.html"),
         ("联系与反馈", "contribute/contact.html"),
     ]),
@@ -174,11 +199,7 @@ CONTRIBUTE_GROUPS = [
 
 # 大分类简介（首页与分区索引使用）
 SECTION_DESC = {
-    "start": "第一次用先看这里：这是什么、怎么装、怎么点，以及三条最常见的使用路线。",
-    "local": "50 个本机功能，按 6 个小分类、16 个子分类组织，每项一页。",
-    "online": "132 个在线站点，分 3 组、11 类，附原始链接。",
-    "advanced": "面向维护者与创作者：上架资源、推荐收录网站、发版流程与二次开发接口。",
-    "plugin": "预留分类：插件机制尚未开放，这里先放规划、草案与接入约定。",
-    "errors": "按现象查原因：9 个分组覆盖常见报错与处理办法。",
-    "contribute": "如何修改文档、写作规范、署名口径、联系方式与许可。",
+    "base": "面向使用者：新手上路、实用教程、50 个本机功能、132 个在线站点与报错排查。",
+    "dev": "面向作者与维护者：上架资源、推荐收录网站、发版构建、二次开发与插件开发（预留）。",
+    "contribute": "面向文档贡献者：贡献指南、写作规范、署名口径、联系方式与许可。",
 }

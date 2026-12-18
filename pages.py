@@ -252,7 +252,7 @@ PAGES["start/flow-netease.html"] = {
 
 # ───────────────────────────────────────────── 参与贡献
 
-PAGES["contribute/index.html"] = {
+PAGES["contribute/guide.html"] = {
     "title": "贡献指南",
     "desc": "如何为 AshenFlame Foundry 官方文档贡献内容：仓库结构、修改流程与自检。",
     "toc": [("start", "开始之前"), ("layout", "仓库结构"), ("edit", "修改一篇文档"), ("new", "新增一篇文档"), ("pr", "提交 PR"), ("checklist", "发布前自检")],
@@ -422,7 +422,7 @@ PAGES["start/what-is.html"] = {
 <ol class="steps">
   <li>想马上用起来：看 <a href="{p}start/quickstart.html">5 分钟上手</a>。</li>
   <li>遇到不认识的词（存档、level.dat、OBJ、Shizuku…）：查 <a href="{p}start/glossary.html">术语表</a>。</li>
-  <li>想知道怎么把资源上架到资源广场，或推荐一个网站：看 <a href="{p}advanced/index.html">进阶与发布</a>。</li>
+  <li>想知道怎么把资源上架到资源广场，或推荐一个网站：看 <a href="{p}dev/index.html">开发</a>。</li>
 </ol>
 """,
 }

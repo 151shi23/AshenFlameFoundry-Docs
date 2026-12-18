@@ -13,6 +13,7 @@ import json
 import re
 import shutil
 import subprocess
+import time
 from pathlib import Path
 from urllib.parse import quote
 
@@ -1039,10 +1040,12 @@ def build_tool_page(t):
         "author": {"@type": "Person", "name": "151shi23"},
         "publisher": {"@type": "Organization", "name": "AshenFlame Foundry"},
         "articleSection": f'{cat["name"]} / {stitle}',
-        "keywords": [t["name"], t["key"], cat["name"], stitle, "使用教程"],
+        "keywords": t.get("kw") or [t["name"], t["key"], cat["name"], stitle, "使用教程"],
         "breadcrumb": dict({"@context": "https://schema.org"}, **breadcrumb_ld(rel)),
     }
-    page_shell(rel, t["name"], f'{t["name"]}：{strip_tags(mdcode(t["summary"]))[:120]}', body,
+    # seo_title / seo_desc 为可选覆盖：不写就沿用「名字 + 摘要」的默认拼法
+    page_shell(rel, t.get("seo_title") or t["name"],
+               t.get("seo_desc") or f'{t["name"]}：{strip_tags(mdcode(t["summary"]))[:120]}', body,
                toc=toc, active=rel, jsonld=jsonld, edit_source=f"catalog/{t['cat']}.py")
 
 
@@ -1246,6 +1249,17 @@ def git_last_commit_dates():
         elif cur and line not in dates:
             # git log 是新→旧，第一次遇到就是最后一次改动
             dates[line] = cur
+    # 还没提交的改动按今天算，否则本次发布会写成上一次的日期
+    try:
+        st = subprocess.check_output(["git", "status", "--porcelain"],
+                                     cwd=str(ROOT), text=True, errors="ignore")
+        today = time.strftime("%Y-%m-%d")
+        for line in st.splitlines():
+            p = line[3:].strip()
+            if p.endswith(".html"):
+                dates[p] = today
+    except Exception:
+        pass
     return dates
 
 

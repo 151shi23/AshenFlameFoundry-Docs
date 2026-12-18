@@ -234,6 +234,9 @@ TOOLS = [
 # ============================================================ 真实世界生成（RealWorldActivity）
 {
  "key": "realworld", "slug": "real-world", "name": "真实世界生成", "cat": "world",
+ "kw": ["我的世界 真实地图生成", "Minecraft 现实世界", "手机生成 MC 存档", "真实世界生成", "OSM 地图 Minecraft"],
+ "seo_title": "真实世界生成：用真实地图在手机造 Minecraft 世界",
+ "seo_desc": "输入任意真实经纬度，用 OSM 建筑、道路、水系与高程数据，在手机本地生成 Java 版 Minecraft 存档，无需电脑。",
  "tag": "本地工具 · 需 arm64 · 需联网取数",
  "summary": "内置交叉编译的 Arnis 内核（libarnis.so）：用真实地图数据（OSM 建筑 / 道路 / 水系 + 高程瓦片）在手机本地生成 Java 版 Minecraft 存档，输出到「下载/真实世界地图/世界名」。",
  "plain": "在游戏里生成现实世界的建筑和道路。输入一个真实地点（比如你家附近），它会用公开地图数据在手机上造出对应的 Minecraft 地形和建筑。",

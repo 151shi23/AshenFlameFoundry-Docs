@@ -192,7 +192,8 @@ PLUGIN_SUBS = [
         ("内容包与插件数据", "plugin/content.html"),
         ("页面注入指南", "plugin/inject.html"),
     ]),
-    ("plugin-native", "原生插件", "dex / so、入口契约、后台任务、定时与事件钩子", [
+    ("plugin-native", "原生插件", "dex / so、原生界面改写、入口契约、后台任务、定时与事件钩子", [
+        ("原生界面改写与页签", "plugin/native-ui.html"),
         ("原生插件开发指南", "plugin/native.html"),
         ("后台任务、定时与事件钩子", "plugin/background.html"),
     ]),

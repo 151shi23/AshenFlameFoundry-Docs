@@ -1594,7 +1594,14 @@ PAGES["plugin/manifest.html"] = {
     "theme": { "file": "themes/seed.json", "name": "示例主题" },
     "content": [{ "key": "tutorial", "title": "教程合集", "file": "data/tutorial.json" }],
     "overrides": [{ "target": "save-to-model", "title": "存档转模型（增强）", "desc": "由插件补充说明" }],
-    "inject": [{ "pages": ["plugin", "web:*"], "css": "inject/a.css", "js": "inject/a.js" }]
+    "inject": [{ "pages": ["plugin", "web:*"], "css": "inject/a.css", "js": "inject/a.js" }],
+    "tabs": [{ "title": "皮肤面板", "page": "assets/panel.html", "icon": "ic_nav_all" }],
+    "icons": { "真实世界生成": "images/icon_real.png" },
+    "ui": [
+      { "page": "*", "find": { "text": "全部" }, "set": { "text": "我的工具", "textColor": "#FF3366" } },
+      { "page": "MainActivity",
+        "image": { "src": "images/banner.png", "x": 16, "y": 120, "w": 320, "h": 90 } }
+    ]
   }
 }</code></pre>
 
@@ -1617,10 +1624,256 @@ PAGES["plugin/manifest.html"] = {
 <tr><td><code>content</code></td><td><code>[{key,title,file}]</code></td><td>内容包文件，插件用 <code>pluginReadFile</code> 读取</td></tr>
 <tr><td><code>overrides</code></td><td><code>[{target,title,desc}]</code></td><td>覆盖内置/插件条目的标题与描述（云控优先级更高）</td></tr>
 <tr><td><code>inject</code></td><td><code>[{pages,css,js}]</code></td><td>注入页面；<code>pages</code> 可用 <code>["plugin"]</code>、<code>["web:*"]</code>、<code>["*"]</code>、<code>["web:blockbench"]</code> 等；单文件 ≤ 8MB</td></tr>
+<tr><td><code>tabs</code></td><td><code>[{title,page,icon}]</code></td><td>把插件页挂到底部导航当新页签，最多 4 个；<code>icon</code> 只认内置 drawable 名（如 <code>ic_nav_all</code>），填错退回默认图标；装/卸后重启应用生效。见 <a href="native-ui.html">原生界面改写</a></td></tr>
+<tr><td><code>ui</code></td><td><code>[{page,find,set,icon,image}]</code></td><td><b>原生界面全开放改写</b>：任意页面的任意控件改文字、颜色、尺寸、显隐、透明度，<code>image</code> 还能在任意坐标盖一张图。见 <a href="native-ui.html">原生界面改写</a></td></tr>
+<tr><td><code>icons</code></td><td><code>{"条目标题": "图片路径"}</code></td><td>按条目标题替换首页功能图标，Compose 列表与旧 View 列表都生效</td></tr>
+<tr><td><code>tabs</code></td><td><code>[{title,page,icon}]</code></td><td>把插件页挂到底部导航当新页签，最多 4 个；<code>icon</code> 只认内置 drawable 名（如 <code>ic_nav_all</code>），填错退回默认图标；装/卸后重启应用生效。见 <a href="native-ui.html">原生界面改写</a></td></tr>
+<tr><td><code>ui</code></td><td><code>[{page,find,set,icon,image}]</code></td><td><b>原生界面全开放改写</b>：任意页面的任意控件改文字、颜色、尺寸、显隐、透明度，<code>image</code> 还能在任意坐标盖一张图。见 <a href="native-ui.html">原生界面改写</a></td></tr>
+<tr><td><code>icons</code></td><td><code>{"条目标题": "图片路径"}</code></td><td>按条目标题替换首页功能图标，Compose 列表与旧 View 列表都生效</td></tr>
 </tbody>
 </table></div>
 """,
 }
+PAGES["plugin/native-ui.html"] = {
+    "title": "原生界面改写与页签",
+    "desc": "插件/主题包改原生界面的全部手段：底部导航新页签、任意控件改文案与样式、任意位置悬浮图片、功能图标替换，以及云控边界。",
+    "plain": "不只是网页：插件能往底部导航加页签，也能直接改应用里原生页面的字、颜色、尺寸和显隐，还能在任意位置盖一张图。",
+    "toc": [("tabs", "底部导航页签"), ("page", "页面怎么匹配"), ("find", "四步定位控件"), ("set", "能改哪些属性"), ("image", "悬浮图片"), ("icons", "替换功能图标"), ("example", "完整示例"), ("cloud", "云控边界"), ("limits", "限制")],
+    "html": """
+<h1>原生界面改写与页签</h1>
+<p class="lead">前面几篇讲的是网页层：插件页、CSS/JS 注入。这一篇讲另一半 —— 直接改应用自己的原生界面。两块能力都在 <code>contributes</code> 里声明，不需要写一行 Java。</p>
+
+<h2 id="tabs">底部导航页签</h2>
+<p>写 <code>contributes.tabs</code>，装好后重启应用，底部导航会在内置 5 个页签右边多出你的页签，点开就是插件自己的页面。</p>
+<pre><code>"tabs": [
+  { "title": "皮肤面板", "page": "assets/panel.html", "icon": "ic_nav_all" }
+]</code></pre>
+<ul>
+  <li><code>title</code>：页签文字，必填；空字符串会被忽略。</li>
+  <li><code>page</code>：插件目录内的页面，缺省用清单里的 <code>entry</code>。</li>
+  <li><code>icon</code>：只能填<b>应用内置 drawable 名</b>（如 <code>ic_nav_all</code>、<code>ic_plaza</code>）。插件自带的 PNG 变不成资源 id，填错或不填统一用默认图标。</li>
+  <li>最多 <b>4 个</b>，超出的忽略 —— 底部导航挤成一排按钮就没法用了。</li>
+  <li>只读<b>已启用</b>插件：停用或云端关闭后页签立刻消失，不会留点不动的空壳。</li>
+</ul>
+
+<h2 id="page">页面怎么匹配</h2>
+<p>每条 <code>ui</code> 规则都有 <code>page</code> 字段，有三种写法：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>写法</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td><code>"*"</code></td><td>所有页面都套用</td></tr>
+<tr><td><code>"MainActivity"</code> / <code>"LocalPlayerActivity"</code></td><td>按 Activity 简单类名精确匹配</td></tr>
+<tr><td><code>"local-player"</code> / <code>"plaza"</code> / <code>"main"</code></td><td>别名，内部转成对应 Activity</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="find">四步定位控件</h2>
+<p><code>find</code> 写一个条件即可，四条都写时按 <code>tag → text → cls → id</code> 顺序取第一个命中的：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>条件</th><th>匹配规则</th><th>例子</th></tr></thead>
+<tbody>
+<tr><td><code>tag</code></td><td>前缀匹配 View 的 tag</td><td><code>{"tag": "slot:title"}</code>、<code>{"tag": "icon:"}</code></td></tr>
+<tr><td><code>text</code></td><td>TextView 文本<b>包含</b>该串</td><td><code>{"text": "全部"}</code></td></tr>
+<tr><td><code>id</code></td><td>资源 id 名精确匹配</td><td><code>{"id": "btn_play"}</code></td></tr>
+<tr><td><code>cls</code></td><td>类名包含该串</td><td><code>{"cls": "ImageView"}</code></td></tr>
+</tbody>
+</table></div>
+<p>宿主会递归遍历整棵 View 树（最多 60 层），同一条件命中的所有控件都会被改 —— 想只改一处，条件写具体一点。</p>
+
+<h2 id="set">能改哪些属性</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>属性</th><th>取值</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td><code>text</code></td><td>字符串</td><td>改 TextView 文字</td></tr>
+<tr><td><code>textColor</code></td><td><code>#RRGGBB</code></td><td>文字颜色</td></tr>
+<tr><td><code>textSize</code></td><td>数字（sp）</td><td>字号</td></tr>
+<tr><td><code>bgColor</code></td><td><code>#RRGGBB</code></td><td>背景色</td></tr>
+<tr><td><code>corner</code></td><td>数字（dp）</td><td>圆角，配合 <code>bgColor</code> 使用</td></tr>
+<tr><td><code>visible</code></td><td>true / false</td><td>显示或隐藏（隐藏后不占位）</td></tr>
+<tr><td><code>enabled</code></td><td>true / false</td><td>可点或置灰</td></tr>
+<tr><td><code>alpha</code></td><td>0 ~ 1</td><td>透明度</td></tr>
+<tr><td><code>width</code> / <code>height</code></td><td>数字（dp，&gt;0 生效）</td><td>尺寸</td></tr>
+<tr><td><code>padding</code></td><td>数字（dp）</td><td>四边内边距</td></tr>
+<tr><td><code>tint</code></td><td><code>#RRGGBB</code></td><td>ImageView 着色</td></tr>
+<tr><td><code>rotation</code> / <code>scale</code> / <code>elevation</code></td><td>数字</td><td>旋转角度 / 缩放 / 阴影高度</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="image">悬浮图片</h2>
+<p>在任意页面的任意位置盖一张图，图片放在插件目录里：</p>
+<pre><code>{ "page": "MainActivity",
+  "image": { "src": "images/banner.png", "x": 16, "y": 120, "w": 320, "h": 90, "gravity": "top|start" } }</code></pre>
+<ul>
+  <li><code>x</code> / <code>y</code> / <code>w</code> / <code>h</code> 单位都是 dp；<code>w</code>、<code>h</code> 为 0 时按原图尺寸。</li>
+  <li><code>gravity</code> 支持 <code>top</code>、<code>bottom</code>、<code>start</code>、<code>end</code>、<code>center</code> 用 <code>|</code> 组合，缺省 <code>top|start</code>。</li>
+  <li>这一层挂在页面最上面，但<b>不接收触摸</b> —— 滑动、点击照样落到下面的真实控件上。</li>
+  <li>Compose 页也盖得住（Compose 内部控件遍历不到，但这一层永远在最上面）。</li>
+  <li>每次页面回到前台会重建，不会越积越多。</li>
+</ul>
+
+<h2 id="icons">替换功能图标</h2>
+<pre><code>"icons": { "真实世界生成": "images/icon_real.png" }</code></pre>
+<p>键是首页条目的显示标题，值是插件目录内的图片。新版 Compose 列表和旧 View 列表两条路径都生效，尺寸与着色口径跟原生图标一致，换图不会让列表节奏错乱。标题写错就不生效（不会报错）。</p>
+
+<h2 id="example">完整示例</h2>
+<pre><code>"contributes": {
+  "tabs": [
+    { "title": "我的面板", "page": "assets/panel.html", "icon": "ic_nav_all" }
+  ],
+  "icons": {
+    "真实世界生成": "images/icon_real.png",
+    "存档转 3D 模型": "images/icon_save.png"
+  },
+  "ui": [
+    { "page": "*", "find": { "text": "全部" },
+      "set": { "text": "我的工具", "textColor": "#FF3366" } },
+
+    { "page": "LocalPlayerActivity", "find": { "tag": "slot:title" },
+      "set": { "text": "我的播放器", "textSize": 20 } },
+
+    { "page": "MainActivity",
+      "image": { "src": "images/banner.png", "x": 16, "y": 120, "w": 320, "h": 90 } }
+  ]
+}</code></pre>
+
+<h2 id="cloud">云控边界</h2>
+<p>这一条不开放，插件改不了：</p>
+<ul>
+  <li><b>停用即失效</b>：插件被用户停用或被云端关闭/下架后，它声明的页签、<code>ui</code> 规则、<code>icons</code>、悬浮层全部立刻失效，界面回到原生样子。</li>
+  <li><b>总开关优先</b>：插件系统总开关关闭时，上面所有能力一起停用。</li>
+</ul>
+<p>插件可以自己选择不读取云控下发的参数，但绕不过「停用即失效」这条。</p>
+
+<h2 id="limits">限制</h2>
+<ul>
+  <li>原生界面改写是<b>声明式</b>的：能改外观、文案、位置，不能在原生页里执行插件代码。原生页面没有 WebView 那样的隔离边界，能执行代码等于把宿主交出去 —— 需要复杂交互请写进插件自己的 HTML 页面。</li>
+  <li>Compose 页面的内部控件无法按 View 遍历改（Compose 不是 View 树）；这些页面能改的是 <code>image</code> 悬浮层，以及页面主动读取的 <code>slot</code> 配置（如本地播放器的标题、封面、强调色）。</li>
+  <li>页签的导航目的地在每次启动时动态生成，进程被杀后恢复现场会退回第一个页签。</li>
+  <li>装/卸插件后需要重启应用，页签与图标才会刷新。</li>
+</ul>
+""",
+}
+
+PAGES["plugin/native-ui.html"] = {
+    "title": "原生界面改写与页签",
+    "desc": "插件/主题包改原生界面的全部手段：底部导航新页签、任意控件改文案与样式、任意位置悬浮图片、功能图标替换，以及云控边界。",
+    "plain": "不只是网页：插件能往底部导航加页签，也能直接改应用里原生页面的字、颜色、尺寸和显隐，还能在任意位置盖一张图。",
+    "toc": [("tabs", "底部导航页签"), ("page", "页面怎么匹配"), ("find", "四步定位控件"), ("set", "能改哪些属性"), ("image", "悬浮图片"), ("icons", "替换功能图标"), ("example", "完整示例"), ("cloud", "云控边界"), ("limits", "限制")],
+    "html": """
+<h1>原生界面改写与页签</h1>
+<p class="lead">前面几篇讲的是网页层：插件页、CSS/JS 注入。这一篇讲另一半 —— 直接改应用自己的原生界面。两块能力都在 <code>contributes</code> 里声明，不需要写一行 Java。</p>
+
+<h2 id="tabs">底部导航页签</h2>
+<p>写 <code>contributes.tabs</code>，装好后重启应用，底部导航会在内置 5 个页签右边多出你的页签，点开就是插件自己的页面。</p>
+<pre><code>"tabs": [
+  { "title": "皮肤面板", "page": "assets/panel.html", "icon": "ic_nav_all" }
+]</code></pre>
+<ul>
+  <li><code>title</code>：页签文字，必填；空字符串会被忽略。</li>
+  <li><code>page</code>：插件目录内的页面，缺省用清单里的 <code>entry</code>。</li>
+  <li><code>icon</code>：只能填<b>应用内置 drawable 名</b>（如 <code>ic_nav_all</code>、<code>ic_plaza</code>）。插件自带的 PNG 变不成资源 id，填错或不填统一用默认图标。</li>
+  <li>最多 <b>4 个</b>，超出的忽略 —— 底部导航挤成一排按钮就没法用了。</li>
+  <li>只读<b>已启用</b>插件：停用或云端关闭后页签立刻消失，不会留点不动的空壳。</li>
+</ul>
+
+<h2 id="page">页面怎么匹配</h2>
+<p>每条 <code>ui</code> 规则都有 <code>page</code> 字段，有三种写法：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>写法</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td><code>"*"</code></td><td>所有页面都套用</td></tr>
+<tr><td><code>"MainActivity"</code> / <code>"LocalPlayerActivity"</code></td><td>按 Activity 简单类名精确匹配</td></tr>
+<tr><td><code>"local-player"</code> / <code>"plaza"</code> / <code>"main"</code></td><td>别名，内部转成对应 Activity</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="find">四步定位控件</h2>
+<p><code>find</code> 写一个条件即可，四条都写时按 <code>tag → text → cls → id</code> 顺序取第一个命中的：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>条件</th><th>匹配规则</th><th>例子</th></tr></thead>
+<tbody>
+<tr><td><code>tag</code></td><td>前缀匹配 View 的 tag</td><td><code>{"tag": "slot:title"}</code>、<code>{"tag": "icon:"}</code></td></tr>
+<tr><td><code>text</code></td><td>TextView 文本<b>包含</b>该串</td><td><code>{"text": "全部"}</code></td></tr>
+<tr><td><code>id</code></td><td>资源 id 名精确匹配</td><td><code>{"id": "btn_play"}</code></td></tr>
+<tr><td><code>cls</code></td><td>类名包含该串</td><td><code>{"cls": "ImageView"}</code></td></tr>
+</tbody>
+</table></div>
+<p>宿主会递归遍历整棵 View 树（最多 60 层），同一条件命中的所有控件都会被改 —— 想只改一处，条件写具体一点。</p>
+
+<h2 id="set">能改哪些属性</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>属性</th><th>取值</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td><code>text</code></td><td>字符串</td><td>改 TextView 文字</td></tr>
+<tr><td><code>textColor</code></td><td><code>#RRGGBB</code></td><td>文字颜色</td></tr>
+<tr><td><code>textSize</code></td><td>数字（sp）</td><td>字号</td></tr>
+<tr><td><code>bgColor</code></td><td><code>#RRGGBB</code></td><td>背景色</td></tr>
+<tr><td><code>corner</code></td><td>数字（dp）</td><td>圆角，配合 <code>bgColor</code> 使用</td></tr>
+<tr><td><code>visible</code></td><td>true / false</td><td>显示或隐藏（隐藏后不占位）</td></tr>
+<tr><td><code>enabled</code></td><td>true / false</td><td>可点或置灰</td></tr>
+<tr><td><code>alpha</code></td><td>0 ~ 1</td><td>透明度</td></tr>
+<tr><td><code>width</code> / <code>height</code></td><td>数字（dp，&gt;0 生效）</td><td>尺寸</td></tr>
+<tr><td><code>padding</code></td><td>数字（dp）</td><td>四边内边距</td></tr>
+<tr><td><code>tint</code></td><td><code>#RRGGBB</code></td><td>ImageView 着色</td></tr>
+<tr><td><code>rotation</code> / <code>scale</code> / <code>elevation</code></td><td>数字</td><td>旋转角度 / 缩放 / 阴影高度</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="image">悬浮图片</h2>
+<p>在任意页面的任意位置盖一张图，图片放在插件目录里：</p>
+<pre><code>{ "page": "MainActivity",
+  "image": { "src": "images/banner.png", "x": 16, "y": 120, "w": 320, "h": 90, "gravity": "top|start" } }</code></pre>
+<ul>
+  <li><code>x</code> / <code>y</code> / <code>w</code> / <code>h</code> 单位都是 dp；<code>w</code>、<code>h</code> 为 0 时按原图尺寸。</li>
+  <li><code>gravity</code> 支持 <code>top</code>、<code>bottom</code>、<code>start</code>、<code>end</code>、<code>center</code> 用 <code>|</code> 组合，缺省 <code>top|start</code>。</li>
+  <li>这一层挂在页面最上面，但<b>不接收触摸</b> —— 滑动、点击照样落到下面的真实控件上。</li>
+  <li>Compose 页也盖得住（Compose 内部控件遍历不到，但这一层永远在最上面）。</li>
+  <li>每次页面回到前台会重建，不会越积越多。</li>
+</ul>
+
+<h2 id="icons">替换功能图标</h2>
+<pre><code>"icons": { "真实世界生成": "images/icon_real.png" }</code></pre>
+<p>键是首页条目的显示标题，值是插件目录内的图片。新版 Compose 列表和旧 View 列表两条路径都生效，尺寸与着色口径跟原生图标一致，换图不会让列表节奏错乱。标题写错就不生效（不会报错）。</p>
+
+<h2 id="example">完整示例</h2>
+<pre><code>"contributes": {
+  "tabs": [
+    { "title": "我的面板", "page": "assets/panel.html", "icon": "ic_nav_all" }
+  ],
+  "icons": {
+    "真实世界生成": "images/icon_real.png",
+    "存档转 3D 模型": "images/icon_save.png"
+  },
+  "ui": [
+    { "page": "*", "find": { "text": "全部" },
+      "set": { "text": "我的工具", "textColor": "#FF3366" } },
+
+    { "page": "LocalPlayerActivity", "find": { "tag": "slot:title" },
+      "set": { "text": "我的播放器", "textSize": 20 } },
+
+    { "page": "MainActivity",
+      "image": { "src": "images/banner.png", "x": 16, "y": 120, "w": 320, "h": 90 } }
+  ]
+}</code></pre>
+
+<h2 id="cloud">云控边界</h2>
+<p>这一条不开放，插件改不了：</p>
+<ul>
+  <li><b>停用即失效</b>：插件被用户停用或被云端关闭/下架后，它声明的页签、<code>ui</code> 规则、<code>icons</code>、悬浮层全部立刻失效，界面回到原生样子。</li>
+  <li><b>总开关优先</b>：插件系统总开关关闭时，上面所有能力一起停用。</li>
+</ul>
+<p>插件可以自己选择不读取云控下发的参数，但绕不过「停用即失效」这条。</p>
+
+<h2 id="limits">限制</h2>
+<ul>
+  <li>原生界面改写是<b>声明式</b>的：能改外观、文案、位置，不能在原生页里执行插件代码。原生页面没有 WebView 那样的隔离边界，能执行代码等于把宿主交出去 —— 需要复杂交互请写进插件自己的 HTML 页面。</li>
+  <li>Compose 页面的内部控件无法按 View 遍历改（Compose 不是 View 树）；这些页面能改的是 <code>image</code> 悬浮层，以及页面主动读取的 <code>slot</code> 配置（如本地播放器的标题、封面、强调色）。</li>
+  <li>页签的导航目的地在每次启动时动态生成，进程被杀后恢复现场会退回第一个页签。</li>
+  <li>装/卸插件后需要重启应用，页签与图标才会刷新。</li>
+</ul>
+""",
+}
+
 PAGES["plugin/lifecycle.html"] = {
     "title": "生命周期与权限",
     "desc": "插件从导入、校验、安装、启停、运行到卸载的完整流程，以及权限模型、后台任务、定时任务与崩溃兜底。",
@@ -1945,6 +2198,12 @@ PAGES["plugin/extend.html"] = {
 <tr><td>自定义动作 / 工具栏按钮 / 菜单项</td><td>首页工具卡 + 关于页快捷入口；调宿主已有动作；调其它插件</td><td><code>contributes.tools</code>、<code>hostTools()</code>、<code>openTool()</code>、<code>callPlugin()</code>；<a href="cookbook.html">实战手册</a></td></tr>
 <tr><td>主题 / 换肤</td><td>主题包全局覆盖：色板、圆角、间距、字体、玻璃、页签强调色、首页重排、外部背景图</td><td><code>contributes.theme</code>；<a href="theme.html">主题包规范</a></td></tr>
 <tr><td>页面 / DOM 注入（改界面）</td><td>CSS/JS 注入插件页 + 16 个内置 WebView 宿主页</td><td><code>contributes.inject</code>；<a href="inject.html">页面注入指南</a></td></tr>
+<tr><td>改宿主原生界面（非网页）</td><td>任意页面的任意控件改文案 / 颜色 / 尺寸 / 显隐，任意坐标盖图</td><td><code>contributes.ui</code>；<a href="native-ui.html">原生界面改写</a></td></tr>
+<tr><td>往侧边栏 / 标签栏加面板</td><td>底部导航新增页签，最多 4 个</td><td><code>contributes.tabs</code>；<a href="native-ui.html">原生界面改写</a></td></tr>
+<tr><td>替换功能图标</td><td>按条目标题换首页图标，两条列表路径都生效</td><td><code>contributes.icons</code>；<a href="native-ui.html">原生界面改写</a></td></tr>
+<tr><td>改宿主原生界面（非网页）</td><td>任意页面的任意控件改文案 / 颜色 / 尺寸 / 显隐，任意坐标盖图</td><td><code>contributes.ui</code>；<a href="native-ui.html">原生界面改写</a></td></tr>
+<tr><td>往侧边栏 / 标签栏加面板</td><td>底部导航新增页签，最多 4 个</td><td><code>contributes.tabs</code>；<a href="native-ui.html">原生界面改写</a></td></tr>
+<tr><td>替换功能图标</td><td>按条目标题换首页图标，两条列表路径都生效</td><td><code>contributes.icons</code>；<a href="native-ui.html">原生界面改写</a></td></tr>
 <tr><td>修改宿主文案 / 条目标题</td><td>覆盖内置与插件条目的标题、描述</td><td><code>contributes.overrides</code>；<a href="manifest.html">清单规范</a></td></tr>
 <tr><td>自定义格式 / 编解码器 / 算法扩展</td><td>网页 JS（任意库）+ 原生 dex / so（JNI、FFmpeg、算法库）</td><td>网页层直接实现，或 <a href="native.html">原生插件</a> + <code>submitJob</code></td></tr>
 <tr><td>原生代码 / 原生加速</td><td>任意 dex + so，独立 <code>:plugin</code> 进程，AIDL 调用，单次 300s</td><td><a href="native.html">原生插件开发指南</a></td></tr>

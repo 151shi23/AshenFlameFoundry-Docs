@@ -388,6 +388,7 @@
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-native">
 <summary class="nav-sub">原生插件</summary>
 <div class="nav-subgroup-body">
+<a class="nav-link nav-leaf" href="../plugin/native-ui.html">原生界面改写与页签</a>
 <a class="nav-link nav-leaf" href="../plugin/native.html">原生插件开发指南</a>
 <a class="nav-link nav-leaf" href="../plugin/background.html">后台任务、定时与事件钩子</a>
 </div></details>
@@ -479,7 +480,14 @@
     "theme": { "file": "themes/seed.json", "name": "示例主题" },
     "content": [{ "key": "tutorial", "title": "教程合集", "file": "data/tutorial.json" }],
     "overrides": [{ "target": "save-to-model", "title": "存档转模型（增强）", "desc": "由插件补充说明" }],
-    "inject": [{ "pages": ["plugin", "web:*"], "css": "inject/a.css", "js": "inject/a.js" }]
+    "inject": [{ "pages": ["plugin", "web:*"], "css": "inject/a.css", "js": "inject/a.js" }],
+    "tabs": [{ "title": "皮肤面板", "page": "assets/panel.html", "icon": "ic_nav_all" }],
+    "icons": { "真实世界生成": "images/icon_real.png" },
+    "ui": [
+      { "page": "*", "find": { "text": "全部" }, "set": { "text": "我的工具", "textColor": "#FF3366" } },
+      { "page": "MainActivity",
+        "image": { "src": "images/banner.png", "x": 16, "y": 120, "w": 320, "h": 90 } }
+    ]
   }
 }</code></pre>
 
@@ -502,6 +510,12 @@
 <tr><td><code>content</code></td><td><code>[{key,title,file}]</code></td><td>内容包文件，插件用 <code>pluginReadFile</code> 读取</td></tr>
 <tr><td><code>overrides</code></td><td><code>[{target,title,desc}]</code></td><td>覆盖内置/插件条目的标题与描述（云控优先级更高）</td></tr>
 <tr><td><code>inject</code></td><td><code>[{pages,css,js}]</code></td><td>注入页面；<code>pages</code> 可用 <code>["plugin"]</code>、<code>["web:*"]</code>、<code>["*"]</code>、<code>["web:blockbench"]</code> 等；单文件 ≤ 8MB</td></tr>
+<tr><td><code>tabs</code></td><td><code>[{title,page,icon}]</code></td><td>把插件页挂到底部导航当新页签，最多 4 个；<code>icon</code> 只认内置 drawable 名（如 <code>ic_nav_all</code>），填错退回默认图标；装/卸后重启应用生效。见 <a href="native-ui.html">原生界面改写</a></td></tr>
+<tr><td><code>ui</code></td><td><code>[{page,find,set,icon,image}]</code></td><td><b>原生界面全开放改写</b>：任意页面的任意控件改文字、颜色、尺寸、显隐、透明度，<code>image</code> 还能在任意坐标盖一张图。见 <a href="native-ui.html">原生界面改写</a></td></tr>
+<tr><td><code>icons</code></td><td><code>{"条目标题": "图片路径"}</code></td><td>按条目标题替换首页功能图标，Compose 列表与旧 View 列表都生效</td></tr>
+<tr><td><code>tabs</code></td><td><code>[{title,page,icon}]</code></td><td>把插件页挂到底部导航当新页签，最多 4 个；<code>icon</code> 只认内置 drawable 名（如 <code>ic_nav_all</code>），填错退回默认图标；装/卸后重启应用生效。见 <a href="native-ui.html">原生界面改写</a></td></tr>
+<tr><td><code>ui</code></td><td><code>[{page,find,set,icon,image}]</code></td><td><b>原生界面全开放改写</b>：任意页面的任意控件改文字、颜色、尺寸、显隐、透明度，<code>image</code> 还能在任意坐标盖一张图。见 <a href="native-ui.html">原生界面改写</a></td></tr>
+<tr><td><code>icons</code></td><td><code>{"条目标题": "图片路径"}</code></td><td>按条目标题替换首页功能图标，Compose 列表与旧 View 列表都生效</td></tr>
 </tbody>
 </table></div></div>
 </article>

@@ -261,7 +261,8 @@
 - [内容包与插件数据](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/content.html): 内容包（只读数据）与插件专属数据目录（可读写）：声明方式、读取方法、base64 与 UTF-8 编解码、增删列目录示例与上限。
 - [页面注入指南](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/inject.html): contributes.inject 的匹配规则、可用页面标识、CSS/JS 注入时机与示例、失败熔断与注意事项。
 
-#### 原生插件 — dex / so、入口契约、后台任务、定时与事件钩子
+#### 原生插件 — dex / so、原生界面改写、入口契约、后台任务、定时与事件钩子
+- [原生界面改写与页签](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/native-ui.html): 插件/主题包改原生界面的全部手段：底部导航新页签、任意控件改文案与样式、任意位置悬浮图片、功能图标替换，以及云控边界。
 - [原生插件开发指南](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/native.html): 带 dex / so 的原生插件：manifest.native 字段、入口类契约、独立 :plugin 进程与 AIDL 调用、dex/so 构建、安全扫描红线、超时与崩溃规则。
 - [后台任务、定时与事件钩子](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/background.html): 原生插件接入宿主后台体系：submitJob 任务中心、schedule 定时任务、event:app_start 启动事件与 unschedule 取消，含完整流程、限制与排错。
 

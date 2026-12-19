@@ -441,7 +441,7 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-web">网页插件与能力</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">主题包规范（全局生效）</span></nav>
 <article class="doc">
 <h1>主题包规范（全局 + 重排 + 外部图片 + 自绘背景）</h1>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#how">声明与选择</a><a href="#layout">首页区块重排与隐藏</a><a href="#bgimage">外部背景图（URL / 包内图片）</a><a href="#backdrop">主题自绘背景（HTML / JS）</a><a href="#fields">全部字段与取值范围</a><a href="#example">完整示例</a><a href="#global">全局生效合并顺序</a><a href="#screens">各个界面能改什么</a><a href="#tips">建议与限制</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#how">声明与选择</a><a href="#festival">新春节庆覆盖（festival 对象）</a><a href="#layout">首页区块重排与隐藏</a><a href="#bgimage">外部背景图（URL / 包内图片）</a><a href="#backdrop">主题自绘背景（HTML / JS）</a><a href="#fields">全部字段与取值范围</a><a href="#example">完整示例</a><a href="#global">全局生效合并顺序</a><a href="#screens">各个界面能改什么</a><a href="#tips">建议与限制</a></div></details>
 <p class="lead">主题包放在插件里，在插件中心选中后作用于<b>整个应用</b>（Compose 界面与旧 View 页面都走同一份合并后的主题）；除样式外还能重排首页区块、隐藏区块、给页签单独上色、引用外部图片作背景。</p>
 
 <div class="plain-talk"><span class="pt-k">说人话</span><p>主题包不只是换颜色：它能重排首页区块（谁在前谁在后、隐藏哪块）、改圆角/字体/间距/玻璃、给每个页签单独上色，还能引用外部图片当背景（网址或插件包里的图片）。选中后整个应用界面一起变。</p></div>
@@ -453,6 +453,56 @@
   <li>启用主题包时，如果主题里写了外部背景图（URL 或包内图片），宿主会先在后台把图片缓存到自己的背景目录，再启用主题。</li>
   <li>启用后插件页可通过 <code>AFFPlugin.theme()</code> 读到 <code>pluginTheme</code> 名称与主题色；宿主页面加载完还会注入 <code>window.__AFF_THEME__</code>。</li>
 </ol>
+<p>一个插件可以放<b>多套主题</b>：在主 <code>theme</code> 之外再写 <code>"themes": [{ "file": "themes/festival.json", "name": "新春节庆 · 朱砂鎏金" }, …]</code>，插件中心会逐个列出，各自独立启用 / 取消。</p>
+
+<h2 id="festival">新春节庆覆盖（<code>festival</code> 对象）</h2>
+<p>主题包 JSON 里可以带一个 <code>"festival"</code> 对象：选中这套主题时，它<b>同时接管宿主的新春主题</b>（强调色 / 鎏金 / 落梅 / 强度 / 图形母题）；取消选择即恢复云控值。云端总闸 <code>newyear_theme=0</code> 仍然是最高优先，插件不能绕过。</p>
+<pre><code>{
+  "accent": "#D63F35",
+  "background": "#0C0A0B",
+  "festival": {
+    "style": "crimson",
+    "accent": "#D63F35",
+    "gilt": "#C8A265",
+    "petal": 18,
+    "wash": 8,
+    "intensity": 110,
+    "motif": true
+  }
+}</code></pre>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>字段</th><th>取值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>style</code></td><td><code>crimson</code> / <code>blue</code></td><td>朱砂 · 鎏金（默认）或回退旧版 2027 蓝</td></tr>
+<tr><td><code>accent</code> / <code>accentLight</code></td><td><code>#RRGGBB</code></td><td>朱砂（暗底 / 浅底宣纸两档）；不填沿用出厂</td></tr>
+<tr><td><code>gilt</code> / <code>giltLight</code></td><td><code>#RRGGBB</code></td><td>鎏金线色（暗底 / 浅底）</td></tr>
+<tr><td><code>flow</code></td><td><code>#RRGGBB</code></td><td>暖金流光色</td></tr>
+<tr><td><code>petal</code></td><td>0–32</td><td>落梅 / 金屑粒数，0 = 关</td></tr>
+<tr><td><code>wash</code></td><td>0–30</td><td>首页底图暖压百分比</td></tr>
+<tr><td><code>intensity</code></td><td>0–150</td><td>节庆强度：决定落梅 / 金屑数量、宫灯呼吸、墨梅摆动幅度；0 = 只剩静态底纹</td></tr>
+<tr><td><code>motif</code></td><td>true / false</td><td>回纹角标 / 朱红方印 / 团花窗花 / 墨梅 / 宫灯 开关</td></tr>
+<tr><td><code>snow</code></td><td>true / false</td><td>节日落梅独立开关（与主题 <code>snow</code> 同义）</td></tr>
+</tbody>
+</table></div></div>
+<p>也可以在插件运行期用能力桥临时改：<code>AFFPlugin.festivalSet('{"accent":"#D63F35","intensity":120}')</code>（传空串清除），或只改强度 <code>AFFPlugin.festivalIntensity(120)</code>（<code>-1</code> 取消覆盖）。临时覆盖只在本次进程有效、不改云控。</p>
+
+<h3>让插件页跟随春节主题</h3>
+<p>宿主在插件页 / 在线工具页加载时会注入一组 CSS 变量（样式表 <code>#aff-festival-vars</code>），非节日期间它们回落到常规令牌，<b>页面不用写两套样式</b>：</p>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>CSS 变量</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td><code>--aff-accent</code></td><td>强调色（节日 = 朱砂；非节日 = 插件自己设的；未设 = 常规强调色）</td></tr>
+<tr><td><code>--aff-gilt</code> / <code>--aff-gilt-hi</code></td><td>鎏金线色 / 金高光</td></tr>
+<tr><td><code>--aff-bg</code> / <code>--aff-ink</code></td><td>页面底色（玄黑 / 宣纸）/ 文字色</td></tr>
+<tr><td><code>--aff-on-accent</code></td><td>压在强调色实底上的文字色（黑或白，自动算）</td></tr>
+<tr><td><code>--aff-flow</code></td><td>流光色</td></tr>
+<tr><td><code>--aff-festival</code></td><td><code>"1"</code> = 当前在节庆窗口内，<code>"0"</code> = 常规</td></tr>
+</tbody>
+</table></div></div>
+<pre><code>.panel { background: var(--aff-bg); color: var(--aff-ink); border: 1px solid var(--aff-gilt); }
+.panel button { background: var(--aff-accent); color: var(--aff-on-accent); }
+html[data-aff-festival="1"] .banner::after { content: "新春快乐"; }</code></pre>
+<p>宿主还会在页面加载后与切换主题时派发 DOM 事件 <code>affthemechange</code>（<code>event.detail</code> 就是令牌对象），也可以在插件页里订阅原生回调：<code>AFFPlugin.festivalOn('change', 'onFestival')</code>（宿主会调 <code>window.__affFestival(tokens, 'onFestival')</code>）。令牌字段：<code>{dark,festival,style,accent,gilt,giltHi,bg,text,flow,onAccent,intensity,petal,motif,window}</code>，也可随时 <code>AFFPlugin.festival()</code> 现取。</p>
 
 <h2 id="layout">首页区块重排与隐藏</h2>
 <p>首页由 7 个区块组成，主题包可以<b>完全重排</b>它们的顺序，也可以隐藏任意区块：</p>
@@ -728,7 +778,7 @@ AFF.themeTokens = function () {
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#how">声明与选择</a><a href="#layout">首页区块重排与隐藏</a><a href="#bgimage">外部背景图（URL / 包内图片）</a><a href="#backdrop">主题自绘背景（HTML / JS）</a><a href="#fields">全部字段与取值范围</a><a href="#example">完整示例</a><a href="#global">全局生效合并顺序</a><a href="#screens">各个界面能改什么</a><a href="#tips">建议与限制</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#how">声明与选择</a><a href="#festival">新春节庆覆盖（festival 对象）</a><a href="#layout">首页区块重排与隐藏</a><a href="#bgimage">外部背景图（URL / 包内图片）</a><a href="#backdrop">主题自绘背景（HTML / JS）</a><a href="#fields">全部字段与取值范围</a><a href="#example">完整示例</a><a href="#global">全局生效合并顺序</a><a href="#screens">各个界面能改什么</a><a href="#tips">建议与限制</a></details>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

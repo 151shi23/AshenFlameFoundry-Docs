@@ -217,12 +217,40 @@
     Object.keys(map).forEach(function (id) { io.observe(document.getElementById(id)); });
   }
 
-  // ── 侧栏折叠状态：记住用户手动展开/收起，当前页链路永远展开 ─────────────
+  // ── 侧栏折叠状态：记住用户手动展开/收起；带收起动画与「展开全部 / 只看当前」──
   (function () {
     var KEY = 'aff-docs-nav-open';
+    var navRoot = document.querySelector('.nav');
+    if (!navRoot) return;
     var saved = {};
     try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
-    var navs = document.querySelectorAll('.nav details[data-nav-key]');
+    var navs = navRoot.querySelectorAll('details[data-nav-key]');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function persist() {
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+    }
+    function setOpen(d, open, animate) {
+      if (d.open === open) return;
+      if (animate === false || reduce || open) {
+        d.open = open;
+        if (open) { d.classList.remove('nav-closing'); }
+        return;
+      }
+      // 收起：先播收起动画，动画结束后再真正 close
+      d.classList.add('nav-closing');
+      var done = false;
+      function finish() {
+        if (done) return;
+        done = true;
+        d.classList.remove('nav-closing');
+        d.open = false;
+      }
+      var body = d.querySelector(':scope > .nav-body');
+      if (body) body.addEventListener('animationend', finish, { once: true });
+      setTimeout(finish, 190);
+    }
+
     navs.forEach(function (d) {
       var k = d.getAttribute('data-nav-key');
       // 当前页所在的链路：build 时已带 open + has-active，不覆盖
@@ -232,10 +260,57 @@
       d.addEventListener('toggle', function () {
         try {
           saved[k] = d.open;
-          localStorage.setItem(KEY, JSON.stringify(saved));
+          persist();
         } catch (e) {}
       });
+      // 自己接管 summary 的点击：让「收起」也能播动画（原生点击是瞬时的）
+      var sum = d.querySelector(':scope > summary');
+      if (sum) {
+        sum.addEventListener('click', function (ev) {
+          if (ev.target.closest && ev.target.closest('a')) return; // 点大分类标题链接照常跳转
+          ev.preventDefault();
+          setOpen(d, !d.open, true);
+          saved[k] = !d.open;
+          persist();
+        });
+      }
     });
+
+    // 工具条：展开全部 / 只看当前
+    var btnExpand = navRoot.querySelector('[data-nav-expand]');
+    var btnCollapse = navRoot.querySelector('[data-nav-collapse]');
+    if (btnExpand) {
+      btnExpand.addEventListener('click', function () {
+        navs.forEach(function (d) {
+          setOpen(d, true, false);
+          saved[d.getAttribute('data-nav-key')] = true;
+        });
+        persist();
+      });
+    }
+    if (btnCollapse) {
+      btnCollapse.addEventListener('click', function () {
+        navs.forEach(function (d) {
+          var keep = d.classList.contains('has-active');
+          setOpen(d, keep, false);
+          saved[d.getAttribute('data-nav-key')] = keep;
+        });
+        persist();
+      });
+    }
+
+    // 当前页滚进侧栏可视区
+    var cur = navRoot.querySelector('.nav-link.is-active, .nav-sub-link.is-active');
+    if (cur) {
+      var sb = document.getElementById('sidebar');
+      if (sb && sb.scrollHeight > sb.clientHeight + 40) {
+        var r = cur.getBoundingClientRect();
+        var s = sb.getBoundingClientRect();
+        if (r.top < s.top + 60 || r.bottom > s.bottom - 50) {
+          sb.scrollTop += (r.top - s.top) - Math.round(s.height * 0.34);
+        }
+      }
+    }
   })();
 
   // ── 阅读进度条 + 回到顶部 ────────────────────────────────────────

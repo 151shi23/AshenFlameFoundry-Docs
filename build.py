@@ -313,6 +313,11 @@ def sidebar_html(active, prefix):
         return contains_path(node, active)
 
     out = ['<nav class="nav" aria-label="文档导航">']
+    out.append(
+        '<div class="nav-tools">'
+        '<button type="button" class="nav-tool" data-nav-expand>展开全部</button>'
+        '<button type="button" class="nav-tool" data-nav-collapse>只看当前</button>'
+        '</div>')
     for sec in NAV:
         sec_active = active == sec.get("path")
         sec_open = act_open(sec) or sec_active
@@ -324,6 +329,7 @@ def sidebar_html(active, prefix):
             f'<a class="nav-sec-link{" is-active" if sec_active else ""}" href="{prefix}{sec["path"]}">{esc(sec["title"])}</a>'
             + (f'<span class="nav-count">{n_group} 组</span>' if n_group else "")
             + '</summary>')
+        out.append('<div class="nav-body nav-sec-body">')
         for g in sec["children"]:
             # 组首页（plugin/index.html 等）本身不在任何子分类里：默认展开本组及其全部子分组，
             # 否则一进来只看到「开始/清单与包/…」标题，看不到具体页面。
@@ -335,14 +341,14 @@ def sidebar_html(active, prefix):
             res = '<span class="nav-tag">预留</span>' if g.get("reserved") else ""
             out.append(f'<details class="nav-group{" has-active" if g_open else ""}" data-nav-key="grp:{esc(str(key))}/{esc(str(gkey))}"{open_attr}>'
                        f'<summary><span class="sg-title">{esc(g["title"])}{res}</span>{badge}</summary>')
-            out.append('<div class="nav-group-body">')
+            out.append('<div class="nav-body nav-group-body">')
             for ch in g.get("children", []):
                 if ch.get("children"):
                     ch_open = act_open(ch) or g_landing
                     ckey = ch.get("id") or ch.get("title", "")
                     out.append(f'<details class="nav-subgroup{" has-active" if ch_open else ""}" data-nav-key="sub:{esc(str(key))}/{esc(str(gkey))}/{esc(str(ckey))}"{" open" if ch_open else ""}>')
                     out.append(f'<summary class="nav-sub">{esc(ch["title"])}</summary>')
-                    out.append('<div class="nav-subgroup-body">')
+                    out.append('<div class="nav-body nav-subgroup-body">')
                     if ch.get("path"):
                         act = " is-active" if ch["path"] == active else ""
                         out.append(f'<a class="nav-sub-link{act}" href="{prefix}{ch["path"]}">概览</a>')
@@ -352,7 +358,7 @@ def sidebar_html(active, prefix):
                             skey = sc.get("id") or sc.get("title", "")
                             out.append(f'<details class="nav-subgroup nav-subgroup2{" has-active" if sc_open else ""}" data-nav-key="sub2:{esc(str(key))}/{esc(str(gkey))}/{esc(str(ckey))}/{esc(str(skey))}"{" open" if sc_open else ""}>')
                             out.append(f'<summary class="nav-sub nav-sub2">{esc(sc["title"])}</summary>')
-                            out.append('<div class="nav-subgroup-body">')
+                            out.append('<div class="nav-body nav-subgroup-body">')
                             for leaf in sc["children"]:
                                 out.append(nav_link(leaf, active, prefix, "nav-link nav-leaf nav-leaf2"))
                             out.append('</div></details>')
@@ -362,7 +368,7 @@ def sidebar_html(active, prefix):
                 else:
                     out.append(nav_link(ch, active, prefix))
             out.append("</div></details>")
-        out.append("</details>")
+        out.append("</div></details>")
     out.append("</nav>")
     return "\n".join(out)
 
@@ -1296,11 +1302,20 @@ def build_404():
 <div class="notfound">
   <div class="nf-hero">
     <div class="nf-code" aria-hidden="true">
-      <span class="nf-digit">4</span><span class="nf-digit nf-zero">0</span><span class="nf-digit">4</span>
+      <span class="nf-float nf-f1"></span>
+      <span class="nf-float nf-f2"></span>
+      <span class="nf-float nf-f3"></span>
+      <span class="nf-digit nf-4">4</span>
+      <span class="nf-cube">
+        <span class="nf-face nf-front"></span><span class="nf-face nf-back"></span>
+        <span class="nf-face nf-right"></span><span class="nf-face nf-left"></span>
+        <span class="nf-face nf-top"></span><span class="nf-face nf-bottom"></span>
+      </span>
+      <span class="nf-digit nf-4">4</span>
     </div>
-    <p class="eyebrow">页面不存在</p>
-    <h1>这一页好像走丢了</h1>
-    <p class="lead">链接可能已经调整、拼错，或者页面被合并到了别处。别急——搜一下、或者从下面最近的路继续。</p>
+    <p class="eyebrow">404 · NOT FOUND</p>
+    <h1>哎呀，这一页被方块挖走了</h1>
+    <p class="lead">链接可能已经调整、拼错，或者页面并到了别处。别慌——搜一下，或者从下面最近的路继续。</p>
   </div>
 
   <div class="nf-search" role="search">

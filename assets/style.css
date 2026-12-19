@@ -177,80 +177,131 @@ pre code { background: none; border: 0; padding: 0; overflow-wrap: normal; }
 .toc-inline { display: none; }
 
 /* ── 侧栏导航树 ───────────────────────────────────────── */
-.nav-sec { margin-bottom: 4px; }
-.nav-sec-link {
-  display: block; padding: 6px 8px; border-radius: 7px;
-  font-size: 12px; font-weight: 600; letter-spacing: .05em; color: var(--text-3);
+.nav { display: flex; flex-direction: column; gap: 1px; }
+
+/* 顶部工具条：展开全部 / 只看当前 */
+.nav-tools {
+  display: flex; gap: 6px; padding: 0 4px 10px; margin: 0 0 6px;
+  border-bottom: 1px solid var(--border);
 }
-.nav-sec-link:hover { background: var(--bg-hover); color: var(--text); text-decoration: none; }
-.nav-sec-link.is-active { color: var(--accent); }
+.nav-tool {
+  flex: 1; height: 27px; padding: 0 8px;
+  border: 1px solid var(--border); border-radius: 8px;
+  background: var(--bg-subtle); color: var(--text-3);
+  font: inherit; font-size: 11.5px; font-weight: 500; cursor: pointer;
+  transition: color .15s ease, background .15s ease, border-color .15s ease;
+}
+.nav-tool:hover { color: var(--text); background: var(--bg-hover); border-color: var(--border-strong); }
+.nav-tool:active { transform: scale(.98); }
+
+/* 折叠箭头（三级共用，方向与颜色按层级区分） */
+.nav-sec-sum::before,
+.nav-group > summary::before,
+.nav-subgroup > summary.nav-sub::before {
+  content: ""; flex: none; width: 5px; height: 5px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg); opacity: .5;
+  transition: transform .18s cubic-bezier(.34, 1.2, .64, 1), opacity .15s ease;
+}
+.nav-sec[open] > .nav-sec-sum::before,
+.nav-group[open] > summary::before,
+.nav-subgroup[open] > summary.nav-sub::before { transform: rotate(45deg); opacity: .85; }
+.nav-sec-sum:hover::before,
+.nav-group > summary:hover::before,
+.nav-subgroup > summary.nav-sub:hover::before { opacity: .9; }
+
+/* 展开 / 收起动画 */
+@keyframes navIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes navOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-4px); } }
+.nav details[open] > .nav-body { animation: navIn .18s ease-out; }
+.nav details.nav-closing > .nav-body { animation: navOut .13s ease-in forwards; overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .nav details[open] > .nav-body,
+  .nav details.nav-closing > .nav-body { animation: none; }
+  .nav-sec-sum::before, .nav-group > summary::before, .nav-subgroup > summary.nav-sub::before { transition: none; }
+}
+
+/* 大分类（基础 / 开发 / 贡献） */
+.nav-sec { margin: 0; }
+.nav-sec-sum {
+  list-style: none; cursor: pointer; user-select: none;
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 8px; border-radius: 8px;
+  transition: background .15s ease;
+}
+.nav-sec-sum::-webkit-details-marker { display: none; }
+.nav-sec-sum:hover { background: var(--bg-hover); }
+.nav-sec-sum .nav-sec-link {
+  flex: 1; min-width: 0; display: block; padding: 0; border-radius: 0;
+  font-size: 12.5px; font-weight: 700; letter-spacing: .04em; color: var(--text-2);
+}
+.nav-sec-sum:hover .nav-sec-link { background: none; color: var(--text); }
+.nav-sec-sum .nav-sec-link.is-active { color: var(--accent); }
+.nav-sec[open] > .nav-sec-sum { color: var(--text-2); }
+.nav-sec > .nav-body {
+  margin: 1px 0 6px 12px; padding-left: 9px;
+  border-left: 1px solid var(--border);
+}
+
+/* 小分类（教程 / 故障排查 / 功能手册…） */
 .nav-group { margin: 0; }
 .nav-group > summary {
   list-style: none; cursor: pointer; user-select: none;
   display: flex; align-items: center; gap: 6px;
   padding: 6px 8px; border-radius: 7px;
-  font-size: 13.5px; font-weight: 500; color: var(--text-2);
+  font-size: 13px; font-weight: 600; color: var(--text-2);
+  transition: background .15s ease, color .15s ease;
 }
 .nav-group > summary::-webkit-details-marker { display: none; }
-.nav-group > summary::before {
-  content: ""; width: 4px; height: 4px; flex: none;
-  border-right: 1.4px solid currentColor; border-bottom: 1.4px solid currentColor;
-  transform: rotate(-45deg); opacity: .55; margin-left: 2px; transition: transform .12s ease;
-}
-.nav-group[open] > summary::before { transform: rotate(45deg); }
 .nav-group > summary:hover { background: var(--bg-hover); color: var(--text); }
+.nav-group.has-active > summary { color: var(--text); }
 .sg-title { flex: 1; min-width: 0; }
-.nav-count { font-size: 11px; font-weight: 400; color: var(--text-3); font-variant-numeric: tabular-nums; }
-.nav-group-body { padding: 1px 0 4px; }
-/* 大分类（基础/开发/贡献）：整段可折叠 */
-.nav-sec-sum {
-  list-style: none; cursor: pointer; user-select: none;
-  display: flex; align-items: center; gap: 4px; border-radius: 7px;
+.nav-count { font-size: 11px; font-weight: 400; color: var(--text-3); font-variant-numeric: tabular-nums; flex: none; }
+.nav-group > .nav-body {
+  margin: 0 0 4px 12px; padding-left: 8px;
+  border-left: 1px solid var(--border);
 }
-.nav-sec-sum::-webkit-details-marker { display: none; }
-.nav-sec-sum::before {
-  content: ""; width: 4px; height: 4px; flex: none;
-  border-right: 1.4px solid currentColor; border-bottom: 1.4px solid currentColor;
-  transform: rotate(-45deg); opacity: .55; margin-left: 4px; transition: transform .12s ease;
-  color: var(--text-3);
-}
-.nav-sec[open] > .nav-sec-sum::before { transform: rotate(45deg); }
-.nav-sec-sum .nav-sec-link { flex: 1; min-width: 0; }
-.nav-sec-sum:hover .nav-sec-link { background: var(--bg-hover); color: var(--text); }
 
-/* 子分类（入门 / 配置 / 核心教程…）：同样可折叠 */
+/* 子分类（入门 / 配置 / 核心教程…） */
 .nav-subgroup { margin: 0; }
 .nav-subgroup > summary.nav-sub {
   list-style: none; cursor: pointer; user-select: none;
   display: flex; align-items: center; gap: 6px;
-  padding: 7px 8px 3px 20px; border-radius: 6px;
-  font-size: 11.5px; font-weight: 500; color: var(--text-3);
+  padding: 5px 8px; border-radius: 6px;
+  font-size: 12px; font-weight: 600; color: var(--text-3);
+  transition: background .15s ease, color .15s ease;
 }
 .nav-subgroup > summary.nav-sub::-webkit-details-marker { display: none; }
-.nav-subgroup > summary.nav-sub::before {
-  content: ""; width: 3.5px; height: 3.5px; flex: none;
-  border-right: 1.3px solid currentColor; border-bottom: 1.3px solid currentColor;
-  transform: rotate(-45deg); opacity: .5; transition: transform .12s ease;
-}
-.nav-subgroup[open] > summary.nav-sub::before { transform: rotate(45deg); }
 .nav-subgroup > summary.nav-sub:hover { color: var(--text); background: var(--bg-hover); }
-.nav-subgroup-body { padding: 0 0 2px; }
-.nav-subgroup2 > summary.nav-sub2 { padding-left: 30px; }
+.nav-subgroup.has-active > summary.nav-sub { color: var(--text-2); }
+.nav-subgroup > .nav-body {
+  margin: 0 0 2px 9px; padding-left: 7px;
+  border-left: 1px dashed var(--border-strong);
+}
+.nav-sub2 { padding-left: 8px; font-weight: 500; }
+.nav-subgroup2 > .nav-body { border-left-style: dotted; padding-left: 6px; }
+.nav-leaf2 { padding-left: 7px; }
 
-.nav-sub { padding: 8px 8px 2px 20px; font-size: 11.5px; font-weight: 500; color: var(--text-3); }
-.nav-sub-link { display: block; padding: 6px 8px 2px 20px; font-size: 12px; font-weight: 500; color: var(--text-2); border-radius: 6px; }
-.nav-sub-link:hover { color: var(--accent); text-decoration: none; }
-.nav-sub-link.is-active { color: var(--accent); font-weight: 600; }
-.nav-sub2 { padding-left: 30px; }
-.nav-leaf2 { padding-left: 36px; font-size: 12px; }
+/* 叶子页 */
+.nav-sub-link {
+  display: block; padding: 4px 8px; margin: 1px 0; border-radius: 6px;
+  font-size: 12px; font-weight: 500; color: var(--text-2);
+  transition: background .15s ease, color .15s ease;
+}
+.nav-sub-link:hover { color: var(--text); background: var(--bg-hover); text-decoration: none; }
+.nav-sub-link.is-active { color: var(--accent); font-weight: 600; background: var(--accent-soft); }
 .nav-link {
   display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
-  padding: 5px 8px 5px 20px; border-radius: 7px;
-  font-size: 13px; color: var(--text-2); line-height: 1.45;
+  padding: 5px 8px; margin: 1px 0; border-radius: 7px;
+  font-size: 12.5px; color: var(--text-2); line-height: 1.45;
+  transition: background .15s ease, color .15s ease;
 }
-.nav-leaf { padding-left: 26px; font-size: 12.5px; }
+.nav-leaf2 { font-size: 12px; }
 .nav-link:hover { background: var(--bg-hover); color: var(--text); text-decoration: none; }
-.nav-link.is-active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.nav-link.is-active {
+  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--accent);
+}
 
 .side-cta {
   margin-top: 18px; padding: 12px 10px 4px; border-top: 1px solid var(--border);
@@ -550,27 +601,87 @@ td.q { width: 34%; font-weight: 500; color: var(--text); }
 /* ── 404 页 ───────────────────────────────────────────── */
 .notfound { padding: 10px 0 8px; max-width: 920px; }
 .nf-hero { text-align: center; padding: 18px 0 6px; }
+
+/* 404：像素方块立体数字 —— 「4 [挖掘中的方块] 4」 */
 .nf-code {
-  display: flex; justify-content: center; align-items: baseline; gap: 2px;
-  font-size: clamp(76px, 13vw, 128px); font-weight: 800; line-height: 1;
-  letter-spacing: -.05em; font-variant-numeric: tabular-nums;
-  margin: 0 0 6px; user-select: none; pointer-events: none;
+  position: relative; display: flex; justify-content: center; align-items: center; gap: clamp(2px, .8vw, 8px);
+  height: clamp(112px, 17vw, 170px); margin: 0 0 6px;
+  user-select: none; pointer-events: none;
+}
+/* 等轴网格底纹：呼应"方块世界"，只铺在 404 标题后方 */
+.nf-code::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: min(620px, 92%); height: 118%;
+  transform: translate(-50%, -50%);
+  background-image:
+    linear-gradient(30deg, color-mix(in srgb, var(--text) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(150deg, color-mix(in srgb, var(--text) 7%, transparent) 1px, transparent 1px);
+  background-size: 26px 15px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 72%);
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 72%);
+  z-index: -1; opacity: .8;
 }
 .nf-digit {
-  background: linear-gradient(160deg, var(--text) 30%, var(--text-3) 100%);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent; color: transparent;
-}
-.nf-zero {
-  background: linear-gradient(130deg, var(--accent), #8e5cf7 55%, #d63f35);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent; color: transparent;
-  animation: nf-float 4.5s ease-in-out infinite;
   display: inline-block;
+  font-size: clamp(86px, 15vw, 150px); font-weight: 800; line-height: 1;
+  letter-spacing: -.055em; font-variant-numeric: tabular-nums;
+  /* 内联 SVG 背景：方块像素风 + 立体挤出，比纯渐变字更有"砖块"感 */
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.10) 0 8%, transparent 8% 16%) 0 0 / 100% 100%,
+    linear-gradient(160deg, #4c8dff 0%, #1f6feb 34%, #7c3aed 68%, #d63f35 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  filter: drop-shadow(0 7px 0 rgba(31, 111, 235, .20)) drop-shadow(0 14px 22px rgba(31, 111, 235, .16));
+  animation: nf-bob 5.2s ease-in-out infinite;
+  text-shadow: none;
 }
-@keyframes nf-float {
+.nf-code > .nf-4:last-child { animation-delay: -2.6s; }
+
+/* 等轴方块（CSS 3D） */
+.nf-cube {
+  position: relative; flex: none;
+  width: clamp(58px, 9.5vw, 96px); height: clamp(58px, 9.5vw, 96px);
+  margin: 0 clamp(6px, 1.4vw, 16px);
+  transform-style: preserve-3d;
+  transform: rotateX(-24deg) rotateY(38deg);
+  animation: nf-spin 9s ease-in-out infinite;
+}
+.nf-face {
+  position: absolute; inset: 0; border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--bg) 30%, transparent);
+  backface-visibility: hidden;
+}
+.nf-front  { background: linear-gradient(160deg, #3b82f6, #1d4ed8); transform: translateZ(calc(clamp(58px, 9.5vw, 96px) / 2)); }
+.nf-back   { background: #1e3a8a; transform: rotateY(180deg) translateZ(calc(clamp(58px, 9.5vw, 96px) / 2)); }
+.nf-right  { background: linear-gradient(180deg, #1d4ed8, #1e40af); transform: rotateY(90deg) translateZ(calc(clamp(58px, 9.5vw, 96px) / 2)); }
+.nf-left   { background: #172554; transform: rotateY(-90deg) translateZ(calc(clamp(58px, 9.5vw, 96px) / 2)); }
+.nf-top    { background: linear-gradient(135deg, #93c5fd, #60a5fa); transform: rotateX(90deg) translateZ(calc(clamp(58px, 9.5vw, 96px) / 2)); }
+.nf-bottom { background: #0f172a; transform: rotateX(-90deg) translateZ(calc(clamp(58px, 9.5vw, 96px) / 2)); }
+
+/* 飘散的小方块碎片 */
+.nf-float {
+  position: absolute; border-radius: 3px; opacity: .9;
+  background: linear-gradient(140deg, var(--accent), #8e5cf7);
+  box-shadow: 0 4px 12px rgba(31, 111, 235, .28);
+  animation: nf-drift 4.6s ease-in-out infinite;
+}
+.nf-f1 { width: 12px; height: 12px; left: calc(50% - clamp(150px, 26vw, 250px)); top: 8%; }
+.nf-f2 { width: 8px; height: 8px; right: calc(50% - clamp(140px, 24vw, 230px)); top: 16%; background: linear-gradient(140deg, #e67700, #d9480f); animation-delay: -1.4s; }
+.nf-f3 { width: 10px; height: 10px; left: calc(50% - clamp(110px, 18vw, 180px)); bottom: 4%; background: linear-gradient(140deg, #2b8a3e, #1864ab); animation-delay: -2.8s; }
+
+@keyframes nf-bob {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes nf-spin {
+  0%, 100% { transform: rotateX(-24deg) rotateY(38deg); }
+  50% { transform: rotateX(-30deg) rotateY(52deg); }
+}
+@keyframes nf-drift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(0, -12px) rotate(18deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nf-digit, .nf-cube, .nf-float { animation: none; }
 }
 .nf-hero .eyebrow { margin: 0 0 8px; }
 .nf-hero h1 { font-size: clamp(26px, 4vw, 34px); margin: 0 0 12px; }

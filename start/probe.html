@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/style.css?v=fbf9a712">
+<link rel="stylesheet" href="../assets/style.css?v=f6c574ae">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "识别当前功能并看教程", "description": "在浏览器里点一下，识别 App 当前停留的功能页并跳到对应教程；未运行或不在目标页时静默提示。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/probe.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "基础", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/base/index.html"}, {"@type": "ListItem", "position": 3, "name": "教程", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/index.html"}, {"@type": "ListItem", "position": 4, "name": "入门", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/index.html#start-guide"}, {"@type": "ListItem", "position": 5, "name": "识别当前功能并看教程", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/probe.html"}]}}</script>
 </head>
@@ -53,13 +53,15 @@
 <div class="layout">
   <aside class="sidebar" id="sidebar" aria-label="文档目录">
     <nav class="nav" aria-label="文档导航">
+<div class="nav-tools"><button type="button" class="nav-tool" data-nav-expand>展开全部</button><button type="button" class="nav-tool" data-nav-collapse>只看当前</button></div>
 <details class="nav-sec has-active" data-nav-key="sec:base" open>
 <summary class="nav-sec-sum"><a class="nav-sec-link" href="../base/index.html">基础</a><span class="nav-count">4 组</span></summary>
+<div class="nav-body nav-sec-body">
 <details class="nav-group has-active" data-nav-key="grp:base/start" open><summary><span class="sg-title">教程</span><span class="nav-count">21 篇</span></summary>
-<div class="nav-group-body">
+<div class="nav-body nav-group-body">
 <details class="nav-subgroup has-active" data-nav-key="sub:base/start/start-guide" open>
 <summary class="nav-sub">入门</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../start/what-is.html">这是什么</a>
 <a class="nav-link nav-leaf" href="../start/quickstart.html">5 分钟上手</a>
 <a class="nav-link nav-leaf" href="../start/install.html">安装、更新与卸载</a>
@@ -69,14 +71,14 @@
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:base/start/start-setup">
 <summary class="nav-sub">配置</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../start/permissions.html">权限、Shizuku 与兼容性</a>
 <a class="nav-link nav-leaf" href="../start/storage.html">数据与文件位置</a>
 <a class="nav-link nav-leaf" href="../start/t-find-save.html">存档目录怎么选</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:base/start/start-core-save">
 <summary class="nav-sub">核心教程 · 存档变模型</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../start/flow-model.html">存档转模型（Java 版）</a>
 <a class="nav-link nav-leaf" href="../start/flow-convert.html">基岩版：转 Java 再导出</a>
 <a class="nav-link nav-leaf" href="../start/flow-netease.html">网易版：解密后导出</a>
@@ -84,98 +86,98 @@
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:base/start/start-core-model">
 <summary class="nav-sub">核心教程 · 模型与素材</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../start/t-pack.html">材质包互转与自定义材质</a>
 <a class="nav-link nav-leaf" href="../start/t-png2model.html">图片转模型：像素画变 3D</a>
 <a class="nav-link nav-leaf" href="../start/t-prisma.html">Prisma3D 动画：适配与导入</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:base/start/start-core-more">
 <summary class="nav-sub">核心教程 · 资源与渲染</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../start/t-plaza.html">资源广场：找资源到用上</a>
 <a class="nav-link nav-leaf" href="../start/t-blender.html">Blender 渲染入门</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:base/start/start-trouble">
 <summary class="nav-sub">常见麻烦</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../start/t-slow-download.html">下载慢与 GitHub 访问不了</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:base/start/start-help">
 <summary class="nav-sub">词典与问答</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../start/glossary.html">术语表</a>
 <a class="nav-link nav-leaf" href="../start/faq.html">常见问题</a>
 </div></details>
 </div></details>
 <details class="nav-group" data-nav-key="grp:base/errors"><summary><span class="sg-title">故障排查</span><span class="nav-count">9 组</span></summary>
-<div class="nav-group-body">
+<div class="nav-body nav-group-body">
 <details class="nav-subgroup" data-nav-key="sub:base/errors/startup">
 <summary class="nav-sub">启动与权限</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../errors/install.html">安装与启动</a>
 <a class="nav-link nav-leaf" href="../errors/permission.html">权限与 Shizuku</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:base/errors/save">
 <summary class="nav-sub">存档与导出</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../errors/save-load.html">存档识别与加载</a>
 <a class="nav-link nav-leaf" href="../errors/export-obj.html">导出 OBJ 与模型</a>
 <a class="nav-link nav-leaf" href="../errors/save-convert.html">存档转换（基岩 ⇄ Java）</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:base/errors/media">
 <summary class="nav-sub">文件与媒体</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../errors/storage.html">文件与存储</a>
 <a class="nav-link nav-leaf" href="../errors/network.html">网络与在线功能</a>
 <a class="nav-link nav-leaf" href="../errors/media.html">音频、视频与渲染</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:base/errors/feedback">
 <summary class="nav-sub">反馈</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../errors/logs.html">日志与问题回报</a>
 </div></details>
 </div></details>
 <details class="nav-group" data-nav-key="grp:base/local"><summary><span class="sg-title">功能手册</span><span class="nav-count">50 项</span></summary>
-<div class="nav-group-body">
+<div class="nav-body nav-group-body">
 <details class="nav-subgroup" data-nav-key="sub:base/local/world">
 <summary class="nav-sub">存档与世界</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-sub-link" href="../local/world/index.html">概览</a>
 <details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/world/import">
 <summary class="nav-sub nav-sub2">存档导入与转换</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf nav-leaf2" href="../local/world/save-to-model.html">存档转模型</a>
 <a class="nav-link nav-leaf nav-leaf2" href="../local/world/bedrock-to-java.html">存档格式转换</a>
 <a class="nav-link nav-leaf nav-leaf2" href="../local/world/netease-decrypt.html">网易存档解密</a>
 </div></details>
 <details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/world/map">
 <summary class="nav-sub nav-sub2">地图与生成</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf nav-leaf2" href="../local/world/real-world.html">真实世界生成</a>
 <a class="nav-link nav-leaf nav-leaf2" href="../local/world/seed-map.html">离线种子地图</a>
 <a class="nav-link nav-leaf nav-leaf2" href="../local/world/pixelmap.html">像素地图存档</a>
 </div></details>
 <details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/world/engineer">
 <summary class="nav-sub nav-sub2">工程与修复</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf nav-leaf2" href="../local/world/p3d-tools.html">P3D 工程工具</a>
 <a class="nav-link nav-leaf nav-leaf2" href="../local/world/file-repair.html">文件修复</a>
 </div></details>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:base/local/model">
 <summary class="nav-sub">模型与 3D 创作</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-sub-link" href="../local/model/index.html">概览</a>
 <details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/model/preview">
 <summary class="nav-sub nav-sub2">预览与陈列</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf nav-leaf2" href="../local/model/3d-preview.html">3D 预览</a>
 <a class="nav-link nav-leaf nav-leaf2" href="../local/model/ar-place.html">AR 实景摆放</a>
 <a class="nav-link nav-leaf nav-leaf2" href="../local/model/blueprint.html">蓝图中心</a>
 </div></details>
 <details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/model/build">
 <summary class="nav-sub nav-sub2">建模与转换</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf nav-leaf2" href="../local/model/png-to-model.html">图片转模型</a>
 <a class="nav-link nav-leaf nav-leaf2" href="../local/model/bb-to-obj.html">bb 模型转 OBJ</a>
 <a class="nav-link nav-leaf nav-leaf2" href="../local/model/skin-studio.html">角色皮肤工作室</a>
@@ -184,7 +186,7 @@
 </div></details>
 <details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/model/anim">
 <summary class="nav-sub nav-sub2">动画与渲染</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf nav-leaf2" href="../local/model/mocap.html">动作捕捉</a>
 <a class="nav-link nav-leaf nav-leaf2" href="../local/model/ai-animation.html">AI 动画助手</a>
 <a class="nav-link nav-leaf nav-leaf2" href="../local/model/mineimator.html">Mine-imator 动画</a>
@@ -195,18 +197,18 @@
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:base/local/media">
 <summary class="nav-sub">素材、转换与影音</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-sub-link" href="../local/media/index.html">概览</a>
 <details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/media/convert">
 <summary class="nav-sub nav-sub2">格式与材质包</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf nav-leaf2" href="../local/media/format-convert.html">格式转换</a>
 <a class="nav-link nav-leaf nav-leaf2" href="../local/media/bedrock-pack-to-java.html">基岩材质包转 Java</a>
 <a class="nav-link nav-leaf nav-leaf2" href="../local/media/java-pack-to-bedrock.html">Java 材质包转基岩</a>
 </div></details>
 <details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/media/visual">
 <summary class="nav-sub nav-sub2">图像与视频</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf nav-leaf2" href="../local/media/gif-workbench.html">GIF 工具</a>
 <a class="nav-link nav-leaf nav-leaf2" href="../local/media/brand-scrub.html">剪辑标识清除</a>
 <a class="nav-link nav-leaf nav-leaf2" href="../local/media/opencut.html">视频剪辑</a>
@@ -215,30 +217,30 @@
 </div></details>
 <details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/media/audio">
 <summary class="nav-sub nav-sub2">音频播放</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf nav-leaf2" href="../local/media/music-player.html">音乐播放器</a>
 <a class="nav-link nav-leaf nav-leaf2" href="../local/media/local-player.html">本地播放器</a>
 </div></details>
 <details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/media/text">
 <summary class="nav-sub nav-sub2">文本与代码</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf nav-leaf2" href="../local/media/phrase-toolbox.html">串词工具箱</a>
 <a class="nav-link nav-leaf nav-leaf2" href="../local/media/color-code.html">颜色代码</a>
 </div></details>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:base/local/play">
 <summary class="nav-sub">资源、社区与娱乐</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-sub-link" href="../local/play/index.html">概览</a>
 <details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/play/official">
 <summary class="nav-sub nav-sub2">官方资源与商店</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf nav-leaf2" href="../local/play/plaza.html">资源广场</a>
 <a class="nav-link nav-leaf nav-leaf2" href="../local/play/komi-store.html">开源商店</a>
 </div></details>
 <details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/play/showcase">
 <summary class="nav-sub nav-sub2">演示与小游戏</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf nav-leaf2" href="../local/play/cloud-train.html">云间列车</a>
 <a class="nav-link nav-leaf nav-leaf2" href="../local/play/rhine-lab.html">莱茵生命终端</a>
 <a class="nav-link nav-leaf nav-leaf2" href="../local/play/mini-game.html">寂零快跑</a>
@@ -246,23 +248,23 @@
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:base/local/system">
 <summary class="nav-sub">系统工具与进阶玩法</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-sub-link" href="../local/system/index.html">概览</a>
 <details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/system/files">
 <summary class="nav-sub nav-sub2">文件与存储</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf nav-leaf2" href="../local/system/vault.html">文件保险箱</a>
 <a class="nav-link nav-leaf nav-leaf2" href="../local/system/sparse-file.html">稀疏文件制作器</a>
 </div></details>
 <details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/system/diag">
 <summary class="nav-sub nav-sub2">诊断与守护</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf nav-leaf2" href="../local/system/log-diagnosis.html">日志诊断</a>
 <a class="nav-link nav-leaf nav-leaf2" href="../local/system/security-guard.html">安全守护</a>
 </div></details>
 <details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/system/power">
 <summary class="nav-sub nav-sub2">启动器与玩机</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf nav-leaf2" href="../local/system/magicloader.html">基岩版启动器</a>
 <a class="nav-link nav-leaf nav-leaf2" href="../local/system/astrbot.html">AstrBot 机器人</a>
 <a class="nav-link nav-leaf nav-leaf2" href="../local/system/gjgjx.html">搞机工具箱</a>
@@ -271,11 +273,11 @@
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:base/local/about">
 <summary class="nav-sub">统一功能（关于页）</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-sub-link" href="../local/about/index.html">概览</a>
 <details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/about/unified">
 <summary class="nav-sub nav-sub2">统一层功能</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf nav-leaf2" href="../local/about/job-center.html">任务中心</a>
 <a class="nav-link nav-leaf nav-leaf2" href="../local/about/inbox.html">消息中心</a>
 <a class="nav-link nav-leaf nav-leaf2" href="../local/about/storage-center.html">存储中心</a>
@@ -283,10 +285,10 @@
 </div></details>
 </div></details>
 <details class="nav-group" data-nav-key="grp:base/online"><summary><span class="sg-title">在线工具</span><span class="nav-count">11 站</span></summary>
-<div class="nav-group-body">
+<div class="nav-body nav-group-body">
 <details class="nav-subgroup" data-nav-key="sub:base/online/make">
 <summary class="nav-sub">创作与素材</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../online/w_skin.html">皮肤 / 头像<span class="nav-count">19</span></a>
 <a class="nav-link nav-leaf" href="../online/w_model.html">模型 / 粒子 / 3D<span class="nav-count">7</span></a>
 <a class="nav-link nav-leaf" href="../online/w_tex.html">材质 / 资源包<span class="nav-count">14</span></a>
@@ -295,7 +297,7 @@
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:base/online/query">
 <summary class="nav-sub">查询与工具箱</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../online/w_sinc.html">Sincerity 工具箱<span class="nav-count">16</span></a>
 <a class="nav-link nav-leaf" href="../online/w_build.html">建筑 / 规划<span class="nav-count">9</span></a>
 <a class="nav-link nav-leaf" href="../online/w_cmd.html">命令 / 数据<span class="nav-count">21</span></a>
@@ -303,57 +305,58 @@
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:base/online/community">
 <summary class="nav-sub">素材与社区</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../online/w_stock.html">视频 / 图片素材<span class="nav-count">8</span></a>
 <a class="nav-link nav-leaf" href="../online/w_comm.html">社区 / 下载<span class="nav-count">8</span></a>
 </div></details>
 </div></details>
-</details>
+</div></details>
 <details class="nav-sec" data-nav-key="sec:dev">
 <summary class="nav-sec-sum"><a class="nav-sec-link" href="../dev/index.html">开发</a><span class="nav-count">4 组</span></summary>
+<div class="nav-body nav-sec-body">
 <details class="nav-group" data-nav-key="grp:dev/collect"><summary><span class="sg-title">资源与收录</span></summary>
-<div class="nav-group-body">
+<div class="nav-body nav-group-body">
 <details class="nav-subgroup" data-nav-key="sub:dev/collect/collect">
 <summary class="nav-sub">投稿与收录</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../advanced/publish-resource.html">上架资源与推荐收录</a>
 <a class="nav-link nav-leaf" href="../advanced/resource-schema.html">资源条目与协议字段</a>
 </div></details>
 </div></details>
 <details class="nav-group" data-nav-key="grp:dev/release"><summary><span class="sg-title">发版</span></summary>
-<div class="nav-group-body">
+<div class="nav-body nav-group-body">
 <details class="nav-subgroup" data-nav-key="sub:dev/release/release-all">
 <summary class="nav-sub">构建、签名与发布</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../advanced/release.html">构建、签名与发布</a>
 </div></details>
 </div></details>
 <details class="nav-group" data-nav-key="grp:dev/devdev"><summary><span class="sg-title">二次开发</span></summary>
-<div class="nav-group-body">
+<div class="nav-body nav-group-body">
 <details class="nav-subgroup" data-nav-key="sub:dev/devdev/dev-ui">
 <summary class="nav-sub">界面与入口</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../advanced/ui-theme.html">界面主题令牌与新增本地功能</a>
 <a class="nav-link nav-leaf" href="../advanced/jobcenter-dev.html">接入任务中心与统一层 Kit</a>
 </div></details>
 </div></details>
 <details class="nav-group" data-nav-key="grp:dev/plugin"><summary><span class="sg-title">插件开发</span></summary>
-<div class="nav-group-body">
+<div class="nav-body nav-group-body">
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-start">
 <summary class="nav-sub">开始</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/overview.html">插件机制概览</a>
 <a class="nav-link nav-leaf" href="../plugin/quickstart.html">5 分钟做一个插件</a>
 <a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-pkg">
 <summary class="nav-sub">清单与打包</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单、目录与打包发布</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-web">
 <summary class="nav-sub">网页与能力</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/api.html">插件 API 参考</a>
 <a class="nav-link nav-leaf" href="../plugin/host-script.html">宿主 JS 运行时（AFF）</a>
 <a class="nav-link nav-leaf" href="../plugin/theme.html">主题包规范（全局 + 自绘背景）</a>
@@ -363,31 +366,32 @@
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-native">
 <summary class="nav-sub">界面与原生</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/native-ui.html">原生界面改写与页签</a>
 <a class="nav-link nav-leaf" href="../plugin/native.html">原生插件开发指南</a>
 <a class="nav-link nav-leaf" href="../plugin/bluefish.html">实战：蓝色大肥鱼全解</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-ship">
 <summary class="nav-sub">生命周期与排错</summary>
-<div class="nav-subgroup-body">
+<div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/lifecycle.html">生命周期与权限</a>
 <a class="nav-link nav-leaf" href="../plugin/review.html">安全与审核规范</a>
 <a class="nav-link nav-leaf" href="../plugin/troubleshoot.html">报错与排查 + FAQ</a>
 </div></details>
 </div></details>
-</details>
+</div></details>
 <details class="nav-sec" data-nav-key="sec:contribute">
 <summary class="nav-sec-sum"><a class="nav-sec-link" href="../contribute/index.html">贡献</a><span class="nav-count">2 组</span></summary>
+<div class="nav-body nav-sec-body">
 <details class="nav-group" data-nav-key="grp:contribute/doc"><summary><span class="sg-title">文档贡献</span></summary>
-<div class="nav-group-body">
+<div class="nav-body nav-group-body">
 <a class="nav-link" href="../contribute/guide.html">贡献指南与写作规范</a>
 </div></details>
 <details class="nav-group" data-nav-key="grp:contribute/project"><summary><span class="sg-title">关于项目</span></summary>
-<div class="nav-group-body">
+<div class="nav-body nav-group-body">
 <a class="nav-link" href="../contribute/credits.html">署名、许可与联系反馈</a>
 </div></details>
-</details>
+</div></details>
 </nav>
     <div class="side-cta">
       <div class="side-cta-title">参与改进</div>
@@ -467,6 +471,6 @@
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>
 </button>
 <script>window.__BASE__ = "../";</script>
-<script src="../assets/app.js?v=ab2a01e1" defer></script>
+<script src="../assets/app.js?v=cebe3c22" defer></script>
 </body>
 </html>

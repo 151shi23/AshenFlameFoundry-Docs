@@ -178,6 +178,8 @@ PLUGIN_SUBS = [
     ("plugin-start", "开始", "插件是什么、5 分钟跑通、示例逐行讲、扩展能力对照", [
         ("插件机制概览", "plugin/overview.html"),
         ("扩展点地图与插件宪法", "plugin/extend-map.html"),
+        ("全量参考：参数 · API · 事件", "plugin/reference.html"),
+        ("全量参考：参数 · API · 事件", "plugin/reference.html"),
         ("扩展能力总览（对标 Blockbench）", "plugin/extend.html"),
         ("5 分钟做一个插件", "plugin/quickstart.html"),
         ("示例插件逐行讲", "plugin/sample.html"),

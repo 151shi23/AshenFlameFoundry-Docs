@@ -247,6 +247,8 @@
 #### 开始 — 插件是什么、5 分钟跑通、示例逐行讲、扩展能力对照
 - [插件机制概览](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/overview.html): 插件系统已实现：网页功能、站点合集、主题包、内容包、注入、宿主能力桥、后台任务、定时任务、原生 dex/so 与插件互调；最高自由度扩展。
 - [扩展点地图与插件宪法](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/extend-map.html): 插件系统能碰什么、不能碰什么：内核与壳层、事件 / 服务 / 插槽三件套、三种编写形态、云控是唯一硬边界。
+- [全量参考：参数 · API · 事件](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/reference.html): 一页查全：manifest 字段、contributes 字段、插槽、事件、宿主 JS 运行时 AFF API、原生 v2 接口与错误码。
+- [全量参考：参数 · API · 事件](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/reference.html): 一页查全：manifest 字段、contributes 字段、插槽、事件、宿主 JS 运行时 AFF API、原生 v2 接口与错误码。
 - [扩展能力总览（对标 Blockbench）](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/extend.html): 以 Blockbench 插件的能力面为参照，逐项列出本插件系统能扩展什么、怎么做、自由度与未开放的边界。
 - [5 分钟做一个插件](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/quickstart.html): 从零做一个能用的网页插件：建目录、写 manifest.json、写入口页调用 window.AFFPlugin、打包 zip、导入手机验证，再逐步加站点、主题与内容包。
 - [示例插件逐行讲](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/sample.html): 仓库 plugin-sample/ 四合一示例的完整拆解：一个网页工具、一个站点、一个主题包、一个内容包、一条注入，以及打包好的 zip 在哪、怎么改。

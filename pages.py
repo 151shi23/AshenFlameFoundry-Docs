@@ -5354,3 +5354,229 @@ AFF.themeTokens = function () {
 </ul>
 """,
 }
+
+
+PAGES["plugin/reference.html"] = {
+    "title": "全量参考：参数 · API · 事件",
+    "desc": "一页查全：manifest 字段、contributes 字段、插槽、事件、宿主 JS 运行时 AFF API、原生 v2 接口与错误码。",
+    "plain": "写插件时要查的都在这一页：字段、插槽、事件、API、错误码。",
+    "toc": [("manifest", "manifest 字段"), ("contributes", "contributes 字段"), ("slots", "插槽列表"), ("events", "事件列表"), ("aff", "宿主 JS 运行时 AFF"), ("native", "原生 v2 接口"), ("codes", "错误码")],
+    "html": """
+<h1>全量参考：参数 · API · 事件</h1>
+<p class="lead">写插件时查这一页就够了。字段表给类型、必填、默认值；API 给签名、参数、返回与示例。</p>
+
+<h2 id="manifest">manifest 字段</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>字段</th><th>类型</th><th>必填</th><th>默认</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>string</td><td>是</td><td>—</td><td>小写字母/数字/点，如 <code>com.aff.bluefish</code>；不能以 <code>plugin_</code> 开头</td></tr>
+<tr><td><code>name</code></td><td>string</td><td>是</td><td>—</td><td>显示名</td></tr>
+<tr><td><code>version</code></td><td>string</td><td>是</td><td>—</td><td>数字版本，如 <code>1.0.0</code>；同 id 不允许降级</td></tr>
+<tr><td><code>apiVersion</code></td><td>int</td><td>否</td><td>1</td><td>高于宿主支持值拒装</td></tr>
+<tr><td><code>minAppVersion</code></td><td>int</td><td>否</td><td>0</td><td>最低应用 versionCode（当前仅保存）</td></tr>
+<tr><td><code>entry</code></td><td>string</td><td>是</td><td><code>assets/index.html</code></td><td>插件页入口，必须存在</td></tr>
+<tr><td><code>script</code></td><td>string</td><td>否</td><td>—</td><td>宿主 JS 运行时入口脚本（≤ 512 KB），见 <a href="host-script.html">AFF</a></td></tr>
+<tr><td><code>icon</code></td><td>string</td><td>否</td><td>—</td><td>图标路径；写了就必须存在</td></tr>
+<tr><td><code>description</code></td><td>string</td><td>否</td><td>—</td><td>一句话说明</td></tr>
+<tr><td><code>author</code></td><td>object</td><td>否</td><td>—</td><td><code>{name, homepage}</code></td></tr>
+<tr><td><code>permissions</code></td><td>string[]</td><td>否</td><td>[]</td><td><code>storage.read / storage.write / share / clipboard / notify / network</code></td></tr>
+<tr><td><code>native</code></td><td>object</td><td>否</td><td>—</td><td><code>{service, libs[], abi[]}</code>；见原生 v2</td></tr>
+<tr><td><code>screenOrientation</code></td><td>string</td><td>否</td><td>auto</td><td><code>auto / portrait / landscape</code></td></tr>
+<tr><td><code>hideSourceBar</code></td><td>bool</td><td>否</td><td>false</td><td>true 时插件页不显示来源条</td></tr>
+<tr><td><code>depends</code></td><td>string[]</td><td>否</td><td>—</td><td>依赖声明（当前仅保存）</td></tr>
+<tr><td><code>contributes</code></td><td>object</td><td>否</td><td>{}</td><td>贡献内容，见下表</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="contributes">contributes 字段</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>tools</code></td><td>array</td><td>网页工具卡：<code>{key,title,desc}</code></td></tr>
+<tr><td><code>sites</code></td><td>array</td><td>收录站点：<code>{title,desc,url,cat}</code></td></tr>
+<tr><td><code>theme</code></td><td>object</td><td>主题包：<code>{file,name}</code>；主题文件可写 <code>"script":"theme.js"</code> 用 JS 计算令牌</td></tr>
+<tr><td><code>content</code></td><td>array</td><td>内容包：<code>[{key,title,file}]</code></td></tr>
+<tr><td><code>inject</code></td><td>array</td><td>页面注入：<code>[{pages[],css,js}]</code></td></tr>
+<tr><td><code>ui</code></td><td>array</td><td>原生界面改写：<code>[{page,find,set,icon,image}]</code>，见 <a href="native-ui.html">原生界面改写</a></td></tr>
+<tr><td><code>icons</code></td><td>object</td><td>按功能标题换首页图标：<code>{"标题":"images/x.png"}</code></td></tr>
+<tr><td><code>tabs</code></td><td>array</td><td>底部导航页签：<code>[{title,page,icon}]</code>，最多 4 个</td></tr>
+<tr><td><code>slots</code></td><td>array</td><td><b>扩展点插槽条目</b>：<code>[{point,id,title,desc,action,url}]</code></td></tr>
+<tr><td><code>overrides</code></td><td>array</td><td>覆盖内置/插件条目标题与描述（云控优先）</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="slots">插槽列表</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>插槽</th><th>位置</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>slot:home.bottom</code></td><td>首页</td><td>最后一个分组「插件扩展」</td></tr>
+<tr><td><code>slot:about.bottom</code></td><td>关于页</td><td>底部「插件扩展」区块</td></tr>
+</tbody>
+</table></div>
+<p>登记方式：清单 <code>contributes.slots</code>，或 JS <code>AFF.provide(point, id, title, desc)</code>，或原生 <code>onProvideSlots()</code> 返回 JSON 数组。</p>
+
+<h2 id="events">事件列表</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>事件</th><th>触发时机</th><th>payload</th></tr></thead>
+<tbody>
+<tr><td><code>app_start</code></td><td>应用启动后</td><td><code>""</code></td></tr>
+<tr><td><code>export_after</code></td><td>导出完成后</td><td><code>{"ok":bool,"report":"...","zip":"..."}</code></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="aff">宿主 JS 运行时 AFF</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>API</th><th>参数</th><th>返回</th><th>示例</th></tr></thead>
+<tbody>
+<tr><td><code>AFF.on(ev, fn)</code></td><td><code>ev:string, fn:(payload)=&gt;void</code></td><td>—</td><td><code>AFF.on('export_after', fn)</code></td></tr>
+<tr><td><code>AFF.off(ev)</code></td><td><code>ev:string</code></td><td>—</td><td><code>AFF.off('app_start')</code></td></tr>
+<tr><td><code>AFF.provide(point,id,title,desc)</code></td><td>四个 string</td><td>—</td><td><code>AFF.provide('slot:about.bottom','x','标题','说明')</code></td></tr>
+<tr><td><code>AFF.registerService(name, fn)</code></td><td><code>name:string, fn:(args)=&gt;string</code></td><td>—</td><td><code>AFF.registerService('p.greet', fn)</code></td></tr>
+<tr><td><code>AFF.callService(name, args)</code></td><td>两个 string</td><td>JSON 字符串</td><td><code>JSON.parse(AFF.callService('p.greet','a'))</code></td></tr>
+<tr><td><code>AFF.theme()</code></td><td>—</td><td><code>{dark:boolean}</code></td><td><code>var dark = AFF.theme().dark</code></td></tr>
+<tr><td><code>AFF.info()</code></td><td>—</td><td><code>{id,name,version}</code></td><td><code>AFF.info().version</code></td></tr>
+<tr><td><code>AFF.log(msg)</code></td><td>string</td><td>—</td><td><code>AFF.log('hi')</code></td></tr>
+<tr><td><code>AFF.toast(msg)</code></td><td>string</td><td>—</td><td><code>AFF.toast('已保存')</code></td></tr>
+</tbody>
+</table></div>
+<p>服务返回统一：<code>{"ok":true,"value":...}</code> 或 <code>{"ok":false,"code":"NO_SERVICE|DISABLED|NO_RUNTIME|ERROR"}</code>。</p>
+
+<h2 id="native">原生 v2 接口</h2>
+<p>入口类（<code>manifest.native.service</code>）可以按需实现以下静态方法，宿主反射调用；都没有时退回 v1 的 <code>invoke</code>：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>方法</th><th>签名</th><th>调用时机</th></tr></thead>
+<tbody>
+<tr><td><code>onLoad</code></td><td><code>public static void onLoad()</code></td><td>类首次加载</td></tr>
+<tr><td><code>onEvent</code></td><td><code>public static String onEvent(String event, String args)</code></td><td>宿主事件（<code>event:*</code>）优先走它</td></tr>
+<tr><td><code>onProvideSlots</code></td><td><code>public static String onProvideSlots()</code></td><td>首次加载，返回 JSON 数组 <code>[{point,id,title,desc,url}]</code></td></tr>
+<tr><td><code>onRegisterServices</code></td><td><code>public static String onRegisterServices()</code></td><td>首次加载，返回 JSON 字符串数组（服务名）</td></tr>
+<tr><td><code>invoke</code></td><td><code>public static String invoke(String method, String args)</code></td><td>兜底入口；<code>service:&lt;name&gt;</code> 调服务</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="codes">错误码</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>code</th><th>含义</th><th>处理</th></tr></thead>
+<tbody>
+<tr><td><code>NO_SERVICE</code></td><td>服务名未注册</td><td>检查注册方是否启用</td></tr>
+<tr><td><code>DISABLED</code></td><td>插件被停用 / 云控下架 / 总开关关闭</td><td>停用即失效，不是 bug</td></tr>
+<tr><td><code>NO_RUNTIME</code></td><td>JS 运行时未就绪或脚本未加载</td><td>确认清单 <code>script</code> 存在</td></tr>
+<tr><td><code>ERROR</code></td><td>插件内部抛错</td><td>看 logcat <code>MwPlugin:&lt;id&gt;</code></td></tr>
+<tr><td><code>BAD_JSON</code></td><td>返回不是合法 JSON</td><td>服务函数返回字符串</td></tr>
+</tbody>
+</table></div>
+""",
+}
+
+
+PAGES["plugin/reference.html"] = {
+    "title": "全量参考：参数 · API · 事件",
+    "desc": "一页查全：manifest 字段、contributes 字段、插槽、事件、宿主 JS 运行时 AFF API、原生 v2 接口与错误码。",
+    "plain": "写插件时要查的都在这一页：字段、插槽、事件、API、错误码。",
+    "toc": [("manifest", "manifest 字段"), ("contributes", "contributes 字段"), ("slots", "插槽列表"), ("events", "事件列表"), ("aff", "宿主 JS 运行时 AFF"), ("native", "原生 v2 接口"), ("codes", "错误码")],
+    "html": """
+<h1>全量参考：参数 · API · 事件</h1>
+<p class="lead">写插件时查这一页就够了。字段表给类型、必填、默认值；API 给签名、参数、返回与示例。</p>
+
+<h2 id="manifest">manifest 字段</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>字段</th><th>类型</th><th>必填</th><th>默认</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>string</td><td>是</td><td>—</td><td>小写字母/数字/点，如 <code>com.aff.bluefish</code>；不能以 <code>plugin_</code> 开头</td></tr>
+<tr><td><code>name</code></td><td>string</td><td>是</td><td>—</td><td>显示名</td></tr>
+<tr><td><code>version</code></td><td>string</td><td>是</td><td>—</td><td>数字版本，如 <code>1.0.0</code>；同 id 不允许降级</td></tr>
+<tr><td><code>apiVersion</code></td><td>int</td><td>否</td><td>1</td><td>高于宿主支持值拒装</td></tr>
+<tr><td><code>minAppVersion</code></td><td>int</td><td>否</td><td>0</td><td>最低应用 versionCode（当前仅保存）</td></tr>
+<tr><td><code>entry</code></td><td>string</td><td>是</td><td><code>assets/index.html</code></td><td>插件页入口，必须存在</td></tr>
+<tr><td><code>script</code></td><td>string</td><td>否</td><td>—</td><td>宿主 JS 运行时入口脚本（≤ 512 KB），见 <a href="host-script.html">AFF</a></td></tr>
+<tr><td><code>icon</code></td><td>string</td><td>否</td><td>—</td><td>图标路径；写了就必须存在</td></tr>
+<tr><td><code>description</code></td><td>string</td><td>否</td><td>—</td><td>一句话说明</td></tr>
+<tr><td><code>author</code></td><td>object</td><td>否</td><td>—</td><td><code>{name, homepage}</code></td></tr>
+<tr><td><code>permissions</code></td><td>string[]</td><td>否</td><td>[]</td><td><code>storage.read / storage.write / share / clipboard / notify / network</code></td></tr>
+<tr><td><code>native</code></td><td>object</td><td>否</td><td>—</td><td><code>{service, libs[], abi[]}</code>；见原生 v2</td></tr>
+<tr><td><code>screenOrientation</code></td><td>string</td><td>否</td><td>auto</td><td><code>auto / portrait / landscape</code></td></tr>
+<tr><td><code>hideSourceBar</code></td><td>bool</td><td>否</td><td>false</td><td>true 时插件页不显示来源条</td></tr>
+<tr><td><code>depends</code></td><td>string[]</td><td>否</td><td>—</td><td>依赖声明（当前仅保存）</td></tr>
+<tr><td><code>contributes</code></td><td>object</td><td>否</td><td>{}</td><td>贡献内容，见下表</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="contributes">contributes 字段</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>tools</code></td><td>array</td><td>网页工具卡：<code>{key,title,desc}</code></td></tr>
+<tr><td><code>sites</code></td><td>array</td><td>收录站点：<code>{title,desc,url,cat}</code></td></tr>
+<tr><td><code>theme</code></td><td>object</td><td>主题包：<code>{file,name}</code>；主题文件可写 <code>"script":"theme.js"</code> 用 JS 计算令牌</td></tr>
+<tr><td><code>content</code></td><td>array</td><td>内容包：<code>[{key,title,file}]</code></td></tr>
+<tr><td><code>inject</code></td><td>array</td><td>页面注入：<code>[{pages[],css,js}]</code></td></tr>
+<tr><td><code>ui</code></td><td>array</td><td>原生界面改写：<code>[{page,find,set,icon,image}]</code>，见 <a href="native-ui.html">原生界面改写</a></td></tr>
+<tr><td><code>icons</code></td><td>object</td><td>按功能标题换首页图标：<code>{"标题":"images/x.png"}</code></td></tr>
+<tr><td><code>tabs</code></td><td>array</td><td>底部导航页签：<code>[{title,page,icon}]</code>，最多 4 个</td></tr>
+<tr><td><code>slots</code></td><td>array</td><td><b>扩展点插槽条目</b>：<code>[{point,id,title,desc,action,url}]</code></td></tr>
+<tr><td><code>overrides</code></td><td>array</td><td>覆盖内置/插件条目标题与描述（云控优先）</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="slots">插槽列表</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>插槽</th><th>位置</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>slot:home.bottom</code></td><td>首页</td><td>最后一个分组「插件扩展」</td></tr>
+<tr><td><code>slot:about.bottom</code></td><td>关于页</td><td>底部「插件扩展」区块</td></tr>
+</tbody>
+</table></div>
+<p>登记方式：清单 <code>contributes.slots</code>，或 JS <code>AFF.provide(point, id, title, desc)</code>，或原生 <code>onProvideSlots()</code> 返回 JSON 数组。</p>
+
+<h2 id="events">事件列表</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>事件</th><th>触发时机</th><th>payload</th></tr></thead>
+<tbody>
+<tr><td><code>app_start</code></td><td>应用启动后</td><td><code>""</code></td></tr>
+<tr><td><code>export_after</code></td><td>导出完成后</td><td><code>{"ok":bool,"report":"...","zip":"..."}</code></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="aff">宿主 JS 运行时 AFF</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>API</th><th>参数</th><th>返回</th><th>示例</th></tr></thead>
+<tbody>
+<tr><td><code>AFF.on(ev, fn)</code></td><td><code>ev:string, fn:(payload)=&gt;void</code></td><td>—</td><td><code>AFF.on('export_after', fn)</code></td></tr>
+<tr><td><code>AFF.off(ev)</code></td><td><code>ev:string</code></td><td>—</td><td><code>AFF.off('app_start')</code></td></tr>
+<tr><td><code>AFF.provide(point,id,title,desc)</code></td><td>四个 string</td><td>—</td><td><code>AFF.provide('slot:about.bottom','x','标题','说明')</code></td></tr>
+<tr><td><code>AFF.registerService(name, fn)</code></td><td><code>name:string, fn:(args)=&gt;string</code></td><td>—</td><td><code>AFF.registerService('p.greet', fn)</code></td></tr>
+<tr><td><code>AFF.callService(name, args)</code></td><td>两个 string</td><td>JSON 字符串</td><td><code>JSON.parse(AFF.callService('p.greet','a'))</code></td></tr>
+<tr><td><code>AFF.theme()</code></td><td>—</td><td><code>{dark:boolean}</code></td><td><code>var dark = AFF.theme().dark</code></td></tr>
+<tr><td><code>AFF.info()</code></td><td>—</td><td><code>{id,name,version}</code></td><td><code>AFF.info().version</code></td></tr>
+<tr><td><code>AFF.log(msg)</code></td><td>string</td><td>—</td><td><code>AFF.log('hi')</code></td></tr>
+<tr><td><code>AFF.toast(msg)</code></td><td>string</td><td>—</td><td><code>AFF.toast('已保存')</code></td></tr>
+</tbody>
+</table></div>
+<p>服务返回统一：<code>{"ok":true,"value":...}</code> 或 <code>{"ok":false,"code":"NO_SERVICE|DISABLED|NO_RUNTIME|ERROR"}</code>。</p>
+
+<h2 id="native">原生 v2 接口</h2>
+<p>入口类（<code>manifest.native.service</code>）可以按需实现以下静态方法，宿主反射调用；都没有时退回 v1 的 <code>invoke</code>：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>方法</th><th>签名</th><th>调用时机</th></tr></thead>
+<tbody>
+<tr><td><code>onLoad</code></td><td><code>public static void onLoad()</code></td><td>类首次加载</td></tr>
+<tr><td><code>onEvent</code></td><td><code>public static String onEvent(String event, String args)</code></td><td>宿主事件（<code>event:*</code>）优先走它</td></tr>
+<tr><td><code>onProvideSlots</code></td><td><code>public static String onProvideSlots()</code></td><td>首次加载，返回 JSON 数组 <code>[{point,id,title,desc,url}]</code></td></tr>
+<tr><td><code>onRegisterServices</code></td><td><code>public static String onRegisterServices()</code></td><td>首次加载，返回 JSON 字符串数组（服务名）</td></tr>
+<tr><td><code>invoke</code></td><td><code>public static String invoke(String method, String args)</code></td><td>兜底入口；<code>service:&lt;name&gt;</code> 调服务</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="codes">错误码</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>code</th><th>含义</th><th>处理</th></tr></thead>
+<tbody>
+<tr><td><code>NO_SERVICE</code></td><td>服务名未注册</td><td>检查注册方是否启用</td></tr>
+<tr><td><code>DISABLED</code></td><td>插件被停用 / 云控下架 / 总开关关闭</td><td>停用即失效，不是 bug</td></tr>
+<tr><td><code>NO_RUNTIME</code></td><td>JS 运行时未就绪或脚本未加载</td><td>确认清单 <code>script</code> 存在</td></tr>
+<tr><td><code>ERROR</code></td><td>插件内部抛错</td><td>看 logcat <code>MwPlugin:&lt;id&gt;</code></td></tr>
+<tr><td><code>BAD_JSON</code></td><td>返回不是合法 JSON</td><td>服务函数返回字符串</td></tr>
+</tbody>
+</table></div>
+""",
+}

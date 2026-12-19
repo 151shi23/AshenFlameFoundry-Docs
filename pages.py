@@ -2859,7 +2859,7 @@ PAGES["plugin/theme.html"] = {
 <div class="table-wrap"><table>
 <thead><tr><th>字段</th><th>取值</th><th>说明</th></tr></thead>
 <tbody>
-<tr><td><code>style</code></td><td><code>crimson</code> / <code>blue</code></td><td>朱砂 · 鎏金（默认）或回退旧版 2027 蓝</td></tr>
+<tr><td><code>style</code></td><td><code>auto</code> / <code>crimson</code> / <code>spring</code> / <code>blue</code></td><td><code>auto</code>（缺省，按窗口自动：春节段走 <code>spring</code>）· 朱砂 · 鎏金 · 春节「灯会 · 金梅」· 回退旧版 2027 蓝</td></tr>
 <tr><td><code>accent</code> / <code>accentLight</code></td><td><code>#RRGGBB</code></td><td>朱砂（暗底 / 浅底宣纸两档）；不填沿用出厂</td></tr>
 <tr><td><code>gilt</code> / <code>giltLight</code></td><td><code>#RRGGBB</code></td><td>鎏金线色（暗底 / 浅底）</td></tr>
 <tr><td><code>flow</code></td><td><code>#RRGGBB</code></td><td>暖金流光色</td></tr>
@@ -2870,6 +2870,7 @@ PAGES["plugin/theme.html"] = {
 <tr><td><code>snow</code></td><td>true / false</td><td>节日落梅独立开关（与主题 <code>snow</code> 同义）</td></tr>
 </tbody>
 </table></div>
+<p><b>春节专属风格（<code>style: spring</code>）</b>：春节段（默认 02-02 ~ 02-20）自动启用，整套配色与母题都和元旦不同 —— 底为朱漆 <code>#120708</code> / 浅杏 <code>#FBF0E4</code>，强调色偏朱橘 <code>#D8352A</code>，金更亮更黄 <code>#E9B84E</code>，流金 <code>#F0C060</code>；图形层换成<b>成串红灯笼</b>（5 盏，中间大两边小）、<b>斗方「福」</b>（45° 菱形朱红金边）、<b>鞭炮串</b>（右上角垂挂）、<b>金梅枝</b>（6 花 4 苞）、<b>双金线 + 等距金点顶沿</b>、<b>朱漆暖幕</b>。插件令牌里的 <code>style</code> 会给出 <code>spring</code>、<code>window</code> 给出 <code>spring</code>；插件页可用 <code>html[data-aff-festival="1"]</code> 再加 <code>--aff-gilt</code> 跟随做出春节版样式。</p>
 <p>也可以在插件运行期用能力桥临时改：<code>AFFPlugin.festivalSet('{"accent":"#D63F35","intensity":120}')</code>（传空串清除），或只改强度 <code>AFFPlugin.festivalIntensity(120)</code>（<code>-1</code> 取消覆盖）。临时覆盖只在本次进程有效、不改云控。</p>
 
 <h3>让插件页跟随春节主题</h3>

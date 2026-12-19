@@ -5459,6 +5459,76 @@ PAGES["plugin/reference.html"] = {
 </table></div>
 <p><code>click</code> 三种取值：<code>url:https://…</code>（打开网址）、<code>service:&lt;服务名&gt;</code>（调用插件服务）、<code>close</code>（关闭当前页面）。同一规则每次页面 resume 都会套用，插入的控件按规则哈希去重，不会重复叠加。</p>
 
+<h2 id="pages">页面接管（contributes.pages）</h2>
+<p>插件可以把某个内置界面<b>整页替换</b>成自己的网页：</p>
+<pre><code>"contributes": {
+  "pages": [
+    { "target": "ExportActivity", "entry": "pages/override.html", "mode": "override", "priority": 10 }
+  ]
+}</code></pre>
+<p><code>target</code> 写内置 Activity 的简单类名（也认全类名与 <code>export / music / localplayer …</code> 这类别名）；<code>entry</code> 是插件包内 HTML；<code>mode</code> 为 <code>override</code>（整页接管，默认）或 <code>enhance</code>（只登记不接管）；多个插件声明同一目标时取 <code>priority</code> 最大者。<b>回退</b>：插件停用 / 卸载 / 云控下架 / 入口缺失时立刻回落原生页。判定类与插件自身管理页（更新闸门、云控闸门、协议、登录、插件中心/宿主/设置）不在可接管范围内。</p>
+
+<h2 id="slots">声明式组件（contributes.slots / AFF.provideComponent）</h2>
+<p>Compose 页面没有 View 树可遍历，插件通过<b>插槽 + 声明式组件 JSON</b> 往里加内容，宿主用原生 Compose 渲染（跟随主题与深浅色）。已预埋的点：<code>slot:home.header</code>、<code>slot:home.afterQuick</code>、<code>slot:home.footer</code>、<code>slot:about.top</code>、<code>slot:about.footer</code>、<code>slot:report.top</code>、<code>slot:settings.top</code>。清单里写：</p>
+<pre><code>"slots": [{
+  "point": "slot:home.header", "id": "banner", "title": "横幅", "action": "component",
+  "icon": "icons/star.svg",
+  "component": { "type": "card", "title": "标题", "desc": "说明",
+    "children": [ { "type": "progress", "value": 0.68, "label": "进度" },
+      { "type": "button", "label": "打开", "primary": true, "action": "url:https://…" } ] }
+}]</code></pre>
+<p>组件类型：<code>card</code>（默认）、<code>text</code>、<code>button</code>、<code>row</code>、<code>image</code>、<code>progress</code>、<code>switch</code>、<code>spacer</code>；<code>action</code> 支持 <code>url:…</code> / <code>service:…</code> / <code>open:&lt;插件id&gt;[/&lt;页面&gt;]</code>。脚本里可用 <code>AFF.provideComponent(point, id, title, desc, comp)</code> 动态登记。</p>
+
+<h2 id="hooks">管理流程钩子（安装 / 卸载 / 崩溃 / 权限）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>事件</th><th>时机</th><th>可返回</th></tr></thead>
+<tbody>
+<tr><td><code>install_before</code></td><td>安装前</td><td><code>{allow:false,message}</code> 拒绝安装；<code>{force:true}</code> 按强制覆盖处理</td></tr>
+<tr><td><code>install_after</code></td><td>安装完成</td><td>—</td></tr>
+<tr><td><code>uninstall_before</code></td><td>卸载前</td><td><code>{allow:false,message}</code> 阻止卸载</td></tr>
+<tr><td><code>uninstall_after</code></td><td>卸载完成</td><td>—</td></tr>
+<tr><td><code>crash</code></td><td>未捕获异常（异步）</td><td>—（参数含 thread/type/message/stack 摘要）</td></tr>
+<tr><td><code>permission_before</code></td><td>申请系统权限前</td><td><code>{decision:"allow"|"deny"|"explain", message}</code>；deny 直接拦下不弹系统框，explain 先弹说明再申请</td></tr>
+<tr><td><code>permission_result</code></td><td>权限结果回调</td><td>—</td></tr>
+</tbody>
+</table></div>
+<p>插件只能「否决 / 解释 / 记录」，不能伪造系统授权结果；所有钩子受插件启用状态与云控总开关约束，插件停用后立即失效。</p>
+
+<h2 id="pages">页面接管（contributes.pages）</h2>
+<p>插件可以把某个内置界面<b>整页替换</b>成自己的网页：</p>
+<pre><code>"contributes": {
+  "pages": [
+    { "target": "ExportActivity", "entry": "pages/override.html", "mode": "override", "priority": 10 }
+  ]
+}</code></pre>
+<p><code>target</code> 写内置 Activity 的简单类名（也认全类名与 <code>export / music / localplayer …</code> 这类别名）；<code>entry</code> 是插件包内 HTML；<code>mode</code> 为 <code>override</code>（整页接管，默认）或 <code>enhance</code>（只登记不接管）；多个插件声明同一目标时取 <code>priority</code> 最大者。<b>回退</b>：插件停用 / 卸载 / 云控下架 / 入口缺失时立刻回落原生页。判定类与插件自身管理页（更新闸门、云控闸门、协议、登录、插件中心/宿主/设置）不在可接管范围内。</p>
+
+<h2 id="slots">声明式组件（contributes.slots / AFF.provideComponent）</h2>
+<p>Compose 页面没有 View 树可遍历，插件通过<b>插槽 + 声明式组件 JSON</b> 往里加内容，宿主用原生 Compose 渲染（跟随主题与深浅色）。已预埋的点：<code>slot:home.header</code>、<code>slot:home.afterQuick</code>、<code>slot:home.footer</code>、<code>slot:about.top</code>、<code>slot:about.footer</code>、<code>slot:report.top</code>、<code>slot:settings.top</code>。清单里写：</p>
+<pre><code>"slots": [{
+  "point": "slot:home.header", "id": "banner", "title": "横幅", "action": "component",
+  "icon": "icons/star.svg",
+  "component": { "type": "card", "title": "标题", "desc": "说明",
+    "children": [ { "type": "progress", "value": 0.68, "label": "进度" },
+      { "type": "button", "label": "打开", "primary": true, "action": "url:https://…" } ] }
+}]</code></pre>
+<p>组件类型：<code>card</code>（默认）、<code>text</code>、<code>button</code>、<code>row</code>、<code>image</code>、<code>progress</code>、<code>switch</code>、<code>spacer</code>；<code>action</code> 支持 <code>url:…</code> / <code>service:…</code> / <code>open:&lt;插件id&gt;[/&lt;页面&gt;]</code>。脚本里可用 <code>AFF.provideComponent(point, id, title, desc, comp)</code> 动态登记。</p>
+
+<h2 id="hooks">管理流程钩子（安装 / 卸载 / 崩溃 / 权限）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>事件</th><th>时机</th><th>可返回</th></tr></thead>
+<tbody>
+<tr><td><code>install_before</code></td><td>安装前</td><td><code>{allow:false,message}</code> 拒绝安装；<code>{force:true}</code> 按强制覆盖处理</td></tr>
+<tr><td><code>install_after</code></td><td>安装完成</td><td>—</td></tr>
+<tr><td><code>uninstall_before</code></td><td>卸载前</td><td><code>{allow:false,message}</code> 阻止卸载</td></tr>
+<tr><td><code>uninstall_after</code></td><td>卸载完成</td><td>—</td></tr>
+<tr><td><code>crash</code></td><td>未捕获异常（异步）</td><td>—（参数含 thread/type/message/stack 摘要）</td></tr>
+<tr><td><code>permission_before</code></td><td>申请系统权限前</td><td><code>{decision:"allow"|"deny"|"explain", message}</code>；deny 直接拦下不弹系统框，explain 先弹说明再申请</td></tr>
+<tr><td><code>permission_result</code></td><td>权限结果回调</td><td>—</td></tr>
+</tbody>
+</table></div>
+<p>插件只能「否决 / 解释 / 记录」，不能伪造系统授权结果；所有钩子受插件启用状态与云控总开关约束，插件停用后立即失效。</p>
+
 <h2 id="icons">图标定义（SVG / 图片 / 外部 URL）</h2>
 <p>插件可以用 <b>SVG 矢量</b>、<b>包内图片</b>（png/webp/jpg）或<b>外部图片 URL</b> 定义图标，不再局限于宿主内置的 drawable 名。三种入口：</p>
 <div class="table-wrap"><table>

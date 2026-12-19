@@ -439,7 +439,7 @@
   <div class="content-col">
     <main class="content" id="content">
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-start">开始</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">通用协议联动（网页 ↔ App）</span></nav>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#format">协议格式</a><a href="#declare">清单声明</a><a href="#js">脚本接口</a><a href="#example">完整例子</a><a href="#limit">边界</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#format">协议格式</a><a href="#declare">清单声明</a><a href="#js">脚本接口</a><a href="#example">完整例子</a><a href="#builtin">内置插件</a><a href="#limit">边界</a></div></details>
 <article class="doc">
 <p class="lead">复杂插件经常需要「网页点按钮 → 唤起 App → 自检当前状态 → 跳回网页」这类联动。宿主提供一条<b>通用协议通道</b>，插件只靠清单声明和 JS 就能实现，<b>不需要再改原软件</b>。</p>
 
@@ -504,6 +504,12 @@
 <code>state.lastActivity</code> 与清单里的 <code>features</code> 表，命中就 <code>done(true, 回调页?ok=1&amp;feature=...)</code>。
 整个流程宿主只提供通道，功能表、判定、回调页全在插件和网页里——加新功能只改插件 manifest。</p>
 
+<h2 id="builtin">内置插件</h2>
+<p>「教程识别探针」已作为<b>内置插件</b>随 App 分发：首次启动或版本升级时自动从 APK 的 <code>assets/builtin_plugins/</code> 解包到 <code>files/plugins/</code> 并注册，无需手动导入 zip。内置插件遵守同一套插件宪法——可以停用、可被云控下架，但不可卸载（插件中心显示为「内置」）。用户数据目录 <code>plugin_data</code> 在升级时保留，版本不降级。</p>
+
+<h2 id="builtin">内置插件</h2>
+<p>「教程识别探针」已作为<b>内置插件</b>随 App 分发：首次启动或版本升级时自动从 APK 的 <code>assets/builtin_plugins/</code> 解包到 <code>files/plugins/</code> 并注册，无需手动导入 zip。内置插件遵守同一套插件宪法——可以停用、可被云控下架，但不可卸载（插件中心显示为「内置」）。用户数据目录 <code>plugin_data</code> 在升级时保留，版本不降级。</p>
+
 <h2 id="limit">边界</h2>
 <ul>
   <li>网页无法直接读 App 状态，必须由插件在宿主页里自检后再回调。</li>
@@ -524,7 +530,7 @@
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#format">协议格式</a><a href="#declare">清单声明</a><a href="#js">脚本接口</a><a href="#example">完整例子</a><a href="#limit">边界</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#format">协议格式</a><a href="#declare">清单声明</a><a href="#js">脚本接口</a><a href="#example">完整例子</a><a href="#builtin">内置插件</a><a href="#limit">边界</a></details>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

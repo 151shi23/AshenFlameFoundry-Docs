@@ -6006,7 +6006,7 @@ PAGES["plugin/links.html"] = {
     "title": "通用协议联动（网页 ↔ App）",
     "desc": "用 contributes.links 让插件响应 aff:// 协议，实现网页唤起 App、自检状态、回调展示——不需要改宿主源码。",
     "plain": "宿主只提供一条通用协议通道，插件自己声明允许的 action、回调白名单与处理脚本，全部判定在插件 JS 里完成。",
-    "toc": [("format", "协议格式"), ("declare", "清单声明"), ("js", "脚本接口"), ("example", "完整例子"), ("limit", "边界")],
+    "toc": [("format", "协议格式"), ("declare", "清单声明"), ("js", "脚本接口"), ("example", "完整例子"), ("builtin", "内置插件"), ("limit", "边界")],
     "html": """
 <p class="lead">复杂插件经常需要「网页点按钮 → 唤起 App → 自检当前状态 → 跳回网页」这类联动。宿主提供一条<b>通用协议通道</b>，插件只靠清单声明和 JS 就能实现，<b>不需要再改原软件</b>。</p>
 
@@ -6069,6 +6069,12 @@ PAGES["plugin/links.html"] = {
 文档页按钮指向 <code>aff://com.aff.tutorial.probe/probe?cb=&lt;回调页&gt;</code>，插件 <code>probe.js</code> 读
 <code>state.lastActivity</code> 与清单里的 <code>features</code> 表，命中就 <code>done(true, 回调页?ok=1&amp;feature=...)</code>。
 整个流程宿主只提供通道，功能表、判定、回调页全在插件和网页里——加新功能只改插件 manifest。</p>
+
+<h2 id="builtin">内置插件</h2>
+<p>「教程识别探针」已作为<b>内置插件</b>随 App 分发：首次启动或版本升级时自动从 APK 的 <code>assets/builtin_plugins/</code> 解包到 <code>files/plugins/</code> 并注册，无需手动导入 zip。内置插件遵守同一套插件宪法——可以停用、可被云控下架，但不可卸载（插件中心显示为「内置」）。用户数据目录 <code>plugin_data</code> 在升级时保留，版本不降级。</p>
+
+<h2 id="builtin">内置插件</h2>
+<p>「教程识别探针」已作为<b>内置插件</b>随 App 分发：首次启动或版本升级时自动从 APK 的 <code>assets/builtin_plugins/</code> 解包到 <code>files/plugins/</code> 并注册，无需手动导入 zip。内置插件遵守同一套插件宪法——可以停用、可被云控下架，但不可卸载（插件中心显示为「内置」）。用户数据目录 <code>plugin_data</code> 在升级时保留，版本不降级。</p>
 
 <h2 id="limit">边界</h2>
 <ul>

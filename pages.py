@@ -1720,6 +1720,8 @@ PAGES["plugin/native-ui.html"] = {
 <tr><td><code>padding</code></td><td>数字（dp）</td><td>四边内边距</td></tr>
 <tr><td><code>tint</code></td><td><code>#RRGGBB</code></td><td>ImageView 着色</td></tr>
 <tr><td><code>rotation</code> / <code>scale</code> / <code>elevation</code></td><td>数字</td><td>旋转角度 / 缩放 / 阴影高度</td></tr>
+<tr><td><code>click</code></td><td>字符串</td><td>绑定点击：<code>url:https://…</code> 打开链接、<code>service:名字</code> 调插件服务、<code>close</code> 关闭当前页</td></tr>
+
 </tbody>
 </table></div>
 
@@ -5411,6 +5413,10 @@ PAGES["plugin/reference.html"] = {
 <tbody>
 <tr><td><code>slot:home.bottom</code></td><td>首页</td><td>最后一个分组「插件扩展」</td></tr>
 <tr><td><code>slot:about.bottom</code></td><td>关于页</td><td>底部「插件扩展」区块</td></tr>
+<tr><td><code>slot:global.bottom</code></td><td><b>所有 Activity</b></td><td>任意页面底部的插件条目条（自动挂载，不用页面改代码）</td></tr>
+<tr><td><code>slot:&lt;Activity简单类名&gt;.bottom</code></td><td>指定页面</td><td>如 <code>slot:ExportActivity.bottom</code>，只在该页面底部出现</td></tr>
+<tr><td><code>slot:global.bottom</code></td><td><b>所有 Activity</b></td><td>任意页面底部的插件条目条（自动挂载，不用页面改代码）</td></tr>
+<tr><td><code>slot:&lt;Activity简单类名&gt;.bottom</code></td><td>指定页面</td><td>如 <code>slot:ExportActivity.bottom</code>，只在该页面底部出现</td></tr>
 </tbody>
 </table></div>
 <p>登记方式：清单 <code>contributes.slots</code>，或 JS <code>AFF.provide(point, id, title, desc)</code>，或原生 <code>onProvideSlots()</code> 返回 JSON 数组。</p>
@@ -5420,6 +5426,8 @@ PAGES["plugin/reference.html"] = {
 <thead><tr><th>事件</th><th>触发时机</th><th>payload</th></tr></thead>
 <tbody>
 <tr><td><code>app_start</code></td><td>应用启动后</td><td><code>""</code></td></tr>
+<tr><td><code>export_before</code></td><td>点「开始导出」时</td><td><code>{"dir":"/path/to/world"}</code></td></tr>
+<tr><td><code>export_before</code></td><td>点「开始导出」时</td><td><code>{"dir":"/path/to/world"}</code></td></tr>
 <tr><td><code>export_after</code></td><td>导出完成后</td><td><code>{"ok":bool,"report":"...","zip":"..."}</code></td></tr>
 </tbody>
 </table></div>
@@ -5524,6 +5532,10 @@ PAGES["plugin/reference.html"] = {
 <tbody>
 <tr><td><code>slot:home.bottom</code></td><td>首页</td><td>最后一个分组「插件扩展」</td></tr>
 <tr><td><code>slot:about.bottom</code></td><td>关于页</td><td>底部「插件扩展」区块</td></tr>
+<tr><td><code>slot:global.bottom</code></td><td><b>所有 Activity</b></td><td>任意页面底部的插件条目条（自动挂载，不用页面改代码）</td></tr>
+<tr><td><code>slot:&lt;Activity简单类名&gt;.bottom</code></td><td>指定页面</td><td>如 <code>slot:ExportActivity.bottom</code>，只在该页面底部出现</td></tr>
+<tr><td><code>slot:global.bottom</code></td><td><b>所有 Activity</b></td><td>任意页面底部的插件条目条（自动挂载，不用页面改代码）</td></tr>
+<tr><td><code>slot:&lt;Activity简单类名&gt;.bottom</code></td><td>指定页面</td><td>如 <code>slot:ExportActivity.bottom</code>，只在该页面底部出现</td></tr>
 </tbody>
 </table></div>
 <p>登记方式：清单 <code>contributes.slots</code>，或 JS <code>AFF.provide(point, id, title, desc)</code>，或原生 <code>onProvideSlots()</code> 返回 JSON 数组。</p>
@@ -5533,6 +5545,8 @@ PAGES["plugin/reference.html"] = {
 <thead><tr><th>事件</th><th>触发时机</th><th>payload</th></tr></thead>
 <tbody>
 <tr><td><code>app_start</code></td><td>应用启动后</td><td><code>""</code></td></tr>
+<tr><td><code>export_before</code></td><td>点「开始导出」时</td><td><code>{"dir":"/path/to/world"}</code></td></tr>
+<tr><td><code>export_before</code></td><td>点「开始导出」时</td><td><code>{"dir":"/path/to/world"}</code></td></tr>
 <tr><td><code>export_after</code></td><td>导出完成后</td><td><code>{"ok":bool,"report":"...","zip":"..."}</code></td></tr>
 </tbody>
 </table></div>

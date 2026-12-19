@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>报错与排查 · AshenFlame Foundry 文档</title>
-<meta name="description" content="插件安装、运行、能力桥、原生与定时阶段的常见报错原文、原因与处理步骤，以及日志与反馈渠道。">
+<title>报错与排查 + FAQ · AshenFlame Foundry 文档</title>
+<meta name="description" content="安装/运行/桥错误码/原生定时排错、页面接管与插槽排错、常见问答（原 FAQ 并入）、取日志与反馈。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/troubleshoot.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
-<meta property="og:title" content="报错与排查">
-<meta property="og:description" content="插件安装、运行、能力桥、原生与定时阶段的常见报错原文、原因与处理步骤，以及日志与反馈渠道。">
+<meta property="og:title" content="报错与排查 + FAQ">
+<meta property="og:description" content="安装/运行/桥错误码/原生定时排错、页面接管与插槽排错、常见问答（原 FAQ 并入）、取日志与反馈。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/troubleshoot.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "报错与排查", "description": "插件安装、运行、能力桥、原生与定时阶段的常见报错原文、原因与处理步骤，以及日志与反馈渠道。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/troubleshoot.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "发布与排错", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-ship"}, {"@type": "ListItem", "position": 5, "name": "报错与排查", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/troubleshoot.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "报错与排查 + FAQ", "description": "安装/运行/桥错误码/原生定时排错、页面接管与插槽排错、常见问答（原 FAQ 并入）、取日志与反馈。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/troubleshoot.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "生命周期与排错", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-ship"}, {"@type": "ListItem", "position": 5, "name": "报错与排查 + FAQ", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/troubleshoot.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -368,49 +368,38 @@
 <summary class="nav-sub">开始</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/overview.html">插件机制概览</a>
-<a class="nav-link nav-leaf" href="../plugin/extend-map.html">扩展点地图与插件宪法</a>
-<a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
-<a class="nav-link nav-leaf" href="../plugin/extend.html">扩展能力总览（对标 Blockbench）</a>
 <a class="nav-link nav-leaf" href="../plugin/quickstart.html">5 分钟做一个插件</a>
-<a class="nav-link nav-leaf" href="../plugin/bluefish.html">实战：蓝色大肥鱼全解</a>
-<a class="nav-link nav-leaf" href="../plugin/links.html">通用协议联动（网页 ↔ App）</a>
-<a class="nav-link nav-leaf" href="../plugin/sample.html">示例插件逐行讲</a>
+<a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-pkg">
 <summary class="nav-sub">清单与包</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单规范</a>
-<a class="nav-link nav-leaf" href="../plugin/package.html">目录结构与文件引用</a>
+<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单与包结构</a>
+<a class="nav-link nav-leaf" href="../plugin/publish.html">打包与发布</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-web">
-<summary class="nav-sub">网页插件与能力</summary>
+<summary class="nav-sub">网页与能力</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/api.html">插件 API 参考</a>
 <a class="nav-link nav-leaf" href="../plugin/host-script.html">宿主 JS 运行时（AFF）</a>
-<a class="nav-link nav-leaf" href="../plugin/cookbook.html">能力实战手册</a>
-<a class="nav-link nav-leaf" href="../plugin/theme.html">主题包规范（全局生效）</a>
+<a class="nav-link nav-leaf" href="../plugin/theme.html">主题包规范（全局 + 自绘背景）</a>
 <a class="nav-link nav-leaf" href="../plugin/content.html">内容包与插件数据</a>
 <a class="nav-link nav-leaf" href="../plugin/inject.html">页面注入指南</a>
+<a class="nav-link nav-leaf" href="../plugin/links.html">通用协议联动（网页 ↔ App）</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-native">
-<summary class="nav-sub">原生插件</summary>
+<summary class="nav-sub">界面与原生</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/native-ui.html">原生界面改写与页签</a>
 <a class="nav-link nav-leaf" href="../plugin/native.html">原生插件开发指南</a>
-<a class="nav-link nav-leaf" href="../plugin/background.html">后台任务、定时与事件钩子</a>
-</div></details>
-<details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-life">
-<summary class="nav-sub">生命周期</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../plugin/lifecycle.html">生命周期与权限</a>
+<a class="nav-link nav-leaf" href="../plugin/bluefish.html">实战：蓝色大肥鱼全解</a>
 </div></details>
 <details class="nav-subgroup has-active" data-nav-key="sub:dev/plugin/plugin-ship" open>
-<summary class="nav-sub">发布与排错</summary>
+<summary class="nav-sub">生命周期与排错</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../plugin/publish.html">打包与发布</a>
+<a class="nav-link nav-leaf" href="../plugin/lifecycle.html">生命周期与权限</a>
 <a class="nav-link nav-leaf" href="../plugin/review.html">安全与审核规范</a>
-<a class="nav-link nav-leaf is-active" href="../plugin/troubleshoot.html">报错与排查</a>
-<a class="nav-link nav-leaf" href="../plugin/faq.html">插件开发 FAQ</a>
+<a class="nav-link nav-leaf is-active" href="../plugin/troubleshoot.html">报错与排查 + FAQ</a>
 </div></details>
 </div></details>
 </details>
@@ -438,13 +427,13 @@
   </aside>
   <div class="content-col">
     <main class="content" id="content">
-<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-ship">发布与排错</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">报错与排查</span></nav>
+<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-ship">生命周期与排错</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">报错与排查 + FAQ</span></nav>
 <article class="doc">
 <h1>报错与排查</h1>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#install">安装阶段报错</a><a href="#run">运行与打开</a><a href="#bridge">能力桥返回错误码</a><a href="#native">原生与定时</a><a href="#debug">排查步骤</a><a href="#feedback">取日志与反馈</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#install">安装阶段报错</a><a href="#run">运行与打开</a><a href="#bridge">能力桥返回错误码</a><a href="#native">原生与定时</a><a href="#debug">排查步骤</a><a href="#faq">常见问答</a><a href="#feedback">取日志与反馈</a></div></details>
 <p class="lead">先找提示原文，再看原因与处理。安装失败会在弹窗里列出具体原因；运行期桥调用返回 <code>{"ok":false,"code":"..."}</code>。</p>
 
-<div class="plain-talk"><span class="pt-k">说人话</span><p>插件出问题分三类：装不上、打不开/调不通、后台不跑。这一页按提示原文对照原因与做法，最后给出取日志和反馈的渠道。</p></div>
+<div class="plain-talk"><span class="pt-k">说人话</span><p>插件出问题分几类：装不上、打不开 / 调不通、后台不跑、界面没变化。按提示原文对照原因与做法，常见疑问也在这一页。</p></div>
 <h2 id="install">安装阶段报错</h2>
 <div class="table-wrap"><div class="table-wrap"><table>
 <thead><tr><th>提示原文</th><th>原因</th><th>怎么做</th></tr></thead>
@@ -464,6 +453,7 @@
 <tr><td>安装包含非法路径（zip slip）：…</td><td>zip 条目含 <code>..</code> 或绝对路径/符号链接</td><td>用规范打包脚本重新打包，不要手工塞非常规路径</td></tr>
 <tr><td>安装包文件数超过 200000 上限 / 解压后体积超过 4GB 上限</td><td>包内文件太多或解压太大</td><td>减少文件（合并资源）、清理无用文件</td></tr>
 <tr><td>已有更高版本 X，降级安装需要强制覆盖</td><td>同 id 新包版本低于已安装版本</td><td>升版本号重新打包；或按界面提示强制覆盖（会替换旧版）</td></tr>
+<tr><td>安装已被插件拦截 / 已被插件拦截（卸载时）</td><td>某个已启用插件的 <code>install_before</code> / <code>uninstall_before</code> 钩子返回了 <code>allow:false</code></td><td>看提示里带出的 message；停用那个插件后再装 / 卸</td></tr>
 <tr><td>插件数量已达上限（500 个）</td><td>安装数量到顶</td><td>卸载不用的插件</td></tr>
 <tr><td>插件 id 与内置功能冲突：…</td><td>id 与本地功能注册表 key 同名</td><td>换 id</td></tr>
 <tr><td>native.service 不能指向宿主类</td><td>入口类以 <code>com.mineways.</code> 开头</td><td>用插件自己的包名</td></tr>
@@ -483,6 +473,10 @@
 <tr><td>页面白屏 / 脚本不执行</td><td>用了 ES module 被 file:// CORS 拦截、脚本报错、或 WebView 内核过旧</td><td>改用普通 <code>&lt;script&gt;</code> / 内联脚本；在页面显示 <code>window.onerror</code> 信息；更新系统 WebView</td></tr>
 <tr><td>插件反复崩溃已自动停用（5 分钟内 3 次）</td><td>页面加载失败或原生崩溃累计 3 次</td><td>修复后插件中心点启用/恢复；或重新导入新版本</td></tr>
 <tr><td>来源条不显示</td><td>清单 <code>hideSourceBar: true</code></td><td>改为 false；来源条用于让用户知道当前是插件页面</td></tr>
+<tr><td>配了 <code>contributes.pages</code> 但点进去还是原生页</td><td>插件停用 / 入口文件缺失 / <code>mode</code> 写成 <code>enhance</code> / <code>target</code> 在保护名单内 / 被更高 <code>priority</code> 的插件抢走</td><td>确认插件已启用、<code>entry</code> 文件存在、<code>mode:"override"</code>；对照 <a href="reference.html#pages">页面接管</a> 的保护名单与优先级</td></tr>
+<tr><td>插槽条目 / 声明式组件不显示</td><td><code>point</code> 写错、没写 <code>slot:</code> 前缀、组件 JSON 不合法、或 <code>action</code> 不是 <code>component</code> 且没写 <code>component</code> 字段</td><td>对照 <a href="reference.html#slotslist">插槽点一览</a> 检查点全名；组件写 <code>component</code>（或 <code>json</code>）对象；看 logcat 有无解析错误</td></tr>
+<tr><td>设置项 / 按钮类控件点了没反应</td><td><code>button</code> 的 <code>service</code> 没注册或对应插件被停用</td><td>确认脚本顶层调用了 <code>AFF.registerService</code>，或原生入口实现了 <code>onRegisterServices</code></td></tr>
+<tr><td>权限弹窗没出现，提示被插件拦截</td><td>某个插件的 <code>permission_before</code> 钩子返回了 <code>decision:"deny"</code>（或 <code>explain</code> 时用户点了取消）</td><td>看提示里的 message；停用对应插件后重试</td></tr>
 </tbody>
 </table></div></div>
 
@@ -503,6 +497,7 @@
 <tr><td><code>NO_INTENT</code></td><td>openTool 目标是网页条目（没有本地页面）</td><td>网页条目用 <code>openUrl</code> 打开其 URL</td></tr>
 <tr><td><code>NO_NATIVE</code></td><td>调用 submitJob / schedule，但插件清单没有 <code>native.service</code></td><td>补 <code>native</code> 并放 dex；或改用网页层直接完成</td></tr>
 <tr><td><code>JOB_DENIED</code></td><td>任务中心被云控关闭或尚未初始化</td><td>等任务中心可用再试</td></tr>
+<tr><td><code>BAD_ARGS</code></td><td>服务调用缺少参数（如服务名为空）</td><td>检查 <code>callService</code> / <code>service:</code> 写法</td></tr>
 <tr><td><code>ERROR</code></td><td>宿主内部异常（文件 IO、JSON 等）</td><td>看 logcat / 日志记录；把复现步骤反馈</td></tr>
 </tbody>
 </table></div></div>
@@ -532,6 +527,36 @@
   <li><b>做最小复现</b>：把页面和清单精简到最少代码，确认是哪个字段/哪个方法出的问题。</li>
 </ol>
 
+<h2 id="faq">常见问答</h2>
+<h3>插件和内置功能有什么区别？</h3>
+<p>内置功能随安装包发布、由宿主代码实现；插件是独立 zip，用户手动导入，能新增工具、站点、主题、内容包、注入、原生能力，还能改原生界面、接管页面、参与管理流程。插件不参与宿主签名与云控核心。</p>
+<h3>插件到底能做什么、不能做什么？</h3>
+<p>能：任意网页界面、调 36 个宿主能力、读写自己的数据目录与下载目录、网络请求（http/https + 自定义头）、打开宿主功能、调其它插件、后台任务、定时任务、启动事件、全局主题与自绘背景、页面注入、原生界面改写、整页接管、声明式组件、管理流程钩子、原生 dex/so。<br>不能：修改云控 / 更新闸门 / APK 签名、调用网易解密与 KGM 解密核心、接管保护名单里的页面、替换应用启动图标、伪造系统授权结果、绕过权限模型访问未声明能力。完整矩阵见 <a href="overview.html#freedom">最高自由度能力矩阵</a>。</p>
+<h3>网页里能用 npm / 打包工具吗？</h3>
+<p>可以。用 Vite / esbuild 等把代码打成普通脚本（IIFE 或单文件），引用相对路径资源即可；不建议直接发布 <code>type="module"</code>，因为 <code>file://</code> 下模块加载可能被 CORS 拦截。</p>
+<h3>为什么 script 里取不到 AFFPlugin？</h3>
+<p><code>window.AFFPlugin</code> 只在插件宿主页（PluginHostActivity）注入；页面脚本需在 DOM 就绪后调用。注入到别的宿主页面的脚本没有 AFFPlugin。</p>
+<h3>fetch 为什么不能直接调接口？</h3>
+<p>页面自己发起的跨域 fetch 受 WebView 同源策略限制；联网请统一走 <code>AFFPlugin.fetch / fetchWithHeaders</code>（宿主代理，需要 <code>network</code> 权限）。</p>
+<h3>能读手机里的任意文件吗？</h3>
+<p>不能直接读。用户主动选的文件走 <code>pickFile</code>（SAF，≤ 64 MB）；插件自己的数据目录随时读写；公共下载目录只能写自己插件的子目录；包内文件用相对路径或 <code>pluginAssetRead</code>。</p>
+<h3>页面状态存在哪？</h3>
+<p>三个选择：<code>localStorage</code>（页面级）、<code>storageSet/Get</code>（键值配置）、<code>pluginWriteFile</code> 等（数据目录，任意文件）。后两者在卸载插件（默认删数据）时清空。</p>
+<h3>原生插件能拿到 Context 吗？静态变量为什么没保留？</h3>
+<p>不能：入口契约只有 <code>invoke(String method, String args)</code>，需要路径/参数时由网页层传 <code>args</code>。宿主每次调用都会重建 <code>PluginClassLoader</code>，静态状态不跨调用保留；要持久化请用标准文件 I/O 写文件，或把状态保存在网页层的数据目录后通过 <code>args</code> 传入。</p>
+<h3>插件能常驻后台服务吗？</h3>
+<p>不能自行拉起常驻 Service；后台能力通过任务中心、定时任务（≥ 15 分钟）与启动事件提供。原生代码在 <code>:plugin</code> 进程中执行。</p>
+<h3>主题包为什么没生效？</h3>
+<p>确认三点：<code>contributes.theme.file</code>（或 <code>themes[].file</code>）指向的文件存在且是合法 JSON；在插件中心点了「使用」；颜色格式是 <code>#RRGGBB</code> 或 <code>#AARRGGBB</code>（写错会被忽略）。</p>
+<h3>注入生效范围为什么和预期不同？</h3>
+<p><code>pages</code> 按页面标识匹配：<code>plugin</code> 只匹配插件页，<code>web:*</code> 只匹配 WebView 宿主页，<code>*</code> 才全选。在线工具页标识是 <code>web:&lt;域名&gt;</code>。见 <a href="inject.html">页面注入指南</a>。</p>
+<h3>升级要换 id 吗？会丢数据吗？</h3>
+<p>不要换 id：同 id 直接导入新版本即可覆盖，<code>version</code> 必须不低于旧版（降级需要强制覆盖）；换 id 会被当成另一个新插件。升级会保留用户的启用状态与插件数据目录/键值存储，定时任务按原记录继续。</p>
+<h3>怎么做插件商店 / 怎么分发？</h3>
+<p>当前没有内置商店，只支持本地 zip 导入。把 zip 放网盘 / 聊天 / 仓库 Release，让用户在插件中心手动导入，并提醒只装可信来源。资源投稿仍按 <a href="../advanced/publish-resource.html">上架资源</a> 的流程。</p>
+<h3>怎么调试插件？</h3>
+<p>页面里把返回结果打印到界面；<code>AFFPlugin.log()</code> 写 logcat（tag <code>MwPlugin:&lt;id&gt;</code>）；应用内「关于 → 诊断 → 日志记录」可取全量日志；原生调用结果在任务中心看。插件中心显示崩溃计数与自动停用状态。</p>
+
 <h2 id="feedback">取日志与反馈</h2>
 <ul>
   <li>发邮件到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>，主题写「插件问题：插件名」；附：应用版本（关于 → 概览）、插件 id 与版本、复现步骤、返回原文 / logcat 片段。</li>
@@ -539,17 +564,17 @@
 </ul>
 </article>
     </main>
-    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/review.html"><span>上一页</span>安全与审核规范</a><a class="pager-next" href="../plugin/faq.html"><span>下一页</span>插件开发 FAQ</a></nav>
+    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/review.html"><span>上一页</span>安全与审核规范</a><a class="pager-next" href="../contribute/index.html"><span>下一页</span>贡献</a></nav>
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/pages.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E6%8A%A5%E9%94%99%E4%B8%8E%E6%8E%92%E6%9F%A5&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/plugin/troubleshoot.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E6%8A%A5%E9%94%99%E4%B8%8E%E6%8E%92%E6%9F%A5%20%2B%20FAQ&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/plugin/troubleshoot.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#install">安装阶段报错</a><a href="#run">运行与打开</a><a href="#bridge">能力桥返回错误码</a><a href="#native">原生与定时</a><a href="#debug">排查步骤</a><a href="#feedback">取日志与反馈</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#install">安装阶段报错</a><a href="#run">运行与打开</a><a href="#bridge">能力桥返回错误码</a><a href="#native">原生与定时</a><a href="#debug">排查步骤</a><a href="#faq">常见问答</a><a href="#feedback">取日志与反馈</a></details>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

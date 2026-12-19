@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>实战：蓝色大肥鱼全解（主题 · 自绘 · 设置 · 导出） · AshenFlame Foundry 文档</title>
-<meta name="description" content="官方示例插件 com.aff.bluefish 的完整拆解：清单、JS 主题、Canvas 自绘背景、设置页插件项、导出过程切入、插槽、服务、界面改写，附安装验证清单与改造指南。">
+<meta name="description" content="官方示例插件 com.aff.bluefish 逐文件拆解：清单、JS 主题、Canvas 自绘、main.js、设置链路、安装验证与改造指南。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/bluefish.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="实战：蓝色大肥鱼全解（主题 · 自绘 · 设置 · 导出）">
-<meta property="og:description" content="官方示例插件 com.aff.bluefish 的完整拆解：清单、JS 主题、Canvas 自绘背景、设置页插件项、导出过程切入、插槽、服务、界面改写，附安装验证清单与改造指南。">
+<meta property="og:description" content="官方示例插件 com.aff.bluefish 逐文件拆解：清单、JS 主题、Canvas 自绘、main.js、设置链路、安装验证与改造指南。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/bluefish.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "实战：蓝色大肥鱼全解（主题 · 自绘 · 设置 · 导出）", "description": "官方示例插件 com.aff.bluefish 的完整拆解：清单、JS 主题、Canvas 自绘背景、设置页插件项、导出过程切入、插槽、服务、界面改写，附安装验证清单与改造指南。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/bluefish.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "开始", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-start"}, {"@type": "ListItem", "position": 5, "name": "实战：蓝色大肥鱼全解", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/bluefish.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "实战：蓝色大肥鱼全解（主题 · 自绘 · 设置 · 导出）", "description": "官方示例插件 com.aff.bluefish 逐文件拆解：清单、JS 主题、Canvas 自绘、main.js、设置链路、安装验证与改造指南。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/bluefish.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "界面与原生", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-native"}, {"@type": "ListItem", "position": 5, "name": "实战：蓝色大肥鱼全解", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/bluefish.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -364,53 +364,42 @@
 </div></details>
 <details class="nav-group has-active" data-nav-key="grp:dev/plugin" open><summary><span class="sg-title">插件开发</span></summary>
 <div class="nav-group-body">
-<details class="nav-subgroup has-active" data-nav-key="sub:dev/plugin/plugin-start" open>
+<details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-start">
 <summary class="nav-sub">开始</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/overview.html">插件机制概览</a>
-<a class="nav-link nav-leaf" href="../plugin/extend-map.html">扩展点地图与插件宪法</a>
-<a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
-<a class="nav-link nav-leaf" href="../plugin/extend.html">扩展能力总览（对标 Blockbench）</a>
 <a class="nav-link nav-leaf" href="../plugin/quickstart.html">5 分钟做一个插件</a>
-<a class="nav-link nav-leaf is-active" href="../plugin/bluefish.html">实战：蓝色大肥鱼全解</a>
-<a class="nav-link nav-leaf" href="../plugin/links.html">通用协议联动（网页 ↔ App）</a>
-<a class="nav-link nav-leaf" href="../plugin/sample.html">示例插件逐行讲</a>
+<a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-pkg">
 <summary class="nav-sub">清单与包</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单规范</a>
-<a class="nav-link nav-leaf" href="../plugin/package.html">目录结构与文件引用</a>
+<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单与包结构</a>
+<a class="nav-link nav-leaf" href="../plugin/publish.html">打包与发布</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-web">
-<summary class="nav-sub">网页插件与能力</summary>
+<summary class="nav-sub">网页与能力</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/api.html">插件 API 参考</a>
 <a class="nav-link nav-leaf" href="../plugin/host-script.html">宿主 JS 运行时（AFF）</a>
-<a class="nav-link nav-leaf" href="../plugin/cookbook.html">能力实战手册</a>
-<a class="nav-link nav-leaf" href="../plugin/theme.html">主题包规范（全局生效）</a>
+<a class="nav-link nav-leaf" href="../plugin/theme.html">主题包规范（全局 + 自绘背景）</a>
 <a class="nav-link nav-leaf" href="../plugin/content.html">内容包与插件数据</a>
 <a class="nav-link nav-leaf" href="../plugin/inject.html">页面注入指南</a>
+<a class="nav-link nav-leaf" href="../plugin/links.html">通用协议联动（网页 ↔ App）</a>
 </div></details>
-<details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-native">
-<summary class="nav-sub">原生插件</summary>
+<details class="nav-subgroup has-active" data-nav-key="sub:dev/plugin/plugin-native" open>
+<summary class="nav-sub">界面与原生</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/native-ui.html">原生界面改写与页签</a>
 <a class="nav-link nav-leaf" href="../plugin/native.html">原生插件开发指南</a>
-<a class="nav-link nav-leaf" href="../plugin/background.html">后台任务、定时与事件钩子</a>
-</div></details>
-<details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-life">
-<summary class="nav-sub">生命周期</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../plugin/lifecycle.html">生命周期与权限</a>
+<a class="nav-link nav-leaf is-active" href="../plugin/bluefish.html">实战：蓝色大肥鱼全解</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-ship">
-<summary class="nav-sub">发布与排错</summary>
+<summary class="nav-sub">生命周期与排错</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../plugin/publish.html">打包与发布</a>
+<a class="nav-link nav-leaf" href="../plugin/lifecycle.html">生命周期与权限</a>
 <a class="nav-link nav-leaf" href="../plugin/review.html">安全与审核规范</a>
-<a class="nav-link nav-leaf" href="../plugin/troubleshoot.html">报错与排查</a>
-<a class="nav-link nav-leaf" href="../plugin/faq.html">插件开发 FAQ</a>
+<a class="nav-link nav-leaf" href="../plugin/troubleshoot.html">报错与排查 + FAQ</a>
 </div></details>
 </div></details>
 </details>
@@ -438,13 +427,12 @@
   </aside>
   <div class="content-col">
     <main class="content" id="content">
-<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-start">开始</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">实战：蓝色大肥鱼全解</span></nav>
+<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-native">界面与原生</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">实战：蓝色大肥鱼全解</span></nav>
 <article class="doc">
 <h1>实战：蓝色大肥鱼全解（主题 · 自绘 · 设置 · 导出）</h1>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#what">它做了什么</a><a href="#tree">目录结构</a><a href="#manifest">清单逐段讲</a><a href="#theme">主题与 JS 令牌</a><a href="#backdrop">自绘背景</a><a href="#script">main.js 逐段讲</a><a href="#settings">设置链路</a><a href="#test">安装与验证</a><a href="#adapt">改成你自己的</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#what">它做了什么</a><a href="#tree">目录结构</a><a href="#manifest">清单逐段讲</a><a href="#theme">主题：预制字段 + JS 令牌</a><a href="#backdrop">自绘背景：Canvas 气泡动画</a><a href="#script">宿主脚本 main.js 逐段讲</a><a href="#settings">设置项 → 插件脚本 → 自绘层 的完整链路</a><a href="#test">安装与验证清单</a><a href="#adapt">改成你自己的插件</a></div></details>
 <p class="lead">这是官方示例插件 <code>com.aff.bluefish</code> 的完整拆解。它把当前插件系统的每一项能力都用了一遍：JS 主题令牌、主题自绘背景（Canvas 动画）、设置页项目、导出过程切入、插槽、界面改写、服务注册。照着改一遍，你就掌握了全部写法。</p>
 
-<div class="plain-talk"><span class="pt-k">说人话</span><p>一个插件用满全部扩展点：主题令牌、自绘动画、设置页项目、导出切入、插槽、服务、界面改写，逐文件逐段讲。</p></div>
 <h2 id="what">它做了什么</h2>
 <div class="table-wrap"><div class="table-wrap"><table>
 <thead><tr><th>能力</th><th>落在哪个文件</th><th>用到的扩展点</th></tr></thead>
@@ -735,7 +723,7 @@ AFF.provide('slot:about.bottom', 'bf-runtime', '蓝色大肥鱼 · 运行时', '
 </ul>
 </article>
     </main>
-    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/quickstart.html"><span>上一页</span>5 分钟做一个插件</a><a class="pager-next" href="../plugin/links.html"><span>下一页</span>通用协议联动（网页 ↔ App）</a></nav>
+    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/native.html"><span>上一页</span>原生插件开发指南</a><a class="pager-next" href="../plugin/lifecycle.html"><span>下一页</span>生命周期与权限</a></nav>
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
@@ -745,7 +733,7 @@ AFF.provide('slot:about.bottom', 'bf-runtime', '蓝色大肥鱼 · 运行时', '
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#what">它做了什么</a><a href="#tree">目录结构</a><a href="#manifest">清单逐段讲</a><a href="#theme">主题与 JS 令牌</a><a href="#backdrop">自绘背景</a><a href="#script">main.js 逐段讲</a><a href="#settings">设置链路</a><a href="#test">安装与验证</a><a href="#adapt">改成你自己的</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#what">它做了什么</a><a href="#tree">目录结构</a><a href="#manifest">清单逐段讲</a><a href="#theme">主题：预制字段 + JS 令牌</a><a href="#backdrop">自绘背景：Canvas 气泡动画</a><a href="#script">宿主脚本 main.js 逐段讲</a><a href="#settings">设置项 → 插件脚本 → 自绘层 的完整链路</a><a href="#test">安装与验证清单</a><a href="#adapt">改成你自己的插件</a></details>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

@@ -252,8 +252,8 @@ PAGE_SEO = {
     },
     "plugin/index.html": {
         "title": "插件系统：清单 / 生命周期 / API",
-        "desc": "插件开发文档：manifest 字段、安装与卸载生命周期、宿主 API 能力边界，以及发布审核要求。",
-        "kw": ["插件 开发 文档", "manifest 配置", "插件 API"],
+        "desc": "插件开发文档（17 页）：manifest 字段与包结构、全量参考、能力桥 API、宿主 JS 运行时、主题与节庆覆盖、页面接管与声明式组件、生命周期与安全审核。",
+        "kw": ["插件 开发 文档", "manifest 配置", "插件 API", "AFFPlugin", "主题包 开发"],
     },
     "plugin/native-ui.html": {
         "title": "原生界面改写：控件 / 悬浮图 / 底部页签",

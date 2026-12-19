@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>插件系统：清单 / 生命周期 / API · AshenFlame Foundry 文档</title>
-<meta name="description" content="插件开发文档：manifest 字段、安装与卸载生命周期、宿主 API 能力边界，以及发布审核要求。">
+<meta name="description" content="插件开发文档（17 页）：manifest 字段与包结构、全量参考、能力桥 API、宿主 JS 运行时、主题与节庆覆盖、页面接管与声明式组件、生命周期与安全审核。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="插件系统：清单 / 生命周期 / API">
-<meta property="og:description" content="插件开发文档：manifest 字段、安装与卸载生命周期、宿主 API 能力边界，以及发布审核要求。">
+<meta property="og:description" content="插件开发文档（17 页）：manifest 字段与包结构、全量参考、能力桥 API、宿主 JS 运行时、主题与节庆覆盖、页面接管与声明式组件、生命周期与安全审核。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "插件开发", "description": "插件系统已实现：写一个 zip（manifest.json + 网页 / 数据），导入后给工具箱加功能、站点、主题或内容包。带 dex/so 的原生插件在独立进程运行。", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html", "inLanguage": "zh-CN", "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}]}, "keywords": ["插件 开发 文档", "manifest 配置", "插件 API"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "插件开发", "description": "写一个 zip（manifest.json + 网页 / 数据 / 可选 dex 与 so），导入后给工具箱加功能、站点、主题与节庆覆盖，改原生界面与控件，整页接管内置页面，往 Compose 插槽放声明式组件，并参与安装、卸载、崩溃、权限这些管理流程；原生插件在独立 :plugin 进程运行。", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html", "inLanguage": "zh-CN", "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}]}, "keywords": ["插件 开发 文档", "manifest 配置", "插件 API", "AFFPlugin", "主题包 开发"]}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -368,49 +368,38 @@
 <summary class="nav-sub">开始</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/overview.html">插件机制概览</a>
-<a class="nav-link nav-leaf" href="../plugin/extend-map.html">扩展点地图与插件宪法</a>
-<a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
-<a class="nav-link nav-leaf" href="../plugin/extend.html">扩展能力总览（对标 Blockbench）</a>
 <a class="nav-link nav-leaf" href="../plugin/quickstart.html">5 分钟做一个插件</a>
-<a class="nav-link nav-leaf" href="../plugin/bluefish.html">实战：蓝色大肥鱼全解</a>
-<a class="nav-link nav-leaf" href="../plugin/links.html">通用协议联动（网页 ↔ App）</a>
-<a class="nav-link nav-leaf" href="../plugin/sample.html">示例插件逐行讲</a>
+<a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
 </div></details>
 <details class="nav-subgroup has-active" data-nav-key="sub:dev/plugin/plugin-pkg" open>
 <summary class="nav-sub">清单与包</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单规范</a>
-<a class="nav-link nav-leaf" href="../plugin/package.html">目录结构与文件引用</a>
+<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单与包结构</a>
+<a class="nav-link nav-leaf" href="../plugin/publish.html">打包与发布</a>
 </div></details>
 <details class="nav-subgroup has-active" data-nav-key="sub:dev/plugin/plugin-web" open>
-<summary class="nav-sub">网页插件与能力</summary>
+<summary class="nav-sub">网页与能力</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/api.html">插件 API 参考</a>
 <a class="nav-link nav-leaf" href="../plugin/host-script.html">宿主 JS 运行时（AFF）</a>
-<a class="nav-link nav-leaf" href="../plugin/cookbook.html">能力实战手册</a>
-<a class="nav-link nav-leaf" href="../plugin/theme.html">主题包规范（全局生效）</a>
+<a class="nav-link nav-leaf" href="../plugin/theme.html">主题包规范（全局 + 自绘背景）</a>
 <a class="nav-link nav-leaf" href="../plugin/content.html">内容包与插件数据</a>
 <a class="nav-link nav-leaf" href="../plugin/inject.html">页面注入指南</a>
+<a class="nav-link nav-leaf" href="../plugin/links.html">通用协议联动（网页 ↔ App）</a>
 </div></details>
 <details class="nav-subgroup has-active" data-nav-key="sub:dev/plugin/plugin-native" open>
-<summary class="nav-sub">原生插件</summary>
+<summary class="nav-sub">界面与原生</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/native-ui.html">原生界面改写与页签</a>
 <a class="nav-link nav-leaf" href="../plugin/native.html">原生插件开发指南</a>
-<a class="nav-link nav-leaf" href="../plugin/background.html">后台任务、定时与事件钩子</a>
-</div></details>
-<details class="nav-subgroup has-active" data-nav-key="sub:dev/plugin/plugin-life" open>
-<summary class="nav-sub">生命周期</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../plugin/lifecycle.html">生命周期与权限</a>
+<a class="nav-link nav-leaf" href="../plugin/bluefish.html">实战：蓝色大肥鱼全解</a>
 </div></details>
 <details class="nav-subgroup has-active" data-nav-key="sub:dev/plugin/plugin-ship" open>
-<summary class="nav-sub">发布与排错</summary>
+<summary class="nav-sub">生命周期与排错</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../plugin/publish.html">打包与发布</a>
+<a class="nav-link nav-leaf" href="../plugin/lifecycle.html">生命周期与权限</a>
 <a class="nav-link nav-leaf" href="../plugin/review.html">安全与审核规范</a>
-<a class="nav-link nav-leaf" href="../plugin/troubleshoot.html">报错与排查</a>
-<a class="nav-link nav-leaf" href="../plugin/faq.html">插件开发 FAQ</a>
+<a class="nav-link nav-leaf" href="../plugin/troubleshoot.html">报错与排查 + FAQ</a>
 </div></details>
 </div></details>
 </details>
@@ -443,10 +432,10 @@
 <article class="doc landing">
 <p class="eyebrow">开发 · 插件</p>
 <h1>插件开发</h1>
-<p class="lead">插件系统已实现：写一个 zip（manifest.json + 网页 / 数据），导入后给工具箱加功能、站点、主题或内容包。带 dex/so 的原生插件在独立进程运行。</p>
+<p class="lead">写一个 zip（manifest.json + 网页 / 数据 / 可选 dex 与 so），导入后给工具箱加功能、站点、主题与节庆覆盖，改原生界面与控件，整页接管内置页面，往 Compose 插槽放声明式组件，并参与安装、卸载、崩溃、权限这些管理流程；原生插件在独立 :plugin 进程运行。</p>
 
 <div class="hero-actions"><a class="btn primary" href="../plugin/overview.html">看插件机制概览</a></div>
-<section class="landing-group" id="plugin-start"><h2>开始</h2><p class="cat-desc">插件是什么、5 分钟跑通、示例逐行讲、扩展点地图与全量参考</p><div class="landing-grid"><a class="landing-card" href="../plugin/overview.html"><h3>插件机制概览</h3><p>插件系统已实现：网页功能、站点合集、主题包、内容包、注入、宿主能力桥、后台任务、定时任务、原生 dex/so 与插件互调；最高自由度扩展。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/extend-map.html"><h3>扩展点地图与插件宪法</h3><p>插件系统能碰什么、不能碰什么：内核与壳层、14 类扩展点、三种编写形态、界面/控件/主题/设置/导出能力对照、云控是唯一硬边界。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/reference.html"><h3>全量参考：参数 · API · 事件</h3><p>一页查全：manifest 16 字段、contributes 字段、ui 规则、settings 项、backdrop 字段、插槽、事件、AFF 18 个 API、原生 v2 接口与错误码。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/extend.html"><h3>扩展能力总览（对标 Blockbench）</h3><p>对照 Blockbench 的插件能力表：界面控件、插入新控件、主题自绘、设置页项目、导出过程切入、插槽、服务、原生扩展的完整覆盖与未开放项。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/quickstart.html"><h3>5 分钟做一个插件</h3><p>从零做一个能用的网页插件：建目录、写 manifest.json、写入口页调用 window.AFFPlugin、打包 zip、导入手机验证，再逐步加站点、主题与内容包。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/bluefish.html"><h3>实战：蓝色大肥鱼全解</h3><p>官方示例插件 com.aff.bluefish 的完整拆解：清单、JS 主题、Canvas 自绘背景、设置页插件项、导出过程切入、插槽、服务、界面改写，附安装验证清单与改造指南。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/links.html"><h3>通用协议联动（网页 ↔ App）</h3><p>用 contributes.links 让插件响应 aff:// 协议，实现网页唤起 App、自检状态、回调展示——不需要改宿主源码。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/sample.html"><h3>示例插件逐行讲</h3><p>仓库 plugin-sample/ 四合一示例的完整拆解：一个网页工具、一个站点、一个主题包、一个内容包、一条注入，以及打包好的 zip 在哪、怎么改。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a></div></section><section class="landing-group" id="plugin-pkg"><h2>清单与包</h2><p class="cat-desc">manifest 每个字段、目录结构与文件引用规则</p><div class="landing-grid"><a class="landing-card" href="../plugin/manifest.html"><h3>插件清单规范</h3><p>manifest.json 的字段说明、示例与实际校验规则（当前版本已实现）。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/package.html"><h3>目录结构与文件引用</h3><p>插件 zip 的规范目录、路径与文件引用规则、大小与编码要求、WebView 加载限制、包内文件怎么读、下载文件写在哪。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a></div></section><section class="landing-group" id="plugin-web"><h2>网页插件与能力</h2><p class="cat-desc">JS 能力桥全量接口、实战脚本、主题包、内容包、页面注入</p><div class="landing-grid"><a class="landing-card" href="../plugin/api.html"><h3>插件 API 参考</h3><p>插件页可用的 window.AFFPlugin 全量能力：信息、存储、文件、分享、通知、网络、确认框、后台任务、定时任务、宿主工具、插件互调、设备信息与云控读取。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/host-script.html"><h3>宿主 JS 运行时（AFF）</h3><p>manifest.script 指定的脚本在宿主进程隐藏 WebView 里执行：AFF 全量 18 个方法（事件、服务、设置项、沙箱文件、主题），同步导出切入，事件列表与限制。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/cookbook.html"><h3>能力实战手册</h3><p>window.AFFPlugin 的实战脚本合集：环境信息、宿主工具联动、HTTP 请求与请求头、文件选择与保存、通知确认、剪贴板、数据目录、包内资源、后台任务、定时任务、插件互调、云控读取与错误码对照。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/theme.html"><h3>主题包规范（全局生效）</h3><p>主题包完整字段：全局色板、圆角、字体、玻璃、首页区块重排与隐藏、页签强调色、外部背景图（URL 或包内图片）与取值范围、合并顺序。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/content.html"><h3>内容包与插件数据</h3><p>内容包（只读数据）与插件专属数据目录（可读写）：声明方式、读取方法、base64 与 UTF-8 编解码、增删列目录示例与上限。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/inject.html"><h3>页面注入指南</h3><p>contributes.inject 的匹配规则、可用页面标识、CSS/JS 注入时机与示例、失败熔断与注意事项。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a></div></section><section class="landing-group" id="plugin-native"><h2>原生插件</h2><p class="cat-desc">dex / so、原生界面改写、入口契约、后台任务、定时与事件钩子</p><div class="landing-grid"><a class="landing-card" href="../plugin/native-ui.html"><h3>原生界面改写与页签</h3><p>插件/主题包改原生界面的全部手段：底部导航新页签、任意控件改文案与样式、任意位置悬浮图片、功能图标替换，以及云控边界。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/native.html"><h3>原生插件开发指南</h3><p>带 dex / so 的原生插件：manifest.native 字段、入口类契约、独立 :plugin 进程与 AIDL 调用、dex/so 构建、安全扫描红线、超时与崩溃规则。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/background.html"><h3>后台任务、定时与事件钩子</h3><p>原生插件接入宿主后台体系：submitJob 任务中心、schedule 定时任务、event:app_start 启动事件与 unschedule 取消，含完整流程、限制与排错。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a></div></section><section class="landing-group" id="plugin-life"><h2>生命周期</h2><p class="cat-desc">安装、启停、权限、崩溃、卸载</p><div class="landing-grid"><a class="landing-card" href="../plugin/lifecycle.html"><h3>生命周期与权限</h3><p>插件从导入、校验、安装、启停、运行到卸载的完整流程，以及权限模型、后台任务、定时任务与崩溃兜底。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a></div></section><section class="landing-group" id="plugin-ship"><h2>发布与排错</h2><p class="cat-desc">打包发布、审核红线、报错排查、常见问题</p><div class="landing-grid"><a class="landing-card" href="../plugin/publish.html"><h3>打包与发布</h3><p>插件 zip 的目录结构、示例包位置、打包步骤、导入方法与版本规则。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/review.html"><h3>安全与审核规范</h3><p>插件能碰什么、不能碰什么：静态扫描拒装规则、运行时类加载拦截、权限与注入约束，以及发布前自查清单。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/troubleshoot.html"><h3>报错与排查</h3><p>插件安装、运行、能力桥、原生与定时阶段的常见报错原文、原因与处理步骤，以及日志与反馈渠道。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/faq.html"><h3>插件开发 FAQ</h3><p>插件开发的常见问题：定位与边界、能不能做什么、网页/原生/主题/注入细节、打包升级、调试与分发。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a></div></section>
+<section class="landing-group" id="plugin-start"><h2>开始</h2><p class="cat-desc">插件是什么、边界在哪、5 分钟跑通、全量速查</p><div class="landing-grid"><a class="landing-card" href="../plugin/overview.html"><h3>插件机制概览</h3><p>插件系统全貌：内核与壳层唯一硬边界、19 类扩展点地图、三种编写形态、安装与运行模型、最高自由度能力矩阵、数值上限与上手路线。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/quickstart.html"><h3>5 分钟做一个插件</h3><p>从零做便签插件：建目录、写 manifest、写入口页调 AFFPlugin、打包 zip、导入验证；示例四合一逐文件拆解与下一步。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/reference.html"><h3>全量参考：参数 · API · 事件</h3><p>一页查全：manifest 字段、contributes 全表、ui 规则（含 remove/replace/move）、页面接管、插槽与声明式组件、管理钩子、图标定义、设置项、自绘背景、事件、AFF 18 方法、原生 v2 与错误码。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a></div></section><section class="landing-group" id="plugin-pkg"><h2>清单与包</h2><p class="cat-desc">manifest 每个字段、contributes 全表、目录结构与打包发布</p><div class="landing-grid"><a class="landing-card" href="../plugin/manifest.html"><h3>插件清单与包结构</h3><p>manifest.json 字段、contributes 全表、标准目录、路径与引用规则、包体积上限、入口页 file:// 加载环境、包内读取与写文件去处。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/publish.html"><h3>打包与发布</h3><p>插件 zip 目录结构、四合一示例包、打包步骤、导入手机、版本与更新、分发与反馈。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a></div></section><section class="landing-group" id="plugin-web"><h2>网页与能力</h2><p class="cat-desc">能力桥全量接口、宿主 JS 运行时、主题、内容包、页面注入</p><div class="landing-grid"><a class="landing-card" href="../plugin/api.html"><h3>插件 API 参考</h3><p>window.AFFPlugin 36 个桥方法全量说明与可复制示例：信息/主题/节庆、存储、文件、网络、宿主工具、插件互调、后台任务定时、数据目录、云控与错误码。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/host-script.html"><h3>宿主 JS 运行时（AFF）</h3><p>manifest.script 在宿主隐藏 WebView 执行：AFF 全量 18 个方法、管理流程钩子、事件与导出切入、服务、设置项（8 种控件）、JS 主题、限制。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/theme.html"><h3>主题包规范（全局 + 自绘背景）</h3><p>主题包完整字段：多套 themes、新春节庆 festival、首页重排、外部背景图、自绘背景、全部号值与合并顺序。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/content.html"><h3>内容包与插件数据</h3><p>内容包（只读）与插件专属数据目录（可读写）：声明、读取、base64 编解码、增删列目录、路径规则与上限。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/inject.html"><h3>页面注入指南</h3><p>contributes.inject 的匹配规则、页面标识表、CSS/JS 注入时机与示例、连续失败 3 次熔断。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/links.html"><h3>通用协议联动（网页 ↔ App）</h3><p>contributes.links 响应 aff:// 协议：协议格式、清单声明、AFFLinkHost/AFFLink 接口、内置探针插件、边界。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a></div></section><section class="landing-group" id="plugin-native"><h2>界面与原生</h2><p class="cat-desc">原生界面改写、页签、整页接管、声明式组件、dex / so 与后台定时</p><div class="landing-grid"><a class="landing-card" href="../plugin/native-ui.html"><h3>原生界面改写与页签</h3><p>contributes.ui 全能力：底部页签、定位控件、改 16 种属性、插入/替换/移除/移动控件、悬浮图片、换图标、整页接管与完整示例。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/native.html"><h3>原生插件开发指南</h3><p>带 dex/so 的原生插件：manifest.native、入口类契约（v1 invoke + v2 静态方法）、:plugin 进程模型、构建、安全红线、后台任务/定时/启动事件。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/bluefish.html"><h3>实战：蓝色大肥鱼全解</h3><p>官方示例插件 com.aff.bluefish 逐文件拆解：清单、JS 主题、Canvas 自绘、main.js、设置链路、安装验证与改造指南。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a></div></section><section class="landing-group" id="plugin-ship"><h2>生命周期与排错</h2><p class="cat-desc">安装启停权限、审核红线、报错排查与常见问答</p><div class="landing-grid"><a class="landing-card" href="../plugin/lifecycle.html"><h3>生命周期与权限</h3><p>插件从导入、校验、安装、钩子、启停、运行到卸载的流程；云端开关与远程下架；崩溃兜底；权限模型。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/review.html"><h3>安全与审核规范</h3><p>静态扫描拒装符号表、运行时类加载拦截、权限最小化、注入与界面改写注意、发布前自查清单。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a><a class="landing-card" href="../plugin/troubleshoot.html"><h3>报错与排查 + FAQ</h3><p>安装/运行/桥错误码/原生定时排错、页面接管与插槽排错、常见问答（原 FAQ 并入）、取日志与反馈。</p><span class="sc-go">阅读<span aria-hidden="true">→</span></span></a></div></section>
 </article>
 
     </main>

@@ -177,41 +177,32 @@ DEV_SUBS = [
 
 # ── 开发 · 插件开发：子分类
 PLUGIN_SUBS = [
-    ("plugin-start", "开始", "插件是什么、5 分钟跑通、示例逐行讲、扩展点地图与全量参考", [
+    ("plugin-start", "开始", "插件是什么、边界在哪、5 分钟跑通、全量速查", [
         ("插件机制概览", "plugin/overview.html"),
-        ("扩展点地图与插件宪法", "plugin/extend-map.html"),
-        ("全量参考：参数 · API · 事件", "plugin/reference.html"),
-        ("扩展能力总览（对标 Blockbench）", "plugin/extend.html"),
         ("5 分钟做一个插件", "plugin/quickstart.html"),
-        ("实战：蓝色大肥鱼全解", "plugin/bluefish.html"),
-        ("通用协议联动（网页 ↔ App）", "plugin/links.html"),
-        ("示例插件逐行讲", "plugin/sample.html"),
+        ("全量参考：参数 · API · 事件", "plugin/reference.html"),
     ]),
-    ("plugin-pkg", "清单与包", "manifest 每个字段、目录结构与文件引用规则", [
-        ("插件清单规范", "plugin/manifest.html"),
-        ("目录结构与文件引用", "plugin/package.html"),
+    ("plugin-pkg", "清单与包", "manifest 每个字段、contributes 全表、目录结构与打包发布", [
+        ("插件清单与包结构", "plugin/manifest.html"),
+        ("打包与发布", "plugin/publish.html"),
     ]),
-    ("plugin-web", "网页插件与能力", "JS 能力桥全量接口、实战脚本、主题包、内容包、页面注入", [
+    ("plugin-web", "网页与能力", "能力桥全量接口、宿主 JS 运行时、主题、内容包、页面注入", [
         ("插件 API 参考", "plugin/api.html"),
         ("宿主 JS 运行时（AFF）", "plugin/host-script.html"),
-        ("能力实战手册", "plugin/cookbook.html"),
-        ("主题包规范（全局生效）", "plugin/theme.html"),
+        ("主题包规范（全局 + 自绘背景）", "plugin/theme.html"),
         ("内容包与插件数据", "plugin/content.html"),
         ("页面注入指南", "plugin/inject.html"),
+        ("通用协议联动（网页 ↔ App）", "plugin/links.html"),
     ]),
-    ("plugin-native", "原生插件", "dex / so、原生界面改写、入口契约、后台任务、定时与事件钩子", [
+    ("plugin-native", "界面与原生", "原生界面改写、页签、整页接管、声明式组件、dex / so 与后台定时", [
         ("原生界面改写与页签", "plugin/native-ui.html"),
         ("原生插件开发指南", "plugin/native.html"),
-        ("后台任务、定时与事件钩子", "plugin/background.html"),
+        ("实战：蓝色大肥鱼全解", "plugin/bluefish.html"),
     ]),
-    ("plugin-life", "生命周期", "安装、启停、权限、崩溃、卸载", [
+    ("plugin-ship", "生命周期与排错", "安装启停权限、审核红线、报错排查与常见问答", [
         ("生命周期与权限", "plugin/lifecycle.html"),
-    ]),
-    ("plugin-ship", "发布与排错", "打包发布、审核红线、报错排查、常见问题", [
-        ("打包与发布", "plugin/publish.html"),
         ("安全与审核规范", "plugin/review.html"),
-        ("报错与排查", "plugin/troubleshoot.html"),
-        ("插件开发 FAQ", "plugin/faq.html"),
+        ("报错与排查 + FAQ", "plugin/troubleshoot.html"),
     ]),
 ]
 

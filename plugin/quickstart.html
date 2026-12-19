@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>5 分钟做一个插件 · AshenFlame Foundry 文档</title>
-<meta name="description" content="从零做一个能用的网页插件：建目录、写 manifest.json、写入口页调用 window.AFFPlugin、打包 zip、导入手机验证，再逐步加站点、主题与内容包。">
+<meta name="description" content="从零做便签插件：建目录、写 manifest、写入口页调 AFFPlugin、打包 zip、导入验证；示例四合一逐文件拆解与下一步。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/quickstart.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="5 分钟做一个插件">
-<meta property="og:description" content="从零做一个能用的网页插件：建目录、写 manifest.json、写入口页调用 window.AFFPlugin、打包 zip、导入手机验证，再逐步加站点、主题与内容包。">
+<meta property="og:description" content="从零做便签插件：建目录、写 manifest、写入口页调 AFFPlugin、打包 zip、导入验证；示例四合一逐文件拆解与下一步。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/quickstart.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "5 分钟做一个插件", "description": "从零做一个能用的网页插件：建目录、写 manifest.json、写入口页调用 window.AFFPlugin、打包 zip、导入手机验证，再逐步加站点、主题与内容包。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/quickstart.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "开始", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-start"}, {"@type": "ListItem", "position": 5, "name": "5 分钟做一个插件", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/quickstart.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "5 分钟做一个插件", "description": "从零做便签插件：建目录、写 manifest、写入口页调 AFFPlugin、打包 zip、导入验证；示例四合一逐文件拆解与下一步。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/quickstart.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "开始", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-start"}, {"@type": "ListItem", "position": 5, "name": "5 分钟做一个插件", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/quickstart.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -368,49 +368,38 @@
 <summary class="nav-sub">开始</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/overview.html">插件机制概览</a>
-<a class="nav-link nav-leaf" href="../plugin/extend-map.html">扩展点地图与插件宪法</a>
-<a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
-<a class="nav-link nav-leaf" href="../plugin/extend.html">扩展能力总览（对标 Blockbench）</a>
 <a class="nav-link nav-leaf is-active" href="../plugin/quickstart.html">5 分钟做一个插件</a>
-<a class="nav-link nav-leaf" href="../plugin/bluefish.html">实战：蓝色大肥鱼全解</a>
-<a class="nav-link nav-leaf" href="../plugin/links.html">通用协议联动（网页 ↔ App）</a>
-<a class="nav-link nav-leaf" href="../plugin/sample.html">示例插件逐行讲</a>
+<a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-pkg">
 <summary class="nav-sub">清单与包</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单规范</a>
-<a class="nav-link nav-leaf" href="../plugin/package.html">目录结构与文件引用</a>
+<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单与包结构</a>
+<a class="nav-link nav-leaf" href="../plugin/publish.html">打包与发布</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-web">
-<summary class="nav-sub">网页插件与能力</summary>
+<summary class="nav-sub">网页与能力</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/api.html">插件 API 参考</a>
 <a class="nav-link nav-leaf" href="../plugin/host-script.html">宿主 JS 运行时（AFF）</a>
-<a class="nav-link nav-leaf" href="../plugin/cookbook.html">能力实战手册</a>
-<a class="nav-link nav-leaf" href="../plugin/theme.html">主题包规范（全局生效）</a>
+<a class="nav-link nav-leaf" href="../plugin/theme.html">主题包规范（全局 + 自绘背景）</a>
 <a class="nav-link nav-leaf" href="../plugin/content.html">内容包与插件数据</a>
 <a class="nav-link nav-leaf" href="../plugin/inject.html">页面注入指南</a>
+<a class="nav-link nav-leaf" href="../plugin/links.html">通用协议联动（网页 ↔ App）</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-native">
-<summary class="nav-sub">原生插件</summary>
+<summary class="nav-sub">界面与原生</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/native-ui.html">原生界面改写与页签</a>
 <a class="nav-link nav-leaf" href="../plugin/native.html">原生插件开发指南</a>
-<a class="nav-link nav-leaf" href="../plugin/background.html">后台任务、定时与事件钩子</a>
-</div></details>
-<details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-life">
-<summary class="nav-sub">生命周期</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../plugin/lifecycle.html">生命周期与权限</a>
+<a class="nav-link nav-leaf" href="../plugin/bluefish.html">实战：蓝色大肥鱼全解</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-ship">
-<summary class="nav-sub">发布与排错</summary>
+<summary class="nav-sub">生命周期与排错</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../plugin/publish.html">打包与发布</a>
+<a class="nav-link nav-leaf" href="../plugin/lifecycle.html">生命周期与权限</a>
 <a class="nav-link nav-leaf" href="../plugin/review.html">安全与审核规范</a>
-<a class="nav-link nav-leaf" href="../plugin/troubleshoot.html">报错与排查</a>
-<a class="nav-link nav-leaf" href="../plugin/faq.html">插件开发 FAQ</a>
+<a class="nav-link nav-leaf" href="../plugin/troubleshoot.html">报错与排查 + FAQ</a>
 </div></details>
 </div></details>
 </details>
@@ -441,7 +430,7 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-start">开始</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">5 分钟做一个插件</span></nav>
 <article class="doc">
 <h1>5 分钟做一个插件</h1>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#need">开始前准备</a><a href="#dir">第 1 步：建目录</a><a href="#manifest">第 2 步：写 manifest.json</a><a href="#page">第 3 步：写入口页</a><a href="#zip">第 4 步：打包 zip</a><a href="#install">第 5 步：导入手机验证</a><a href="#more">继续加：界面 / 主题 / 设置 / 导出</a><a href="#next">下一步</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#need">开始前准备</a><a href="#dir">第 1 步：建目录</a><a href="#manifest">第 2 步：写 manifest.json</a><a href="#page">第 3 步：写入口页 assets/index.html</a><a href="#zip">第 4 步：打包 zip</a><a href="#install">第 5 步：导入手机验证</a><a href="#more">继续加：界面 / 主题 / 设置 / 导出</a><a href="#sample">示例插件：四合一怎么拆</a><a href="#next">下一步</a></div></details>
 <p class="lead">目标：做一个「便签」插件——能保存文字、弹出宿主提示、复制到剪贴板、并把内容存成下载目录里的文件。全程只用到 HTML + JavaScript。</p>
 
 <div class="plain-talk"><span class="pt-k">说人话</span><p>做一个插件就是建一个文件夹：放一个说明文件 manifest.json，再放一个网页文件 index.html。把文件夹压成 zip，传到手机从插件中心导入，首页就多出你的工具。</p></div>
@@ -568,25 +557,47 @@ python -c "import zipfile,os; z=zipfile.ZipFile('../my-note-plugin.zip','w',zipf
     <code>{ "page": "*", "find": { "text": "工具箱" }, "set": { "text": "我的工具箱" } }</code>；
     插入控件用 <code>"add": { "text": "我的按钮", "click": "url:https://example.com" }</code>。见 <a href="native-ui.html">原生界面改写</a>。</li>
   <li><b>宿主脚本（AFF）</b>：manifest 写 <code>"script": "main.js"</code>，脚本里 <code>AFF.on('export_after', fn)</code> 订阅事件、<code>AFF.registerService(name, fn)</code> 注册服务、<code>AFF.provide(point, id, title, desc)</code> 插条目。见 <a href="host-script.html">宿主 JS 运行时</a>。</li>
-  <li><b>设置页加项目</b>：manifest 写 <code>"settings": [{ "key": "glow", "title": "发光描边", "type": "switch", "default": true }]</code>，设置页「插件设置」里就出现开关；脚本用 <code>AFF.getSetting('glow','true')</code> 读值。见 <a href="host-script.html#settings">设置项</a>。</li>
+  <li><b>设置页加项目</b>：manifest 写 <code>"settings": [{ "key": "glow", "title": "发光描边", "type": "switch", "default": true }]</code>，插件设置页与设置页「插件设置」里就出现开关；脚本用 <code>AFF.getSetting('glow','true')</code> 读值。见 <a href="host-script.html#settings">设置项</a>。</li>
   <li><b>主题自绘背景</b>：主题 JSON 写 <code>"backdrop": "themes/backdrop.html"</code>，用 CSS / Canvas / SVG 画背景与动画，盖在所有页面最上层且不挡触摸。见 <a href="theme.html#backdrop">主题自绘</a>。</li>
   <li><b>导出过程切入</b>：脚本里 <code>AFF.on('export_grid', fn)</code> 用 <code>AFF.readFile / writeFile</code> 改 OBJ / MTL，<code>AFF.on('export_texture', fn)</code> 用 <code>AFF.writeBase64</code> 覆盖贴图，<code>AFF.on('export_options', fn)</code> 返回 <code>{opts}</code> 改写内核选项。见 <a href="host-script.html#export">导出过程切入</a>。</li>
   <li><b>站点</b>：已经写在 <code>contributes.sites</code>，首页「在线工具」里能看到；<code>cat</code> 不填默认 <code>w_sinc</code>。</li>
   <li><b>主题包</b>：放 <code>themes/seed.json</code>，在 manifest 加 <code>"theme": {"file":"themes/seed.json","name":"我的主题"}</code>，导入后在插件中心选它，整个应用界面跟着变。字段见 <a href="theme.html">主题包规范</a>。</li>
   <li><b>内容包</b>：放 <code>data/notes.json</code>，manifest 里写 <code>"content":[{"key":"notes","title":"便签模板","file":"data/notes.json"}]</code>，页面里用 <code>pluginAssetRead('data/notes.json')</code> 读出来。见 <a href="content.html">内容包与插件数据</a>。</li>
   <li><b>页面注入</b>：<code>"inject":[{"pages":["web:*"],"css":"inject/a.css","js":"inject/a.js"}]</code> 可改其它 WebView 页面的样式/行为。见 <a href="inject.html">页面注入指南</a>。</li>
+  <li><b>整页接管</b>：<code>"pages":[{"target":"ExportActivity","entry":"pages/override.html","mode":"override"}]</code> 把某个内置界面换成自己的网页；停用 / 卸载 / 云控下架立即回落原生。见 <a href="reference.html#pages">页面接管</a>。</li>
+  <li><b>插槽与组件</b>：<code>contributes.slots</code> 带 <code>component</code> JSON 可往首页 / 关于 / 年度总结 / 设置页插原生渲染的卡片、按钮、进度条等。见 <a href="reference.html#slots">插槽与声明式组件</a>。</li>
+</ul>
+
+<h2 id="sample">示例插件：四合一怎么拆</h2>
+<p>仓库里的 <code>plugin-sample/</code>（成品 zip：<code>产物/plugin-sample-fourinone.zip</code>，12 个文件）把主要声明式能力放进了同一个包，可直接导入手机看效果：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>文件</th><th>演示什么</th></tr></thead>
+<tbody>
+<tr><td><code>manifest.json</code></td><td>tools（网页工具卡）、sites（站点）、theme + themes（两套主题）、content（内容包）、inject、settings（5 种控件）、tabs、icons、navIcons、pages（接管 ExportActivity）、slots（home.header 组件）、script</td></tr>
+<tr><td><code>assets/index.html</code></td><td>入口页：调用 <code>storageSet/Get</code>、<code>toast</code>、<code>copy</code>、<code>share</code>、<code>notify</code>、<code>getInfo</code>、<code>theme</code>，并跟随主题色</td></tr>
+<tr><td><code>pages/override.html</code></td><td>页面接管用的替换页</td></tr>
+<tr><td><code>main.js</code></td><td><code>AFF.defineSetting</code> 动态设置项、<code>AFF.registerService</code>、<code>AFF.provideComponent</code>、<code>install_after / uninstall_before / permission_before</code> 钩子</td></tr>
+<tr><td><code>themes/seed.json</code> / <code>themes/festival.json</code></td><td>普通示例主题 / 新春节庆覆盖（festival 对象）</td></tr>
+<tr><td><code>data/tutorial.json</code></td><td>内容包，用 <code>pluginAssetRead('data/tutorial.json')</code> 读取</td></tr>
+<tr><td><code>icons/*.svg</code></td><td>底部导航（全部 / 免费）、首页功能图标、插件页签图标</td></tr>
+<tr><td><code>inject/sample.css</code> / <code>sample.js</code></td><td>只作用于插件页（<code>pages:["plugin"]</code>）的注入</td></tr>
+</tbody>
+</table></div>
+<ul>
+  <li>改造成自己的插件：复制整个 <code>plugin-sample/</code> 目录 → 改 <code>id</code>（必须唯一，否则会当成覆盖安装）、<code>name</code>、<code>version</code>、<code>author</code> → 保留需要的 <code>contributes</code> 段、删掉不要的 → 改页面与脚本 → 按第 4 步重新打包导入。</li>
+  <li>完整逐段拆解（含 JS 主题、Canvas 自绘背景、导出切入、设置链路）见 <a href="bluefish.html">实战：蓝色大肥鱼全解</a>。</li>
 </ul>
 
 <h2 id="next">下一步</h2>
 <ul>
-  <li>把示例插件从头看一遍：<a href="sample.html">示例插件逐行讲</a>。</li>
   <li>想一次看满全部扩展点：<a href="bluefish.html">实战：蓝色大肥鱼全解</a>（主题令牌 + Canvas 自绘 + 设置项 + 导出切入 + 插槽 + 服务）。</li>
-  <li>要调宿主更多能力：<a href="cookbook.html">能力实战手册</a>；完整方法表：<a href="api.html">插件 API 参考</a>。</li>
+  <li>字段、插槽、事件、钩子、错误码一页查全：<a href="reference.html">全量参考</a>。</li>
+  <li>要调宿主更多能力：<a href="api.html">插件 API 参考</a>（每个桥方法带示例）。</li>
   <li>要写原生代码（dex / so）：<a href="native.html">原生插件开发指南</a>。</li>
 </ul>
 </article>
     </main>
-    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/extend.html"><span>上一页</span>扩展能力总览（对标 Blockbench）</a><a class="pager-next" href="../plugin/bluefish.html"><span>下一页</span>实战：蓝色大肥鱼全解</a></nav>
+    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/overview.html"><span>上一页</span>插件机制概览</a><a class="pager-next" href="../plugin/reference.html"><span>下一页</span>全量参考：参数 · API · 事件</a></nav>
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
@@ -596,7 +607,7 @@ python -c "import zipfile,os; z=zipfile.ZipFile('../my-note-plugin.zip','w',zipf
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#need">开始前准备</a><a href="#dir">第 1 步：建目录</a><a href="#manifest">第 2 步：写 manifest.json</a><a href="#page">第 3 步：写入口页</a><a href="#zip">第 4 步：打包 zip</a><a href="#install">第 5 步：导入手机验证</a><a href="#more">继续加：界面 / 主题 / 设置 / 导出</a><a href="#next">下一步</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#need">开始前准备</a><a href="#dir">第 1 步：建目录</a><a href="#manifest">第 2 步：写 manifest.json</a><a href="#page">第 3 步：写入口页 assets/index.html</a><a href="#zip">第 4 步：打包 zip</a><a href="#install">第 5 步：导入手机验证</a><a href="#more">继续加：界面 / 主题 / 设置 / 导出</a><a href="#sample">示例插件：四合一怎么拆</a><a href="#next">下一步</a></details>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

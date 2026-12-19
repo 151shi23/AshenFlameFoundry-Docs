@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>插件 API 参考 · AshenFlame Foundry 文档</title>
-<meta name="description" content="插件页可用的 window.AFFPlugin 全量能力：信息、存储、文件、分享、通知、网络、确认框、后台任务、定时任务、宿主工具、插件互调、设备信息与云控读取。">
+<meta name="description" content="window.AFFPlugin 36 个桥方法全量说明与可复制示例：信息/主题/节庆、存储、文件、网络、宿主工具、插件互调、后台任务定时、数据目录、云控与错误码。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="插件 API 参考">
-<meta property="og:description" content="插件页可用的 window.AFFPlugin 全量能力：信息、存储、文件、分享、通知、网络、确认框、后台任务、定时任务、宿主工具、插件互调、设备信息与云控读取。">
+<meta property="og:description" content="window.AFFPlugin 36 个桥方法全量说明与可复制示例：信息/主题/节庆、存储、文件、网络、宿主工具、插件互调、后台任务定时、数据目录、云控与错误码。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "插件 API 参考", "description": "插件页可用的 window.AFFPlugin 全量能力：信息、存储、文件、分享、通知、网络、确认框、后台任务、定时任务、宿主工具、插件互调、设备信息与云控读取。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "网页插件与能力", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-web"}, {"@type": "ListItem", "position": 5, "name": "插件 API 参考", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "插件 API 参考", "description": "window.AFFPlugin 36 个桥方法全量说明与可复制示例：信息/主题/节庆、存储、文件、网络、宿主工具、插件互调、后台任务定时、数据目录、云控与错误码。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "网页与能力", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-web"}, {"@type": "ListItem", "position": 5, "name": "插件 API 参考", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -368,49 +368,38 @@
 <summary class="nav-sub">开始</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/overview.html">插件机制概览</a>
-<a class="nav-link nav-leaf" href="../plugin/extend-map.html">扩展点地图与插件宪法</a>
-<a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
-<a class="nav-link nav-leaf" href="../plugin/extend.html">扩展能力总览（对标 Blockbench）</a>
 <a class="nav-link nav-leaf" href="../plugin/quickstart.html">5 分钟做一个插件</a>
-<a class="nav-link nav-leaf" href="../plugin/bluefish.html">实战：蓝色大肥鱼全解</a>
-<a class="nav-link nav-leaf" href="../plugin/links.html">通用协议联动（网页 ↔ App）</a>
-<a class="nav-link nav-leaf" href="../plugin/sample.html">示例插件逐行讲</a>
+<a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-pkg">
 <summary class="nav-sub">清单与包</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单规范</a>
-<a class="nav-link nav-leaf" href="../plugin/package.html">目录结构与文件引用</a>
+<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单与包结构</a>
+<a class="nav-link nav-leaf" href="../plugin/publish.html">打包与发布</a>
 </div></details>
 <details class="nav-subgroup has-active" data-nav-key="sub:dev/plugin/plugin-web" open>
-<summary class="nav-sub">网页插件与能力</summary>
+<summary class="nav-sub">网页与能力</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf is-active" href="../plugin/api.html">插件 API 参考</a>
 <a class="nav-link nav-leaf" href="../plugin/host-script.html">宿主 JS 运行时（AFF）</a>
-<a class="nav-link nav-leaf" href="../plugin/cookbook.html">能力实战手册</a>
-<a class="nav-link nav-leaf" href="../plugin/theme.html">主题包规范（全局生效）</a>
+<a class="nav-link nav-leaf" href="../plugin/theme.html">主题包规范（全局 + 自绘背景）</a>
 <a class="nav-link nav-leaf" href="../plugin/content.html">内容包与插件数据</a>
 <a class="nav-link nav-leaf" href="../plugin/inject.html">页面注入指南</a>
+<a class="nav-link nav-leaf" href="../plugin/links.html">通用协议联动（网页 ↔ App）</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-native">
-<summary class="nav-sub">原生插件</summary>
+<summary class="nav-sub">界面与原生</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/native-ui.html">原生界面改写与页签</a>
 <a class="nav-link nav-leaf" href="../plugin/native.html">原生插件开发指南</a>
-<a class="nav-link nav-leaf" href="../plugin/background.html">后台任务、定时与事件钩子</a>
-</div></details>
-<details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-life">
-<summary class="nav-sub">生命周期</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../plugin/lifecycle.html">生命周期与权限</a>
+<a class="nav-link nav-leaf" href="../plugin/bluefish.html">实战：蓝色大肥鱼全解</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-ship">
-<summary class="nav-sub">发布与排错</summary>
+<summary class="nav-sub">生命周期与排错</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../plugin/publish.html">打包与发布</a>
+<a class="nav-link nav-leaf" href="../plugin/lifecycle.html">生命周期与权限</a>
 <a class="nav-link nav-leaf" href="../plugin/review.html">安全与审核规范</a>
-<a class="nav-link nav-leaf" href="../plugin/troubleshoot.html">报错与排查</a>
-<a class="nav-link nav-leaf" href="../plugin/faq.html">插件开发 FAQ</a>
+<a class="nav-link nav-leaf" href="../plugin/troubleshoot.html">报错与排查 + FAQ</a>
 </div></details>
 </div></details>
 </details>
@@ -438,82 +427,162 @@
   </aside>
   <div class="content-col">
     <main class="content" id="content">
-<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-web">网页插件与能力</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">插件 API 参考</span></nav>
+<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-web">网页与能力</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">插件 API 参考</span></nav>
 <article class="doc">
 <h1>插件 API 参考</h1>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#init">怎么用</a><a href="#basic">基础信息与存储</a><a href="#device">文件 / 分享 / 通知 / 系统</a><a href="#net">网络</a><a href="#host">宿主能力与插件互调</a><a href="#jobs">后台任务与定时</a><a href="#files">插件专属数据目录</a><a href="#cloud">云控读取</a><a href="#native">原生插件入口</a><a href="#limits">带上限与限制</a></div></details>
-<p class="lead">插件页里用 <code>window.AFFPlugin</code> 调宿主能力。所有方法同步返回（JS 桥线程执行），失败返回错误码 JSON。按场景查的可复制脚本见 <a href="cookbook.html">能力实战手册</a>。</p>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#init">怎么用</a><a href="#basic">基础信息与存储</a><a href="#device">文件 / 分享 / 通知 / 系统</a><a href="#net">网络请求</a><a href="#host">宿主能力与插件互调</a><a href="#jobs">后台任务与定时</a><a href="#files">插件专属数据目录</a><a href="#cloud">云控读取</a><a href="#native">原生插件入口</a><a href="#limits">带上限与限制</a></div></details>
+<p class="lead">插件页里用 <code>window.AFFPlugin</code> 调宿主能力。共 36 个桥方法，全部同步返回（JS 桥线程执行），失败返回错误码 JSON。可复制的场景脚本并入本页各节的示例；插槽、钩子、事件等清单侧字段见 <a href="reference.html">全量参考</a>。</p>
 
+<div class="plain-talk"><span class="pt-k">说人话</span><p>插件页里用 window.AFFPlugin 调宿主能力，方法都是同步的；按「要做什么」找到对应那一节，抄示例改参数即可。</p></div>
 <h2 id="init">怎么用</h2>
 <pre><code>var info = JSON.parse(window.AFFPlugin.getInfo());
 window.AFFPlugin.storageSet('note', 'hello');
 window.AFFPlugin.toast('已保存');
-var tools = JSON.parse(window.AFFPlugin.hostTools());</code></pre>
-<p>页面还会收到宿主推送的 <code>window.__AFF_THEME__ = {dark:true, accent:'#rrggbb'}</code>，可在自己的页面里跟随深浅色。</p>
+var tools = JSON.parse(window.AFFPlugin.hostTools());
+
+// 统一处理结果
+function call(fn) {
+  var r = fn();
+  if (typeof r === 'string') { try { r = JSON.parse(r); } catch (e) { r = { ok: false, code: 'BAD_JSON' }; } }
+  if (r && r.ok === false) console.warn('调用失败', r.code || r.error);
+  return r;
+}</code></pre>
+<p>页面还会收到宿主推送的 <code>window.__AFF_THEME__ = {dark, accent, gilt, bg, flow, onAccent, festival, style, …}</code>（整套节庆令牌），可在自己的页面里跟随深浅色与节庆主题；切换时派发 DOM 事件 <code>affthemechange</code>。主题包 HTML 里还可以直接用注入的 CSS 变量 <code>--aff-accent / --aff-gilt / --aff-bg / --aff-ink / --aff-on-accent</code> 等（见 <a href="theme.html#festival">主题包规范</a>）。</p>
+<div class="callout"><b>base64 小工具</b>：<code>btoa(unescape(encodeURIComponent(str)))</code> 把中文文本安全转成 base64；读回时用 <code>decodeURIComponent(escape(atob(b64)))</code>。</div>
 
 <h2 id="basic">基础信息与存储</h2>
-<div class="table-wrap"><div class="table-wrap"><table>
+<div class="table-wrap"><table>
 <thead><tr><th>方法</th><th>权限</th><th>说明</th></tr></thead>
 <tbody>
 <tr><td><code>getInfo()</code></td><td>无</td><td>返回 JSON 字符串：<code>{ok,id,name,version,theme}</code></td></tr>
-<tr><td><code>theme()</code></td><td>无</td><td>返回当前主题：<code>{dark,accent,text,bg}</code>；选了主题包时 accent 用主题色并带 <code>pluginTheme</code></td></tr>
+<tr><td><code>theme()</code></td><td>无</td><td>返回当前主题：<code>{dark,accent,text,bg,pluginTheme?,festival,style,gilt,giltHi,flow,onAccent,intensity,petal,motif,window}</code>；选了主题包时 accent 用主题色并带 <code>pluginTheme</code></td></tr>
+<tr><td><code>festival()</code></td><td>无</td><td>当前节庆令牌（与 theme() 同源但多一个 <code>ok</code>）</td></tr>
+<tr><td><code>festivalOn(ev, cb)</code></td><td>无</td><td>订阅节庆切换：<code>ev</code> 写 <code>'change'</code>，<code>cb</code> 是页面上的函数名（宿主调 <code>window.__affFestival(tokens, cb)</code>）；返回 boolean</td></tr>
+<tr><td><code>festivalSet(json)</code></td><td><code>storage.write</code></td><td>临时覆盖节庆令牌（JSON 字符串，空串清除），只在本次进程有效、不改云控；返回 boolean</td></tr>
+<tr><td><code>festivalIntensity(v)</code></td><td><code>storage.write</code></td><td>临时改节庆强度 0–150，<code>-1</code> 取消覆盖；返回 boolean</td></tr>
+<tr><td><code>hostState()</code></td><td>无</td><td>宿主当前功能页状态：<code>{ok,alive,foreground,lastActivity,lastAt,fresh}</code>，供探测插件自检</td></tr>
 <tr><td><code>storageGet(key)</code></td><td>无</td><td>返回 JSON 字符串：<code>{ok,value}</code>（不存在时 value 为 null）</td></tr>
-<tr><td><code>storageSet(key, value)</code></td><td>无</td><td>写入插件自己的偏好（<code>aff_plugin_&lt;id&gt;</code>），返回 boolean</td></tr>
+<tr><td><code>storageSet(key, value)</code></td><td>无</td><td>写入插件自己的偏好（<code>aff_plugin_&lt;flagId&gt;</code>），返回 boolean</td></tr>
 <tr><td><code>storageRemove(key)</code></td><td>无</td><td>删除一个键，返回 boolean</td></tr>
 <tr><td><code>toast(msg)</code></td><td>无</td><td>宿主风格提示</td></tr>
 <tr><td><code>confirm(title, message)</code></td><td>无</td><td>宿主风格确认框，同步返回 <code>{"ok":true,"value":true|false}</code>（最长等 600 秒）</td></tr>
 <tr><td><code>log(msg)</code></td><td>无</td><td>写 logcat，tag 为 <code>MwPlugin:&lt;id&gt;</code></td></tr>
 </tbody>
-</table></div></div>
+</table></div>
+<pre><code>// 确认框（同步返回用户选择）
+var c = call(function () { return api.confirm('清空缓存', '确定清空本地缓存？'); });
+if (c.value) { /* 用户点确定 */ }
+
+// 节庆：读令牌 + 订阅切换
+var f = call(function () { return api.festival(); });
+document.documentElement.style.setProperty('--accent', f.accent);
+window.onFestival = function (tokens) { console.log('节庆切换', tokens.style, tokens.festival); };
+api.festivalOn('change', 'onFestival');</code></pre>
 
 <h2 id="device">文件 / 分享 / 通知 / 系统</h2>
-<div class="table-wrap"><div class="table-wrap"><table>
+<div class="table-wrap"><table>
 <thead><tr><th>方法</th><th>权限</th><th>说明</th></tr></thead>
 <tbody>
-<tr><td><code>pickFile(mime)</code></td><td><code>storage.read</code></td><td>系统文件选择器；返回 <code>{ok,name,size,base64}</code>（≤ 64MB，等待最长 600 秒）；取消返回 <code>{"ok":false,"code":"CANCELLED"}</code></td></tr>
-<tr><td><code>saveFile(name, base64)</code></td><td><code>storage.write</code></td><td>写 <code>Download/MinewaysMobile/插件/&lt;插件名&gt;/name</code>，<b>name 可带子目录</b>（如 <code>tex/a.png</code>），≤ 64MB；返回 <code>{ok,path,size}</code></td></tr>
+<tr><td><code>pickFile(mime)</code></td><td><code>storage.read</code></td><td>系统文件选择器（SAF）；返回 <code>{ok,name,size,base64}</code>（≤ 64 MB，等待最长 600 秒）；取消返回 <code>{"ok":false,"code":"CANCELLED"}</code></td></tr>
+<tr><td><code>saveFile(name, base64)</code></td><td><code>storage.write</code></td><td>写 <code>Download/MinewaysMobile/插件/&lt;插件名&gt;/name</code>，<b>name 可带子目录</b>（如 <code>tex/a.png</code>），≤ 64 MB；返回 <code>{ok,path,size}</code></td></tr>
 <tr><td><code>share(text)</code></td><td><code>share</code></td><td>系统分享文本，返回 boolean</td></tr>
 <tr><td><code>copy(text)</code></td><td><code>clipboard</code></td><td>写入剪贴板，返回 boolean</td></tr>
 <tr><td><code>clipboardGet()</code></td><td><code>clipboard</code></td><td>读取剪贴板文本（无内容返回空串）</td></tr>
-<tr><td><code>notify(title, body)</code></td><td><code>notify</code></td><td>独立通知渠道 <code>plugin_&lt;id&gt;</code>；每日最多 2000 条，超出返回 false</td></tr>
+<tr><td><code>notify(title, body)</code></td><td><code>notify</code></td><td>独立通知渠道 <code>plugin_&lt;flagId&gt;</code>；每日最多 2000 条，超出返回 false</td></tr>
 <tr><td><code>vibrate(ms)</code></td><td>无</td><td>振动 1–5000 毫秒，返回 boolean</td></tr>
 <tr><td><code>openUrl(url)</code></td><td>无</td><td>用系统浏览器打开 http/https/mailto/tel，返回 boolean</td></tr>
 <tr><td><code>deviceInfo()</code></td><td>无</td><td>返回 <code>{ok,model,brand,manufacturer,sdk,release,abis,versionName,versionCode,package,dark}</code></td></tr>
 </tbody>
-</table></div></div>
+</table></div>
+<pre><code>// 选文件 → 另存到下载目录子目录
+var f = call(function () { return api.pickFile('image/*'); });
+if (f.ok) {
+  var saved = call(function () { return api.saveFile('picked/' + f.name, f.base64); });
+  console.log(saved.path, saved.size);
+}
 
-<h2 id="net">网络</h2>
-<div class="table-wrap"><div class="table-wrap"><table>
+// 分享 / 剪贴板 / 通知 / 震动
+api.share('来自插件的文字');
+api.copy('要复制的内容');
+api.notify('同步完成', '已更新 12 条记录');
+api.vibrate(60);
+var text = api.clipboardGet();
+
+var t = call(function () { return api.theme(); });
+document.documentElement.style.background = t.bg;
+document.documentElement.style.color = t.text;
+document.documentElement.style.setProperty('--accent', t.accent);</code></pre>
+<p><code>pickFile(mime)</code> 的 mime 传 <code>*/*</code> 可选任意文件；传 <code>image/*</code>、<code>application/json</code> 等可过滤。JS 桥是同步调用，<code>pickFile</code> / <code>confirm</code> 在用户操作前会阻塞桥线程，这是正常的。</p>
+
+<h2 id="net">网络请求</h2>
+<p>需要 <code>network</code> 权限。支持 http / https，可带自定义请求头；响应与请求体上限 64 MB；连接超时 30 秒、读取超时 120 秒；自动跟随重定向。</p>
+<div class="table-wrap"><table>
 <thead><tr><th>方法</th><th>权限</th><th>说明</th></tr></thead>
 <tbody>
-<tr><td><code>fetch(url, method, body)</code></td><td><code>network</code></td><td>宿主代理转发，<b>http/https 均可</b>；连接 30 秒、读取 120 秒；响应 ≤ 64MB。返回 <code>{ok,status,body}</code>；错误返回 <code>{"ok":false,"code":"NETWORK"|"TOO_LARGE"|"ONLY_HTTP"}</code></td></tr>
+<tr><td><code>fetch(url, method, body)</code></td><td><code>network</code></td><td>宿主代理转发；返回 <code>{ok,status,body}</code>（code 为 2xx/3xx 时 ok 为 true）；错误返回 <code>{"ok":false,"code":"NETWORK"|"TOO_LARGE"|"ONLY_HTTP"}</code></td></tr>
 <tr><td><code>fetchWithHeaders(url, method, body, headersJson)</code></td><td><code>network</code></td><td>同上，追加自定义请求头，例如 <code>{"Authorization":"Bearer x","X-Api-Key":"..."}</code></td></tr>
 </tbody>
-</table></div></div>
+</table></div>
+<pre><code>// GET
+var g = call(function () { return api.fetch('https://httpbin.org/get', 'GET', ''); });
+if (g.ok) { var data = JSON.parse(g.body); }
+
+// POST JSON + 自定义请求头
+var body = JSON.stringify({ name: 'note', value: 1 });
+var h = JSON.stringify({ 'Authorization': 'Bearer YOUR_TOKEN', 'Content-Type': 'application/json' });
+var r = call(function () { return api.fetchWithHeaders('https://example.com/api', 'POST', body, h); });
+if (!r.ok) console.warn(r.code, r.error);</code></pre>
+<ul>
+  <li>响应是文本（UTF-8）；二进制请让服务端用 base64 返回。</li>
+  <li>请求头 JSON 的键值都会原样作为 HTTP 头；无效 JSON 会被忽略但不报错。</li>
+</ul>
 
 <h2 id="host">宿主能力与插件互调</h2>
-<div class="table-wrap"><div class="table-wrap"><table>
+<div class="table-wrap"><table>
 <thead><tr><th>方法</th><th>权限</th><th>说明</th></tr></thead>
 <tbody>
-<tr><td><code>hostTools()</code></td><td>无</td><td>列出宿主可用功能（本地功能注册表 + 内置 47 个本地功能）：<code>{ok,tools:[{key,title,desc,flag,source}]}</code></td></tr>
-<tr><td><code>openTool(key, argsJson)</code></td><td>无</td><td>打开宿主本地功能；<code>argsJson</code> 作为 Intent extras 合并。返回 <code>{ok}</code> 或 <code>NOT_FOUND / DISABLED</code></td></tr>
-<tr><td><code>callPlugin(pluginId, method, args)</code></td><td>无</td><td>经宿主中转调用其它插件的原生入口，返回其字符串结果</td></tr>
+<tr><td><code>hostTools()</code></td><td>无</td><td>列出宿主可用功能（本地功能注册表 + 内置本地功能）：<code>{ok,tools:[{key,title,desc,flag,source}]}</code></td></tr>
+<tr><td><code>openTool(key, argsJson)</code></td><td>无</td><td>打开宿主本地功能；<code>argsJson</code> 作为 Intent extras 合并。返回 <code>{ok}</code> 或 <code>BAD_KEY / NOT_FOUND / DISABLED / NO_INTENT</code></td></tr>
+<tr><td><code>callPlugin(pluginId, method, args)</code></td><td>无</td><td>经宿主中转调用其它插件的原生入口，返回其字符串结果；失败返回 <code>BAD_ID / NOT_FOUND / DISABLED</code></td></tr>
 </tbody>
-</table></div></div>
+</table></div>
+<pre><code>// 1) 列出宿主可用功能，key 可直接传给 openTool
+var list = call(function () { return api.hostTools(); });
+console.log(list.tools.map(function (x) { return x.key + ' · ' + x.title; }).join('
+'));
+
+// 2) 打开宿主功能（带 Intent extras）
+var r1 = call(function () { return api.openTool('export', null); });
+if (r1 && r1.code === 'NOT_FOUND') console.warn('该功能当前不可用');
+call(function () { return api.openTool('storage', '{"from":"plugin"}'); });
+
+// 3) 调另一个插件的原生入口
+var r2 = api.callPlugin('com.example.other', 'ping', 'hello');</code></pre>
+<p>常见 key：<code>export</code>（存档转模型）、<code>plaza</code>（资源广场）、<code>storage</code>（存储中心）、<code>plugin_center</code>（插件中心）等；以 <code>hostTools()</code> 实际返回为准。用系统浏览器打开外部链接用 <code>openUrl(url)</code>。</p>
 
 <h2 id="jobs">后台任务与定时</h2>
-<div class="table-wrap"><div class="table-wrap"><table>
+<p>两个方法都要求插件带 <code>native.service</code>（原生插件），否则返回 <code>NO_NATIVE</code>。方法名与参数会原样传给原生入口的 <code>invoke(method, args)</code>。</p>
+<div class="table-wrap"><table>
 <thead><tr><th>方法</th><th>权限</th><th>说明</th></tr></thead>
 <tbody>
 <tr><td><code>submitJob(title, method, args)</code></td><td>无</td><td>提交任务中心；后台调用原生入口，单次 300 秒；返回 <code>{ok,id}</code> 或 <code>NO_NATIVE / JOB_DENIED</code></td></tr>
-<tr><td><code>schedule(intervalMin, method, args)</code></td><td>无</td><td>注册定时任务（最小 15 分钟，开机重排）；返回 <code>{ok,id}</code> 或 <code>NO_NATIVE</code></td></tr>
+<tr><td><code>schedule(intervalMin, method, args)</code></td><td>无</td><td>注册定时任务（最小 15 分钟，钳到 15；开机与覆盖安装后自动重排）；返回 <code>{ok,id}</code> 或 <code>NO_NATIVE</code></td></tr>
 <tr><td><code>unschedule(id)</code></td><td>无</td><td>取消定时任务，返回 boolean</td></tr>
 </tbody>
-</table></div></div>
+</table></div>
+<pre><code>// 后台任务：进入任务中心，能看到进度、结果、取消
+var job = call(function () { return api.submitJob('整理缓存', 'rebuildIndex', '{"force":true}'); });
+if (job.ok) console.log('任务 id', job.id);
+
+// 定时任务（分钟）
+var s = call(function () { return api.schedule(60, 'heartbeat', ''); });
+if (s.ok) api.storageSet('sched_id', s.id);
+call(function () { return api.unschedule(s.id); });</code></pre>
+<p>任务在「关于 → 快捷入口 → 任务中心」查看；取消是协作式的（原生调用返回后才标记已取消）。完整机制与限制见 <a href="native.html#background">原生插件开发指南 · 后台任务与定时</a>。</p>
 
 <h2 id="files">插件专属数据目录</h2>
-<p>位置 <code>Android/data/com.mineways/files/plugin_data/&lt;flagId&gt;/</code>，无需权限，可建子目录，单文件 ≤ 64MB，不设总配额。</p>
-<div class="table-wrap"><div class="table-wrap"><table>
+<p>位置 <code>Android/data/com.mineways/files/plugin_data/&lt;flagId&gt;/</code>，无需权限，可建子目录，单文件 ≤ 64 MB，不设总配额；随插件卸载一起清空。包内只读文件用 <code>pluginAssetRead</code>。</p>
+<div class="table-wrap"><table>
 <thead><tr><th>方法</th><th>说明</th></tr></thead>
 <tbody>
 <tr><td><code>pluginWriteFile(relPath, base64)</code></td><td>写入文件（自动建父目录）；返回 <code>{ok,size}</code></td></tr>
@@ -522,15 +591,30 @@ var tools = JSON.parse(window.AFFPlugin.hostTools());</code></pre>
 <tr><td><code>pluginListFiles()</code></td><td>递归列出文件：<code>{ok,files:[{path,size}]}</code>（最多 5000 条）</td></tr>
 <tr><td><code>pluginDeleteFile(relPath)</code></td><td>删除文件或目录，返回 boolean</td></tr>
 </tbody>
-</table></div></div>
+</table></div>
+<pre><code>// 包内只读文件
+var a = call(function () { return api.pluginAssetRead('data/tutorial.json'); });
+if (a.ok) { var json = JSON.parse(decodeURIComponent(escape(atob(a.base64)))); }
+
+// 数据目录读写（中文安全 base64）
+function toB64(str) { return btoa(unescape(encodeURIComponent(str))); }
+function fromB64(b64) { return decodeURIComponent(escape(atob(b64))); }
+call(function () { return api.pluginWriteFile('state/settings.json', toB64(JSON.stringify({ lang: 'zh' }))); });
+var r = call(function () { return api.pluginReadFile('state/settings.json'); });
+if (r.ok) { var st = JSON.parse(fromB64(r.base64)); }
+call(function () { return api.pluginDeleteFile('state/old.json'); });</code></pre>
+<p>更多示例与规则见 <a href="content.html">内容包与插件数据</a>。</p>
 
 <h2 id="cloud">云控读取</h2>
-<div class="table-wrap"><div class="table-wrap"><table>
+<div class="table-wrap"><table>
 <thead><tr><th>方法</th><th>说明</th></tr></thead>
 <tbody>
 <tr><td><code>cloudGet(key)</code></td><td>只允许读取 <code>plugin_&lt;flagId&gt;_*</code> 前缀的键（<code>flagId</code> 是 id 把非字母数字换成下划线），否则返回 <code>{"ok":false,"code":"PERM_DENIED"}</code>；读到空返回空串</td></tr>
 </tbody>
-</table></div></div>
+</table></div>
+<pre><code>// 读取自己前缀的云控键（plugin_&lt;flagId&gt;_*）
+var v = api.cloudGet('plugin_com_example_mynote_banner');
+if (v) console.log('云端下发：', v);</code></pre>
 
 <h2 id="native">原生插件入口</h2>
 <pre><code>package com.example.nativeplug;
@@ -543,20 +627,21 @@ public final class Entry {
     }
 }</code></pre>
 <ul>
-  <li>清单里写 <code>native.service</code> 为该类全名，dex 放在插件根目录（<code>classes.dex</code> 或 <code>plugin.dex</code>），so 放 <code>libs/</code> 并在 <code>native.libs</code> 声明。</li>
-  <li>类加载器拒绝 <code>com.mineways.*</code> 宿主包；只允许加载插件自己目录下的 so。</li>
-  <li>入口类也可响应事件：<code>event:app_start</code>（应用启动）、任务与定时调用的自定义 <code>method</code>。</li>
+  <li>清单里写 <code>native.service</code> 为该类全名，dex 放在插件根目录（<code>classes.dex</code>、<code>plugin.dex</code> 或根目录任意 <code>*.dex</code>），so 放 <code>lib/</code> 并在 <code>native.libs</code> 声明。</li>
+  <li>类加载器拒绝 <code>com.mineways.*</code> 宿主包；只允许加载插件自己目录下的 <code>lib/</code>。</li>
+  <li>入口类还可实现 v2 的 <code>onLoad / onEvent / onProvideSlots / onRegisterServices</code>；完整契约见 <a href="native.html">原生插件开发指南</a>。</li>
 </ul>
 
 <h2 id="limits">带上限与限制</h2>
 <ul>
-  <li>单次传输 ≤ 64MB；<code>fetch</code> 支持 http/https，单次响应 ≤ 64MB；通知每日 2000 条。</li>
+  <li>单次传输 ≤ 64 MB；<code>fetch</code> 支持 http/https，单次响应 ≤ 64 MB；通知每日 2000 条；数据目录列表最多 5000 条。</li>
   <li>原生调用单次超时 300 秒（连接 30 秒）；崩溃 5 分钟内 3 次自动停用。</li>
   <li>桥方法都在后台线程同步执行，不要在页面里并发狂调；<code>confirm</code> / <code>pickFile</code> 会阻塞等待用户操作。</li>
+  <li>插件被停用 / 云控关闭 / 下架时页面立即失效；错误码全表见 <a href="reference.html#codes">全量参考 · 错误码</a>。</li>
 </ul>
 </article>
     </main>
-    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/package.html"><span>上一页</span>目录结构与文件引用</a><a class="pager-next" href="../plugin/host-script.html"><span>下一页</span>宿主 JS 运行时（AFF）</a></nav>
+    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/publish.html"><span>上一页</span>打包与发布</a><a class="pager-next" href="../plugin/host-script.html"><span>下一页</span>宿主 JS 运行时（AFF）</a></nav>
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
@@ -566,7 +651,7 @@ public final class Entry {
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#init">怎么用</a><a href="#basic">基础信息与存储</a><a href="#device">文件 / 分享 / 通知 / 系统</a><a href="#net">网络</a><a href="#host">宿主能力与插件互调</a><a href="#jobs">后台任务与定时</a><a href="#files">插件专属数据目录</a><a href="#cloud">云控读取</a><a href="#native">原生插件入口</a><a href="#limits">带上限与限制</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#init">怎么用</a><a href="#basic">基础信息与存储</a><a href="#device">文件 / 分享 / 通知 / 系统</a><a href="#net">网络请求</a><a href="#host">宿主能力与插件互调</a><a href="#jobs">后台任务与定时</a><a href="#files">插件专属数据目录</a><a href="#cloud">云控读取</a><a href="#native">原生插件入口</a><a href="#limits">带上限与限制</a></details>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

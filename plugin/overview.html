@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>插件机制概览 · AshenFlame Foundry 文档</title>
-<meta name="description" content="插件系统已实现：网页功能、站点合集、主题包、内容包、注入、宿主能力桥、后台任务、定时任务、原生 dex/so 与插件互调；最高自由度扩展。">
+<meta name="description" content="插件系统全貌：内核与壳层唯一硬边界、19 类扩展点地图、三种编写形态、安装与运行模型、最高自由度能力矩阵、数值上限与上手路线。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/overview.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="插件机制概览">
-<meta property="og:description" content="插件系统已实现：网页功能、站点合集、主题包、内容包、注入、宿主能力桥、后台任务、定时任务、原生 dex/so 与插件互调；最高自由度扩展。">
+<meta property="og:description" content="插件系统全貌：内核与壳层唯一硬边界、19 类扩展点地图、三种编写形态、安装与运行模型、最高自由度能力矩阵、数值上限与上手路线。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/overview.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "插件机制概览", "description": "插件系统已实现：网页功能、站点合集、主题包、内容包、注入、宿主能力桥、后台任务、定时任务、原生 dex/so 与插件互调；最高自由度扩展。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/overview.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "开始", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-start"}, {"@type": "ListItem", "position": 5, "name": "插件机制概览", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/overview.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "插件机制概览", "description": "插件系统全貌：内核与壳层唯一硬边界、19 类扩展点地图、三种编写形态、安装与运行模型、最高自由度能力矩阵、数值上限与上手路线。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/overview.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "开始", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-start"}, {"@type": "ListItem", "position": 5, "name": "插件机制概览", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/overview.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -368,49 +368,38 @@
 <summary class="nav-sub">开始</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf is-active" href="../plugin/overview.html">插件机制概览</a>
-<a class="nav-link nav-leaf" href="../plugin/extend-map.html">扩展点地图与插件宪法</a>
-<a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
-<a class="nav-link nav-leaf" href="../plugin/extend.html">扩展能力总览（对标 Blockbench）</a>
 <a class="nav-link nav-leaf" href="../plugin/quickstart.html">5 分钟做一个插件</a>
-<a class="nav-link nav-leaf" href="../plugin/bluefish.html">实战：蓝色大肥鱼全解</a>
-<a class="nav-link nav-leaf" href="../plugin/links.html">通用协议联动（网页 ↔ App）</a>
-<a class="nav-link nav-leaf" href="../plugin/sample.html">示例插件逐行讲</a>
+<a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-pkg">
 <summary class="nav-sub">清单与包</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单规范</a>
-<a class="nav-link nav-leaf" href="../plugin/package.html">目录结构与文件引用</a>
+<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单与包结构</a>
+<a class="nav-link nav-leaf" href="../plugin/publish.html">打包与发布</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-web">
-<summary class="nav-sub">网页插件与能力</summary>
+<summary class="nav-sub">网页与能力</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/api.html">插件 API 参考</a>
 <a class="nav-link nav-leaf" href="../plugin/host-script.html">宿主 JS 运行时（AFF）</a>
-<a class="nav-link nav-leaf" href="../plugin/cookbook.html">能力实战手册</a>
-<a class="nav-link nav-leaf" href="../plugin/theme.html">主题包规范（全局生效）</a>
+<a class="nav-link nav-leaf" href="../plugin/theme.html">主题包规范（全局 + 自绘背景）</a>
 <a class="nav-link nav-leaf" href="../plugin/content.html">内容包与插件数据</a>
 <a class="nav-link nav-leaf" href="../plugin/inject.html">页面注入指南</a>
+<a class="nav-link nav-leaf" href="../plugin/links.html">通用协议联动（网页 ↔ App）</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-native">
-<summary class="nav-sub">原生插件</summary>
+<summary class="nav-sub">界面与原生</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/native-ui.html">原生界面改写与页签</a>
 <a class="nav-link nav-leaf" href="../plugin/native.html">原生插件开发指南</a>
-<a class="nav-link nav-leaf" href="../plugin/background.html">后台任务、定时与事件钩子</a>
-</div></details>
-<details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-life">
-<summary class="nav-sub">生命周期</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../plugin/lifecycle.html">生命周期与权限</a>
+<a class="nav-link nav-leaf" href="../plugin/bluefish.html">实战：蓝色大肥鱼全解</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-ship">
-<summary class="nav-sub">发布与排错</summary>
+<summary class="nav-sub">生命周期与排错</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../plugin/publish.html">打包与发布</a>
+<a class="nav-link nav-leaf" href="../plugin/lifecycle.html">生命周期与权限</a>
 <a class="nav-link nav-leaf" href="../plugin/review.html">安全与审核规范</a>
-<a class="nav-link nav-leaf" href="../plugin/troubleshoot.html">报错与排查</a>
-<a class="nav-link nav-leaf" href="../plugin/faq.html">插件开发 FAQ</a>
+<a class="nav-link nav-leaf" href="../plugin/troubleshoot.html">报错与排查 + FAQ</a>
 </div></details>
 </div></details>
 </details>
@@ -441,89 +430,134 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-start">开始</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">插件机制概览</span></nav>
 <article class="doc">
 <h1>插件机制概览</h1>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#what">插件能做什么</a><a href="#kinds">扩展形态</a><a href="#how">安装与运行模型</a><a href="#freedom">最高自由度能力矩阵</a><a href="#boundary">仍然保留的硬边界</a><a href="#limits">数值上限</a><a href="#start">从哪开始</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#what">插件能做什么</a><a href="#constitution">内核与壳层：唯一硬边界</a><a href="#kinds">扩展形态与扩展点地图</a><a href="#how">安装与运行模型</a><a href="#freedom">最高自由度能力矩阵</a><a href="#boundary">仍然保留的硬边界</a><a href="#limits">数值上限</a><a href="#start">从哪开始</a></div></details>
 <p class="lead">插件系统已经在应用里开放（入口：关于 → 快捷入口 → 插件中心）。设计目标是「能力上限极大、自由度最高」：除篡改宿主完整性的少数核心外，插件几乎能做子应用能做的一切。</p>
 
-<div class="plain-talk"><span class="pt-k">说人话</span><p>插件就是一个小 zip 包：放一个清单文件和网页（或 dex/so 原生代码），导入后工具箱里就多出你的功能入口、站点、主题，甚至能改宿主页面、跑后台任务、定时执行，不用改 App 也不用等发版。</p></div>
+<div class="plain-talk"><span class="pt-k">说人话</span><p>插件就是一个小 zip 包：放一个清单文件和网页（或 dex/so 原生代码），导入后工具箱里就多出你的功能入口、站点、主题，甚至能改宿主界面、整页接管页面、跑后台任务，不用改 App 也不用等发版；唯一不能碰的是云控、更新闸门、签名和解密核心。</p></div>
 <h2 id="what">插件能做什么</h2>
 <ul>
   <li>在首页多出工具卡（点开是插件自己的网页，HTML/CSS/JS/WebGL 全开放）。</li>
   <li>在在线工具里多出站点；在插件中心提供主题包；附带任意内容包数据。</li>
-  <li>用 <code>window.AFFPlugin</code> 调宿主 40+ 能力：文件、网络、剪贴板、通知、确认框、宿主工具、设备信息、插件数据目录等。</li>
+  <li>用 <code>window.AFFPlugin</code> 调宿主 36 个能力：文件、网络、剪贴板、通知、确认框、宿主工具、设备信息、插件数据目录等。</li>
   <li>带 <code>dex/so</code> 的原生插件在独立 <code>:plugin</code> 进程运行，可提交后台任务、注册定时任务、接收启动事件。</li>
   <li>CSS/JS 注入全部 WebView 页面；主题包全局生效；元数据覆盖可改宿主条目标题与描述。</li>
+  <li>直接改原生界面：控件改字改色改尺寸、插按钮、盖悬浮图、加底部页签；<b>整页接管</b>任意非保护页面；往 Compose 页面的插槽里放原生渲染的声明式组件。</li>
+  <li>参与管理流程：安装 / 卸载前后、未捕获异常、申请系统权限前后都能挂钩子。</li>
 </ul>
 
-<h2 id="kinds">扩展形态</h2>
-<div class="table-wrap"><div class="table-wrap"><table>
-<thead><tr><th>形态</th><th>在清单里写</th><th>效果</th></tr></thead>
+<h2 id="constitution">内核与壳层：唯一硬边界</h2>
+<p>先看边界，再看能力。判断标准只有一条：<b>改坏了会不会影响宿主完整性与用户安全</b>。会 → 内核，永远不能碰；不会 → 壳层，应该开放。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>层</th><th>内容</th><th>插件能不能碰</th></tr></thead>
 <tbody>
-<tr><td>网页功能</td><td><code>contributes.tools</code></td><td>首页工具卡 + 关于页快捷入口；点开进入插件页（带来源条）</td></tr>
-<tr><td>站点合集</td><td><code>contributes.sites</code></td><td>在线工具列表新增站点</td></tr>
-<tr><td>主题包</td><td><code>contributes.theme</code></td><td>插件中心选择后<b>全局生效</b>：色板、圆角、间距、字体、玻璃、卡片样式</td></tr>
-<tr><td>内容包</td><td><code>contributes.content</code></td><td>数据文件供插件读取（<code>pluginReadFile</code>）</td></tr>
-<tr><td>页面注入</td><td><code>contributes.inject</code></td><td>CSS / JS 注入插件页与 16 个宿主 WebView 页（<code>web:*</code>）</td></tr>
-<tr><td>元数据覆盖</td><td><code>contributes.overrides</code></td><td>覆盖内置/插件条目的标题与描述</td></tr>
-<tr><td>原生能力</td><td><code>native</code> + dex/so</td><td>独立进程执行；可接后台任务、定时任务、启动钩子、插件互调</td></tr>
+<tr><td><b>内核</b></td><td>云控（CloudFlags / 云端配置）、更新闸门、APK 签名、网易与 KGM 解密核心、权限模型的最终裁决</td><td><b>永远不能</b>：静态扫描拒装 + 运行时类加载器拦截 + 宿主侧判定</td></tr>
+<tr><td><b>壳层</b></td><td>界面与主题、首页与页签、功能入口、任意页面与控件、设置页、导出流程、插件页、站点、内容包、注入、原生服务、页面接管、管理钩子</td><td>可以，且按下面的扩展点接入</td></tr>
 </tbody>
-</table></div></div>
+</table></div>
+<ol>
+  <li><b>云控不可覆盖、不可剔除</b>：插件（含原生 dex / so）不能读取、修改、拦截云控逻辑，也不能引用宿主云控类（<code>com.mineways.*</code> 被类加载器拦截）。</li>
+  <li><b>可以不「适配」云控，但必须「服从」云控</b>：插件可以完全不读云控下发的参数；但云控的<b>强制关闭 / 停用 / 下架 / 总开关</b>由宿主在每次能力调用前判定，不依赖插件配合。</li>
+  <li><b>停用即失效</b>：用户停用或云控停用后，插件页、页签、<code>ui</code> 规则、<code>icons</code>、悬浮层、页面接管、插槽条目、主题令牌、主题自绘背景、设置项、JS 运行时、原生入口、服务注册、管理钩子全部立即失效。</li>
+  <li><b>云控下架是删除</b>：命中 <code>plugin_block</code> 的插件会被删除目录、清数据、记入本地黑名单，不会自动回来。</li>
+  <li><b>原生入口同样受限</b>：<code>:plugin</code> 进程调用前会检查启用状态，被停用 / 下架时返回 <code>ERROR: DISABLED</code>。</li>
+</ol>
+
+<h2 id="kinds">扩展形态与扩展点地图</h2>
+<p>宿主开放的扩展点全部已实现，按「声明方式」分四类。每类给接入方式与对应章节。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>扩展点</th><th>位置 / 能力</th><th>接入方式</th><th>详见</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><b>网页功能</b></td><td>首页工具卡 + 关于页快捷入口，点开是插件自己的网页</td><td><code>contributes.tools</code> + <code>entry</code></td><td><a href="quickstart.html">5 分钟做一个插件</a></td></tr>
+<tr><td>2</td><td><b>站点合集</b></td><td>在线工具列表新增站点</td><td><code>contributes.sites</code></td><td><a href="manifest.html#contrib">清单规范</a></td></tr>
+<tr><td>3</td><td><b>主题包</b></td><td>全局色板 / 圆角 / 字体 / 玻璃、首页区块重排、外部背景图、页签强调色、节庆覆盖；可放多套</td><td><code>contributes.theme / themes</code></td><td><a href="theme.html">主题包规范</a></td></tr>
+<tr><td>4</td><td><b>主题自绘背景</b></td><td>CSS / Canvas / SVG / WebGL 自己画背景与动画，盖在最上层且不挡触摸</td><td>主题 JSON 写 <code>"backdrop"</code></td><td><a href="theme.html#backdrop">主题自绘</a></td></tr>
+<tr><td>5</td><td><b>内容包</b></td><td>随包分发的只读数据文件 + 插件专属可写数据目录</td><td><code>contributes.content</code> / <code>pluginWriteFile</code> 等</td><td><a href="content.html">内容包与插件数据</a></td></tr>
+<tr><td>6</td><td><b>页面注入</b></td><td>CSS / JS 注入插件页与 16 个宿主 WebView 页（<code>web:*</code>）</td><td><code>contributes.inject</code></td><td><a href="inject.html">页面注入指南</a></td></tr>
+<tr><td>7</td><td><b>原生界面改写</b></td><td>任意 View 页面的控件改 16 种属性、换图、悬浮贴图、插入 / 替换 / 移除 / 移动控件</td><td><code>contributes.ui</code></td><td><a href="native-ui.html">原生界面改写</a></td></tr>
+<tr><td>8</td><td><b>底部导航页签</b></td><td>内置页签之后追加插件页签（最多 4 个），图标支持 SVG / 图片 / URL</td><td><code>contributes.tabs</code></td><td><a href="native-ui.html#tabs">页签</a></td></tr>
+<tr><td>9</td><td><b>功能 / 导航图标</b></td><td>按标题换首页功能图标、按页签名换底部导航图标</td><td><code>contributes.icons</code> / <code>navIcons</code></td><td><a href="reference.html#icons">图标定义</a></td></tr>
+<tr><td>10</td><td><b>UI 插槽与声明式组件</b></td><td>首页 / 关于 / 年度总结 / 设置页预埋插槽，组件 JSON 由宿主原生 Compose 渲染</td><td><code>contributes.slots[].component</code> / <code>AFF.provideComponent</code></td><td><a href="reference.html#slots">插槽与组件</a></td></tr>
+<tr><td>11</td><td><b>页面接管</b></td><td>把任意非保护页面整页替换成插件网页；停用 / 卸载 / 云控下架即回落原生</td><td><code>contributes.pages</code></td><td><a href="reference.html#pages">页面接管</a></td></tr>
+<tr><td>12</td><td><b>设置页插件项</b></td><td>插件设置页 + 设置页「插件设置」分组，8 种控件，值持久保存</td><td><code>contributes.settings</code> / <code>AFF.defineSetting</code></td><td><a href="host-script.html#settings">设置项</a></td></tr>
+<tr><td>13</td><td><b>宿主 JS 运行时（AFF）</b></td><td>隐藏 WebView 里跑插件脚本：事件、服务、设置项、导出切入、沙箱文件、主题令牌</td><td><code>manifest.script</code></td><td><a href="host-script.html">宿主 JS 运行时</a></td></tr>
+<tr><td>14</td><td><b>导出过程切入</b></td><td><code>export_options</code> 改写选项串、<code>export_grid</code> 改写 OBJ/MTL、<code>export_texture</code> 覆盖贴图</td><td>同步事件 + <code>AFF.readFile / writeFile / writeBase64</code></td><td><a href="host-script.html#export">导出过程切入</a></td></tr>
+<tr><td>15</td><td><b>服务注册表</b></td><td>具名服务供其它插件、设置页按钮、插槽动作、界面插入控件按名调用</td><td><code>AFF.registerService</code> / <code>onRegisterServices</code></td><td><a href="host-script.html#services">服务</a></td></tr>
+<tr><td>16</td><td><b>管理流程钩子</b></td><td><code>install_before/after</code>、<code>uninstall_before/after</code>、<code>crash</code>、<code>permission_before/result</code></td><td><code>AFF.on(事件, fn)</code></td><td><a href="reference.html#hooks">管理流程钩子</a></td></tr>
+<tr><td>17</td><td><b>通用协议联动</b></td><td>网页通过 <code>aff://&lt;插件id&gt;/&lt;action&gt;</code> 唤起 App，插件自检状态后回调</td><td><code>contributes.links</code></td><td><a href="links.html">通用协议联动</a></td></tr>
+<tr><td>18</td><td><b>网页能力桥</b></td><td>插件页 <code>window.AFFPlugin</code> 36 个方法（存储、文件、网络、通知、任务、定时、宿主工具、数据目录、节庆…）</td><td>插件自己的 <code>entry</code> 页面</td><td><a href="api.html">插件 API 参考</a></td></tr>
+<tr><td>19</td><td><b>原生插件 v2</b></td><td><code>:plugin</code> 独立进程：<code>onLoad / onEvent / onProvideSlots / onRegisterServices / invoke</code>，后台任务、定时、启动事件</td><td><code>native.service</code> + 包内 dex/so</td><td><a href="native.html">原生插件开发指南</a></td></tr>
+</tbody>
+</table></div>
+
+<h3>三种编写形态，能力对等</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>形态</th><th>写什么</th><th>能做什么</th><th>适合</th></tr></thead>
+<tbody>
+<tr><td><b>声明式</b></td><td>JSON 预制字段（<code>contributes.*</code>、主题令牌、设置项、组件 JSON）</td><td>换色、改文案、换图标、改控件、插入控件、页面接管、加插槽与组件、加设置项、加页签、内容包</td><td>不需要逻辑、装完就生效</td></tr>
+<tr><td><b>脚本式</b></td><td>JS：<code>manifest.script</code> 或主题 <code>script</code> / <code>backdrop</code>，跑在宿主隐藏 WebView 里</td><td>动态主题、自绘背景与动画、事件响应、导出切入改网格与贴图、服务提供、设置项读写、管理钩子、跨插件调用</td><td>需要计算、动画、流程介入</td></tr>
+<tr><td><b>原生式</b></td><td>dex / so：<code>manifest.native.service</code> 入口类</td><td>深度扩展、性能敏感、需要原生库；可提供插槽 / 服务 / 事件 / 后台任务 / 定时</td><td>重逻辑、JNI、复用已有 Java 代码</td></tr>
+</tbody>
+</table></div>
 
 <h2 id="how">安装与运行模型</h2>
 <ol class="steps">
-  <li><b>安装</b>：在插件中心点「导入插件（.zip）」，选包后做 sha256、敏感符号静态扫描、解压校验，通过才落盘。</li>
-  <li><b>运行（网页插件）</b>：主进程插件页用 WebView 加载 <code>file://</code> 入口页，通过 <code>window.AFFPlugin</code> 调用宿主能力。</li>
-  <li><b>运行（原生插件）</b>：在独立 <code>:plugin</code> 进程里加载 dex/so，宿主用 AIDL 调用；插件崩溃不影响主应用。</li>
+  <li><b>安装</b>：在插件中心点「导入插件（.zip）」，选包后做 sha256、敏感符号静态扫描、解压校验，通过才落盘到 <code>files/plugins/&lt;flagId&gt;/</code>。</li>
+  <li><b>运行（网页插件）</b>：主进程插件页用 WebView 以 <code>file://</code> 加载入口页，通过 <code>window.AFFPlugin</code> 调用宿主能力。</li>
+  <li><b>运行（原生插件）</b>：在独立 <code>:plugin</code> 进程里用受限 <code>DexClassLoader</code> 加载 dex/so，宿主用 AIDL 调用；插件崩溃不影响主应用。</li>
   <li><b>管控</b>：插件系统可被云端关闭、单插件可被云端停用、命中的插件会被远程下架清理。</li>
 </ol>
 
 <h2 id="freedom">最高自由度能力矩阵</h2>
-<div class="table-wrap"><div class="table-wrap"><table>
+<div class="table-wrap"><table>
 <thead><tr><th>能力面</th><th>插件能做什么</th></tr></thead>
 <tbody>
-<tr><td>自定义界面</td><td>任意 HTML/CSS/JS：ES module、localStorage、WebGL、Canvas、音视频，file:// 全权限加载</td></tr>
-<tr><td>宿主能力桥</td><td><code>window.AFFPlugin</code> 40+ 方法：存储、文件读写、HTTP(S)、请求头、剪贴板、通知、确认框、宿主工具、插件互调、设备信息、振动、打开链接、主题</td></tr>
-<tr><td>原生代码</td><td>任意 dex + so（JNI/OpenCV/FFmpeg/自研引擎），独立进程，AIDL 调用，单次 300 秒</td></tr>
-<tr><td>后台与定时</td><td>任务中心提交（进度/结果/取消/通知）；定时任务最小 15 分钟，开机自动重排；启动事件 <code>event:app_start</code></td></tr>
-<tr><td>注入宿主页面</td><td>CSS/JS 注入插件页 + 全部 16 个内置 WebView 宿主页（在线工具、Blockbench、OpenCut、皮肤工作室、粒子、蓝图等）</td></tr>
-<tr><td>改宿主外观</td><td>主题包全局覆盖：色板、圆角、间距、字体、字号、玻璃、卡片样式、图标着色；<b>主题自绘背景</b>（HTML / JS / Canvas 动画）</td></tr>
-<tr><td>改宿主原生界面</td><td><code>contributes.ui</code>：任意页面任意控件改 16 种属性、换图、悬浮贴图、<b>控件旁插入新控件</b>（<code>add</code>）、绑定点击动作</td></tr>
-<tr><td>改宿主设置页</td><td><code>contributes.settings</code> / <code>AFF.defineSetting</code>：设置页「插件设置」分组出现开关 / 选项 / 输入框 / 按钮</td></tr>
-<tr><td>改宿主条目</td><td><code>overrides</code> 覆盖标题与描述（云控优先级更高）</td></tr>
-<tr><td>扩展点插槽</td><td><code>slot:home.bottom</code> / <code>slot:about.bottom</code> / <code>slot:settings.extra</code> / <code>slot:global.bottom</code> / <code>slot:&lt;Activity&gt;.bottom</code></td></tr>
-<tr><td>事件、服务与导出切入</td><td><code>AFF.on</code> 订阅 <code>app_start</code> / <code>export_before</code> / <code>export_after</code>；同步切入 <code>export_options</code> / <code>export_grid</code> / <code>export_texture</code> 改写选项、OBJ/MTL 与贴图；<code>AFF.registerService</code> 注册服务</td></tr>
-<tr><td>联动宿主功能</td><td><code>hostTools()</code> 查询宿主可用功能；<code>openTool(key, extras)</code> 直接打开并传参</td></tr>
-<tr><td>插件互调</td><td><code>callPlugin(id, method, args)</code> 经宿主中转调用其它插件原生入口</td></tr>
-<tr><td>自由数据与文件</td><td>插件专属数据目录可建子目录、读写、列目录、删除（64MB/文件）；SAF 选文件 64MB；写公共下载目录（含子目录）64MB</td></tr>
-<tr><td>自由网络</td><td><code>fetch</code> / <code>fetchWithHeaders</code>：http/https 均可、自定义请求头、响应 64MB</td></tr>
+<tr><td>自定义界面</td><td>任意 HTML/CSS/JS：ES module、localStorage、Canvas、WebGL、音视频；插件页 WebView 开启 file 访问与跨域访问</td></tr>
+<tr><td>宿主能力桥</td><td><code>window.AFFPlugin</code> 36 个方法：存储、文件读写、HTTP(S)、请求头、剪贴板、通知、确认框、宿主工具、插件互调、设备信息、振动、打开链接、主题/节庆、数据目录</td></tr>
+<tr><td>原生代码</td><td>任意 dex + so（JNI/OpenCV/FFmpeg/自研引擎），独立进程，AIDL 调用，单次 300 秒；ABI 不设白名单</td></tr>
+<tr><td>后台与定时</td><td>任务中心提交（进度/结果/取消/通知）；定时任务最小 15 分钟，开机与覆盖安装自动重排；启动事件 <code>app_start</code></td></tr>
+<tr><td>注入宿主页面</td><td>CSS/JS 注入插件页 + 全部 16 个内置 WebView 宿主页（在线工具、Blockbench、OpenCut、皮肤工作室、Snowstorm、蓝图等）</td></tr>
+<tr><td>改宿主外观</td><td>主题包全局覆盖：色板、圆角、间距、字体、字号、玻璃、卡片样式、图标着色、首页重排、外部背景图；<b>主题自绘背景</b>（HTML / JS / Canvas 动画）；多套主题与节庆覆盖</td></tr>
+<tr><td>改宿主原生界面</td><td><code>contributes.ui</code>：任意 View 页面控件改 16 种属性、换图、悬浮贴图、插入 / 替换 / 移除 / 移动控件、绑定点击动作</td></tr>
+<tr><td>替换整页</td><td><code>contributes.pages</code>：任意非保护页面整页接管为插件网页，支持优先级与 <code>enhance</code> 只登记</td></tr>
+<tr><td>Compose 页面加内容</td><td>插槽 + 声明式组件 JSON（card/text/button/row/image/progress/switch/spacer），宿主原生渲染并跟随主题</td></tr>
+<tr><td>参与管理流程</td><td><code>install_before</code> 拒绝 / 强制覆盖，<code>uninstall_before</code> 阻止卸载，<code>crash</code> 记录，<code>permission_before</code> 允许 / 拒绝 / 解释</td></tr>
+<tr><td>改宿主设置页</td><td>插件设置页（点插件卡片进入）+ 设置页「插件设置」分组：开关 / 选项 / 输入 / 数字 / 多行 / 滑杆 / 按钮 / 说明</td></tr>
+<tr><td>改宿主条目与图标</td><td><code>overrides</code> 覆盖标题与描述（云控优先）；<code>icons / navIcons / tabs[].icon</code> 支持 SVG、包内图片、外部 URL</td></tr>
+<tr><td>链路联动</td><td><code>contributes.links</code>：<code>aff://</code> 协议唤起、自检状态、白名单回调</td></tr>
+<tr><td>自由数据与文件</td><td>插件专属数据目录可建子目录、读写、列目录、删除（64 MB/文件）；SAF 选文件 64 MB；写公共下载目录（含子目录）64 MB</td></tr>
+<tr><td>自由网络</td><td><code>fetch</code> / <code>fetchWithHeaders</code>：http/https 均可、自定义请求头、响应 64 MB</td></tr>
 </tbody>
-</table></div></div>
+</table></div>
 
 <h2 id="boundary">仍然保留的硬边界</h2>
 <ul>
-  <li><b>不能碰宿主核心</b>：插件（含原生 dex）引用云控、更新闸门、签名伪装、解密核心的符号会被静态扫描直接拒装；即使漏了，运行时类加载器也会拒绝加载宿主包。</li>
+  <li><b>不能碰宿主核心</b>：插件（含原生 dex）引用云控、更新闸门、签名伪装、解密核心的符号会被静态扫描直接拒装；即使漏了，运行时类加载器也会拒绝加载 <code>com.mineways.*</code>。</li>
   <li><b>权限透明</b>：清单声明权限，能力桥每次调用复核；未声明的能力返回 <code>PERM_DENIED</code>。</li>
   <li><b>不绕过签名与更新</b>：插件不能修改 APK 签名、更新策略与更新闸门。</li>
+  <li><b>保护页面不可接管</b>：更新闸门、云控闸门、协议与登录类页面、插件中心 / 宿主 / 设置页、主界面在保护名单内，<code>contributes.pages</code> 无法替换。</li>
   <li><b>可停用可卸载</b>：停用后入口消失；卸载会清掉插件数据、定时任务与偏好。</li>
 </ul>
 
 <h2 id="limits">数值上限</h2>
 <ul>
   <li>包 2 GB、解压后 4 GB、20 万个文件；最多安装 500 个插件。</li>
-  <li>单次传输 64 MB；原生调用单次 300 秒（连接 30 秒）；通知每日 2000 条；定时最小 15 分钟；任务中心全局并发 2。</li>
+  <li>单次传输 64 MB；原生调用单次 300 秒（连接 30 秒）；通知每日 2000 条；定时最小 15 分钟；任务中心全局并发 2；脚本单次执行 5 秒。</li>
+  <li>清单 ≤ 1 MB；JS 脚本 / 主题文件 / 自绘背景 ≤ 512 KB；注入 CSS / JS 单文件 ≤ 8 MB；外部背景图 / 外部图标 2–30 MB。</li>
   <li>原生 ABI 不设白名单（由插件自带 so 与设备实际 ABI 决定）；插件专属数据目录不设总配额。</li>
 </ul>
 
 <h2 id="start">从哪开始</h2>
 <ul>
-  <li>第一次写插件先看 <a href="quickstart.html">5 分钟做一个插件</a>，再对照 <a href="sample.html">示例插件逐行讲</a> 与 <a href="bluefish.html">实战：蓝色大肥鱼全解</a>。</li>
-  <li>照着 <a href="manifest.html">插件清单规范</a> 写 <code>manifest.json</code>；目录规则见 <a href="package.html">目录结构与文件引用</a>。</li>
+  <li>第一次写插件先看 <a href="quickstart.html">5 分钟做一个插件</a>，再对照 <a href="bluefish.html">实战：蓝色大肥鱼全解</a>（主题 + 自绘 + 设置 + 导出 + 插槽全链路）。</li>
+  <li>字段、插槽、钩子、事件、错误码一页查全：<a href="reference.html">全量参考</a>。</li>
+  <li>照着 <a href="manifest.html">插件清单规范</a> 写 <code>manifest.json</code>；目录与路径规则见 <a href="manifest.html#tree">清单与包结构</a>。</li>
   <li>能力接口见 <a href="api.html">插件 API 参考</a>；生命周期与权限见 <a href="lifecycle.html">生命周期与权限</a>。</li>
   <li>打包和导入见 <a href="publish.html">打包与发布</a>；示例包在仓库的 <code>plugin-sample/</code>，成品 zip 在 <code>产物/plugin-sample-fourinone.zip</code>。</li>
   <li>有问题发邮件到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>。</li>
 </ul>
 </article>
     </main>
-    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/index.html"><span>上一页</span>插件开发</a><a class="pager-next" href="../plugin/extend-map.html"><span>下一页</span>扩展点地图与插件宪法</a></nav>
+    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/index.html"><span>上一页</span>插件开发</a><a class="pager-next" href="../plugin/quickstart.html"><span>下一页</span>5 分钟做一个插件</a></nav>
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
@@ -533,7 +567,7 @@
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#what">插件能做什么</a><a href="#kinds">扩展形态</a><a href="#how">安装与运行模型</a><a href="#freedom">最高自由度能力矩阵</a><a href="#boundary">仍然保留的硬边界</a><a href="#limits">数值上限</a><a href="#start">从哪开始</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#what">插件能做什么</a><a href="#constitution">内核与壳层：唯一硬边界</a><a href="#kinds">扩展形态与扩展点地图</a><a href="#how">安装与运行模型</a><a href="#freedom">最高自由度能力矩阵</a><a href="#boundary">仍然保留的硬边界</a><a href="#limits">数值上限</a><a href="#start">从哪开始</a></details>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

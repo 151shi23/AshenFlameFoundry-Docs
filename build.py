@@ -216,7 +216,7 @@ def nav_tree():
             {"id": "devdev", "title": "二次开发", "desc": "本地功能层、任务中心、统一 Kit 与主题令牌",
              "children": sub_nodes(DEV_SUBS)},
             {"id": "plugin", "title": "插件开发", "path": "plugin/index.html",
-             "desc": "已实现：网页功能、站点合集、主题包、内容包与受限注入；含清单规范、API 与安全边界。",
+             "desc": "已实现：网页功能、站点、主题与节庆、内容包、注入、能力桥、原生界面改写、整页接管、声明式组件、管理钩子与原生 dex/so；17 页，含全量参考与排错。",
              "children": sub_nodes(PLUGIN_SUBS)},
         ],
     }
@@ -760,7 +760,7 @@ LANDING = {
     "plugin": {
         "eyebrow": "开发 · 插件",
         "title": "插件开发",
-        "lead": "插件系统已实现：写一个 zip（manifest.json + 网页 / 数据），导入后给工具箱加功能、站点、主题或内容包。带 dex/so 的原生插件在独立进程运行。",
+        "lead": "写一个 zip（manifest.json + 网页 / 数据 / 可选 dex 与 so），导入后给工具箱加功能、站点、主题与节庆覆盖，改原生界面与控件，整页接管内置页面，往 Compose 插槽放声明式组件，并参与安装、卸载、崩溃、权限这些管理流程；原生插件在独立 :plugin 进程运行。",
         "cta": ("看插件机制概览", "plugin/overview.html"),
     },
 }
@@ -884,6 +884,10 @@ def build_static_pages():
             else:
                 html = html.replace("</h1>", "</h1>\n" + blk, 1)
         toc = list(pg.get("toc") or [])
+        if not toc:
+            # 未显式写 toc 的静态页：从正文的 h2 自动生成「本页目录」
+            toc = [(hid, strip_tags(htxt))
+                   for hid, htxt in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', html, flags=re.S)]
         if pg.get("chain"):
             items = "".join(f"<li><b>{mdcode(k)}</b>：{mdcode(v)}</li>" for k, v in pg["chain"])
             html += ('\n<h2 id="chain">和其他功能一起用</h2>\n'
@@ -1391,7 +1395,7 @@ AshenFlame Foundry（烬火工具箱）官方文档站点。覆盖 {len(TOOLS)} 
 | 开发 | 资源与收录 | 上架资源（投稿流程）、资源条目与协议字段、推荐收录在线网站 |
 | 开发 | 发版 | 版本发布流程、构建环境与编译、签名与证书管理 |
 | 开发 | 二次开发 | 新增 / 下架本地功能、接入任务中心、统一层 Kit、界面与主题令牌 |
-| 开发 | 插件开发 | 插件机制概览、清单规范、生命周期与权限、API 参考、打包发布、安全与审核规范 |
+| 开发 | 插件开发 | 机制概览、5 分钟上手、全量参考、清单与包结构、打包发布、API 参考、宿主 JS 运行时（AFF）、主题包（含节庆与自绘背景）、内容包、页面注入、协议联动、原生界面改写与页签、原生插件与后台定时、蓝色大肥鱼实战、生命周期与权限、安全与审核规范、报错排查 + FAQ |
 | 贡献 | 文档贡献 / 关于项目 | 贡献指南、写作规范、署名与许可、联系与反馈 |
 
 目录层级（大分类 → 小分类 → 子分类 → 页面）定义在 `structure.py`。
@@ -1482,7 +1486,13 @@ def clean_generated():
 
 
 def build_redirects():
-    """旧地址保持可访问：跳到新位置。"""
+    """旧地址保持可访问：跳到新位置。
+
+    含两类：
+    1) 教程合并：tutorials/ → start/；
+    2) 插件文档合并归档（24 → 17 页）：被合并的 7 个旧插件页跳到保留页的对应章节，
+       保证外部链接与搜索引擎收录不失效。
+    """
     p = ROOT / "tutorials" / "index.html"
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(f"""<!DOCTYPE html>
@@ -1494,6 +1504,38 @@ def build_redirects():
 <link rel="canonical" href="{SITE_URL}/start/index.html">
 </head><body>
 <p>「新手上路」与「实用教程」已合并为「教程」。如果页面没有自动跳转，<a href="../start/index.html">点这里继续</a>。</p>
+</body></html>
+""", encoding="utf-8")
+
+    merged = {
+        "plugin/extend-map.html": ("plugin/overview.html", "overview.html",
+                                   "「扩展点地图与插件宪法」已并入「插件机制概览」的「内核与壳层」与「扩展形态与扩展点地图」两节。"),
+        "plugin/extend.html": ("plugin/overview.html#freedom", "overview.html#freedom",
+                               "「扩展能力总览（对标 Blockbench）」已并入「插件机制概览」的能力矩阵与扩展点地图。"),
+        "plugin/package.html": ("plugin/manifest.html#tree", "manifest.html#tree",
+                                "「目录结构与文件引用」已并入「插件清单与包结构」的目录、路径与限制各节。"),
+        "plugin/sample.html": ("plugin/quickstart.html#sample", "quickstart.html#sample",
+                               "「示例插件逐行讲」已并入「5 分钟做一个插件」的「示例插件：四合一怎么拆」一节。"),
+        "plugin/cookbook.html": ("plugin/api.html", "api.html",
+                                 "「能力实战手册」的脚本示例已并入「插件 API 参考」各节。"),
+        "plugin/background.html": ("plugin/native.html#background", "native.html#background",
+                                   "「后台任务、定时与事件钩子」已并入「原生插件开发指南」的「后台任务、定时与事件钩子」一节。"),
+        "plugin/faq.html": ("plugin/troubleshoot.html#faq", "troubleshoot.html#faq",
+                            "「插件开发 FAQ」已并入「报错与排查 + FAQ」的「常见问答」一节。"),
+    }
+    for old, (target, href, note) in merged.items():
+        out = ROOT / old
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(f"""<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>页面已合并 · {SITE_NAME}</title>
+<meta http-equiv="refresh" content="0;url={href}">
+<link rel="canonical" href="{SITE_URL}/{target}">
+<meta name="robots" content="noindex">
+</head><body>
+<p>{note}如果页面没有自动跳转，<a href="{href}">点这里继续</a>。</p>
 </body></html>
 """, encoding="utf-8")
 

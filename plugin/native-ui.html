@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "原生界面改写与页签", "description": "插件/主题包改原生界面的全部手段：底部导航新页签、任意控件改文案与样式、任意位置悬浮图片、功能图标替换，以及云控边界。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/native-ui.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "原生插件", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-native"}, {"@type": "ListItem", "position": 5, "name": "原生界面改写与页签", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/native-ui.html"}]}, "keywords": ["插件 改 原生界面", "安卓 界面 自定义 插件", "底部导航 自定义 页签"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "原生界面改写与页签", "description": "contributes.ui 全能力：底部页签、定位控件、改 16 种属性、插入/替换/移除/移动控件、悬浮图片、换图标、整页接管与完整示例。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/native-ui.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "界面与原生", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-native"}, {"@type": "ListItem", "position": 5, "name": "原生界面改写与页签", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/native-ui.html"}]}, "keywords": ["插件 改 原生界面", "安卓 界面 自定义 插件", "底部导航 自定义 页签"]}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -368,49 +368,38 @@
 <summary class="nav-sub">开始</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/overview.html">插件机制概览</a>
-<a class="nav-link nav-leaf" href="../plugin/extend-map.html">扩展点地图与插件宪法</a>
-<a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
-<a class="nav-link nav-leaf" href="../plugin/extend.html">扩展能力总览（对标 Blockbench）</a>
 <a class="nav-link nav-leaf" href="../plugin/quickstart.html">5 分钟做一个插件</a>
-<a class="nav-link nav-leaf" href="../plugin/bluefish.html">实战：蓝色大肥鱼全解</a>
-<a class="nav-link nav-leaf" href="../plugin/links.html">通用协议联动（网页 ↔ App）</a>
-<a class="nav-link nav-leaf" href="../plugin/sample.html">示例插件逐行讲</a>
+<a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-pkg">
 <summary class="nav-sub">清单与包</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单规范</a>
-<a class="nav-link nav-leaf" href="../plugin/package.html">目录结构与文件引用</a>
+<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单与包结构</a>
+<a class="nav-link nav-leaf" href="../plugin/publish.html">打包与发布</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-web">
-<summary class="nav-sub">网页插件与能力</summary>
+<summary class="nav-sub">网页与能力</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/api.html">插件 API 参考</a>
 <a class="nav-link nav-leaf" href="../plugin/host-script.html">宿主 JS 运行时（AFF）</a>
-<a class="nav-link nav-leaf" href="../plugin/cookbook.html">能力实战手册</a>
-<a class="nav-link nav-leaf" href="../plugin/theme.html">主题包规范（全局生效）</a>
+<a class="nav-link nav-leaf" href="../plugin/theme.html">主题包规范（全局 + 自绘背景）</a>
 <a class="nav-link nav-leaf" href="../plugin/content.html">内容包与插件数据</a>
 <a class="nav-link nav-leaf" href="../plugin/inject.html">页面注入指南</a>
+<a class="nav-link nav-leaf" href="../plugin/links.html">通用协议联动（网页 ↔ App）</a>
 </div></details>
 <details class="nav-subgroup has-active" data-nav-key="sub:dev/plugin/plugin-native" open>
-<summary class="nav-sub">原生插件</summary>
+<summary class="nav-sub">界面与原生</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf is-active" href="../plugin/native-ui.html">原生界面改写与页签</a>
 <a class="nav-link nav-leaf" href="../plugin/native.html">原生插件开发指南</a>
-<a class="nav-link nav-leaf" href="../plugin/background.html">后台任务、定时与事件钩子</a>
-</div></details>
-<details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-life">
-<summary class="nav-sub">生命周期</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../plugin/lifecycle.html">生命周期与权限</a>
+<a class="nav-link nav-leaf" href="../plugin/bluefish.html">实战：蓝色大肥鱼全解</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-ship">
-<summary class="nav-sub">发布与排错</summary>
+<summary class="nav-sub">生命周期与排错</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../plugin/publish.html">打包与发布</a>
+<a class="nav-link nav-leaf" href="../plugin/lifecycle.html">生命周期与权限</a>
 <a class="nav-link nav-leaf" href="../plugin/review.html">安全与审核规范</a>
-<a class="nav-link nav-leaf" href="../plugin/troubleshoot.html">报错与排查</a>
-<a class="nav-link nav-leaf" href="../plugin/faq.html">插件开发 FAQ</a>
+<a class="nav-link nav-leaf" href="../plugin/troubleshoot.html">报错与排查 + FAQ</a>
 </div></details>
 </div></details>
 </details>
@@ -438,13 +427,13 @@
   </aside>
   <div class="content-col">
     <main class="content" id="content">
-<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-native">原生插件</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">原生界面改写与页签</span></nav>
+<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-native">界面与原生</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">原生界面改写与页签</span></nav>
 <article class="doc">
 <h1>原生界面改写与页签</h1>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#tabs">底部导航页签</a><a href="#page">页面怎么匹配</a><a href="#find">四步定位控件</a><a href="#text">改文字（Compose 生效）</a><a href="#set">能改哪些属性</a><a href="#add">插入新控件</a><a href="#image">悬浮图片</a><a href="#icons">替换功能图标</a><a href="#example">完整示例</a><a href="#bluefish">完整示例：蓝色大肥鱼</a><a href="#cloud">云控边界</a><a href="#limits">限制</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#tabs">底部导航页签</a><a href="#page">页面怎么匹配</a><a href="#find">四步定位控件</a><a href="#text">改文字（Compose 页面也生效）</a><a href="#set">能改哪些属性</a><a href="#add">在任意位置插入新控件</a><a href="#image">悬浮图片</a><a href="#icons">替换功能图标</a><a href="#example">完整示例</a><a href="#edit">移除、替换、移动控件</a><a href="#override">整页接管（contributes.pages）</a><a href="#bluefish">完整示例：蓝色大肥鱼</a><a href="#cloud">云控边界</a><a href="#limits">限制</a></div></details>
 <p class="lead">前面几篇讲的是网页层：插件页、CSS/JS 注入。这一篇讲另一半 —— 直接改应用自己的原生界面。两块能力都在 <code>contributes</code> 里声明，不需要写一行 Java。</p>
 
-<div class="plain-talk"><span class="pt-k">说人话</span><p>不只是网页：插件能往底部导航加页签，也能直接改应用里原生页面的字、颜色、尺寸和显隐，还能在任意位置盖一张图。</p></div>
+<div class="plain-talk"><span class="pt-k">说人话</span><p>不只是网页：插件能往底部导航加页签，改应用里原生页面的字、颜色、尺寸和显隐，能插按钮、替换或摘掉控件，能在任意位置盖图，还能把整个内置页面换成自己的网页。</p></div>
 <h2 id="tabs">底部导航页签</h2>
 <p>写 <code>contributes.tabs</code>，装好后重启应用，底部导航会在内置 5 个页签右边多出你的页签，点开就是插件自己的页面。</p>
 <pre><code>"tabs": [
@@ -453,7 +442,7 @@
 <ul>
   <li><code>title</code>：页签文字，必填；空字符串会被忽略。</li>
   <li><code>page</code>：插件目录内的页面，缺省用清单里的 <code>entry</code>。</li>
-  <li><code>icon</code>：只能填<b>应用内置 drawable 名</b>（如 <code>ic_nav_all</code>、<code>ic_plaza</code>）。插件自带的 PNG 变不成资源 id，填错或不填统一用默认图标。</li>
+  <li><code>icon</code>：可以是<b>应用内置 drawable 名</b>（如 <code>ic_nav_all</code>），也可以是 <b>SVG 矢量 / 包内图片 / 外部图片 URL</b>（如 <code>icons/panel.svg</code>、<code>https://…/panel.png</code>、内联 <code>&lt;svg&gt;…&lt;/svg&gt;</code>）。写法与支持范围见 <a href="reference.html#icons">全量参考 · 图标定义</a>；加载失败或没填时退回默认图标。</li>
   <li>最多 <b>4 个</b>，超出的忽略 —— 底部导航挤成一排按钮就没法用了。</li>
   <li>只读<b>已启用</b>插件：停用或云端关闭后页签立刻消失，不会留点不动的空壳。</li>
 </ul>
@@ -612,6 +601,32 @@
   ]
 }</code></pre>
 
+<h2 id="edit">移除、替换、移动控件</h2>
+<p>除了改属性和在控件旁插入（<code>add</code>），同一条规则还可以直接对命中控件做结构操作：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>字段</th><th>取值</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td><code>remove</code></td><td><code>true</code></td><td>把命中的控件从父容器摘掉（不再处理后续规则）</td></tr>
+<tr><td><code>replace</code></td><td>object</td><td>用新控件替换命中的控件，字段与 <code>add</code> 完全相同（<code>text / textSize / textColor / bgColor / corner / padding / bold / click</code>）</td></tr>
+<tr><td><code>move</code></td><td>string</td><td>在同级容器里移动命中控件：<code>up</code> / <code>down</code> / <code>first</code> / <code>last</code> / <code>before:&lt;文字&gt;</code> / <code>after:&lt;文字&gt;</code>（按文字包含匹配同级控件）</td></tr>
+</tbody>
+</table></div>
+<pre><code>{
+  "ui": [
+    { "page": "MainActivity", "find": { "text": "冷门入口" }, "remove": true },
+    { "page": "MainActivity", "find": { "text": "旧按钮" },
+      "replace": { "text": "新按钮", "bgColor": "#142F6BFF", "corner": 12, "click": "service:my.open" } },
+    { "page": "MainActivity", "find": { "text": "本地播放器" }, "move": "first" }
+  ]
+}</code></pre>
+<p>三项都在每次页面 resume 时套用；插件停用 / 云控下架后不再套用，已做的改动随页面重建消失。</p>
+
+<h2 id="override">整页接管（contributes.pages）</h2>
+<p>上面的规则都是「在原页面上改」；如果某个内置界面整体不适合改，可以直接<b>整页换成插件自己的网页</b>：清单写 <code>contributes.pages</code>，<code>target</code> 写 Activity 简单类名，<code>entry</code> 写包内 HTML，<code>mode</code> 默认 <code>override</code>（<code>enhance</code> 只登记不接管）。插件停用 / 卸载 / 云控下架 / 入口缺失时立刻回落原生页；更新闸门、云控闸门、登录、插件中心 / 宿主 / 设置页与主界面在保护名单内不可接管。字段与保护名单全表见 <a href="reference.html#pages">全量参考 · 页面接管</a>。</p>
+<pre><code>"pages": [
+  { "target": "ExportActivity", "entry": "pages/override.html", "mode": "override", "priority": 10 }
+]</code></pre>
+
 <h2 id="bluefish">完整示例：蓝色大肥鱼</h2>
 <p>前面是分项能力。这里给一个<b>能直接导入、整包跑通</b>的界面定制插件 —— 把工具箱改成「蓝色大肥鱼」：换标题、换页签名、换两个功能图标、首页盖一张横幅。整包 5 个文件，不写一行 Java。</p>
 
@@ -730,7 +745,7 @@ AFF.registerService('bluefish.greet', function (name) {
 
 <h3>这套做法的边界</h3>
 <ul>
-  <li>只能改<b>文字、颜色、尺寸、显隐、图标、悬浮图</b>，不能给原生页面加按钮或交互逻辑 —— 这是声明式改写的天花板。</li>
+  <li>声明式规则能改<b>文字、颜色、尺寸、显隐、图标、悬浮图</b>，能在控件旁插入 / 替换 / 移除 / 移动控件，也能整页接管；但<b>不能在原生页面里执行插件自己的脚本</b> —— 需要逻辑就写进插件页、全局 JS 运行时或服务。</li>
   <li>需要复杂界面就写插件自己的 HTML 页，挂进底部页签（<code>contributes.tabs</code>）。</li>
   <li>改的是<b>显示</b>，不是功能：用户停用插件，一切回到原样。</li>
   <li>JS 运行时同样受云控约束：停用 / 下架 / 总开关关闭 → 运行时销毁，主题与服务立即失效。</li>
@@ -749,11 +764,11 @@ AFF.registerService('bluefish.greet', function (name) {
   <li>原生界面改写是<b>声明式</b>的：能改外观、文案、位置，不能在原生页里执行插件代码。原生页面没有 WebView 那样的隔离边界，能执行代码等于把宿主交出去 —— 需要复杂交互请写进插件自己的 HTML 页面。</li>
   <li>Compose 页面的内部控件无法按 View 遍历改（Compose 不是 View 树）；这些页面能改的是 <code>image</code> 悬浮层，以及页面主动读取的 <code>slot</code> 配置（如本地播放器的标题、封面、强调色）。</li>
   <li>页签的导航目的地在每次启动时动态生成，进程被杀后恢复现场会退回第一个页签。</li>
-  <li>装/卸插件后需要重启应用，页签与图标才会刷新。</li>
+  <li>新增 / 卸掉底部页签需要重启应用才会刷新；图标、文案与接管规则在页面下次 resume / 启动时生效。</li>
 </ul>
 </article>
     </main>
-    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/inject.html"><span>上一页</span>页面注入指南</a><a class="pager-next" href="../plugin/native.html"><span>下一页</span>原生插件开发指南</a></nav>
+    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/links.html"><span>上一页</span>通用协议联动（网页 ↔ App）</a><a class="pager-next" href="../plugin/native.html"><span>下一页</span>原生插件开发指南</a></nav>
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
@@ -763,7 +778,7 @@ AFF.registerService('bluefish.greet', function (name) {
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#tabs">底部导航页签</a><a href="#page">页面怎么匹配</a><a href="#find">四步定位控件</a><a href="#text">改文字（Compose 生效）</a><a href="#set">能改哪些属性</a><a href="#add">插入新控件</a><a href="#image">悬浮图片</a><a href="#icons">替换功能图标</a><a href="#example">完整示例</a><a href="#bluefish">完整示例：蓝色大肥鱼</a><a href="#cloud">云控边界</a><a href="#limits">限制</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#tabs">底部导航页签</a><a href="#page">页面怎么匹配</a><a href="#find">四步定位控件</a><a href="#text">改文字（Compose 页面也生效）</a><a href="#set">能改哪些属性</a><a href="#add">在任意位置插入新控件</a><a href="#image">悬浮图片</a><a href="#icons">替换功能图标</a><a href="#example">完整示例</a><a href="#edit">移除、替换、移动控件</a><a href="#override">整页接管（contributes.pages）</a><a href="#bluefish">完整示例：蓝色大肥鱼</a><a href="#cloud">云控边界</a><a href="#limits">限制</a></details>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

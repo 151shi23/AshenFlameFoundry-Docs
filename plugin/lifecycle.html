@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>生命周期与权限 · AshenFlame Foundry 文档</title>
-<meta name="description" content="插件从导入、校验、安装、启停、运行到卸载的完整流程，以及权限模型、后台任务、定时任务与崩溃兜底。">
+<meta name="description" content="插件从导入、校验、安装、钩子、启停、运行到卸载的流程；云端开关与远程下架；崩溃兜底；权限模型。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/lifecycle.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="生命周期与权限">
-<meta property="og:description" content="插件从导入、校验、安装、启停、运行到卸载的完整流程，以及权限模型、后台任务、定时任务与崩溃兜底。">
+<meta property="og:description" content="插件从导入、校验、安装、钩子、启停、运行到卸载的流程；云端开关与远程下架；崩溃兜底；权限模型。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/lifecycle.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "生命周期与权限", "description": "插件从导入、校验、安装、启停、运行到卸载的完整流程，以及权限模型、后台任务、定时任务与崩溃兜底。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/lifecycle.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "生命周期", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-life"}, {"@type": "ListItem", "position": 5, "name": "生命周期与权限", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/lifecycle.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "生命周期与权限", "description": "插件从导入、校验、安装、钩子、启停、运行到卸载的流程；云端开关与远程下架；崩溃兜底；权限模型。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/lifecycle.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "生命周期与排错", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-ship"}, {"@type": "ListItem", "position": 5, "name": "生命周期与权限", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/lifecycle.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -368,49 +368,38 @@
 <summary class="nav-sub">开始</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/overview.html">插件机制概览</a>
-<a class="nav-link nav-leaf" href="../plugin/extend-map.html">扩展点地图与插件宪法</a>
-<a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
-<a class="nav-link nav-leaf" href="../plugin/extend.html">扩展能力总览（对标 Blockbench）</a>
 <a class="nav-link nav-leaf" href="../plugin/quickstart.html">5 分钟做一个插件</a>
-<a class="nav-link nav-leaf" href="../plugin/bluefish.html">实战：蓝色大肥鱼全解</a>
-<a class="nav-link nav-leaf" href="../plugin/links.html">通用协议联动（网页 ↔ App）</a>
-<a class="nav-link nav-leaf" href="../plugin/sample.html">示例插件逐行讲</a>
+<a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-pkg">
 <summary class="nav-sub">清单与包</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单规范</a>
-<a class="nav-link nav-leaf" href="../plugin/package.html">目录结构与文件引用</a>
+<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单与包结构</a>
+<a class="nav-link nav-leaf" href="../plugin/publish.html">打包与发布</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-web">
-<summary class="nav-sub">网页插件与能力</summary>
+<summary class="nav-sub">网页与能力</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/api.html">插件 API 参考</a>
 <a class="nav-link nav-leaf" href="../plugin/host-script.html">宿主 JS 运行时（AFF）</a>
-<a class="nav-link nav-leaf" href="../plugin/cookbook.html">能力实战手册</a>
-<a class="nav-link nav-leaf" href="../plugin/theme.html">主题包规范（全局生效）</a>
+<a class="nav-link nav-leaf" href="../plugin/theme.html">主题包规范（全局 + 自绘背景）</a>
 <a class="nav-link nav-leaf" href="../plugin/content.html">内容包与插件数据</a>
 <a class="nav-link nav-leaf" href="../plugin/inject.html">页面注入指南</a>
+<a class="nav-link nav-leaf" href="../plugin/links.html">通用协议联动（网页 ↔ App）</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-native">
-<summary class="nav-sub">原生插件</summary>
+<summary class="nav-sub">界面与原生</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/native-ui.html">原生界面改写与页签</a>
 <a class="nav-link nav-leaf" href="../plugin/native.html">原生插件开发指南</a>
-<a class="nav-link nav-leaf" href="../plugin/background.html">后台任务、定时与事件钩子</a>
+<a class="nav-link nav-leaf" href="../plugin/bluefish.html">实战：蓝色大肥鱼全解</a>
 </div></details>
-<details class="nav-subgroup has-active" data-nav-key="sub:dev/plugin/plugin-life" open>
-<summary class="nav-sub">生命周期</summary>
+<details class="nav-subgroup has-active" data-nav-key="sub:dev/plugin/plugin-ship" open>
+<summary class="nav-sub">生命周期与排错</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf is-active" href="../plugin/lifecycle.html">生命周期与权限</a>
-</div></details>
-<details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-ship">
-<summary class="nav-sub">发布与排错</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../plugin/publish.html">打包与发布</a>
 <a class="nav-link nav-leaf" href="../plugin/review.html">安全与审核规范</a>
-<a class="nav-link nav-leaf" href="../plugin/troubleshoot.html">报错与排查</a>
-<a class="nav-link nav-leaf" href="../plugin/faq.html">插件开发 FAQ</a>
+<a class="nav-link nav-leaf" href="../plugin/troubleshoot.html">报错与排查 + FAQ</a>
 </div></details>
 </div></details>
 </details>
@@ -438,12 +427,13 @@
   </aside>
   <div class="content-col">
     <main class="content" id="content">
-<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-life">生命周期</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">生命周期与权限</span></nav>
+<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-ship">生命周期与排错</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">生命周期与权限</span></nav>
 <article class="doc">
 <h1>生命周期与权限</h1>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#install">安装流水线</a><a href="#enable">启停与开关</a><a href="#run">运行与进程</a><a href="#bg">后台任务、定时与事件</a><a href="#crash">崩溃兜底</a><a href="#remove">卸载与清理</a><a href="#perm">权限模型</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#install">安装流水线</a><a href="#hooks">管理流程钩子</a><a href="#enable">启停与开关</a><a href="#run">运行与进程</a><a href="#bg">后台任务、定时与事件</a><a href="#crash">崩溃兜底</a><a href="#remove">卸载与清理</a><a href="#perm">权限模型</a></div></details>
 <p class="lead">插件的一生：选包 → 校验 → 安装 → 启停 → 运行 → 卸载。每一步失败都有明确提示。</p>
 
+<div class="plain-talk"><span class="pt-k">说人话</span><p>插件从导入到卸载的一生：每一步失败都有明确提示，云端随时可以整体或单个关掉它。</p></div>
 <h2 id="install">安装流水线</h2>
 <ol class="steps">
   <li>插件中心点「导入插件（.zip）」，系统文件选择器选包。</li>
@@ -455,9 +445,12 @@
   <li>应用启动时清理 <code>.tmp_</code> 残留，兜底安装中断。</li>
 </ol>
 
+<h2 id="hooks">管理流程钩子</h2>
+<p>安装、卸载、未捕获异常、系统权限申请这四个管理流程都允许已启用插件通过 <code>script</code> 注册的钩子参与：<code>install_before</code> 可拒绝安装或强制覆盖、<code>uninstall_before</code> 可阻止卸载、<code>crash</code> 收到异常摘要、<code>permission_before</code> 可返回 <code>allow / deny / explain</code>（<code>explain</code> 先弹说明再申请，<code>deny</code> 直接拦下不弹系统框）。插件只能否决、解释、记录，不能伪造系统授权结果。事件表与返回值约定见 <a href="reference.html#hooks">全量参考 · 管理流程钩子</a>。</p>
+
 <h2 id="enable">启停与开关</h2>
 <ul>
-  <li><b>用户启停</b>：插件中心每条有「启用 / 停用」，停用后首页卡片、关于页入口、站点、注入、主题一并失效；重新启用恢复。</li>
+  <li><b>用户启停</b>：插件中心每条有「启用 / 停用」，停用后首页卡片、关于页入口、站点、注入、主题、页面接管、插槽条目、管理钩子一并失效；重新启用恢复。</li>
   <li><b>云端开关</b>：插件系统总开关关闭时插件入口与插件中心全部消失；单插件也可被云端停用。</li>
   <li><b>远程下架</b>：云端黑名单命中的插件会被删除目录、清理数据与定时任务并记入本地黑名单，恢复后不会自动回来（管理页会留「已被云端下架」记录）。</li>
   <li><b>安装时清黑名单</b>：重新导入同一插件会解除它的本地黑名单。</li>
@@ -489,7 +482,7 @@
 
 <h2 id="remove">卸载与清理</h2>
 <ul>
-  <li>插件中心点「卸载」并确认：删除插件目录、注册表记录、定时任务、插件数据目录（<code>files/plugin_data/&lt;flagId&gt;/</code>）与插件自己的偏好数据（<code>aff_plugin_&lt;id&gt;</code>）。</li>
+  <li>插件中心点「卸载」并确认（<code>uninstall_before</code> 钩子返回 <code>allow:false</code> 时会被拦下）：删除插件目录、注册表记录、定时任务、插件数据目录（<code>files/plugin_data/&lt;flagId&gt;/</code>）与插件自己的偏好数据（<code>aff_plugin_&lt;id&gt;</code>）。内置插件随 APK 分发，可停用但不可卸载。</li>
   <li>卸载不影响主应用与其他插件；写进公共下载目录的文件不自动删除。</li>
 </ul>
 
@@ -509,7 +502,7 @@
 </table></div></div>
 </article>
     </main>
-    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/background.html"><span>上一页</span>后台任务、定时与事件钩子</a><a class="pager-next" href="../plugin/publish.html"><span>下一页</span>打包与发布</a></nav>
+    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/bluefish.html"><span>上一页</span>实战：蓝色大肥鱼全解</a><a class="pager-next" href="../plugin/review.html"><span>下一页</span>安全与审核规范</a></nav>
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
@@ -519,7 +512,7 @@
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#install">安装流水线</a><a href="#enable">启停与开关</a><a href="#run">运行与进程</a><a href="#bg">后台任务、定时与事件</a><a href="#crash">崩溃兜底</a><a href="#remove">卸载与清理</a><a href="#perm">权限模型</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#install">安装流水线</a><a href="#hooks">管理流程钩子</a><a href="#enable">启停与开关</a><a href="#run">运行与进程</a><a href="#bg">后台任务、定时与事件</a><a href="#crash">崩溃兜底</a><a href="#remove">卸载与清理</a><a href="#perm">权限模型</a></details>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

@@ -243,44 +243,35 @@
 - [界面与主题令牌](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/ui-theme.html): Compose 用 MwTokens，View 用 MwViews；深浅色、强调色与圆角如何统一，以及压在强调色上的文字怎么取色。
 
 ### 插件开发
-已实现：网页功能、站点合集、主题包、内容包与受限注入；含清单规范、API 与安全边界。
+已实现：网页功能、站点、主题与节庆、内容包、注入、能力桥、原生界面改写、整页接管、声明式组件、管理钩子与原生 dex/so；17 页，含全量参考与排错。
 - 入口页：https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html
 
-#### 开始 — 插件是什么、5 分钟跑通、示例逐行讲、扩展点地图与全量参考
-- [插件机制概览](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/overview.html): 插件系统已实现：网页功能、站点合集、主题包、内容包、注入、宿主能力桥、后台任务、定时任务、原生 dex/so 与插件互调；最高自由度扩展。
-- [扩展点地图与插件宪法](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/extend-map.html): 插件系统能碰什么、不能碰什么：内核与壳层、14 类扩展点、三种编写形态、界面/控件/主题/设置/导出能力对照、云控是唯一硬边界。
-- [全量参考：参数 · API · 事件](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/reference.html): 一页查全：manifest 16 字段、contributes 字段、ui 规则、settings 项、backdrop 字段、插槽、事件、AFF 18 个 API、原生 v2 接口与错误码。
-- [扩展能力总览（对标 Blockbench）](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/extend.html): 对照 Blockbench 的插件能力表：界面控件、插入新控件、主题自绘、设置页项目、导出过程切入、插槽、服务、原生扩展的完整覆盖与未开放项。
-- [5 分钟做一个插件](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/quickstart.html): 从零做一个能用的网页插件：建目录、写 manifest.json、写入口页调用 window.AFFPlugin、打包 zip、导入手机验证，再逐步加站点、主题与内容包。
-- [实战：蓝色大肥鱼全解](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/bluefish.html): 官方示例插件 com.aff.bluefish 的完整拆解：清单、JS 主题、Canvas 自绘背景、设置页插件项、导出过程切入、插槽、服务、界面改写，附安装验证清单与改造指南。
-- [通用协议联动（网页 ↔ App）](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/links.html): 用 contributes.links 让插件响应 aff:// 协议，实现网页唤起 App、自检状态、回调展示——不需要改宿主源码。
-- [示例插件逐行讲](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/sample.html): 仓库 plugin-sample/ 四合一示例的完整拆解：一个网页工具、一个站点、一个主题包、一个内容包、一条注入，以及打包好的 zip 在哪、怎么改。
+#### 开始 — 插件是什么、边界在哪、5 分钟跑通、全量速查
+- [插件机制概览](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/overview.html): 插件系统全貌：内核与壳层唯一硬边界、19 类扩展点地图、三种编写形态、安装与运行模型、最高自由度能力矩阵、数值上限与上手路线。
+- [5 分钟做一个插件](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/quickstart.html): 从零做便签插件：建目录、写 manifest、写入口页调 AFFPlugin、打包 zip、导入验证；示例四合一逐文件拆解与下一步。
+- [全量参考：参数 · API · 事件](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/reference.html): 一页查全：manifest 字段、contributes 全表、ui 规则（含 remove/replace/move）、页面接管、插槽与声明式组件、管理钩子、图标定义、设置项、自绘背景、事件、AFF 18 方法、原生 v2 与错误码。
 
-#### 清单与包 — manifest 每个字段、目录结构与文件引用规则
-- [插件清单规范](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/manifest.html): manifest.json 的字段说明、示例与实际校验规则（当前版本已实现）。
-- [目录结构与文件引用](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/package.html): 插件 zip 的规范目录、路径与文件引用规则、大小与编码要求、WebView 加载限制、包内文件怎么读、下载文件写在哪。
+#### 清单与包 — manifest 每个字段、contributes 全表、目录结构与打包发布
+- [插件清单与包结构](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/manifest.html): manifest.json 字段、contributes 全表、标准目录、路径与引用规则、包体积上限、入口页 file:// 加载环境、包内读取与写文件去处。
+- [打包与发布](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/publish.html): 插件 zip 目录结构、四合一示例包、打包步骤、导入手机、版本与更新、分发与反馈。
 
-#### 网页插件与能力 — JS 能力桥全量接口、实战脚本、主题包、内容包、页面注入
-- [插件 API 参考](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html): 插件页可用的 window.AFFPlugin 全量能力：信息、存储、文件、分享、通知、网络、确认框、后台任务、定时任务、宿主工具、插件互调、设备信息与云控读取。
-- [宿主 JS 运行时（AFF）](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/host-script.html): manifest.script 指定的脚本在宿主进程隐藏 WebView 里执行：AFF 全量 18 个方法（事件、服务、设置项、沙箱文件、主题），同步导出切入，事件列表与限制。
-- [能力实战手册](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/cookbook.html): window.AFFPlugin 的实战脚本合集：环境信息、宿主工具联动、HTTP 请求与请求头、文件选择与保存、通知确认、剪贴板、数据目录、包内资源、后台任务、定时任务、插件互调、云控读取与错误码对照。
-- [主题包规范（全局生效）](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/theme.html): 主题包完整字段：全局色板、圆角、字体、玻璃、首页区块重排与隐藏、页签强调色、外部背景图（URL 或包内图片）与取值范围、合并顺序。
-- [内容包与插件数据](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/content.html): 内容包（只读数据）与插件专属数据目录（可读写）：声明方式、读取方法、base64 与 UTF-8 编解码、增删列目录示例与上限。
-- [页面注入指南](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/inject.html): contributes.inject 的匹配规则、可用页面标识、CSS/JS 注入时机与示例、失败熔断与注意事项。
+#### 网页与能力 — 能力桥全量接口、宿主 JS 运行时、主题、内容包、页面注入
+- [插件 API 参考](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html): window.AFFPlugin 36 个桥方法全量说明与可复制示例：信息/主题/节庆、存储、文件、网络、宿主工具、插件互调、后台任务定时、数据目录、云控与错误码。
+- [宿主 JS 运行时（AFF）](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/host-script.html): manifest.script 在宿主隐藏 WebView 执行：AFF 全量 18 个方法、管理流程钩子、事件与导出切入、服务、设置项（8 种控件）、JS 主题、限制。
+- [主题包规范（全局 + 自绘背景）](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/theme.html): 主题包完整字段：多套 themes、新春节庆 festival、首页重排、外部背景图、自绘背景、全部号值与合并顺序。
+- [内容包与插件数据](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/content.html): 内容包（只读）与插件专属数据目录（可读写）：声明、读取、base64 编解码、增删列目录、路径规则与上限。
+- [页面注入指南](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/inject.html): contributes.inject 的匹配规则、页面标识表、CSS/JS 注入时机与示例、连续失败 3 次熔断。
+- [通用协议联动（网页 ↔ App）](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/links.html): contributes.links 响应 aff:// 协议：协议格式、清单声明、AFFLinkHost/AFFLink 接口、内置探针插件、边界。
 
-#### 原生插件 — dex / so、原生界面改写、入口契约、后台任务、定时与事件钩子
-- [原生界面改写与页签](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/native-ui.html): 插件/主题包改原生界面的全部手段：底部导航新页签、任意控件改文案与样式、任意位置悬浮图片、功能图标替换，以及云控边界。
-- [原生插件开发指南](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/native.html): 带 dex / so 的原生插件：manifest.native 字段、入口类契约、独立 :plugin 进程与 AIDL 调用、dex/so 构建、安全扫描红线、超时与崩溃规则。
-- [后台任务、定时与事件钩子](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/background.html): 原生插件接入宿主后台体系：submitJob 任务中心、schedule 定时任务、event:app_start 启动事件与 unschedule 取消，含完整流程、限制与排错。
+#### 界面与原生 — 原生界面改写、页签、整页接管、声明式组件、dex / so 与后台定时
+- [原生界面改写与页签](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/native-ui.html): contributes.ui 全能力：底部页签、定位控件、改 16 种属性、插入/替换/移除/移动控件、悬浮图片、换图标、整页接管与完整示例。
+- [原生插件开发指南](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/native.html): 带 dex/so 的原生插件：manifest.native、入口类契约（v1 invoke + v2 静态方法）、:plugin 进程模型、构建、安全红线、后台任务/定时/启动事件。
+- [实战：蓝色大肥鱼全解](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/bluefish.html): 官方示例插件 com.aff.bluefish 逐文件拆解：清单、JS 主题、Canvas 自绘、main.js、设置链路、安装验证与改造指南。
 
-#### 生命周期 — 安装、启停、权限、崩溃、卸载
-- [生命周期与权限](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/lifecycle.html): 插件从导入、校验、安装、启停、运行到卸载的完整流程，以及权限模型、后台任务、定时任务与崩溃兜底。
-
-#### 发布与排错 — 打包发布、审核红线、报错排查、常见问题
-- [打包与发布](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/publish.html): 插件 zip 的目录结构、示例包位置、打包步骤、导入方法与版本规则。
-- [安全与审核规范](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/review.html): 插件能碰什么、不能碰什么：静态扫描拒装规则、运行时类加载拦截、权限与注入约束，以及发布前自查清单。
-- [报错与排查](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/troubleshoot.html): 插件安装、运行、能力桥、原生与定时阶段的常见报错原文、原因与处理步骤，以及日志与反馈渠道。
-- [插件开发 FAQ](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/faq.html): 插件开发的常见问题：定位与边界、能不能做什么、网页/原生/主题/注入细节、打包升级、调试与分发。
+#### 生命周期与排错 — 安装启停权限、审核红线、报错排查与常见问答
+- [生命周期与权限](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/lifecycle.html): 插件从导入、校验、安装、钩子、启停、运行到卸载的流程；云端开关与远程下架；崩溃兜底；权限模型。
+- [安全与审核规范](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/review.html): 静态扫描拒装符号表、运行时类加载拦截、权限最小化、注入与界面改写注意、发布前自查清单。
+- [报错与排查 + FAQ](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/troubleshoot.html): 安装/运行/桥错误码/原生定时排错、页面接管与插槽排错、常见问答（原 FAQ 并入）、取日志与反馈。
 
 ## 贡献
 

@@ -5459,6 +5459,34 @@ PAGES["plugin/reference.html"] = {
 </table></div>
 <p><code>click</code> 三种取值：<code>url:https://…</code>（打开网址）、<code>service:&lt;服务名&gt;</code>（调用插件服务）、<code>close</code>（关闭当前页面）。同一规则每次页面 resume 都会套用，插入的控件按规则哈希去重，不会重复叠加。</p>
 
+<h2 id="icons">图标定义（SVG / 图片 / 外部 URL）</h2>
+<p>插件可以用 <b>SVG 矢量</b>、<b>包内图片</b>（png/webp/jpg）或<b>外部图片 URL</b> 定义图标，不再局限于宿主内置的 drawable 名。三种入口：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>位置</th><th>清单字段</th><th>示例</th></tr></thead>
+<tbody>
+<tr><td>底部导航栏（内置页签）</td><td><code>contributes.navIcons</code></td><td><code>{ "全部": "icons/all.svg", "免费": "https://…/free.png" }</code></td></tr>
+<tr><td>底部导航栏（插件页签）</td><td><code>contributes.tabs[].icon</code></td><td><code>{ "title": "我的面板", "page": "panel.html", "icon": "icons/panel.svg" }</code></td></tr>
+<tr><td>首页功能格 / 列表图标</td><td><code>contributes.icons</code></td><td><code>{ "示例工具": "icons/star.svg" }</code></td></tr>
+<tr><td>主题包</td><td>主题 JSON 的 <code>icons</code> 对象</td><td><code>"icons": { "全部": "icons/all.svg" }</code></td></tr>
+</tbody>
+</table></div>
+<p><b>图标写法</b>（一个字符串，自动判类型）：内置 drawable 名（<code>ic_nav_all</code>，兼容旧写法）、包内相对路径（<code>icons/x.svg</code> / <code>icons/x.png</code>）、外部 <code>https://…</code>（下载后缓存到 <code>files/plugin_icons/</code>，断网可用上次的）、内联 <code>&lt;svg&gt;…&lt;/svg&gt;</code>、<code>data:image/svg+xml;base64,…</code>。</p>
+<p><b>SVG 支持范围</b>（宿主内置渲染器，零第三方依赖）：<code>viewBox</code> / <code>width</code> / <code>height</code>；<code>path</code>（完整 d 语法）；<code>circle / ellipse / rect / line / polyline / polygon</code>；<code>fill</code> / <code>stroke</code> / <code>stroke-width</code> / <code>stroke-linecap</code> / <code>stroke-linejoin</code> / <code>fill-rule</code>；<code>transform</code>（translate / rotate / scale）。渐变、滤镜、文本、use、clipPath 不支持（图标场景用不到，遇到跳过不崩）。</p>
+<p>图标统一按当前强调色着色（单色 tint），与内置 vector 图标观感一致；加载失败或未配置时自动退回内置图标，不影响原界面。切换主题或启停插件会清图标缓存并刷新导航栏。</p>
+<h2 id="icons">图标定义（SVG / 图片 / 外部 URL）</h2>
+<p>插件可以用 <b>SVG 矢量</b>、<b>包内图片</b>（png/webp/jpg）或<b>外部图片 URL</b> 定义图标，不再局限于宿主内置的 drawable 名。三种入口：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>位置</th><th>清单字段</th><th>示例</th></tr></thead>
+<tbody>
+<tr><td>底部导航栏（内置页签）</td><td><code>contributes.navIcons</code></td><td><code>{ "全部": "icons/all.svg", "免费": "https://…/free.png" }</code></td></tr>
+<tr><td>底部导航栏（插件页签）</td><td><code>contributes.tabs[].icon</code></td><td><code>{ "title": "我的面板", "page": "panel.html", "icon": "icons/panel.svg" }</code></td></tr>
+<tr><td>首页功能格 / 列表图标</td><td><code>contributes.icons</code></td><td><code>{ "示例工具": "icons/star.svg" }</code></td></tr>
+<tr><td>主题包</td><td>主题 JSON 的 <code>icons</code> 对象</td><td><code>"icons": { "全部": "icons/all.svg" }</code></td></tr>
+</tbody>
+</table></div>
+<p><b>图标写法</b>（一个字符串，自动判类型）：内置 drawable 名（<code>ic_nav_all</code>，兼容旧写法）、包内相对路径（<code>icons/x.svg</code> / <code>icons/x.png</code>）、外部 <code>https://…</code>（下载后缓存到 <code>files/plugin_icons/</code>，断网可用上次的）、内联 <code>&lt;svg&gt;…&lt;/svg&gt;</code>、<code>data:image/svg+xml;base64,…</code>。</p>
+<p><b>SVG 支持范围</b>（宿主内置渲染器，零第三方依赖）：<code>viewBox</code> / <code>width</code> / <code>height</code>；<code>path</code>（完整 d 语法）；<code>circle / ellipse / rect / line / polyline / polygon</code>；<code>fill</code> / <code>stroke</code> / <code>stroke-width</code> / <code>stroke-linecap</code> / <code>stroke-linejoin</code> / <code>fill-rule</code>；<code>transform</code>（translate / rotate / scale）。渐变、滤镜、文本、use、clipPath 不支持（图标场景用不到，遇到跳过不崩）。</p>
+<p>图标统一按当前强调色着色（单色 tint），与内置 vector 图标观感一致；加载失败或未配置时自动退回内置图标，不影响原界面。切换主题或启停插件会清图标缓存并刷新导航栏。</p>
 <h2 id="settings">contributes.settings 项字段</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>字段</th><th>类型</th><th>必填</th><th>说明</th></tr></thead>

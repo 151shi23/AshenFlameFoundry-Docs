@@ -1258,27 +1258,94 @@ def build_errors():
 # ── 404 / 索引文件 / 仓库元信息 ────────────────────────────────────
 
 def build_404():
-    body = """
+    """404 页：在任意子路径下都能用。
+
+    功能：
+    - 用 <base href="/AshenFlameFoundry-Docs/"> 把相对链接钉到站点根（GitHub Pages
+      的 404 会在 /repo/任意/深/路径/ 下返回，不钉住的话 css/js 全 404）；
+    - 顶部有「试试搜索」输入框，直接复用 app.js 的搜索索引（search.json）；
+    - 从当前地址推断用户可能想找的页面：
+      1) 命中原站旧路径（MERGED_REDIRECTS 的旧页）→ 给「它已经合并到 →」的直接入口；
+      2) 末尾文件名与现有页面相同 → 给「同名页面」直达；
+      3) 否则按路径关键词在 search.json 里找最接近的几条；
+    - 热门入口 + 三大分区卡片，一屏能跳走。
+    """
+    base = "/AshenFlameFoundry-Docs/"
+
+    # 把地址里能利用的线索都抽出来（纯前端做，避免 404 静态页写死）
+    merged_json = json.dumps(
+        {k: {"to": v[0], "href": v[1], "note": v[2]} for k, v in MERGED_REDIRECTS.items()},
+        ensure_ascii=False)
+
+    def quick(title, desc, href):
+        return (f'<a class="nf-quick" href="{href}"><b>{esc(title)}</b>'
+                f'<span>{esc(desc)}</span></a>')
+
+    quicks = "".join([
+        quick("文档首页", "从三大分区重新开始", "index.html"),
+        quick("5 分钟上手", "第一次用按这个顺序", "start/quickstart.html"),
+        quick("功能手册", f"{len(TOOLS)} 个本机功能逐个说明", "local/index.html"),
+        quick("在线工具", f"{len(WEB_SITES)} 个在线站点合集", "online/index.html"),
+        quick("报错排查", f"{len(GLOBAL_ERRORS)} 组现象对照原因", "errors/index.html"),
+        quick("常见问题", "第一次用最常问的", "start/faq.html"),
+        quick("术语表", "不认识的词在这里查", "start/glossary.html"),
+        quick("插件开发", "写一个 zip 给工具箱加功能", "plugin/overview.html"),
+    ])
+
+    body = f"""
 <div class="notfound">
-  <p class="eyebrow">404</p>
-  <h1>这一页不存在</h1>
-  <p class="lead">链接可能已经调整。从下面的入口继续：</p>
-  <div class="hero-actions">
-    <a class="btn primary" href="index.html">文档首页</a>
-    <a class="btn" href="start/index.html">新手上路</a>
-    <a class="btn" href="local/index.html">功能手册</a>
-    <a class="btn" href="errors/index.html">报错排查</a>
+  <div class="nf-hero">
+    <div class="nf-code" aria-hidden="true">
+      <span class="nf-digit">4</span><span class="nf-digit nf-zero">0</span><span class="nf-digit">4</span>
+    </div>
+    <p class="eyebrow">页面不存在</p>
+    <h1>这一页好像走丢了</h1>
+    <p class="lead">链接可能已经调整、拼错，或者页面被合并到了别处。别急——搜一下、或者从下面最近的路继续。</p>
+  </div>
+
+  <div class="nf-search" role="search">
+    <label class="nf-search-label" for="nf-q">想找什么？直接搜文档</label>
+    <div class="nf-search-row">
+      <input id="nf-q" type="search" placeholder="例如：存档转模型、安装失败、插件清单…" autocomplete="off" spellcheck="false" data-nf-search>
+      <a class="btn primary" href="index.html">回首页</a>
+    </div>
+    <div class="nf-search-result" data-nf-result hidden></div>
+  </div>
+
+  <div class="nf-smart" data-nf-smart hidden></div>
+
+  <section class="nf-section">
+    <h2>常用入口</h2>
+    <div class="nf-quick-grid">{quicks}</div>
+  </section>
+
+  <section class="nf-section">
+    <h2>按分区找</h2>
+    <div class="section-grid nf-sections">
+      <a class="section-card" href="base/index.html"><span class="sc-icon">{HOME_ICONS['book']}</span><h3>基础</h3><p>教程（重点）、故障排查、功能手册与在线工具。</p><span class="sc-go">进入<span aria-hidden="true">→</span></span></a>
+      <a class="section-card" href="dev/index.html"><span class="sc-icon">{HOME_ICONS['rocket']}</span><h3>开发</h3><p>上架资源、发版签名、二次开发与插件开发。</p><span class="sc-go">进入<span aria-hidden="true">→</span></span></a>
+      <a class="section-card" href="contribute/index.html"><span class="sc-icon">{HOME_ICONS['users']}</span><h3>贡献</h3><p>改文档、写作规范、署名口径与联系反馈。</p><span class="sc-go">进入<span aria-hidden="true">→</span></span></a>
+    </div>
+  </section>
+
+  <div class="nf-foot">
+    <p><b>还是找不到？</b>可能页面已经改名或合并。可以直接 <a href="index.html">从首页进</a>，或到 <a href="errors/index.html">报错排查</a> 按现象找；也欢迎 <a href="{REPO_URL}/issues/new?title={quote('[文档] 找不到页面')}&amp;body={quote('我访问的地址：\n\n我想找的内容：\n')}" target="_blank" rel="noopener">告诉我们哪个链接失效了</a>。</p>
   </div>
 </div>
+<script>window.__NF__ = {{"merged": {merged_json}}};</script>
 """
-    page_shell("404.html", "页面不存在", "你要找的文档页面不存在。", body, active="404.html", edit_source="build.py")
+    page_shell("404.html", "页面不存在", "你要找的文档页面不存在：搜一下或从常用入口继续。", body,
+               active="404.html", edit_source="build.py", wide=True)
     # 404 会在任意子路径下被访问：用 <base> 把相对链接钉到站点根
-    base = "/AshenFlameFoundry-Docs/"
     p2 = ROOT / "404.html"
     t = p2.read_text(encoding="utf-8")
     t = t.replace('<meta name="viewport" content="width=device-width, initial-scale=1">',
                   f'<meta name="viewport" content="width=device-width, initial-scale=1">\n<base href="{base}">', 1)
     t = t.replace('window.__BASE__ = "";', f'window.__BASE__ = "{base}";')
+    # 404 不参与 SEO：加 noindex，去掉 canonical 以免被当成正常页
+    t = t.replace('<meta name="description" content="你要找的文档页面不存在：搜一下或从常用入口继续。">',
+                  '<meta name="description" content="你要找的文档页面不存在：搜一下或从常用入口继续。">\n<meta name="robots" content="noindex">', 1)
+    t = t.replace('<link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/404.html">\n', '', 1)
     p2.write_text(t, encoding="utf-8")
 
 
@@ -1559,6 +1626,53 @@ def clean_generated():
             p.unlink()
 
 
+MERGED_REDIRECTS = {
+    "plugin/extend-map.html": ("plugin/overview.html", "overview.html",
+                               "「扩展点地图与插件宪法」已并入「插件机制概览」的「内核与壳层」与「扩展形态与扩展点地图」两节。"),
+    "plugin/extend.html": ("plugin/overview.html#freedom", "overview.html#freedom",
+                           "「扩展能力总览（对标 Blockbench）」已并入「插件机制概览」的能力矩阵与扩展点地图。"),
+    "plugin/package.html": ("plugin/manifest.html#tree", "manifest.html#tree",
+                            "「目录结构与文件引用」已并入「插件清单与包结构」的目录、路径与限制各节。"),
+    "plugin/sample.html": ("plugin/quickstart.html#sample", "quickstart.html#sample",
+                           "「示例插件逐行讲」已并入「5 分钟做一个插件」的「示例插件：四合一怎么拆」一节。"),
+    "plugin/cookbook.html": ("plugin/api.html", "api.html",
+                             "「能力实战手册」的脚本示例已并入「插件 API 参考」各节。"),
+    "plugin/background.html": ("plugin/native.html#background", "native.html#background",
+                               "「后台任务、定时与事件钩子」已并入「原生插件开发指南」的「后台任务、定时与事件钩子」一节。"),
+    "plugin/faq.html": ("plugin/troubleshoot.html#faq", "troubleshoot.html#faq",
+                        "「插件开发 FAQ」已并入「报错与排查 + FAQ」的「常见问答」一节。"),
+    # ── 整站重排（44 篇主页面）：14 个偏薄/重叠页并入对应主页面
+    "start/t-update.html": ("start/install.html#howto-update", "install.html#howto-update",
+                            "「更新提示与覆盖安装」已并入「安装、更新与卸载」的「更新提示与覆盖安装」一节。"),
+    "start/t-install-fail.html": ("start/install.html#install-fail", "install.html#install-fail",
+                                  "「安装失败与解析包错误」已并入「安装、更新与卸载」的「安装失败与解析包错误」一节。"),
+    "start/t-shizuku.html": ("start/permissions.html#shizuku", "permissions.html#shizuku",
+                             "「Shizuku 从零安装与授权」已并入「权限、Shizuku 与兼容性」的「Shizuku」一节。"),
+    "start/t-find-files.html": ("start/storage.html#find", "storage.html#find",
+                                "「找不到导出的文件？」已并入「数据与文件位置」的「找不到导出的文件？」一节。"),
+    "start/t-free-space.html": ("start/storage.html#freespace", "storage.html#freespace",
+                                "「手机空间不足怎么清理」已并入「数据与文件位置」的「手机空间不足怎么清理」一节。"),
+    "start/t-github-access.html": ("start/t-slow-download.html#github", "t-slow-download.html#github",
+                                   "「GitHub 访问不了怎么办」已并入「下载慢与 GitHub 访问不了」的「GitHub 访问不了怎么办」一节。"),
+    "advanced/submit-site.html": ("advanced/publish-resource.html#site", "publish-resource.html#site",
+                                  "「推荐收录在线网站」已并入「上架资源与推荐收录」的「推荐收录在线网站」一节。"),
+    "advanced/build-env.html": ("advanced/release.html#rel-env", "release.html#rel-env",
+                                "「构建环境与编译」已并入「构建、签名与发布」的「构建环境与编译」一节。"),
+    "advanced/signing.html": ("advanced/release.html#rel-sign", "release.html#rel-sign",
+                              "「签名与证书管理」已并入「构建、签名与发布」的「对齐与签名」一节。"),
+    "advanced/local-feature.html": ("advanced/ui-theme.html#local-feature", "ui-theme.html#local-feature",
+                                    "「新增 / 下架本地功能」已并入「界面主题令牌与新增本地功能」的「新增 / 下架本地功能」一节。"),
+    "advanced/kits.html": ("advanced/jobcenter-dev.html#kit", "jobcenter-dev.html#kit",
+                           "「统一层 Kit」已并入「接入任务中心与统一层 Kit」的「统一层 Kit」一节。"),
+    "contribute/style.html": ("contribute/guide.html#style", "guide.html#style",
+                              "「写作规范」已并入「贡献指南与写作规范」的「写作规范」一节。"),
+    "contribute/contact.html": ("contribute/credits.html#contact", "credits.html#contact",
+                                "「联系与反馈」已并入「署名、许可与联系反馈」的「联系与反馈」一节。"),
+    "plugin/publish.html": ("plugin/manifest.html#publish", "manifest.html#publish",
+                            "「打包与发布」已并入「插件清单、目录与打包发布」的「打包与发布」一节。"),
+}
+
+
 def build_redirects():
     """旧地址保持可访问：跳到新位置。
 
@@ -1581,51 +1695,7 @@ def build_redirects():
 </body></html>
 """, encoding="utf-8")
 
-    merged = {
-        "plugin/extend-map.html": ("plugin/overview.html", "overview.html",
-                                   "「扩展点地图与插件宪法」已并入「插件机制概览」的「内核与壳层」与「扩展形态与扩展点地图」两节。"),
-        "plugin/extend.html": ("plugin/overview.html#freedom", "overview.html#freedom",
-                               "「扩展能力总览（对标 Blockbench）」已并入「插件机制概览」的能力矩阵与扩展点地图。"),
-        "plugin/package.html": ("plugin/manifest.html#tree", "manifest.html#tree",
-                                "「目录结构与文件引用」已并入「插件清单与包结构」的目录、路径与限制各节。"),
-        "plugin/sample.html": ("plugin/quickstart.html#sample", "quickstart.html#sample",
-                               "「示例插件逐行讲」已并入「5 分钟做一个插件」的「示例插件：四合一怎么拆」一节。"),
-        "plugin/cookbook.html": ("plugin/api.html", "api.html",
-                                 "「能力实战手册」的脚本示例已并入「插件 API 参考」各节。"),
-        "plugin/background.html": ("plugin/native.html#background", "native.html#background",
-                                   "「后台任务、定时与事件钩子」已并入「原生插件开发指南」的「后台任务、定时与事件钩子」一节。"),
-        "plugin/faq.html": ("plugin/troubleshoot.html#faq", "troubleshoot.html#faq",
-                            "「插件开发 FAQ」已并入「报错与排查 + FAQ」的「常见问答」一节。"),
-        # ── 整站重排（44 篇主页面）：14 个偏薄/重叠页并入对应主页面
-        "start/t-update.html": ("start/install.html#howto-update", "install.html#howto-update",
-                                "「更新提示与覆盖安装」已并入「安装、更新与卸载」的「更新提示与覆盖安装」一节。"),
-        "start/t-install-fail.html": ("start/install.html#install-fail", "install.html#install-fail",
-                                      "「安装失败与解析包错误」已并入「安装、更新与卸载」的「安装失败与解析包错误」一节。"),
-        "start/t-shizuku.html": ("start/permissions.html#shizuku", "permissions.html#shizuku",
-                                 "「Shizuku 从零安装与授权」已并入「权限、Shizuku 与兼容性」的「Shizuku」一节。"),
-        "start/t-find-files.html": ("start/storage.html#find", "storage.html#find",
-                                    "「找不到导出的文件？」已并入「数据与文件位置」的「找不到导出的文件？」一节。"),
-        "start/t-free-space.html": ("start/storage.html#freespace", "storage.html#freespace",
-                                    "「手机空间不足怎么清理」已并入「数据与文件位置」的「手机空间不足怎么清理」一节。"),
-        "start/t-github-access.html": ("start/t-slow-download.html#github", "t-slow-download.html#github",
-                                       "「GitHub 访问不了怎么办」已并入「下载慢与 GitHub 访问不了」的「GitHub 访问不了怎么办」一节。"),
-        "advanced/submit-site.html": ("advanced/publish-resource.html#site", "publish-resource.html#site",
-                                      "「推荐收录在线网站」已并入「上架资源与推荐收录」的「推荐收录在线网站」一节。"),
-        "advanced/build-env.html": ("advanced/release.html#rel-env", "release.html#rel-env",
-                                    "「构建环境与编译」已并入「构建、签名与发布」的「构建环境与编译」一节。"),
-        "advanced/signing.html": ("advanced/release.html#rel-sign", "release.html#rel-sign",
-                                  "「签名与证书管理」已并入「构建、签名与发布」的「对齐与签名」一节。"),
-        "advanced/local-feature.html": ("advanced/ui-theme.html#local-feature", "ui-theme.html#local-feature",
-                                        "「新增 / 下架本地功能」已并入「界面主题令牌与新增本地功能」的「新增 / 下架本地功能」一节。"),
-        "advanced/kits.html": ("advanced/jobcenter-dev.html#kit", "jobcenter-dev.html#kit",
-                               "「统一层 Kit」已并入「接入任务中心与统一层 Kit」的「统一层 Kit」一节。"),
-        "contribute/style.html": ("contribute/guide.html#style", "guide.html#style",
-                                  "「写作规范」已并入「贡献指南与写作规范」的「写作规范」一节。"),
-        "contribute/contact.html": ("contribute/credits.html#contact", "credits.html#contact",
-                                    "「联系与反馈」已并入「署名、许可与联系反馈」的「联系与反馈」一节。"),
-        "plugin/publish.html": ("plugin/manifest.html#publish", "manifest.html#publish",
-                                "「打包与发布」已并入「插件清单、目录与打包发布」的「打包与发布」一节。"),
-    }
+    merged = MERGED_REDIRECTS
     for old, (target, href, note) in merged.items():
         out = ROOT / old
         out.parent.mkdir(parents=True, exist_ok=True)

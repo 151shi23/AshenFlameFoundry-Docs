@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <base href="/AshenFlameFoundry-Docs/">
 <title>页面不存在 · AshenFlame Foundry 文档</title>
-<meta name="description" content="你要找的文档页面不存在。">
-<link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/404.html">
+<meta name="description" content="你要找的文档页面不存在：搜一下或从常用入口继续。">
+<meta name="robots" content="noindex">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="页面不存在">
-<meta property="og:description" content="你要找的文档页面不存在。">
+<meta property="og:description" content="你要找的文档页面不存在：搜一下或从常用入口继续。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/404.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/style.css?v=3233a9ee">
+<link rel="stylesheet" href="assets/style.css?v=fbf9a712">
 <link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
 
 </head>
@@ -399,19 +399,48 @@
     </div>
   </aside>
   <div class="content-col">
-    <main class="content" id="content">
+    <main class="content content-wide" id="content">
 
 <div class="notfound">
-  <p class="eyebrow">404</p>
-  <h1>这一页不存在</h1>
-  <p class="lead">链接可能已经调整。从下面的入口继续：</p>
-  <div class="hero-actions">
-    <a class="btn primary" href="index.html">文档首页</a>
-    <a class="btn" href="start/index.html">新手上路</a>
-    <a class="btn" href="local/index.html">功能手册</a>
-    <a class="btn" href="errors/index.html">报错排查</a>
+  <div class="nf-hero">
+    <div class="nf-code" aria-hidden="true">
+      <span class="nf-digit">4</span><span class="nf-digit nf-zero">0</span><span class="nf-digit">4</span>
+    </div>
+    <p class="eyebrow">页面不存在</p>
+    <h1>这一页好像走丢了</h1>
+    <p class="lead">链接可能已经调整、拼错，或者页面被合并到了别处。别急——搜一下、或者从下面最近的路继续。</p>
+  </div>
+
+  <div class="nf-search" role="search">
+    <label class="nf-search-label" for="nf-q">想找什么？直接搜文档</label>
+    <div class="nf-search-row">
+      <input id="nf-q" type="search" placeholder="例如：存档转模型、安装失败、插件清单…" autocomplete="off" spellcheck="false" data-nf-search>
+      <a class="btn primary" href="index.html">回首页</a>
+    </div>
+    <div class="nf-search-result" data-nf-result hidden></div>
+  </div>
+
+  <div class="nf-smart" data-nf-smart hidden></div>
+
+  <section class="nf-section">
+    <h2>常用入口</h2>
+    <div class="nf-quick-grid"><a class="nf-quick" href="index.html"><b>文档首页</b><span>从三大分区重新开始</span></a><a class="nf-quick" href="start/quickstart.html"><b>5 分钟上手</b><span>第一次用按这个顺序</span></a><a class="nf-quick" href="local/index.html"><b>功能手册</b><span>50 个本机功能逐个说明</span></a><a class="nf-quick" href="online/index.html"><b>在线工具</b><span>132 个在线站点合集</span></a><a class="nf-quick" href="errors/index.html"><b>报错排查</b><span>9 组现象对照原因</span></a><a class="nf-quick" href="start/faq.html"><b>常见问题</b><span>第一次用最常问的</span></a><a class="nf-quick" href="start/glossary.html"><b>术语表</b><span>不认识的词在这里查</span></a><a class="nf-quick" href="plugin/overview.html"><b>插件开发</b><span>写一个 zip 给工具箱加功能</span></a></div>
+  </section>
+
+  <section class="nf-section">
+    <h2>按分区找</h2>
+    <div class="section-grid nf-sections">
+      <a class="section-card" href="base/index.html"><span class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/></svg></span><h3>基础</h3><p>教程（重点）、故障排查、功能手册与在线工具。</p><span class="sc-go">进入<span aria-hidden="true">→</span></span></a>
+      <a class="section-card" href="dev/index.html"><span class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 2 5.5 5.5 5.5 9.5L15 16H9l-2.5-3.5C6.5 8.5 8.5 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 4-1.5M15 16l2 4-4-1.5"/></svg></span><h3>开发</h3><p>上架资源、发版签名、二次开发与插件开发。</p><span class="sc-go">进入<span aria-hidden="true">→</span></span></a>
+      <a class="section-card" href="contribute/index.html"><span class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M17.5 14.4c2 .7 3.5 2.6 3.5 5.1"/></svg></span><h3>贡献</h3><p>改文档、写作规范、署名口径与联系反馈。</p><span class="sc-go">进入<span aria-hidden="true">→</span></span></a>
+    </div>
+  </section>
+
+  <div class="nf-foot">
+    <p><b>还是找不到？</b>可能页面已经改名或合并。可以直接 <a href="index.html">从首页进</a>，或到 <a href="errors/index.html">报错排查</a> 按现象找；也欢迎 <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E6%89%BE%E4%B8%8D%E5%88%B0%E9%A1%B5%E9%9D%A2&amp;body=%E6%88%91%E8%AE%BF%E9%97%AE%E7%9A%84%E5%9C%B0%E5%9D%80%EF%BC%9A%0A%0A%E6%88%91%E6%83%B3%E6%89%BE%E7%9A%84%E5%86%85%E5%AE%B9%EF%BC%9A%0A" target="_blank" rel="noopener">告诉我们哪个链接失效了</a>。</p>
   </div>
 </div>
+<script>window.__NF__ = {"merged": {"plugin/extend-map.html": {"to": "plugin/overview.html", "href": "overview.html", "note": "「扩展点地图与插件宪法」已并入「插件机制概览」的「内核与壳层」与「扩展形态与扩展点地图」两节。"}, "plugin/extend.html": {"to": "plugin/overview.html#freedom", "href": "overview.html#freedom", "note": "「扩展能力总览（对标 Blockbench）」已并入「插件机制概览」的能力矩阵与扩展点地图。"}, "plugin/package.html": {"to": "plugin/manifest.html#tree", "href": "manifest.html#tree", "note": "「目录结构与文件引用」已并入「插件清单与包结构」的目录、路径与限制各节。"}, "plugin/sample.html": {"to": "plugin/quickstart.html#sample", "href": "quickstart.html#sample", "note": "「示例插件逐行讲」已并入「5 分钟做一个插件」的「示例插件：四合一怎么拆」一节。"}, "plugin/cookbook.html": {"to": "plugin/api.html", "href": "api.html", "note": "「能力实战手册」的脚本示例已并入「插件 API 参考」各节。"}, "plugin/background.html": {"to": "plugin/native.html#background", "href": "native.html#background", "note": "「后台任务、定时与事件钩子」已并入「原生插件开发指南」的「后台任务、定时与事件钩子」一节。"}, "plugin/faq.html": {"to": "plugin/troubleshoot.html#faq", "href": "troubleshoot.html#faq", "note": "「插件开发 FAQ」已并入「报错与排查 + FAQ」的「常见问答」一节。"}, "start/t-update.html": {"to": "start/install.html#howto-update", "href": "install.html#howto-update", "note": "「更新提示与覆盖安装」已并入「安装、更新与卸载」的「更新提示与覆盖安装」一节。"}, "start/t-install-fail.html": {"to": "start/install.html#install-fail", "href": "install.html#install-fail", "note": "「安装失败与解析包错误」已并入「安装、更新与卸载」的「安装失败与解析包错误」一节。"}, "start/t-shizuku.html": {"to": "start/permissions.html#shizuku", "href": "permissions.html#shizuku", "note": "「Shizuku 从零安装与授权」已并入「权限、Shizuku 与兼容性」的「Shizuku」一节。"}, "start/t-find-files.html": {"to": "start/storage.html#find", "href": "storage.html#find", "note": "「找不到导出的文件？」已并入「数据与文件位置」的「找不到导出的文件？」一节。"}, "start/t-free-space.html": {"to": "start/storage.html#freespace", "href": "storage.html#freespace", "note": "「手机空间不足怎么清理」已并入「数据与文件位置」的「手机空间不足怎么清理」一节。"}, "start/t-github-access.html": {"to": "start/t-slow-download.html#github", "href": "t-slow-download.html#github", "note": "「GitHub 访问不了怎么办」已并入「下载慢与 GitHub 访问不了」的「GitHub 访问不了怎么办」一节。"}, "advanced/submit-site.html": {"to": "advanced/publish-resource.html#site", "href": "publish-resource.html#site", "note": "「推荐收录在线网站」已并入「上架资源与推荐收录」的「推荐收录在线网站」一节。"}, "advanced/build-env.html": {"to": "advanced/release.html#rel-env", "href": "release.html#rel-env", "note": "「构建环境与编译」已并入「构建、签名与发布」的「构建环境与编译」一节。"}, "advanced/signing.html": {"to": "advanced/release.html#rel-sign", "href": "release.html#rel-sign", "note": "「签名与证书管理」已并入「构建、签名与发布」的「对齐与签名」一节。"}, "advanced/local-feature.html": {"to": "advanced/ui-theme.html#local-feature", "href": "ui-theme.html#local-feature", "note": "「新增 / 下架本地功能」已并入「界面主题令牌与新增本地功能」的「新增 / 下架本地功能」一节。"}, "advanced/kits.html": {"to": "advanced/jobcenter-dev.html#kit", "href": "jobcenter-dev.html#kit", "note": "「统一层 Kit」已并入「接入任务中心与统一层 Kit」的「统一层 Kit」一节。"}, "contribute/style.html": {"to": "contribute/guide.html#style", "href": "guide.html#style", "note": "「写作规范」已并入「贡献指南与写作规范」的「写作规范」一节。"}, "contribute/contact.html": {"to": "contribute/credits.html#contact", "href": "credits.html#contact", "note": "「联系与反馈」已并入「署名、许可与联系反馈」的「联系与反馈」一节。"}, "plugin/publish.html": {"to": "plugin/manifest.html#publish", "href": "manifest.html#publish", "note": "「打包与发布」已并入「插件清单、目录与打包发布」的「打包与发布」一节。"}}};</script>
 
     </main>
     
@@ -431,6 +460,6 @@
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>
 </button>
 <script>window.__BASE__ = "/AshenFlameFoundry-Docs/";</script>
-<script src="assets/app.js?v=bc9a00f8" defer></script>
+<script src="assets/app.js?v=ab2a01e1" defer></script>
 </body>
 </html>

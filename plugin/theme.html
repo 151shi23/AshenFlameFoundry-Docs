@@ -23,6 +23,7 @@
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
+<div class="read-progress" aria-hidden="true"><span data-read-progress></span></div>
 <header class="topbar">
   <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a class="brand" href="../index.html">
@@ -401,6 +402,7 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-web">网页与能力</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">主题包规范（全局 + 自绘背景）</span></nav>
 <article class="doc">
 <h1>主题包规范（全局 + 重排 + 外部图片 + 自绘背景）</h1>
+<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.61+ · 插件能力 v.34+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-19">2026-12-19</time></span></div>
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#how">怎么声明与选择</a><a href="#festival">新春节庆覆盖（festival 对象）</a><a href="#layout">首页区块重排与隐藏</a><a href="#bgimage">外部背景图（URL / 包内图片）</a><a href="#backdrop">主题自绘背景（HTML / JS / Canvas 动画）</a><a href="#fields">全部字段与取值范围</a><a href="#example">完整示例</a><a href="#global">全局生效合并顺序</a><a href="#screens">各个界面能改什么</a><a href="#tips">建议与限制</a></div></details>
 <p class="lead">主题包放在插件里，在插件中心选中后作用于<b>整个应用</b>（Compose 界面与旧 View 页面都走同一份合并后的主题）；除样式外还能重排首页区块、隐藏区块、给页签单独上色、引用外部图片作背景。</p>
 
@@ -742,6 +744,9 @@ AFF.themeTokens = function () {
   </div>
   <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#how">怎么声明与选择</a><a href="#festival">新春节庆覆盖（festival 对象）</a><a href="#layout">首页区块重排与隐藏</a><a href="#bgimage">外部背景图（URL / 包内图片）</a><a href="#backdrop">主题自绘背景（HTML / JS / Canvas 动画）</a><a href="#fields">全部字段与取值范围</a><a href="#example">完整示例</a><a href="#global">全局生效合并顺序</a><a href="#screens">各个界面能改什么</a><a href="#tips">建议与限制</a></details>
 </div>
+<button class="to-top" type="button" aria-label="回到顶部" data-to-top>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>
+</button>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>
 </body>

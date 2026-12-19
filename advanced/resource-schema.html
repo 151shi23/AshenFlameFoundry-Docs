@@ -23,6 +23,7 @@
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
+<div class="read-progress" aria-hidden="true"><span data-read-progress></span></div>
 <header class="topbar">
   <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a class="brand" href="../index.html">
@@ -401,6 +402,7 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html#collect">资源与收录</a><span class="sep sep-mid" aria-hidden="true">/</span><span class="crumb-mid" aria-current="page">投稿与收录</span><span class="sep" aria-hidden="true">/</span><span aria-current="page">资源条目与协议字段</span></nav>
 <article class="doc">
 <h1>资源条目与协议字段</h1>
+<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.61+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-19">2026-12-19</time></span></div>
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#item">资源条目 items.json</a><a href="#model">模型协议对象</a><a href="#cloud">云盘条目</a><a href="#cats">大分类与小分类</a><a href="#search">分类定义 search.json</a></div></details>
 <p class="lead">这一页是给要改 <code>items.json</code> 的人看的参考。投稿流程见 <a href="../advanced/publish-resource.html">上架资源</a>。</p>
 
@@ -537,6 +539,9 @@ Java 工具：编辑器 cat-java-tool-editor / 转换器 cat-java-tool-convert
   </div>
   <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#item">资源条目 items.json</a><a href="#model">模型协议对象</a><a href="#cloud">云盘条目</a><a href="#cats">大分类与小分类</a><a href="#search">分类定义 search.json</a></details>
 </div>
+<button class="to-top" type="button" aria-label="回到顶部" data-to-top>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>
+</button>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>
 </body>

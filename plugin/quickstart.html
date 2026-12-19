@@ -23,6 +23,7 @@
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
+<div class="read-progress" aria-hidden="true"><span data-read-progress></span></div>
 <header class="topbar">
   <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a class="brand" href="../index.html">
@@ -401,6 +402,7 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-start">开始</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">5 分钟做一个插件</span></nav>
 <article class="doc">
 <h1>5 分钟做一个插件</h1>
+<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.61+ · 插件能力 v.34+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-19">2026-12-19</time></span></div>
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#need">开始前准备</a><a href="#dir">第 1 步：建目录</a><a href="#manifest">第 2 步：写 manifest.json</a><a href="#page">第 3 步：写入口页 assets/index.html</a><a href="#zip">第 4 步：打包 zip</a><a href="#install">第 5 步：导入手机验证</a><a href="#more">继续加：界面 / 主题 / 设置 / 导出</a><a href="#sample">示例插件：四合一怎么拆</a><a href="#next">下一步</a></div></details>
 <p class="lead">目标：做一个「便签」插件——能保存文字、弹出宿主提示、复制到剪贴板、并把内容存成下载目录里的文件。全程只用到 HTML + JavaScript。</p>
 
@@ -580,6 +582,9 @@ python -c "import zipfile,os; z=zipfile.ZipFile('../my-note-plugin.zip','w',zipf
   </div>
   <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#need">开始前准备</a><a href="#dir">第 1 步：建目录</a><a href="#manifest">第 2 步：写 manifest.json</a><a href="#page">第 3 步：写入口页 assets/index.html</a><a href="#zip">第 4 步：打包 zip</a><a href="#install">第 5 步：导入手机验证</a><a href="#more">继续加：界面 / 主题 / 设置 / 导出</a><a href="#sample">示例插件：四合一怎么拆</a><a href="#next">下一步</a></details>
 </div>
+<button class="to-top" type="button" aria-label="回到顶部" data-to-top>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>
+</button>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>
 </body>

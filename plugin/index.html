@@ -23,6 +23,7 @@
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
+<div class="read-progress" aria-hidden="true"><span data-read-progress></span></div>
 <header class="topbar">
   <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a class="brand" href="../index.html">
@@ -403,6 +404,7 @@
 <article class="doc landing">
 <p class="eyebrow">开发 · 插件</p>
 <h1>插件开发</h1>
+<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.61+ · 插件能力 v.34+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-19">2026-12-19</time></span></div>
 <p class="lead">写一个 zip（manifest.json + 网页 / 数据 / 可选 dex 与 so），导入后给工具箱加功能、站点、主题与节庆覆盖，改原生界面与控件，整页接管内置页面，往 Compose 插槽放声明式组件，并参与安装、卸载、崩溃、权限这些管理流程；原生插件在独立 :plugin 进程运行。</p>
 
 <div class="hero-actions"><a class="btn primary" href="../plugin/overview.html">看插件机制概览</a></div>
@@ -422,6 +424,9 @@
   </div>
   
 </div>
+<button class="to-top" type="button" aria-label="回到顶部" data-to-top>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>
+</button>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>
 </body>

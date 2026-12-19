@@ -238,4 +238,37 @@
     });
   })();
 
+  // ── 阅读进度条 + 回到顶部 ────────────────────────────────────────
+  (function () {
+    var bar = document.querySelector('[data-read-progress]');
+    var topBtn = document.querySelector('[data-to-top]');
+    var doc = document.documentElement;
+    var ticking = false;
+    function measure() {
+      ticking = false;
+      var y = window.pageYOffset || doc.scrollTop || 0;
+      var h = doc.scrollHeight - window.innerHeight;
+      var p = h > 0 ? Math.min(1, Math.max(0, y / h)) : 0;
+      if (bar) bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      if (topBtn) topBtn.classList.toggle('is-on', y > 420);
+    }
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(measure);
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    measure();
+    if (topBtn) {
+      topBtn.addEventListener('click', function () {
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        var h1 = document.querySelector('main h1');
+        if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
+      });
+    }
+  })();
+
 })();

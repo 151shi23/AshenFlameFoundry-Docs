@@ -31,6 +31,7 @@ REPO_URL = "https://github.com/151shi23/AshenFlameFoundry-Docs"
 MAIN_REPO_URL = "https://github.com/151shi23/AshenFlameFoundry"
 SITE_NAME = "AshenFlame Foundry 文档"
 VERSION_LABEL = "v5.61"
+
 CONTACT_EMAIL = "1871915299@qq.com"
 
 # 重点讲解功能：功能页会额外展开「重点讲解」小节
@@ -513,6 +514,22 @@ def page_shell(rel_path, title, desc, body, toc=None, active="", jsonld=None, ed
         body = body.replace("<article", mobile_toc + "\n<article", 1)
     main_cls = "content content-wide" if wide else "content"
 
+    # 正文顶部：适用版本 + 最近更新（首页与 404 不显示，首页标题里已有版本）
+    ver_html = ""
+    if rel_path not in ("index.html", "404.html"):
+        upd = page_updated(rel_path)
+        ver = page_version(rel_path)
+        upd_txt = f'<span class="doc-ver-item">最近更新 <time datetime="{esc(upd)}">{esc(upd)}</time></span>' if upd else ''
+        ver_html = (f'<div class="doc-ver" aria-label="适用版本与更新时间">'
+                    f'<span class="doc-ver-chip">适用版本 <b>{esc(ver)}</b></span>'
+                    f'{upd_txt}</div>')
+        if "</h1>" in body:
+            body = body.replace("</h1>", "</h1>\n" + ver_html, 1)
+        elif "<article" in body:
+            body = re.sub(r'(<article[^>]*>)', lambda m: m.group(1) + "\n" + ver_html, body, count=1)
+        else:
+            body = ver_html + "\n" + body
+
     nav_links = "".join(
         f'<a class="topnav-link{" is-active" if key == toc_key(active) else ""}" href="{prefix}{key}">{esc(label)}</a>'
         for label, key in TOP_NAV)
@@ -547,6 +564,7 @@ def page_shell(rel_path, title, desc, body, toc=None, active="", jsonld=None, ed
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
+<div class="read-progress" aria-hidden="true"><span data-read-progress></span></div>
 <header class="topbar">
   <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开文档目录">{ICON['menu']}</button>
   <a class="brand" href="{prefix}index.html">
@@ -600,6 +618,9 @@ def page_shell(rel_path, title, desc, body, toc=None, active="", jsonld=None, ed
   </div>
   {t_html}
 </div>
+<button class="to-top" type="button" aria-label="回到顶部" data-to-top>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>
+</button>
 <script>window.__BASE__ = "{prefix}";</script>
 <script src="{prefix}assets/app.js" defer></script>
 </body>
@@ -690,7 +711,7 @@ def build_home():
   <div class="home-hero-top">
     {logo_img("", "home-logo", 56, "AshenFlame Foundry 图标")}
     <div class="home-hero-text">
-      <p class="eyebrow">官方文档 · {VERSION_LABEL}</p>
+      <p class="eyebrow">官方文档 · {VERSION_LABEL}+ · 最近更新 {page_updated("index.html")}</p>
       <h1>AshenFlame Foundry 文档</h1>
       <p class="lead"><span class="lead-wide">烬火工具箱的使用文档，分三大分类：<b>基础</b>（<b>教程</b>、<b>故障排查</b>、功能手册、在线工具）、<b>开发</b>（上架资源、发版、二次开发、插件开发）、<b>贡献</b>（改文档与联系）。教程是文档重点，按入门 / 配置 / 核心教程 / 常见麻烦 / 词典与问答组织。</span><span class="lead-narrow">烬火工具箱官方文档：教程、故障排查、功能手册与在线工具，按你要做的事分类。</span></p>
     </div>
@@ -1285,6 +1306,41 @@ def git_last_commit_dates():
     except Exception:
         pass
     return dates
+
+
+# 每页「适用版本 / 最近更新」：
+#   PAGE_VERSION 只给需要单独标注的页面（插件能力等与正式版号不同的）；
+#   其余页面统一用 VERSION_LABEL（正式版）。
+#   更新日期由 git_last_commit_dates() 自动取「最后提交日期」，不用手写。
+PAGE_VERSION = {
+    "plugin/": "v5.61+ · 插件能力 v.34+",
+    "plugin/reference.html": "v5.61+ · 插件能力 v.34+",
+    "plugin/native-ui.html": "v5.61+ · 插件能力 v.34+",
+    "plugin/host-script.html": "v5.61+ · 插件能力 v.34+",
+    "plugin/lifecycle.html": "v5.61+ · 插件能力 v.34+",
+    "plugin/manifest.html": "v5.61+ · 插件能力 v.34+",
+    "plugin/quickstart.html": "v5.61+ · 插件能力 v.34+",
+    "plugin/troubleshoot.html": "v5.61+ · 插件能力 v.34+",
+}
+
+def page_version(rel_path):
+    """页面适用版本：插件页标「v5.61+ · 插件能力 v.34+」，其余标正式版号。"""
+    if rel_path in PAGE_VERSION:
+        return PAGE_VERSION[rel_path]
+    for k, v in PAGE_VERSION.items():
+        if k.endswith("/") and rel_path.startswith(k):
+            return v
+    return VERSION_LABEL + "+"
+
+
+_LAST_DATES = None
+
+def page_updated(rel_path):
+    """页面最近更新日期：优先用 git 最后提交日期（与 sitemap 同源），没有记录就留空。"""
+    global _LAST_DATES
+    if _LAST_DATES is None:
+        _LAST_DATES = git_last_commit_dates()
+    return _LAST_DATES.get(rel_path, "")
 
 
 def build_indexes():

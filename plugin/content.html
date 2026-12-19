@@ -23,6 +23,7 @@
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
+<div class="read-progress" aria-hidden="true"><span data-read-progress></span></div>
 <header class="topbar">
   <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a class="brand" href="../index.html">
@@ -401,6 +402,7 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-web">网页与能力</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">内容包与插件数据</span></nav>
 <article class="doc">
 <h1>内容包与插件数据</h1>
+<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.61+ · 插件能力 v.34+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-19">2026-12-19</time></span></div>
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#content">内容包：只读数据</a><a href="#data">插件数据目录：可读写</a><a href="#codec">base64 与 UTF-8 工具</a><a href="#write">写入与读取示例</a><a href="#list">列目录与删除</a><a href="#rules">路径规则与上限</a><a href="#search">关于全局搜索</a></div></details>
 <p class="lead">插件有两处数据：<b>包内文件</b>（随 zip 安装、只读）与<b>插件数据目录</b>（安装后生成、可读写）。再加上 <code>storageGet/Set</code> 的键值存储，三处各有用途。</p>
 
@@ -504,6 +506,9 @@ window.AFFPlugin.pluginDeleteFile('cache');   // 递归删除 cache 目录</code
   </div>
   <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#content">内容包：只读数据</a><a href="#data">插件数据目录：可读写</a><a href="#codec">base64 与 UTF-8 工具</a><a href="#write">写入与读取示例</a><a href="#list">列目录与删除</a><a href="#rules">路径规则与上限</a><a href="#search">关于全局搜索</a></details>
 </div>
+<button class="to-top" type="button" aria-label="回到顶部" data-to-top>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>
+</button>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>
 </body>

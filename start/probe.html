@@ -23,6 +23,7 @@
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
+<div class="read-progress" aria-hidden="true"><span data-read-progress></span></div>
 <header class="topbar">
   <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a class="brand" href="../index.html">
@@ -401,6 +402,7 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../base/index.html">基础</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../start/index.html">教程</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../start/index.html#start-guide">入门</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">识别当前功能并看教程</span></nav>
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#how">怎么用</a><a href="#how-it-works">怎么判断</a><a href="#limits">限制</a></div></details>
 <article class="doc">
+<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.61+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-19">2026-12-19</time></span></div>
 <p class="lead">在 App 里打开某个功能（例如「存档转模型」）后切到这个页面，点下面的按钮，文档会自动识别你停在哪一页并打开对应教程。</p>
 
 <div class="plain-talk"><span class="pt-k">说人话</span><p>这是文档站与 App 联动的入口页：点按钮尝试唤起 App，App 自检当前功能页，满足条件才跳回文档显示对应教程。</p></div>
@@ -460,6 +462,9 @@
   </div>
   <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#how">怎么用</a><a href="#how-it-works">怎么判断</a><a href="#limits">限制</a></details>
 </div>
+<button class="to-top" type="button" aria-label="回到顶部" data-to-top>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>
+</button>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>
 </body>

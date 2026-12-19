@@ -23,6 +23,7 @@
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
+<div class="read-progress" aria-hidden="true"><span data-read-progress></span></div>
 <header class="topbar">
   <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a class="brand" href="../index.html">
@@ -401,6 +402,7 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-pkg">清单与打包</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">插件清单、目录与打包发布</span></nav>
 <article class="doc">
 <h1>插件清单、目录与打包发布</h1>
+<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.61+ · 插件能力 v.34+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-19">2026-12-19</time></span></div>
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#what">清单是什么</a><a href="#fields">字段说明</a><a href="#example">完整示例</a><a href="#rules">校验与上限</a><a href="#contrib">contributes 可写什么</a><a href="#tree">标准目录</a><a href="#pathrules">路径与引用规则</a><a href="#limits">包体积与文件限制</a><a href="#webview">入口页的加载环境</a><a href="#readasset">读取包内文件</a><a href="#writes">写文件的两个去处</a><a href="#publish">打包与发布</a><a href="#encoding">文本与编码</a></div></details>
 <p class="lead">插件根目录必须有一个 <code>manifest.json</code>，其余文件按清单里的相对路径摆放。这一页覆盖从写清单、摆目录、校验限制到打包成 zip 导入手机的全过程。</p>
 <div class="plain-talk"><span class="pt-k">说人话</span><p>清单就是插件的身份证：写明它是谁、入口在哪、要什么权限、往工具箱里加什么。zip 根目录放 manifest.json，其余文件按清单里的相对路径摆，压好 zip 导入手机就装上了。</p></div>
@@ -649,6 +651,9 @@ if (r.ok) {
   </div>
   <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#what">清单是什么</a><a href="#fields">字段说明</a><a href="#example">完整示例</a><a href="#rules">校验与上限</a><a href="#contrib">contributes 可写什么</a><a href="#tree">标准目录</a><a href="#pathrules">路径与引用规则</a><a href="#limits">包体积与文件限制</a><a href="#webview">入口页的加载环境</a><a href="#readasset">读取包内文件</a><a href="#writes">写文件的两个去处</a><a href="#publish">打包与发布</a><a href="#encoding">文本与编码</a></details>
 </div>
+<button class="to-top" type="button" aria-label="回到顶部" data-to-top>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>
+</button>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>
 </body>

@@ -448,25 +448,29 @@
   var params = new URLSearchParams(location.search);
   var ok = params.get('ok') === '1';
   var feature = params.get('feature') || '';
-  var MAP = {
-    'ExportActivity': ['存档转模型', 'flow-model.html'],
-    'MainActivity': ['工具箱首页', 'what-is.html'],
-    'SkinActivity': ['界面与主题', '../advanced/ui-theme.html'],
-    'PluginCenterActivity': ['插件中心', '../plugin/overview.html']
-  };
+  // 功能名与教程路径由插件清单声明并在回调时带上；网页不维护映射表（插件是唯一数据源）
+  var name = params.get('title') || '';
+  var href = params.get('tutorial') || '';
   var line = document.getElementById('result-line');
   var box = document.getElementById('result-box');
-  if (!ok || !MAP[feature]) {
+  if (!ok || !feature) {
     line.textContent = '这次没有识别到可用的功能页。';
     box.innerHTML = '<p>请确认 App 在后台、已启用探针插件，并停留在目标功能页，然后重新点击首页的识别按钮。</p>'
                   + '<p><a class="btn" href="probe.html">返回重试</a></p>';
     return;
   }
-  var name = MAP[feature][0], href = MAP[feature][1];
+  if (!name) name = feature;
   line.textContent = '已识别当前功能：' + name;
-  box.innerHTML = '<div class="callout"><b>当前停留在「' + name + '」</b><br>下面是对应的教程，照着做即可。</div>'
-                + '<p><a class="btn primary" href="' + href + '">打开「' + name + '」教程</a>'
-                + '<a class="btn" href="probe.html">换一个功能</a></p>';
+  if (href) {
+    box.innerHTML = '<div class="callout"><b>当前停留在「' + name + '」</b><br>下面是对应的教程，照着做即可。</div>'
+                  + '<p><a class="btn primary" href="' + href + '">打开「' + name + '」教程</a>'
+                  + '<a class="btn" href="probe.html">换一个功能</a></p>';
+  } else {
+    box.innerHTML = '<div class="callout"><b>当前停留在「' + name + '」</b><br>这个功能还没有单独教程页，先从总入口找起。</div>'
+                  + '<p><a class="btn primary" href="what-is.html">从「这是什么」开始</a>'
+                  + '<a class="btn" href="../local/index.html">按功能查找</a>'
+                  + '<a class="btn" href="probe.html">换一个功能</a></p>';
+  }
 })();
 </script>
 

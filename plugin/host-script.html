@@ -482,7 +482,7 @@
 <thead><tr><th>事件</th><th>触发时机</th><th>args</th></tr></thead>
 <tbody>
 <tr><td><code>app_start</code></td><td>应用启动后</td><td><code>""</code></td></tr>
-<tr><td><code>export_after</code></td><td>导出完成后（预留）</td><td>JSON 字符串</td></tr>
+<tr><td><code>export_after</code></td><td>导出完成后</td><td><code>{"ok":true,"report":"...","zip":"..."}</code></td></tr>
 </tbody>
 </table></div></div>
 <pre><code>AFF.on('app_start', function () {

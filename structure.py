@@ -175,17 +175,35 @@ DEV_SUBS = [
 
 # ── 开发 · 插件开发：子分类
 PLUGIN_SUBS = [
-    ("plugin-start", "开始", "插件能做什么、清单怎么写", [
+    ("plugin-start", "开始", "插件是什么、5 分钟跑通、示例逐行讲、扩展能力对照", [
         ("插件机制概览", "plugin/overview.html"),
+        ("扩展能力总览（对标 Blockbench）", "plugin/extend.html"),
+        ("5 分钟做一个插件", "plugin/quickstart.html"),
+        ("示例插件逐行讲", "plugin/sample.html"),
+    ]),
+    ("plugin-pkg", "清单与包", "manifest 每个字段、目录结构与文件引用规则", [
         ("插件清单规范", "plugin/manifest.html"),
+        ("目录结构与文件引用", "plugin/package.html"),
     ]),
-    ("plugin-ref", "参考", "生命周期、权限与能力接口", [
-        ("生命周期与权限", "plugin/lifecycle.html"),
+    ("plugin-web", "网页插件与能力", "JS 能力桥全量接口、实战脚本、主题包、内容包、页面注入", [
         ("插件 API 参考", "plugin/api.html"),
+        ("能力实战手册", "plugin/cookbook.html"),
+        ("主题包规范（全局生效）", "plugin/theme.html"),
+        ("内容包与插件数据", "plugin/content.html"),
+        ("页面注入指南", "plugin/inject.html"),
     ]),
-    ("plugin-publish", "发布", "打包、发布与审核", [
+    ("plugin-native", "原生插件", "dex / so、入口契约、后台任务、定时与事件钩子", [
+        ("原生插件开发指南", "plugin/native.html"),
+        ("后台任务、定时与事件钩子", "plugin/background.html"),
+    ]),
+    ("plugin-life", "生命周期", "安装、启停、权限、崩溃、卸载", [
+        ("生命周期与权限", "plugin/lifecycle.html"),
+    ]),
+    ("plugin-ship", "发布与排错", "打包发布、审核红线、报错排查、常见问题", [
         ("打包与发布", "plugin/publish.html"),
-        ("审核规范", "plugin/review.html"),
+        ("安全与审核规范", "plugin/review.html"),
+        ("报错与排查", "plugin/troubleshoot.html"),
+        ("插件开发 FAQ", "plugin/faq.html"),
     ]),
 ]
 

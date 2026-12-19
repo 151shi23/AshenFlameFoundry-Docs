@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "生命周期与权限", "description": "插件从导入、校验、安装、启停、运行到卸载的完整流程，以及权限模型、后台任务、定时任务与崩溃兜底。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/lifecycle.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "参考", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-ref"}, {"@type": "ListItem", "position": 5, "name": "生命周期与权限", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/lifecycle.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "生命周期与权限", "description": "插件从导入、校验、安装、启停、运行到卸载的完整流程，以及权限模型、后台任务、定时任务与崩溃兜底。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/lifecycle.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "生命周期", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-life"}, {"@type": "ListItem", "position": 5, "name": "生命周期与权限", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/lifecycle.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -366,19 +366,43 @@
 <summary class="nav-sub">开始</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/overview.html">插件机制概览</a>
-<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单规范</a>
+<a class="nav-link nav-leaf" href="../plugin/extend.html">扩展能力总览（对标 Blockbench）</a>
+<a class="nav-link nav-leaf" href="../plugin/quickstart.html">5 分钟做一个插件</a>
+<a class="nav-link nav-leaf" href="../plugin/sample.html">示例插件逐行讲</a>
 </div></details>
-<details class="nav-subgroup has-active" data-nav-key="sub:dev/plugin/plugin-ref" open>
-<summary class="nav-sub">参考</summary>
+<details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-pkg">
+<summary class="nav-sub">清单与包</summary>
+<div class="nav-subgroup-body">
+<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单规范</a>
+<a class="nav-link nav-leaf" href="../plugin/package.html">目录结构与文件引用</a>
+</div></details>
+<details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-web">
+<summary class="nav-sub">网页插件与能力</summary>
+<div class="nav-subgroup-body">
+<a class="nav-link nav-leaf" href="../plugin/api.html">插件 API 参考</a>
+<a class="nav-link nav-leaf" href="../plugin/cookbook.html">能力实战手册</a>
+<a class="nav-link nav-leaf" href="../plugin/theme.html">主题包规范（全局生效）</a>
+<a class="nav-link nav-leaf" href="../plugin/content.html">内容包与插件数据</a>
+<a class="nav-link nav-leaf" href="../plugin/inject.html">页面注入指南</a>
+</div></details>
+<details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-native">
+<summary class="nav-sub">原生插件</summary>
+<div class="nav-subgroup-body">
+<a class="nav-link nav-leaf" href="../plugin/native.html">原生插件开发指南</a>
+<a class="nav-link nav-leaf" href="../plugin/background.html">后台任务、定时与事件钩子</a>
+</div></details>
+<details class="nav-subgroup has-active" data-nav-key="sub:dev/plugin/plugin-life" open>
+<summary class="nav-sub">生命周期</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf is-active" href="../plugin/lifecycle.html">生命周期与权限</a>
-<a class="nav-link nav-leaf" href="../plugin/api.html">插件 API 参考</a>
 </div></details>
-<details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-publish">
-<summary class="nav-sub">发布</summary>
+<details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-ship">
+<summary class="nav-sub">发布与排错</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/publish.html">打包与发布</a>
-<a class="nav-link nav-leaf" href="../plugin/review.html">审核规范</a>
+<a class="nav-link nav-leaf" href="../plugin/review.html">安全与审核规范</a>
+<a class="nav-link nav-leaf" href="../plugin/troubleshoot.html">报错与排查</a>
+<a class="nav-link nav-leaf" href="../plugin/faq.html">插件开发 FAQ</a>
 </div></details>
 </div></details>
 </details>
@@ -406,7 +430,7 @@
   </aside>
   <div class="content-col">
     <main class="content" id="content">
-<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-ref">参考</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">生命周期与权限</span></nav>
+<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-life">生命周期</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">生命周期与权限</span></nav>
 <article class="doc">
 <h1>生命周期与权限</h1>
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#install">安装流水线</a><a href="#enable">启停与开关</a><a href="#run">运行与进程</a><a href="#bg">后台任务、定时与事件</a><a href="#crash">崩溃兜底</a><a href="#remove">卸载与清理</a><a href="#perm">权限模型</a></div></details>
@@ -477,7 +501,7 @@
 </table></div></div>
 </article>
     </main>
-    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/manifest.html"><span>上一页</span>插件清单规范</a><a class="pager-next" href="../plugin/api.html"><span>下一页</span>插件 API 参考</a></nav>
+    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/background.html"><span>上一页</span>后台任务、定时与事件钩子</a><a class="pager-next" href="../plugin/publish.html"><span>下一页</span>打包与发布</a></nav>
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">

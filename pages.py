@@ -1535,7 +1535,8 @@ PAGES["plugin/overview.html"] = {
 
 <h2 id="start">从哪开始</h2>
 <ul>
-  <li>照着 <a href="manifest.html">插件清单规范</a> 写 <code>manifest.json</code>。</li>
+  <li>第一次写插件先看 <a href="quickstart.html">5 分钟做一个插件</a>，再对照 <a href="sample.html">示例插件逐行讲</a>。</li>
+  <li>照着 <a href="manifest.html">插件清单规范</a> 写 <code>manifest.json</code>；目录规则见 <a href="package.html">目录结构与文件引用</a>。</li>
   <li>能力接口见 <a href="api.html">插件 API 参考</a>；生命周期与权限见 <a href="lifecycle.html">生命周期与权限</a>。</li>
   <li>打包和导入见 <a href="publish.html">打包与发布</a>；示例包在仓库的 <code>plugin-sample/</code>，成品 zip 在 <code>产物/plugin-sample-fourinone.zip</code>。</li>
   <li>有问题发邮件到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>。</li>
@@ -1699,7 +1700,7 @@ PAGES["plugin/api.html"] = {
     "toc": [("init", "怎么用"), ("basic", "基础信息与存储"), ("device", "文件 / 分享 / 通知 / 系统"), ("net", "网络"), ("host", "宿主能力与插件互调"), ("jobs", "后台任务与定时"), ("files", "插件专属数据目录"), ("cloud", "云控读取"), ("native", "原生插件入口"), ("limits", "带上限与限制")],
     "html": """
 <h1>插件 API 参考</h1>
-<p class="lead">插件页里用 <code>window.AFFPlugin</code> 调宿主能力。所有方法同步返回（JS 桥线程执行），失败返回错误码 JSON。</p>
+<p class="lead">插件页里用 <code>window.AFFPlugin</code> 调宿主能力。所有方法同步返回（JS 桥线程执行），失败返回错误码 JSON。按场景查的可复制脚本见 <a href="cookbook.html">能力实战手册</a>。</p>
 
 <h2 id="init">怎么用</h2>
 <pre><code>var info = JSON.parse(window.AFFPlugin.getInfo());
@@ -1752,7 +1753,7 @@ var tools = JSON.parse(window.AFFPlugin.hostTools());</code></pre>
 <div class="table-wrap"><table>
 <thead><tr><th>方法</th><th>权限</th><th>说明</th></tr></thead>
 <tbody>
-<tr><td><code>hostTools()</code></td><td>无</td><td>列出宿主当前可用本地功能：<code>{ok,tools:[{key,title,desc,flag}]}</code></td></tr>
+<tr><td><code>hostTools()</code></td><td>无</td><td>列出宿主可用功能（本地功能注册表 + 内置 47 个本地功能）：<code>{ok,tools:[{key,title,desc,flag,source}]}</code></td></tr>
 <tr><td><code>openTool(key, argsJson)</code></td><td>无</td><td>打开宿主本地功能；<code>argsJson</code> 作为 Intent extras 合并。返回 <code>{ok}</code> 或 <code>NOT_FOUND / DISABLED</code></td></tr>
 <tr><td><code>callPlugin(pluginId, method, args)</code></td><td>无</td><td>经宿主中转调用其它插件的原生入口，返回其字符串结果</td></tr>
 </tbody>
@@ -1774,7 +1775,8 @@ var tools = JSON.parse(window.AFFPlugin.hostTools());</code></pre>
 <thead><tr><th>方法</th><th>说明</th></tr></thead>
 <tbody>
 <tr><td><code>pluginWriteFile(relPath, base64)</code></td><td>写入文件（自动建父目录）；返回 <code>{ok,size}</code></td></tr>
-<tr><td><code>pluginReadFile(relPath)</code></td><td>读取文件；返回 <code>{ok,size,base64}</code> 或 <code>NOT_FOUND / TOO_LARGE</code></td></tr>
+<tr><td><code>pluginReadFile(relPath)</code></td><td>读取数据目录里的文件；返回 <code>{ok,size,base64}</code> 或 <code>NOT_FOUND / TOO_LARGE</code></td></tr>
+<tr><td><code>pluginAssetRead(relPath)</code></td><td>读取安装包内的只读文件（如内容包）；返回 <code>{ok,size,base64}</code></td></tr>
 <tr><td><code>pluginListFiles()</code></td><td>递归列出文件：<code>{ok,files:[{path,size}]}</code>（最多 5000 条）</td></tr>
 <tr><td><code>pluginDeleteFile(relPath)</code></td><td>删除文件或目录，返回 boolean</td></tr>
 </tbody>
@@ -1926,6 +1928,1444 @@ PAGES["plugin/review.html"] = {
 </ol>
 """,
 }
+PAGES["plugin/extend.html"] = {
+    "title": "扩展能力总览（对标 Blockbench 插件）",
+    "desc": "以 Blockbench 插件的能力面为参照，逐项列出本插件系统能扩展什么、怎么做、自由度与未开放的边界。",
+    "plain": "把 Blockbench 插件能做的事列成一张表，每一项告诉你本系统怎么做到：面板、按钮、菜单、主题、注入、格式处理、事件、存储、布局重排，几乎都能实现。",
+    "toc": [("map", "能力对照表"), ("detail", "逐项说明"), ("free", "自由度原则"), ("notyet", "未开放 / 替代做法")],
+    "html": """
+<h1>扩展能力总览（对标 Blockbench 插件）</h1>
+<p class="lead">设计目标是「插件能力上限极大、自由度最高」：对照 Blockbench 这类成熟建模器的插件体系，把能扩展的面尽量都开放出来，而不是只给一个受限小沙箱。</p>
+
+<h2 id="map">能力对照表</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Blockbench 里的能力</th><th>本系统对应能力</th><th>怎么做</th></tr></thead>
+<tbody>
+<tr><td>自定义对话框 / 面板 / 窗口（HTML UI）</td><td>插件页 WebView，任意 HTML/CSS/JS/Canvas/WebGL/音视频</td><td><code>contributes.tools</code> 入口 + <code>assets/index.html</code>；<a href="quickstart.html">快速上手</a></td></tr>
+<tr><td>自定义动作 / 工具栏按钮 / 菜单项</td><td>首页工具卡 + 关于页快捷入口；调宿主已有动作；调其它插件</td><td><code>contributes.tools</code>、<code>hostTools()</code>、<code>openTool()</code>、<code>callPlugin()</code>；<a href="cookbook.html">实战手册</a></td></tr>
+<tr><td>主题 / 换肤</td><td>主题包全局覆盖：色板、圆角、间距、字体、玻璃、页签强调色、首页重排、外部背景图</td><td><code>contributes.theme</code>；<a href="theme.html">主题包规范</a></td></tr>
+<tr><td>页面 / DOM 注入（改界面）</td><td>CSS/JS 注入插件页 + 16 个内置 WebView 宿主页</td><td><code>contributes.inject</code>；<a href="inject.html">页面注入指南</a></td></tr>
+<tr><td>修改宿主文案 / 条目标题</td><td>覆盖内置与插件条目的标题、描述</td><td><code>contributes.overrides</code>；<a href="manifest.html">清单规范</a></td></tr>
+<tr><td>自定义格式 / 编解码器 / 算法扩展</td><td>网页 JS（任意库）+ 原生 dex / so（JNI、FFmpeg、算法库）</td><td>网页层直接实现，或 <a href="native.html">原生插件</a> + <code>submitJob</code></td></tr>
+<tr><td>原生代码 / 原生加速</td><td>任意 dex + so，独立 <code>:plugin</code> 进程，AIDL 调用，单次 300s</td><td><a href="native.html">原生插件开发指南</a></td></tr>
+<tr><td>后台任务 / 进度条 / 可取消</td><td>宿主任务中心（进度、结果、取消、通知）</td><td><code>submitJob</code>；<a href="background.html">后台任务与定时</a></td></tr>
+<tr><td>定时 / 周期任务</td><td>AlarmManager 定时，最小 15 分钟，开机自动重排</td><td><code>schedule / unschedule</code>；<a href="background.html">后台任务与定时</a></td></tr>
+<tr><td>生命周期 / 启动钩子</td><td>启动事件 <code>event:app_start</code>；页面加载 <code>onPageFinished</code> 注入时机</td><td><a href="background.html">事件钩子</a></td></tr>
+<tr><td>本地存储 / 配置</td><td>键值存储 + 插件专属数据目录（任意文件、子目录、不限总配额）+ 只读内容包</td><td><a href="content.html">内容包与插件数据</a></td></tr>
+<tr><td>网络请求</td><td>宿主代理 http/https + 自定义请求头，单次 ≤ 64MB</td><td><code>fetch / fetchWithHeaders</code>；<a href="api.html">API 参考</a></td></tr>
+<tr><td>文件读写 / 导出</td><td>SAF 选文件（64MB）、写公共下载目录（含子目录，64MB）、分享 / 剪贴板</td><td><a href="cookbook.html#files">文件实战</a></td></tr>
+<tr><td>通知 / 对话框</td><td>独立通知渠道（2000 条/日）、宿主风格确认框、Toast、振动</td><td><a href="api.html">API 参考</a></td></tr>
+<tr><td>插件间通信 / 依赖</td><td><code>callPlugin</code> 宿主中转调用其它插件原生入口；<code>depends</code> 字段（当前仅保存）</td><td><a href="cookbook.html#interop">插件互调</a></td></tr>
+<tr><td>首页布局 / 主题排版重排</td><td>主题包 <code>sectionOrder / sectionHidden</code> 重排/隐藏 7 个首页区块；<code>scopeMode/scopeTabs</code> 限定页签；列数/样式/圆角/间距令牌</td><td><a href="theme.html#layout">首页区块重排</a></td></tr>
+<tr><td>自定义图片 / 外部资源</td><td>主题包引用外部背景图（URL 或包内图片，30MB 缓存）；插件页可加载任意 https 图片 / 包内图片；数据目录可存二进制素材</td><td><a href="theme.html#bgimage">外部背景图</a>、<a href="package.html#readasset">读取包内文件</a></td></tr>
+<tr><td>站点 / 内容收录</td><td>在线工具新增站点；内容包数据文件</td><td><code>contributes.sites / content</code></td></tr>
+<tr><td>发布 / 分发</td><td>本地 zip 导入（包 2GB、解压 4GB、20 万文件、最多 500 插件），同 id 覆盖升级</td><td><a href="publish.html">打包与发布</a></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="detail">逐项说明</h2>
+<h3>界面与布局</h3>
+<ul>
+  <li><b>自己的页面</b>：完全自由的前端；<code>window.AFFPlugin</code> 提供 40+ 宿主能力。想多窗口可以在页面里做路由 / 弹层。</li>
+  <li><b>改宿主页面</b>：注入 CSS/JS 到插件页和 16 个 WebView 宿主页（在线工具、Blockbench、OpenCut、皮肤工作室、粒子、蓝图、动效、小游戏、音乐、社交等）。</li>
+  <li><b>改宿主首页</b>：主题包的 <code>sectionOrder</code> 重排 7 个区块、<code>sectionHidden</code> 隐藏区块、布局/列数/卡片样式令牌；<code>overrides</code> 改条目文案；<code>tools</code> 增加入口卡。</li>
+  <li><b>改整个应用外观</b>：主题包全局令牌 + 页签强调色 + 外部背景图。</li>
+</ul>
+<h3>逻辑与原生</h3>
+<ul>
+  <li>网页 JS 能做的直接做；需要性能 / 二进制 / 三方库时上原生 <code>dex + so</code>，独立进程 + AIDL，单次 300 秒。</li>
+  <li>重活进任务中心；周期性工作注册定时；启动预热挂 <code>event:app_start</code>。</li>
+  <li>插件之间通过 <code>callPlugin</code> 互调；宿主功能通过 <code>hostTools / openTool</code> 打开与联动。</li>
+</ul>
+<h3>数据与网络</h3>
+<ul>
+  <li>键值、文件、只读资源三层存储；HTTP(S) 代理请求带自定义头；文件选择器与公共下载目录读写。</li>
+  <li>插件专属数据目录不设总配额（受设备剩余空间限制），随卸载清理。</li>
+</ul>
+
+<h2 id="free">自由度原则</h2>
+<ul>
+  <li><b>不限制功能方向</b>：不按白名单限制插件只能做某类事；网页 + 原生 + 注入 + 主题 + 后台 + 定时 + 宿主工具 + 互调全部开放。</li>
+  <li><b>不限制资源规模</b>：包 2GB / 解压 4GB / 20 万文件 / 500 插件 / 单次传输 64MB / 通知 2000 条每日 / 原生 300 秒。</li>
+  <li><b>只守完整性红线</b>：云控、更新闸门、APK 签名、解密核心不能被插件篡改（静态扫描拒装 + 运行时类加载器拦截）；云控仍可整体或单个下架插件。</li>
+</ul>
+
+<h2 id="notyet">未开放 / 替代做法</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>做不到</th><th>原因</th><th>替代做法</th></tr></thead>
+<tbody>
+<tr><td>改写系统原生（非 WebView）页面的内部控件</td><td>原生 Compose / View 页面无法注入 DOM</td><td>用主题包改全局令牌与首页重排；<code>overrides</code> 改标题描述；需要新界面时插件自己开页面（<code>tools</code> 入口）</td></tr>
+<tr><td>替换 App 启动图标 / 桌面图标</td><td>属于系统与签名体系</td><td>主题包可换应用内全部色板与背景图</td></tr>
+<tr><td>让插件进入底部导航栏成为新页签</td><td>底部导航是宿主固定结构</td><td>插件工具卡进首页与关于页快捷入口；主题包可隐藏首页区块、调列数与布局</td></tr>
+<tr><td>内容包进宿主首页全局搜索</td><td>尚未接入</td><td>插件页自己做搜索；把简介写进 <code>tools[].desc</code> 让首页搜索能搜到工具卡</td></tr>
+<tr><td>内置插件商店 / 在线仓库</td><td>第一版未做</td><td>网盘 / 聊天 / 仓库 Release 分发 zip，用户手动导入</td></tr>
+<tr><td>依赖检查 depends</td><td>字段已保留，尚未执行依赖校验</td><td>插件运行时用 <code>callPlugin</code> 探测并在页面提示</td></tr>
+<tr><td>修改云控 / 更新策略 / 签名 / 解密核心</td><td>完整性红线，永不开放</td><td>无（设计边界）</td></tr>
+</tbody>
+</table></div>
+""",
+}
+
+PAGES["plugin/quickstart.html"] = {
+    "title": "5 分钟做一个插件",
+    "desc": "从零做一个能用的网页插件：建目录、写 manifest.json、写入口页调用 window.AFFPlugin、打包 zip、导入手机验证，再逐步加站点、主题与内容包。",
+    "plain": "做一个插件就是建一个文件夹：放一个说明文件 manifest.json，再放一个网页文件 index.html。把文件夹压成 zip，传到手机从插件中心导入，首页就多出你的工具。",
+    "toc": [("need", "开始前准备"), ("dir", "第 1 步：建目录"), ("manifest", "第 2 步：写 manifest.json"), ("page", "第 3 步：写入口页"), ("zip", "第 4 步：打包 zip"), ("install", "第 5 步：导入手机验证"), ("more", "继续加站点 / 主题 / 内容包"), ("next", "下一步")],
+    "html": """
+<h1>5 分钟做一个插件</h1>
+<p class="lead">目标：做一个「便签」插件——能保存文字、弹出宿主提示、复制到剪贴板、并把内容存成下载目录里的文件。全程只用到 HTML + JavaScript。</p>
+
+<h2 id="need">开始前准备</h2>
+<ul>
+  <li>电脑上任意文本编辑器（VS Code、记事本都行）。</li>
+  <li>Python 3（只用来把文件夹压成 zip；用系统压缩工具也行，注意见第 4 步）。</li>
+  <li>手机装了工具箱，能进入「关于 → 快捷入口 → 插件中心」。</li>
+</ul>
+
+<h2 id="dir">第 1 步：建目录</h2>
+<p>新建一个文件夹 <code>my-note-plugin/</code>，里面先放两个文件：</p>
+<pre><code>my-note-plugin/
+├─ manifest.json
+└─ assets/
+   └─ index.html</code></pre>
+<p><code>assets</code> 只是习惯叫法；入口文件放在哪里都行，只要 <code>manifest.json</code> 的 <code>entry</code> 写得对。</p>
+
+<h2 id="manifest">第 2 步：写 manifest.json</h2>
+<pre><code>{
+  "id": "com.example.mynote",
+  "name": "我的便签",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "entry": "assets/index.html",
+  "description": "保存文字到手机里的小便签",
+  "author": { "name": "你的名字" },
+  "permissions": ["storage.write", "clipboard"],
+  "screenOrientation": "auto",
+  "contributes": {
+    "tools": [
+      { "key": "note", "title": "我的便签", "desc": "记一句话，存到下载目录" }
+    ],
+    "sites": [
+      { "title": "示例站点", "desc": "顺便加到在线工具里", "url": "https://example.com", "cat": "w_sinc" }
+    ]
+  }
+}</code></pre>
+<ul>
+  <li><code>id</code>：小写字母 / 数字 / 点，至少两段（反向域名写法），不能以 <code>plugin_</code> 开头，不能和内置功能 key 重复。</li>
+  <li><code>entry</code>：入口页相对路径，包里必须存在这个文件。</li>
+  <li><code>permissions</code>：只写用到的。这里保存文件要 <code>storage.write</code>，写剪贴板要 <code>clipboard</code>；存储、提示、确认框不需要权限。</li>
+  <li><code>contributes.tools</code>：每项生成一个首页工具卡 + 关于页快捷入口；<code>key</code> 只是工具标识，最终功能键是 <code>plugin_&lt;id&gt;_&lt;key&gt;</code>。</li>
+</ul>
+
+<h2 id="page">第 3 步：写入口页 assets/index.html</h2>
+<p>页面运行在 WebView 的 <code>file://</code> 里，<code>window.AFFPlugin</code> 是宿主能力桥，所有方法同步返回（结果是 JSON 字符串或 boolean）。</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="zh-CN"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;我的便签&lt;/title&gt;
+&lt;style&gt;
+  body { margin: 0; padding: 16px; background: #12141a; color: #e8ecf4;
+         font-family: system-ui, sans-serif; }
+  textarea { width: 100%; height: 120px; margin: 8px 0; padding: 10px;
+             background: #1b1f29; color: #e8ecf4; border: 1px solid #2c3342; border-radius: 10px; }
+  button { height: 40px; padding: 0 14px; margin: 0 8px 8px 0; border-radius: 9px;
+           border: 1px solid #2c3342; background: #2a3346; color: #e8ecf4; }
+  #out { white-space: pre-wrap; color: #8fd19e; font-size: 13px; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;我的便签&lt;/h2&gt;
+&lt;textarea id="txt" placeholder="写点什么"&gt;&lt;/textarea&gt;
+&lt;div&gt;
+  &lt;button onclick="save()"&gt;保存&lt;/button&gt;
+  &lt;button onclick="load()"&gt;读取&lt;/button&gt;
+  &lt;button onclick="toClip()"&gt;复制&lt;/button&gt;
+  &lt;button onclick="exportFile()"&gt;导出文件&lt;/button&gt;
+  &lt;button onclick="poke()"&gt;提示&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id="out"&gt;&lt;/div&gt;
+&lt;script&gt;
+  var api = window.AFFPlugin;
+  function out(s) { document.getElementById('out').textContent = s; }
+
+  function save() {
+    var ok = api.storageSet('note', document.getElementById('txt').value);
+    out(ok ? '已保存' : '保存失败');
+  }
+  function load() {
+    var r = JSON.parse(api.storageGet('note'));
+    document.getElementById('txt').value = r.value || '';
+    out('已读取');
+  }
+  function toClip() {
+    out(api.copy(document.getElementById('txt').value) ? '已复制到剪贴板' : '复制失败（检查 clipboard 权限）');
+  }
+  function exportFile() {
+    var text = document.getElementById('txt').value;
+    var b64 = btoa(unescape(encodeURIComponent(text)));   // UTF-8 转 base64
+    var r = JSON.parse(api.saveFile('notes/' + Date.now() + '.txt', b64));
+    out(r.ok ? ('已写入 ' + r.path) : ('写入失败：' + r.code));
+  }
+  function poke() {
+    api.toast('来自我的便签');
+    out(JSON.stringify(JSON.parse(api.getInfo()), null, 2));
+  }
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<div class="callout"><b>base64 小工具</b>：<code>btoa(unescape(encodeURIComponent(str)))</code> 把中文文本安全转成 base64；读回时用 <code>decodeURIComponent(escape(atob(b64)))</code>。</div>
+
+<h2 id="zip">第 4 步：打包 zip</h2>
+<p><b>zip 根目录必须直接是 <code>manifest.json</code></b>，不能把外层文件夹一起压进去。用 Python 最稳：</p>
+<pre><code>cd my-note-plugin
+python -c "import zipfile,os; z=zipfile.ZipFile('../my-note-plugin.zip','w',zipfile.ZIP_DEFLATED); [z.write(os.path.join(r,f), os.path.relpath(os.path.join(r,f),'.').replace(chr(92),'/')) for r,_,fs in os.walk('.') for f in fs]; z.close()"</code></pre>
+<p>自检：<code>python -c "import zipfile;print(zipfile.ZipFile('my-note-plugin.zip').namelist())"</code>，第一条应该是 <code>manifest.json</code>。</p>
+
+<h2 id="install">第 5 步：导入手机验证</h2>
+<ol class="steps">
+  <li>把 <code>my-note-plugin.zip</code> 传到手机（数据线、聊天工具、网盘都行）。</li>
+  <li>应用：关于 → 快捷入口 → 插件中心 → 「导入插件（.zip）」→ 选这个 zip。</li>
+  <li>弹窗显示「已安装 我的便签 1.0.0」即成功；失败会写明原因（见 <a href="troubleshoot.html">报错与排查</a>）。</li>
+  <li>首页会出现「我的便签」卡片；点开就是你的页面。试试点「保存 / 读取 / 复制 / 导出文件 / 提示」。</li>
+  <li>导出文件应出现在 <code>Download/MinewaysMobile/插件/我的便签/notes/</code>。</li>
+</ol>
+
+<h2 id="more">继续加站点 / 主题 / 内容包</h2>
+<ul>
+  <li><b>站点</b>：已经写在 <code>contributes.sites</code>，首页「在线工具」里能看到；<code>cat</code> 不填默认 <code>w_sinc</code>。</li>
+  <li><b>主题包</b>：放 <code>themes/seed.json</code>，在 manifest 加 <code>"theme": {"file":"themes/seed.json","name":"我的主题"}</code>，导入后在插件中心选它，整个应用界面跟着变。字段见 <a href="theme.html">主题包规范</a>。</li>
+  <li><b>内容包</b>：放 <code>data/notes.json</code>，manifest 里写 <code>"content":[{"key":"notes","title":"便签模板","file":"data/notes.json"}]</code>，页面里用 <code>pluginAssetRead('data/notes.json')</code> 读出来。见 <a href="content.html">内容包与插件数据</a>。</li>
+  <li><b>页面注入</b>：<code>"inject":[{"pages":["web:*"],"css":"inject/a.css","js":"inject/a.js"}]</code> 可改其它 WebView 页面的样式/行为。见 <a href="inject.html">页面注入指南</a>。</li>
+</ul>
+
+<h2 id="next">下一步</h2>
+<ul>
+  <li>把示例插件从头看一遍：<a href="sample.html">示例插件逐行讲</a>。</li>
+  <li>要调宿主更多能力：<a href="cookbook.html">能力实战手册</a>；完整方法表：<a href="api.html">插件 API 参考</a>。</li>
+  <li>要写原生代码（dex / so）：<a href="native.html">原生插件开发指南</a>。</li>
+</ul>
+""",
+}
+
+PAGES["plugin/sample.html"] = {
+    "title": "示例插件逐行讲",
+    "desc": "仓库 plugin-sample/ 四合一示例的完整拆解：一个网页工具、一个站点、一个主题包、一个内容包、一条注入，以及打包好的 zip 在哪、怎么改。",
+    "plain": "示例插件一次演示了四种扩展形态：网页工具、站点、主题包、内容包，还带一条注入。把它解压开照着改，就是最快的学习方式。",
+    "toc": [("where", "文件在哪"), ("tree", "目录与清单"), ("page", "入口页 index.html"), ("theme", "主题包 seed.json"), ("content", "内容包 tutorial.json"), ("inject", "注入文件"), ("modify", "改造成自己的插件"), ("repack", "重新打包")],
+    "html": """
+<h1>示例插件逐行讲</h1>
+<p class="lead">示例插件 id 是 <code>com.aff.sample.fourinone</code>，名叫「示例四合一」，同时演示网页功能 + 站点合集 + 主题包 + 内容包 + 页面注入。</p>
+
+<h2 id="where">文件在哪</h2>
+<ul>
+  <li>源码目录：应用仓库 <code>plugin-sample/</code>（<code>C:/Users/admin/Downloads/MinewaysMobile/plugin-sample/</code>）。</li>
+  <li>打包好的 zip：<code>产物/plugin-sample-fourinone.zip</code>，可直接传到手机导入。</li>
+</ul>
+
+<h2 id="tree">目录与清单</h2>
+<pre><code>plugin-sample/
+├─ manifest.json
+├─ assets/index.html
+├─ themes/seed.json
+├─ data/tutorial.json
+└─ inject/sample.css
+   inject/sample.js</code></pre>
+<p><code>manifest.json</code> 的关键段：</p>
+<pre><code>{
+  "id": "com.aff.sample.fourinone",
+  "name": "示例四合一",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "entry": "assets/index.html",
+  "author": { "name": "AshenFlame Foundry", "homepage": "https://github.com/151shi23/AshenFlameFoundry" },
+  "permissions": ["storage.read", "storage.write", "share", "clipboard", "notify", "network"],
+  "screenOrientation": "auto",
+  "hideSourceBar": false,
+  "contributes": {
+    "tools": [{ "key": "sample", "title": "示例工具", "desc": "演示 window.AFFPlugin 能力桥的网页插件" }],
+    "sites": [{ "title": "示例站点", "desc": "演示站点收录：在首页在线工具里出现", "url": "https://example.com", "cat": "w_sinc" }],
+    "theme": { "file": "themes/seed.json", "name": "示例主题" },
+    "content": [{ "key": "tutorial", "title": "示例内容包", "file": "data/tutorial.json" }],
+    "inject": [{ "pages": ["plugin"], "css": "inject/sample.css", "js": "inject/sample.js" }]
+  }
+}</code></pre>
+<ul>
+  <li><code>permissions</code> 六项：选文件、写文件、分享、剪贴板、通知、网络——常用权限一次写全，方便演示；实际插件只写用到的。</li>
+  <li><code>tools</code> 的 <code>key</code> 是 <code>sample</code>，最终功能键为 <code>plugin_com_aff_sample_fourinone_sample</code>，首页卡片与关于页快捷入口都会出现。</li>
+  <li><code>theme.file</code> / <code>content[].file</code> / <code>inject[].css|js</code> 都是相对插件根目录的路径，安装时会校验文件存在。</li>
+</ul>
+
+<h2 id="page">入口页 index.html</h2>
+<p>页面分四块卡片，对应能力桥的几类方法：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>函数</th><th>调用的桥方法</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>saveNote()</code> / <code>loadNote()</code></td><td><code>storageSet</code> / <code>storageGet</code></td><td>把文本框内容存进插件自己的 SharedPreferences（<code>aff_plugin_com_aff_sample_fourinone</code>），不需要权限</td></tr>
+<tr><td><code>demoToast()</code></td><td><code>toast</code></td><td>宿主风格提示</td></tr>
+<tr><td><code>demoCopy()</code></td><td><code>copy</code></td><td>写剪贴板，需要 <code>clipboard</code></td></tr>
+<tr><td><code>demoShare()</code></td><td><code>share</code></td><td>系统分享文本，需要 <code>share</code></td></tr>
+<tr><td><code>demoNotify()</code></td><td><code>notify</code></td><td>独立通知渠道，需要 <code>notify</code></td></tr>
+<tr><td><code>demoInfo()</code></td><td><code>getInfo</code> + <code>theme</code></td><td>插件信息与当前主题（含主题包色板）</td></tr>
+</tbody>
+</table></div>
+<p>页面初始化时读取主题并跟随配色：</p>
+<pre><code>var t = JSON.parse(api.theme());
+if (t.accent) document.documentElement.style.setProperty('--accent', t.accent);
+if (t.dark === false) { document.body.style.background = '#f4f6fa'; document.body.style.color = '#141a24'; }</code></pre>
+<p>宿主在页面加载完成后还会注入 <code>window.__AFF_THEME__ = {dark:true, accent:'#rrggbb'}</code>，两种方式都能拿到深浅色与强调色。</p>
+
+<h2 id="theme">主题包 themes/seed.json</h2>
+<pre><code>{
+  "accent": "#4f8cff",
+  "background": "#0e1117",
+  "surface": "#151a23",
+  "textPrimary": "#e8ecf4",
+  "textSecondary": "#b7c3d6",
+  "textTertiary": "#8a97ab",
+  "radius": 12,
+  "gap": 12,
+  "glassStrength": 0.6,
+  "fontSize": 14
+}</code></pre>
+<p>选中后不仅插件页，宿主的首页、设置、关于等全部界面都会套用这套色板与圆角/间距/字号。字段说明见 <a href="theme.html">主题包规范</a>。</p>
+
+<h2 id="content">内容包 data/tutorial.json</h2>
+<pre><code>{
+  "title": "示例内容包",
+  "items": [
+    { "k": "怎么用", "v": "示例插件展示网页工具、站点、主题与内容包四种形态。" },
+    { "k": "怎么改", "v": "解压 zip，改 manifest.json 与 assets/index.html，再重新打包导入。" }
+  ]
+}</code></pre>
+<p>插件页里用 <code>pluginAssetRead('data/tutorial.json')</code> 读它：返回 <code>{ok,size,base64}</code>，前端 <code>JSON.parse(decodeURIComponent(escape(atob(r.base64))))</code> 即可。</p>
+
+<h2 id="inject">注入文件</h2>
+<ul>
+  <li><code>inject/sample.css</code>：这条示例只写了 <code>body::before</code> 占位，页面加载完成后会作为 <code>&lt;style&gt;</code> 追加到插件页。</li>
+  <li><code>inject/sample.js</code>：在页面上下文里执行，打印 <code>window.__AFF_THEME__</code>。</li>
+  <li>示例里 <code>pages</code> 写的是 <code>["plugin"]</code>，只注入插件页；改成 <code>["web:*"]</code> 就会注入所有内置 WebView 页面（见 <a href="inject.html">页面注入指南</a>）。</li>
+</ul>
+
+<h2 id="modify">改造成自己的插件</h2>
+<ol class="steps">
+  <li>复制整个 <code>plugin-sample/</code> 目录，改名为你的插件目录。</li>
+  <li>改 <code>manifest.json</code>：<code>id</code> 换成你的反向域名（必须唯一，且不同于 <code>com.aff.sample.fourinone</code>，否则会被当成覆盖安装），<code>name</code> / <code>version</code> / <code>author</code> / <code>description</code> 一起改。</li>
+  <li>改 <code>contributes</code>：保留需要的部分，删掉不需要的（例如不要站点就删 <code>sites</code> 与 <code>inject</code>）。</li>
+  <li>改 <code>assets/index.html</code> 的界面与逻辑，按 <a href="cookbook.html">能力实战手册</a> 调需要的桥方法。</li>
+  <li>按第 8 节重新打包、导入；同 id 升级直接导入即可覆盖。</li>
+</ol>
+
+<h2 id="repack">重新打包</h2>
+<p>在插件目录<b>内部</b>打包（保证 <code>manifest.json</code> 在 zip 根）：</p>
+<pre><code>cd plugin-sample
+python -c "import zipfile,os; z=zipfile.ZipFile('../my-plugin.zip','w',zipfile.ZIP_DEFLATED); [z.write(os.path.join(r,f), os.path.relpath(os.path.join(r,f),'.').replace(chr(92),'/')) for r,_,fs in os.walk('.') for f in fs]; z.close()"</code></pre>
+<p>然后插件中心 → 导入插件（.zip）→ 选 <code>my-plugin.zip</code>；成功后可到首页与「关于 → 快捷入口」看到入口，到插件中心顶部看到主题包选项。</p>
+""",
+}
+
+PAGES["plugin/package.html"] = {
+    "title": "目录结构与文件引用",
+    "desc": "插件 zip 的规范目录、路径与文件引用规则、大小与编码要求、WebView 加载限制、包内文件怎么读、下载文件写在哪。",
+    "plain": "插件就是一个 zip：根目录放 manifest.json，其余文件按清单里的相对路径摆放。路径不许跳出插件目录，zip 根不能多包一层文件夹。",
+    "toc": [("tree", "标准目录"), ("rules", "路径与引用规则"), ("limits", "包体积与文件限制"), ("webview", "入口页的加载环境"), ("readasset", "读取包内文件"), ("writes", "写文件的两个去处"), ("encoding", "文本与编码")],
+    "html": """
+<h1>目录结构与文件引用</h1>
+<p class="lead">插件的所有路径都相对 zip 根目录；安装时会逐条校验，越界或缺失直接拒装。</p>
+
+<h2 id="tree">标准目录</h2>
+<pre><code>my-plugin.zip
+├─ manifest.json           # 必须有，且在 zip 根
+├─ assets/                 # 可选：入口页与前端资源
+│  ├─ index.html
+│  ├─ app.js
+│  ├─ style.css
+│  └─ img/logo.png
+├─ themes/                 # 可选：主题包 JSON
+│  └─ seed.json
+├─ data/                   # 可选：内容包数据
+│  └─ tutorial.json
+├─ inject/                 # 可选：注入用 CSS / JS
+│  ├─ a.css
+│  └─ a.js
+├─ classes.dex             # 可选：原生 dex（也可叫 plugin.dex，或根目录任意 *.dex）
+├─ plugin.dex
+└─ libs/                   # 可选：原生 so（安装时校验 native.libs 里列的每个文件存在）
+   └─ libcore.so</code></pre>
+<p>目录名没有硬性要求——<code>entry</code>、<code>icon</code>、<code>theme.file</code>、<code>content[].file</code>、<code>inject[].css/js</code>、<code>native.libs</code> 都是相对插件根目录的路径，只要写到真实文件即可。</p>
+
+<h2 id="rules">路径与引用规则</h2>
+<ul>
+  <li>所有路径使用 <code>/</code> 分隔；安装时会拒绝绝对路径（以 <code>/</code> 开头）与包含 <code>..</code> 的条目（zip slip）。</li>
+  <li>路径以 <code>./</code> 开头会被规范化去掉；<code>manifest.json</code>、<code>./manifest.json</code> 都认。</li>
+  <li><code>entry</code> 必须是相对路径且不能含 <code>..</code>，包内必须有对应文件。</li>
+  <li><code>icon</code> 写了就必须存在；<code>native.libs</code> 列出的每个 so 都必须存在。</li>
+  <li><code>theme.file</code> / <code>content[].file</code> / <code>inject[].css|js</code> 缺失时：主题/内容包不会被列出或读取失败；注入按失败计数（连续 3 次熔断）。</li>
+  <li>清单里 <code>id</code> 不能与内置本地功能 key 冲突，也不能以 <code>plugin_</code> 开头。</li>
+</ul>
+
+<h2 id="limits">包体积与文件限制</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>项目</th><th>上限</th></tr></thead>
+<tbody>
+<tr><td>zip 包体积</td><td>2 GB</td></tr>
+<tr><td>解压后总体积</td><td>4 GB</td></tr>
+<tr><td>zip 条目数（文件 + 目录）</td><td>200000</td></tr>
+<tr><td>已安装插件数量</td><td>500 个</td></tr>
+<tr><td><code>manifest.json</code> 大小</td><td>1 MB</td></tr>
+<tr><td>原生 dex / so 单文件（扫描）</td><td>256 MB；超过会被判为不通过</td></tr>
+<tr><td>注入 CSS / JS 单文件</td><td>8 MB</td></tr>
+<tr><td>内容包 / 包内资源读取（<code>pluginAssetRead</code>）</td><td>64 MB / 次</td></tr>
+<tr><td>下载目录写入（<code>saveFile</code>）</td><td>64 MB / 次（base64 解码后的字节）</td></tr>
+</tbody>
+</table></div>
+<p class="note">条目的体积按 zip 头里记录的大小累加；解压时还会再按实际写出字节校验一次。</p>
+
+<h2 id="webview">入口页的加载环境</h2>
+<ul>
+  <li>入口页用 <code>file://</code> 加载：WebView 开启 JavaScript、file access、从 file URL 访问与跨域访问、DOM Storage、Database、媒体自动播放；关闭缩放与桌面模式。</li>
+  <li><b>相对路径可直接引用包内资源</b>：<code>img/a.png</code>、<code>app.js</code>、<code>style.css</code> 用常规 HTML 标签加载即可。</li>
+  <li><b>ES module 注意</b>：<code>&lt;script type="module"&gt;</code> 从 <code>file://</code> 加载可能被 WebView 的 CORS 策略拦截。用普通 <code>&lt;script src=app.js&gt;</code>，或把依赖打成 IIFE 单文件；需要模块语法时也可内联在 <code>&lt;script type="module"&gt;...&lt;/script&gt;</code> 里。</li>
+  <li>页面可直接使用 <code>localStorage</code>、<code>IndexedDB</code>、<code>canvas</code>、<code>WebGL</code>、音视频；<code>&lt;input type="file"&gt;</code> 在插件页里可用（宿主处理文件选择）。</li>
+  <li>页面自己发起的 XHR / fetch 只适合读包内文件；联网请统一走 <code>AFFPlugin.fetch / fetchWithHeaders</code>（宿主代理、可审计）。</li>
+  <li>页面链接不要指向宿主 <code>file://</code> 之外的位置；需要打开外部网页用 <code>AFFPlugin.openUrl(url)</code>。</li>
+</ul>
+
+<h2 id="readasset">读取包内文件</h2>
+<p>除了用相对路径加载，还可以用桥方法把包内任意文件读成 base64（例如内容包 JSON、配置文件、二进制素材）：</p>
+<pre><code>var r = JSON.parse(window.AFFPlugin.pluginAssetRead('data/tutorial.json'));
+if (r.ok) {
+  var text = decodeURIComponent(escape(atob(r.base64)));
+  var json = JSON.parse(text);
+}</code></pre>
+<ul>
+  <li>路径相对<b>插件安装目录</b>（zip 解压后的根）；不能越界（<code>..</code> 会被清洗并在越界时返回 <code>BAD_PATH</code>）。</li>
+  <li>文件不存在返回 <code>NOT_FOUND</code>；超过 64 MB 返回 <code>TOO_LARGE</code>。</li>
+  <li>包内文件是只读的——安装目录里的文件不能改写。</li>
+</ul>
+
+<h2 id="writes">写文件的两个去处</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>去处</th><th>桥方法</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>公共下载目录（用户可见）</td><td><code>saveFile(name, base64)</code></td><td>写到 <code>Download/MinewaysMobile/插件/&lt;插件名&gt;/</code>，<code>name</code> 可带子目录（如 <code>tex/a.png</code>）；需要 <code>storage.write</code> 权限；返回 <code>{ok,path,size}</code></td></tr>
+<tr><td>插件专属数据目录（私有）</td><td><code>pluginWriteFile(rel, base64)</code> 等四个方法</td><td>写到 <code>files/plugin_data/&lt;flagId&gt;/</code>，可建子目录、读/列/删；无需权限；适合缓存、配置、数据库文件</td></tr>
+</tbody>
+</table></div>
+<p>读用户选的文件用 <code>pickFile(mime)</code>（需要 <code>storage.read</code>），一次最多 64 MB。详细示例见 <a href="content.html">内容包与插件数据</a>。</p>
+
+<h2 id="encoding">文本与编码</h2>
+<ul>
+  <li><code>manifest.json</code> 与主题 / 内容 JSON 用 UTF-8。</li>
+  <li>zip 条目名用 UTF-8 最稳；Windows 压缩工具若产生 GBK 文件名，个别中文路径可能变化，建议用脚本打包。</li>
+  <li>所有传给桥的 base64 都是标准 base64（<code>Base64.NO_WRAP</code> 输出）；空文件也会正常处理。</li>
+</ul>
+""",
+}
+
+PAGES["plugin/cookbook.html"] = {
+    "title": "能力实战手册",
+    "desc": "window.AFFPlugin 的实战脚本合集：环境信息、宿主工具联动、HTTP 请求与请求头、文件选择与保存、通知确认、剪贴板、数据目录、包内资源、后台任务、定时任务、插件互调、云控读取与错误码对照。",
+    "plain": "这一页不讲概念，直接给能复制的脚本：想做哪件事，找到对应小节抄代码就行。所有桥方法都是同步调用，返回 JSON 字符串或 boolean。",
+    "toc": [("common", "通用写法与错误码"), ("env", "环境与主题"), ("host", "联动宿主功能"), ("http", "网络请求"), ("files", "选文件、存文件、分享"), ("system", "通知、确认、震动、剪贴板"), ("data", "数据目录与包内资源"), ("native", "调用原生：任务与定时"), ("interop", "插件互调与云控"), ("errors", "错误码对照表")],
+    "html": """
+<h1>能力实战手册</h1>
+<p class="lead">按「要做的事」查脚本。所有方法都定义在 <code>window.AFFPlugin</code> 上，同步执行；返回 JSON 字符串的用 <code>JSON.parse</code> 解。</p>
+
+<h2 id="common">通用写法与错误码</h2>
+<pre><code>var api = window.AFFPlugin;
+
+function j(s) { try { return JSON.parse(s); } catch (e) { return { ok: false, code: 'BAD_JSON' }; } }
+
+// 统一处理结果
+function call(fn) {
+  var r = fn();
+  if (typeof r === 'string') r = j(r);
+  if (r && r.ok === false) console.warn('调用失败', r.code || r.error);
+  return r;
+}</code></pre>
+<p>权限不足返回 <code>{"ok":false,"code":"PERM_DENIED"}</code>；其余错误码见本页末尾的<a href="#errors">错误码对照表</a>。JSON 字符串结果返回后立刻解析，不要当对象直接取属性。</p>
+
+<h2 id="env">环境与主题</h2>
+<pre><code>// 插件自身信息
+var info = call(function () { return api.getInfo(); });
+// {ok, id, name, version, theme:{dark, accent, text, bg, pluginTheme?}}
+
+// 当前主题（选了主题包时 accent 用主题色）
+var t = call(function () { return api.theme(); });
+document.documentElement.style.background = t.bg;
+document.documentElement.style.color = t.text;
+document.documentElement.style.setProperty('--accent', t.accent);
+
+// 设备信息
+var dev = call(function () { return api.deviceInfo(); });
+// {model, brand, manufacturer, sdk, release, abis, versionName, versionCode, package, dark}</code></pre>
+
+<h2 id="host">联动宿主功能</h2>
+<p>宿主内置功能与已装插件的入口都可以查询和打开。返回的 key 可直接传给 <code>openTool</code>：</p>
+<pre><code>// 1) 列出宿主可用功能（LocalFeatures 注册表 + 内置 47 个本地功能）
+var list = call(function () { return api.hostTools(); });
+// {ok:true, tools:[{key:'export', title:'存档导出', desc:'...', flag:'', source:'builtin'}, ...]}
+console.log(list.tools.map(function (x) { return x.key + ' · ' + x.title; }).join('\n'));
+
+// 2) 打开「存档转模型」等宿主动能（key 来自 hostTools）
+var r1 = call(function () { return api.openTool('export', null); });
+if (r1 && r1.code === 'NOT_FOUND') console.warn('该功能当前不可用');
+
+// 3) 带 Intent extras 打开（具体 extra 名以宿主目标页面为准）
+call(function () { return api.openTool('storage', '{"from":"plugin"}'); });
+
+// 4) 用系统浏览器打开外部链接
+api.openUrl('https://example.com');</code></pre>
+<p>常见 key：<code>export</code>（存档转模型）、<code>world</code>（存档格式转换）、<code>plaza</code>（资源广场）、<code>preview</code>（3D 预览）、<code>png2model</code>、<code>skinstudio</code>、<code>storage</code>（存储中心）、<code>plugin_center</code>（插件中心）等；以 <code>hostTools()</code> 实际返回为准。</p>
+
+<h2 id="http">网络请求</h2>
+<p>需要 <code>network</code> 权限。支持 http / https，可带自定义请求头；响应与请求体上限 64 MB。</p>
+<pre><code>// GET
+var g = call(function () { return api.fetch('https://httpbin.org/get', 'GET', ''); });
+// {ok:true, status:200, body:'{...}'}
+if (g.ok) { var data = JSON.parse(g.body); }
+
+// POST JSON
+var body = JSON.stringify({ name: 'note', value: 1 });
+var p = call(function () { return api.fetch('https://httpbin.org/post', 'POST', body); });
+
+// 带请求头（Authorization / X-Api-Key / Content-Type 等）
+var h = JSON.stringify({
+  'Authorization': 'Bearer YOUR_TOKEN',
+  'Content-Type': 'application/json'
+});
+var r = call(function () { return api.fetchWithHeaders('https://example.com/api', 'POST', body, h); });
+if (!r.ok) {
+  if (r.code === 'PERM_DENIED') console.warn('manifest 里缺 network 权限');
+  else if (r.code === 'TOO_LARGE') console.warn('响应超过 64MB');
+  else if (r.code === 'ONLY_HTTP') console.warn('只支持 http/https');
+  else console.warn('网络错误', r.error);
+}</code></pre>
+<ul>
+  <li>连接超时 30 秒、读取超时 120 秒；自动跟随重定向。</li>
+  <li>响应是文本（UTF-8）；二进制请让服务端用 base64 返回，或把文件放到 <code>https</code> 后用插件自己的下载流程。</li>
+  <li>请求头 JSON 的键值都会原样作为 HTTP 头；无效 JSON 会被忽略但不报错。</li>
+</ul>
+
+<h2 id="files">选文件、存文件、分享</h2>
+<pre><code>// 1) 选文件（storage.read）：阻塞等待用户选择，最长 600 秒
+var f = call(function () { return api.pickFile('image/*'); });
+// 取消：{ok:false, code:'CANCELLED'}；成功：{ok:true, name, size, base64}
+if (f.ok) {
+  console.log('选了', f.name, f.size, '字节');
+  // 2) 另存到公共下载目录（storage.write），name 可带子目录
+  var saved = call(function () { return api.saveFile('picked/' + f.name, f.base64); });
+  // {ok:true, path:'Download/MinewaysMobile/插件/插件名/picked/a.png', size}
+}
+
+// 3) 分享文本（share） / 写剪贴板（clipboard）
+api.share('来自插件的文字');
+api.copy('要复制的内容');</code></pre>
+<p><code>pickFile(mime)</code> 的 mime 传 <code>*/*</code> 可选任意文件；传 <code>image/*</code>、<code>application/json</code> 等可过滤。注意 JS 桥是同步调用，<code>pickFile</code> / <code>confirm</code> 在用户操作前会阻塞桥线程，这是正常的。</p>
+
+<h2 id="system">通知、确认、震动、剪贴板</h2>
+<pre><code>// 通知（需要 notify 权限；独立渠道 plugin_<id>；每日最多 2000 条）
+api.notify('同步完成', '已更新 12 条记录');
+
+// 确认框（无需权限；同步返回用户选择）
+var c = call(function () { return api.confirm('清空缓存', '确定清空本地缓存？'); });
+if (c.value) { /* 用户点确定 */ }
+
+// 震动（毫秒，1–5000）
+api.vibrate(60);
+
+// 读剪贴板（需要 clipboard 权限，返回纯文本）
+var text = api.clipboardGet();
+console.log('剪贴板：', text);</code></pre>
+
+<h2 id="data">数据目录与包内资源</h2>
+<pre><code>// 包内文件（只读，如内容包 / 配置）：读成 base64
+var a = call(function () { return api.pluginAssetRead('data/tutorial.json'); });
+if (a.ok) {
+  var json = JSON.parse(decodeURIComponent(escape(atob(a.base64))));
+}
+
+// 插件数据目录（可写，无需权限，位置 files/plugin_data/<flagId>/）
+function toB64(str) { return btoa(unescape(encodeURIComponent(str))); }
+function fromB64(b64) { return decodeURIComponent(escape(atob(b64))); }
+
+// 写文件（自动建父目录）
+call(function () { return api.pluginWriteFile('state/settings.json', toB64(JSON.stringify({ lang: 'zh' }))); });
+
+// 读文件
+var r = call(function () { return api.pluginReadFile('state/settings.json'); });
+if (r.ok) { var st = JSON.parse(fromB64(r.base64)); }
+
+// 列目录（最多 5000 条）
+var ls = call(function () { return api.pluginListFiles(); });
+// {ok:true, files:[{path:'state/settings.json', size:18}, ...]}
+
+// 删除文件或目录
+call(function () { return api.pluginDeleteFile('state/old.json'); });
+if (r.ok) { /* ... */ }</code></pre>
+
+<h2 id="native">调用原生：任务与定时</h2>
+<p>以下两个方法要求插件带 <code>native.service</code>（原生插件），否则返回 <code>NO_NATIVE</code>。方法名与参数会原样传给原生入口的 <code>invoke(method, args)</code>。</p>
+<pre><code>// 后台任务：进入任务中心，能看到进度、结果、取消
+var job = call(function () { return api.submitJob('整理缓存', 'rebuildIndex', '{"force":true}'); });
+if (job.ok) console.log('任务 id', job.id);
+
+// 定时任务：最小 15 分钟；到点后台调用原生入口
+var s = call(function () { return api.schedule(60, 'heartbeat', ''); });
+if (s.ok) console.log('定时 id', s.id);
+// 取消定时
+call(function () { return api.unschedule(s.id); });</code></pre>
+
+<h2 id="interop">插件互调与云控</h2>
+<pre><code>// 调用另一个插件的原生入口（对方需已安装并启用、带 native.service）
+var r = api.callPlugin('com.example.other', 'ping', 'hello');
+console.log(r);   // 对方 invoke 返回的字符串；失败返回 {"ok":false,"code":"NOT_FOUND"|"DISABLED",...}
+
+// 读取自己前缀的云控键（plugin_<flagId>_*）
+var v = api.cloudGet('plugin_com_example_mynote_banner');
+if (v) console.log('云端下发：', v);</code></pre>
+
+<h2 id="errors">错误码对照表</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>code</th><th>出现的方法</th><th>含义与处理</th></tr></thead>
+<tbody>
+<tr><td><code>PERM_DENIED</code></td><td>share / copy / clipboardGet / notify / fetch* / pickFile / saveFile / cloudGet</td><td>manifest 的 <code>permissions</code> 没声明对应权限；或 <code>cloudGet</code> 的 key 不是自己前缀</td></tr>
+<tr><td><code>ONLY_HTTP</code></td><td>fetch / fetchWithHeaders</td><td>URL 不是 http:// 或 https:// 开头</td></tr>
+<tr><td><code>TOO_LARGE</code></td><td>fetch* / pickFile / saveFile / pluginReadFile / pluginAssetRead / pluginWriteFile</td><td>超过 64MB 单次传输上限</td></tr>
+<tr><td><code>NETWORK</code></td><td>fetch*</td><td>网络异常，附 <code>error</code> 文本</td></tr>
+<tr><td><code>CANCELLED</code></td><td>pickFile</td><td>用户取消选择或 600 秒内未选</td></tr>
+<tr><td><code>READ_FAILED</code> / <code>WRITE_FAILED</code></td><td>pickFile / saveFile</td><td>流打开失败（文件被删、权限或存储问题）</td></tr>
+<tr><td><code>BAD_NAME</code> / <code>BAD_PATH</code> / <code>BAD_KEY</code> / <code>BAD_ID</code></td><td>saveFile / 数据文件 / openTool / callPlugin</td><td>参数为空或路径非法（含 <code>..</code> 越界）</td></tr>
+<tr><td><code>NOT_FOUND</code> / <code>DISABLED</code> / <code>NO_INTENT</code></td><td>openTool / callPlugin / 数据文件读取</td><td>目标不存在、被停用/云端关闭、或目标是网页条目没有本地页面</td></tr>
+<tr><td><code>NO_NATIVE</code></td><td>submitJob / schedule</td><td>插件没有声明 <code>native.service</code></td></tr>
+<tr><td><code>JOB_DENIED</code></td><td>submitJob</td><td>任务中心被云控关闭或尚未初始化</td></tr>
+<tr><td><code>ERROR</code></td><td>多数方法</td><td>宿主内部异常；打 logcat 或 <code>log()</code> 定位</td></tr>
+</tbody>
+</table></div>
+""",
+}
+
+PAGES["plugin/theme.html"] = {
+    "title": "主题包规范（全局 + 重排 + 外部图片）",
+    "desc": "主题包完整字段：全局色板、圆角、字体、玻璃、首页区块重排与隐藏、页签强调色、外部背景图（URL 或包内图片）与取值范围、合并顺序。",
+    "plain": "主题包不只是换颜色：它能重排首页区块（谁在前谁在后、隐藏哪块）、改圆角/字体/间距/玻璃、给每个页签单独上色，还能引用外部图片当背景（网址或插件包里的图片）。选中后整个应用界面一起变。",
+    "toc": [("how", "声明与选择"), ("layout", "首页区块重排与隐藏"), ("bgimage", "外部背景图（URL / 包内图片）"), ("fields", "全部字段与取值范围"), ("example", "完整示例"), ("global", "全局生效合并顺序"), ("screens", "各个界面能改什么"), ("tips", "建议与限制")],
+    "html": """
+<h1>主题包规范（全局 + 重排 + 外部图片）</h1>
+<p class="lead">主题包放在插件里，在插件中心选中后作用于<b>整个应用</b>（Compose 界面与旧 View 页面都走同一份合并后的主题）；除样式外还能重排首页区块、隐藏区块、给页签单独上色、引用外部图片作背景。</p>
+
+<h2 id="how">怎么声明与选择</h2>
+<ol class="steps">
+  <li>在插件里放一个 JSON，例如 <code>themes/seed.json</code>。</li>
+  <li>在 <code>manifest.json</code> 的 <code>contributes</code> 里写：<code>"theme": { "file": "themes/seed.json", "name": "示例主题" }</code>。</li>
+  <li>导入插件后，插件中心顶部出现「主题包」区，列出 <code>name · 插件 id</code>，点「使用」启用；再点「取消」恢复。</li>
+  <li>启用主题包时，如果主题里写了外部背景图（URL 或包内图片），宿主会先在后台把图片缓存到自己的背景目录，再启用主题。</li>
+  <li>启用后插件页可通过 <code>AFFPlugin.theme()</code> 读到 <code>pluginTheme</code> 名称与主题色；宿主页面加载完还会注入 <code>window.__AFF_THEME__</code>。</li>
+</ol>
+
+<h2 id="layout">首页区块重排与隐藏</h2>
+<p>首页由 7 个区块组成，主题包可以<b>完全重排</b>它们的顺序，也可以隐藏任意区块：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>区块 key</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td><code>intro</code></td><td>说明条（需要云端下发说明文字才显示）</td></tr>
+<tr><td><code>story</code></td><td>故事墙横幅</td></tr>
+<tr><td><code>video</code></td><td>视频展示区</td></tr>
+<tr><td><code>quick</code></td><td>快捷访问（常用入口）</td></tr>
+<tr><td><code>cats</code></td><td>分类栏</td></tr>
+<tr><td><code>tools</code></td><td>工具列表（全部工具卡）</td></tr>
+<tr><td><code>footer</code></td><td>页脚</td></tr>
+</tbody>
+</table></div>
+<pre><code>{
+  "sectionOrder": ["quick", "tools", "cats", "story", "video", "intro", "footer"],
+  "sectionHidden": ["video"]
+}</code></pre>
+<ul>
+  <li><code>sectionOrder</code>：数组或逗号分隔字符串（<code>"quick,tools,cats"</code>）都接受；只写你关心的区块即可，<b>没列出的区块按出厂顺序补在后面</b>（不会丢）。写了非法 key 会被忽略，重复项去重。</li>
+  <li><code>sectionHidden</code>（也认 <code>hideSections</code>）：数组或逗号分隔字符串，列出的区块整块不渲染。隐藏优先于顺序。</li>
+  <li>云控仍可强制隐藏：云控的 <code>ui_hide</code> 与主题包的 <code>sectionHidden</code> 是「且」关系；主题包不能把云控关掉的区块打开。</li>
+  <li>搜索态下快捷访问与分类栏本来就会自动让位给搜索结果，这点不变。</li>
+  <li>排序作用于现代 Compose 首页（默认）；若云控强制 <code>ui_home=legacy</code> 旧首页，则只看显隐不看顺序。</li>
+</ul>
+
+<h2 id="bgimage">外部背景图（URL / 包内图片）</h2>
+<p>主题包可以引用一张外部图片作为全应用背景：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>写法</th><th>例子</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>网络图片</td><td><code>"backgroundImage": "https://example.com/bg.jpg"</code></td><td>启用主题时宿主下载并缓存到 <code>files/skin/background/</code>（30 秒连接 / 60 秒读取，最大 30MB，跟随重定向）</td></tr>
+<tr><td>插件包内图片</td><td><code>"backgroundImage": "themes/bg.png"</code></td><td>路径相对插件根目录（如 <code>themes/bg.jpg</code>、<code>assets/bg.webp</code>），启用主题时复制到背景目录</td></tr>
+</tbody>
+</table></div>
+<pre><code>{
+  "backgroundImage": "https://example.com/wallpaper.jpg",
+  "backgroundFit": "crop",
+  "backgroundBlur": 0,
+  "backgroundDim": 45,
+  "backgroundZoom": 110,
+  "backgroundParallax": true
+}</code></pre>
+<ul>
+  <li>图片格式：jpg / jpeg / png / webp；会先做图片边界校验（不是真图片会放弃背景图，主题其余字段仍生效）。</li>
+  <li>缓存文件名形如 <code>plugin_&lt;flagId&gt;_&lt;hash&gt;.&lt;ext&gt;</code>，同一地址第二次启用直接复用缓存；更换图片地址或包内文件路径会生成新文件。</li>
+  <li>下载/复制失败（断网、404、超过 30MB、非图片）时背景图字段整体不生效，界面回落到原背景；其它颜色/布局字段照常生效。</li>
+  <li><code>backgroundFit</code>：<code>crop</code> 裁切铺满（默认）/ <code>fit</code> 完整显示 / <code>stretch</code> 拉伸铺满。</li>
+  <li><code>backgroundBlur</code> 0–24dp；<code>backgroundDim</code> 0–80（越大越暗，方便看清前景文字）；<code>backgroundZoom</code> 100–150（放大裁切）；<code>backgroundParallax</code> 是否跟随陀螺仪视差。</li>
+  <li>背景图会用在首页与各页签屏的公共背板（<code>MwBackdropImage</code>）；玻璃面板会折射/模糊它。</li>
+</ul>
+
+<h2 id="fields">全部字段与取值范围</h2>
+<p>颜色写 <code>#RRGGBB</code> 或 <code>#AARRGGBB</code>（<code>#</code> 开头，7 或 9 位）；写错会被忽略并回退到原主题值。数值超出范围会被钳到边界。</p>
+<h3>色板与文字</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>JSON 字段</th><th>类型 / 范围</th><th>作用（宿主令牌）</th></tr></thead>
+<tbody>
+<tr><td><code>accent</code></td><td>颜色</td><td>强调色（按钮、选中态、链接、进度）</td></tr>
+<tr><td><code>accent2</code></td><td>颜色</td><td>强调色渐变第二色</td></tr>
+<tr><td><code>background</code> 或 <code>bg</code></td><td>颜色</td><td>页面底色</td></tr>
+<tr><td><code>bgTop</code></td><td>颜色</td><td>顶部区域底色</td></tr>
+<tr><td><code>surface</code></td><td>颜色</td><td>卡片 / 玻璃面板填充色（可带 alpha）</td></tr>
+<tr><td><code>hairline</code></td><td>颜色</td><td>分割线 / 描边</td></tr>
+<tr><td><code>textPrimary</code> / <code>textSecondary</code> / <code>textTertiary</code></td><td>颜色</td><td>主 / 次 / 辅助文字色</td></tr>
+<tr><td><code>tabAccent0</code>…<code>tabAccent3</code> 或 <code>tabAccents: ["#..","#..","#..","#.."]</code></td><td>颜色（0 = 跟随主题）</td><td>四个页签（全部 / 免费 / 白名单 / 限制）各自的强调色</td></tr>
+<tr><td><code>scopeMode</code></td><td><code>all</code> / <code>tabs</code></td><td>主题作用范围：全体，还是只对 <code>scopeTabs</code> 列出的页签生效</td></tr>
+<tr><td><code>scopeTabs</code></td><td>逗号串或数组，如 <code>"0,2"</code></td><td>作用页签编号（0 全部 / 1 免费 / 2 白名单 / 3 限制）</td></tr>
+</tbody>
+</table></div>
+<h3>形状、间距与字体</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>JSON 字段</th><th>类型 / 范围</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td><code>radius</code></td><td>0–32</td><td>面板与卡片圆角（dp）</td></tr>
+<tr><td><code>gap</code></td><td>4–28</td><td>工具分组间距（dp）</td></tr>
+<tr><td><code>spacing</code></td><td>80–120</td><td>间距密度百分比</td></tr>
+<tr><td><code>cardBorder</code></td><td>0–3</td><td>卡片描边宽度（dp）</td></tr>
+<tr><td><code>cornerStyle</code></td><td><code>round</code> / <code>pill</code> / <code>squircle</code> / <code>flat</code></td><td>圆角风格</td></tr>
+<tr><td><code>cardStyle</code></td><td><code>list</code> / <code>grid</code> / <code>compact</code></td><td>卡片样式</td></tr>
+<tr><td><code>gridCols</code></td><td>2–3</td><td>工具卡列数</td></tr>
+<tr><td><code>quickCols</code></td><td>3–5</td><td>快捷入口列数</td></tr>
+<tr><td><code>fontSize</code></td><td>8–24 或 85–115</td><td>8–24 按 14sp 为基准换算成字体缩放；85–115 直接当缩放百分比</td></tr>
+<tr><td><code>fontFamily</code></td><td><code>sans</code> / <code>serif</code> / <code>mono</code> / <code>monospace</code> / <code>rounded</code></td><td>字体族</td></tr>
+<tr><td><code>iconTint</code></td><td><code>original</code> / <code>text</code> / <code>accent</code></td><td>图标着色策略</td></tr>
+</tbody>
+</table></div>
+<h3>玻璃与背景</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>JSON 字段</th><th>类型 / 范围</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td><code>glassStrength</code></td><td>0–1（小数）</td><td>玻璃强度：>0 开玻璃，并推导 <code>blur = 强度×16</code>、<code>refract = 强度×32</code></td></tr>
+<tr><td><code>blur</code> / <code>refract</code></td><td>0–24 / 0–48</td><td>单独覆盖玻璃模糊 / 折射；写了优先于 <code>glassStrength</code> 推导</td></tr>
+<tr><td><code>glassTint</code></td><td><code>cool</code> / <code>neutral</code> / <code>warm</code></td><td>玻璃色调</td></tr>
+<tr><td><code>backgroundImage</code>（或 <code>bgImage</code> / <code>image</code>）</td><td>URL 或包内相对路径</td><td>外部背景图，见上一节</td></tr>
+<tr><td><code>backgroundFit</code> / <code>backgroundBlur</code> / <code>backgroundDim</code> / <code>backgroundZoom</code> / <code>backgroundParallax</code></td><td>见上一节</td><td>背景图铺法、模糊、压暗、缩放、视差</td></tr>
+</tbody>
+</table></div>
+<h3>布局重排</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>JSON 字段</th><th>类型</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td><code>sectionOrder</code></td><td>数组或逗号串</td><td>首页区块顺序（intro / story / video / quick / cats / tools / footer）；未列出的补在后面</td></tr>
+<tr><td><code>sectionHidden</code>（或 <code>hideSections</code>）</td><td>数组或逗号串</td><td>隐藏的首页区块</td></tr>
+</tbody>
+</table></div>
+<p class="note">未写的字段保持原主题值。主题包不能替换 App 启动图标（涉及桌面图标与签名体系，不开放）。</p>
+
+<h2 id="example">完整示例</h2>
+<pre><code>{
+  "accent": "#4f8cff",
+  "accent2": "#7aa7ff",
+  "background": "#0e1117",
+  "bgTop": "#0b0e14",
+  "surface": "#151a23",
+  "hairline": "#232a36",
+  "textPrimary": "#e8ecf4",
+  "textSecondary": "#b7c3d6",
+  "textTertiary": "#8a97ab",
+  "tabAccent0": "#4f8cff",
+  "tabAccent1": "#34c759",
+  "tabAccent2": "#f59e0b",
+  "tabAccent3": "#ef4444",
+  "radius": 12,
+  "gap": 12,
+  "spacing": 100,
+  "glassStrength": 0.6,
+  "fontSize": 14,
+  "fontFamily": "sans",
+  "cornerStyle": "round",
+  "cardStyle": "list",
+  "gridCols": 2,
+  "quickCols": 4,
+  "cardBorder": 1,
+  "iconTint": "accent",
+  "glassTint": "cool",
+  "sectionOrder": ["quick", "tools", "cats", "story", "video", "intro", "footer"],
+  "sectionHidden": ["video"],
+  "backgroundImage": "https://example.com/wallpaper.jpg",
+  "backgroundFit": "crop",
+  "backgroundBlur": 0,
+  "backgroundDim": 45,
+  "backgroundZoom": 110,
+  "backgroundParallax": true
+}</code></pre>
+<h3>最小示例</h3>
+<pre><code>{
+  "accent": "#f59e0b",
+  "background": "#0f1014",
+  "surface": "#1b1d24",
+  "textPrimary": "#f5f5f5",
+  "textSecondary": "#b9bec9",
+  "textTertiary": "#7f8694",
+  "radius": 16
+}</code></pre>
+
+<h2 id="global">全局生效合并顺序</h2>
+<p>宿主每次解析主题（<code>MwSkin.resolve</code>）按这个顺序合并：</p>
+<ol class="steps">
+  <li><b>基础主题</b>：用户当前皮肤 / 深浅色对应的默认 <code>MwTheme</code>；若用户锁定过强调色或卡片布局，会先按锁定项恢复。</li>
+  <li><b>云控主题</b>：云端下发的 <code>accent / radius / glass / motion / flow / blur / refract</code> 覆盖（有值才覆盖）。</li>
+  <li><b>主题包</b>：选中的主题包里写了的字段最后覆盖上去（内部走与 <code>MwTheme.toMap()</code> 同名的键与同样的范围校验）。</li>
+</ol>
+<p>首页区块顺序与页签强调色在构建首页 Spec 时读取合并后的 <code>MwTheme.sectionOrder / sectionHidden / tabAccent0..3</code>；背景图在 <code>MwBackdropImage</code> 按 <code>bgMode=image + bgImage</code> 解码。取消主题包后下一次解析立即回到原主题，无需重启。</p>
+
+<h2 id="screens">各个界面能改什么</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>界面 / 元素</th><th>可改内容</th></tr></thead>
+<tbody>
+<tr><td>全部界面（首页、页签屏、设置、关于、工具页等）</td><td>色板、文字色、圆角、间距、字体、字号、玻璃（模糊/折射/色调）、图标着色、卡片样式/列数/描边</td></tr>
+<tr><td>首页</td><td>在上面基础上：7 个区块的顺序（<code>sectionOrder</code>）与隐藏（<code>sectionHidden</code>）、背景图（含外部图）、快捷/工具列数</td></tr>
+<tr><td>四个页签屏（全部 / 免费 / 白名单 / 限制）</td><td><code>tabAccent0..3</code> 各自的强调色；<code>scopeMode/scopeTabs</code> 可只在某些页签应用主题色板</td></tr>
+<tr><td>WebView 页面（在线工具、插件页、Blockbench 等）</td><td>插件页由 <code>window.__AFF_THEME__</code> / <code>AFFPlugin.theme()</code> 跟随；其它宿主 WebView 页面用 <code>contributes.inject</code> 注入 CSS/JS 改样式</td></tr>
+<tr><td>启动图标 / 桌面图标 / 启动器入口</td><td>不支持（属于系统与签名体系）</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="tips">建议与限制</h2>
+<ul>
+  <li>浅色主题把 <code>bg</code> 写亮、<code>textPrimary</code> 写深色、<code>surface</code> 用带一点透明的白色；深色反过来。文字与背景对比度建议 ≥ 4.5:1。</li>
+  <li>使用外部背景图时把 <code>backgroundDim</code> 调到 40–60 能保证前景文字清晰；网络图片建议 ≤ 2MB、长边 ≤ 2560。</li>
+  <li>只改 2～3 个关键色（accent / background / surface）最不容易翻车；不要给 <code>accent</code> 选和 <code>background</code> 太接近的颜色。</li>
+  <li>一个插件只能声明一个 <code>theme</code>（<code>contributes.theme.file</code>）；多个插件都带主题时，插件中心会全部列出，用户选一个使用。</li>
+  <li>主题文件读取上限 512KB；外部背景图上限 30MB；主题的图片缓存在宿主背景目录，不写入插件目录。</li>
+  <li>重排只改变顺序与显隐，不改区块内部内容；要让某个区块「不存在」，直接写进 <code>sectionHidden</code>。</li>
+</ul>
+""",
+}
+PAGES["plugin/content.html"] = {
+    "title": "内容包与插件数据",
+    "desc": "内容包（只读数据）与插件专属数据目录（可读写）：声明方式、读取方法、base64 与 UTF-8 编解码、增删列目录示例与上限。",
+    "plain": "内容包是跟插件一起打包的只读数据（如教程、词库、模板）；插件数据目录是插件在手机上自己的可写文件夹，用来存配置和缓存。两者都通过 AFFPlugin 读写。",
+    "toc": [("content", "内容包：只读数据"), ("data", "插件数据目录：可读写"), ("codec", "base64 与 UTF-8 工具"), ("write", "写入与读取示例"), ("list", "列目录与删除"), ("rules", "路径规则与上限"), ("search", "关于全局搜索")],
+    "html": """
+<h1>内容包与插件数据</h1>
+<p class="lead">插件有两处数据：<b>包内文件</b>（随 zip 安装、只读）与<b>插件数据目录</b>（安装后生成、可读写）。再加上 <code>storageGet/Set</code> 的键值存储，三处各有用途。</p>
+
+<h2 id="content">内容包：只读数据</h2>
+<p>在清单里声明 <code>contributes.content</code>，每一项指向包内一个文件（JSON / 文本 / 任意二进制都行）：</p>
+<pre><code>"contributes": {
+  "content": [
+    { "key": "tutorial", "title": "教程合集", "file": "data/tutorial.json" },
+    { "key": "phrases", "title": "词库", "file": "data/phrases.txt" }
+  ]
+}</code></pre>
+<p>页面里用 <code>pluginAssetRead(relPath)</code> 读取（相对插件安装根目录）：</p>
+<pre><code>var r = JSON.parse(window.AFFPlugin.pluginAssetRead('data/tutorial.json'));
+if (r.ok) {
+  var text = decodeURIComponent(escape(atob(r.base64)));
+  var obj = JSON.parse(text);
+  console.log(obj);
+} else {
+  console.warn('读取失败', r.code);   // NOT_FOUND / TOO_LARGE / BAD_PATH
+}</code></pre>
+<ul>
+  <li>包内文件是只读的：安装目录不能改写；要保存用户修改，复制到插件数据目录或 <code>storageSet</code>。</li>
+  <li>也可以直接在入口页用相对路径引用：<code>&lt;script src=data/tutorial.js&gt;</code>、<code>&lt;img src=assets/logo.png&gt;</code>。</li>
+  <li>单次读取 ≤ 64MB；读大文件建议拆成多个小文件。</li>
+</ul>
+
+<h2 id="data">插件数据目录：可读写</h2>
+<p>位置：<code>Android/data/com.mineways/files/plugin_data/&lt;flagId&gt;/</code>（<code>flagId</code> 是插件 id 把非字母数字换成下划线）。<b>无需权限</b>，随插件卸载一起清空。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>方法</th><th>说明</th><th>返回</th></tr></thead>
+<tbody>
+<tr><td><code>pluginWriteFile(relPath, base64)</code></td><td>写文件，自动创建父目录；覆盖同名文件；单次 ≤ 64MB</td><td><code>{ok,size}</code> / <code>{ok:false,code:BAD_PATH|TOO_LARGE}</code></td></tr>
+<tr><td><code>pluginReadFile(relPath)</code></td><td>读文件；≤ 64MB</td><td><code>{ok,size,base64}</code> / <code>NOT_FOUND|TOO_LARGE|BAD_PATH</code></td></tr>
+<tr><td><code>pluginListFiles()</code></td><td>递归列出所有文件（最多 5000 条）</td><td><code>{ok,files:[{path,size}]}</code></td></tr>
+<tr><td><code>pluginDeleteFile(relPath)</code></td><td>删文件或整个子目录</td><td>boolean</td></tr>
+<tr><td><code>storageSet/Get/Remove(key)</code></td><td>键值存储（SharedPreferences，适合小配置）</td><td>boolean / <code>{ok,value}</code></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="codec">base64 与 UTF-8 工具</h2>
+<pre><code>function toB64(str) {
+  return btoa(unescape(encodeURIComponent(str)));   // 中文安全
+}
+function fromB64(b64) {
+  return decodeURIComponent(escape(atob(b64)));
+}
+function writeJson(rel, obj) {
+  return JSON.parse(window.AFFPlugin.pluginWriteFile(rel, toB64(JSON.stringify(obj))));
+}
+function readJson(rel) {
+  var r = JSON.parse(window.AFFPlugin.pluginReadFile(rel));
+  if (!r.ok) return null;
+  return JSON.parse(fromB64(r.base64));
+}</code></pre>
+
+<h2 id="write">写入与读取示例</h2>
+<pre><code>// 保存设置
+var res = writeJson('settings.json', { theme: 'dark', pageSize: 20 });
+if (!res.ok) console.warn(res.code);
+
+// 读回设置
+var st = readJson('settings.json') || { pageSize: 10 };
+
+// 存一份缓存（子目录）
+writeJson('cache/list-20261219.json', { items: [1, 2, 3] });
+
+// 小配置也可以用键值存储（不用转 base64）
+window.AFFPlugin.storageSet('lastOpened', '2026-12-19');</code></pre>
+
+<h2 id="list">列目录与删除</h2>
+<pre><code>var ls = JSON.parse(window.AFFPlugin.pluginListFiles());
+if (ls.ok) {
+  ls.files.forEach(function (f) { console.log(f.path, f.size); });
+}
+
+// 删单个文件或整个子目录
+window.AFFPlugin.pluginDeleteFile('cache/list-20261219.json');
+window.AFFPlugin.pluginDeleteFile('cache');   // 递归删除 cache 目录</code></pre>
+
+<h2 id="rules">路径规则与上限</h2>
+<ul>
+  <li>数据目录路径相对插件数据根；<code>..</code> 与绝对路径会被拒绝（<code>BAD_PATH</code>），逐段清洗非法字符。</li>
+  <li>单文件 ≤ 64MB；目录层级不建议过深；列表最多 5000 条（超过只返回前 5000 条）。</li>
+  <li>数据目录不设总配额，占用受手机剩余空间限制；可在「关于 → 快捷入口 → 存储中心」看应用总占用。</li>
+  <li>插件卸载（默认删除数据）会清掉 <code>plugin_data/&lt;flagId&gt;/</code> 与键值存储；需要保留的数据请让用户用 <code>saveFile</code> 另存到下载目录。</li>
+</ul>
+
+<h2 id="search">关于全局搜索</h2>
+<p>当前内容包可被插件通过 <code>pluginAssetRead</code> 读取，但尚未接入宿主首页的全局搜索（这是后续扩展点）。如果希望内容被用户搜到，可在插件页自己做搜索框，或把简介写进 <code>tools[].desc</code>。</p>
+""",
+}
+
+PAGES["plugin/inject.html"] = {
+    "title": "页面注入指南",
+    "desc": "contributes.inject 的匹配规则、可用页面标识、CSS/JS 注入时机与示例、失败熔断与注意事项。",
+    "plain": "注入就是往宿主已经打开的网页里塞一段自己的 CSS 或 JS：可以改样式、加按钮、读页面内容。插件页和 16 个内置 WebView 页面都能注入。",
+    "toc": [("what", "能注入哪些页面"), ("match", "pages 匹配规则"), ("keys", "页面标识表"), ("example", "配置与代码示例"), ("timing", "执行时机与顺序"), ("limits", "限制与熔断"), ("tips", "注意事项")],
+    "html": """
+<h1>页面注入指南</h1>
+<p class="lead">注入文件写在插件包内，在宿主 WebView 页面加载完成后内联执行。只对 WebView 承载的页面生效；原生 Activity 页面不支持注入（只能用 <a href="theme.html">主题包</a> 与 <a href="manifest.html">overrides</a> 影响外观/文案）。</p>
+
+<h2 id="what">能注入哪些页面</h2>
+<ul>
+  <li><b>插件页</b>：任何插件自己的入口页，页面标识 <code>plugin</code>。</li>
+  <li><b>内置 WebView 宿主页</b>：在线工具、Blockbench、OpenCut、皮肤工作室、粒子编辑器、蓝图查看、动效/小游戏/音乐/社交等 16 个页面，标识为 <code>web:&lt;宿主&gt;</code>。</li>
+  <li><b>不在范围内</b>：更新闸门、云控门槛、登录相关页面；原生（非 WebView）页面。</li>
+</ul>
+
+<h2 id="match">pages 匹配规则</h2>
+<p><code>pages</code> 是字符串数组；省略或空数组 = 匹配所有页面。命中任意一条即注入：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>写法</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td><code>*</code></td><td>全部（插件页 + 全部 WebView 宿主页）</td></tr>
+<tr><td><code>web:*</code></td><td>全部 WebView 宿主页（不含插件页，除非同时写 <code>plugin</code>）</td></tr>
+<tr><td><code>plugin</code></td><td>所有插件页（按当前插件 id 匹配，也会匹配任意插件的 plugin 页）</td></tr>
+<tr><td><code>web:blockbench</code></td><td>精确匹配页面标识 <code>web:blockbench</code></td></tr>
+<tr><td><code>web:block*</code></td><td>前缀匹配：所有以 <code>web:block</code> 开头的页面标识</td></tr>
+<tr><td>你的插件 id</td><td>匹配该插件的插件页</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="keys">页面标识表</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>页面</th><th>标识</th></tr></thead>
+<tbody>
+<tr><td>插件入口页（PluginHostActivity）</td><td><code>plugin</code></td></tr>
+<tr><td>在线工具（WebToolActivity）</td><td><code>web:&lt;站点域名&gt;</code>，例如 <code>web:blockbench.net</code>、<code>web:sketchfab.com</code></td></tr>
+<tr><td>Blockbench 离线/内置页</td><td><code>web:blockbench</code></td></tr>
+<tr><td>视频剪辑 OpenCut</td><td><code>web:opencut</code></td></tr>
+<tr><td>皮肤工作室</td><td><code>web:skin</code></td></tr>
+<tr><td>粒子编辑器 Snowstorm</td><td><code>web:snowstorm</code></td></tr>
+<tr><td>蓝图查看</td><td><code>web:blueprint</code></td></tr>
+<tr><td>AR 实景摆放</td><td><code>web:arplace</code></td></tr>
+<tr><td>bb 预览 / bb 转 OBJ</td><td><code>web:bbpreview</code> / <code>web:bbtoobj</code></td></tr>
+<tr><td>云海列车 / 莱茵终端</td><td><code>web:cloudtrain</code> / <code>web:rhinelab</code></td></tr>
+<tr><td>4D 生成 / 小游戏</td><td><code>web:fourdgen</code> / <code>web:minigame</code></td></tr>
+<tr><td>音乐 / 社交 / OAuth 页</td><td><code>web:music</code> / <code>web:social</code> / <code>web:oauth</code></td></tr>
+</tbody>
+</table></div>
+<p class="note">在线工具页的标识随域名变化，注入脚本里如果依赖具体站点，可用「<code>web:*</code> + 在 JS 里判断 <code>location.hostname</code>」的方式。</p>
+
+<h2 id="example">配置与代码示例</h2>
+<pre><code>"contributes": {
+  "inject": [
+    { "pages": ["plugin", "web:*"], "css": "inject/a.css", "js": "inject/a.js" }
+  ]
+}</code></pre>
+<p><code>inject/a.css</code>（注入时会作为 <code>&lt;style&gt;</code> 追加到页面 <code>head</code>）：</p>
+<pre><code>/* 给页面底部加一条细提示线 */
+body::after {
+  content: "由我的插件增强";
+  display: block;
+  text-align: center;
+  font-size: 11px;
+  opacity: .5;
+  padding: 8px 0;
+}</code></pre>
+<p><code>inject/a.js</code>（包在 <code>(function(){ ... })();</code> 里执行）：</p>
+<pre><code>var host = location.hostname || 'file';
+console.log('[我的插件] 注入到', host, window.__AFF_THEME__ || null);
+
+// 例：在在线工具页右上角加一个悬浮按钮（仅对某个站点生效）
+if (host.indexOf('blockbench') >= 0) {
+  var b = document.createElement('button');
+  b.textContent = '我的按钮';
+  b.style.cssText = 'position:fixed;right:12px;bottom:80px;z-index:99999;padding:8px 12px;';
+  b.onclick = function () { alert('来自注入脚本'); };
+  document.body.appendChild(b);
+}</code></pre>
+
+<h2 id="timing">执行时机与顺序</h2>
+<ul>
+  <li>宿主在页面的 <code>onPageFinished</code> 回调里按插件安装顺序依次注入；先前注入的先生效，后装的追加在后面。</li>
+  <li>SPA 页面切换路由可能不会重新触发 <code>onPageFinished</code>；需要观察路由变化时，注入脚本里自己用 <code>setInterval</code> / <code>MutationObserver</code> / <code>history.pushState</code> 钩子处理。</li>
+  <li>JS 注入被包裹成立即执行函数；CSS 以 <code>&lt;style&gt;</code> 节点追加。注入脚本和宿主页共用同一个全局 <code>window</code>，但<b>没有</b> <code>window.AFFPlugin</code>（能力桥只在插件自己的入口页提供）。</li>
+  <li>注入页面是宿主的内置页面，不是插件页：不能用 <code>AFFPlugin</code> 调宿主能力，只能操作页面 DOM 与标准 Web API。</li>
+</ul>
+
+<h2 id="limits">限制与熔断</h2>
+<ul>
+  <li>单个注入文件读取上限 <b>8 MB</b>；文件不存在或读取失败计一次失败。</li>
+  <li>同一插件的同一条注入连续失败 <b>3 次</b> → 熔断该条注入，不再尝试；插件其余能力（工具、主题、内容包）不受影响。修复后重新安装插件可恢复（失败计数随新版本重置）。</li>
+  <li>CSS / JS 内联执行，不做哈希校验；注入内容可改宿主页面外观，请勿伪装宿主界面诱导用户操作。</li>
+  <li>插件被停用、云端关闭或卸载后，注入立即停止。</li>
+</ul>
+
+<h2 id="tips">注意事项</h2>
+<ul>
+  <li>不要删除宿主页面的关键节点、不要拦截支付/登录/下载等宿主流程；只做增量增强（加样式、加按钮、读内容）。</li>
+  <li>注入脚本里发现异常请自行 <code>try/catch</code>，一次未捕获的错误不会自动熔断，但可能破坏宿主页面。</li>
+  <li>尽量用 <code>data-*</code> 或专属 class 前缀，避免和宿主页面样式冲突。</li>
+  <li>调试注入脚本时可以先用一个只注入 <code>["plugin"]</code> 的示例，在插件页的 console / <code>console.log</code> 里看到执行结果后再扩大范围。</li>
+</ul>
+""",
+}
+
+PAGES["plugin/native.html"] = {
+    "title": "原生插件开发指南",
+    "desc": "带 dex / so 的原生插件：manifest.native 字段、入口类契约、独立 :plugin 进程与 AIDL 调用、dex/so 构建、安全扫描红线、超时与崩溃规则。",
+    "plain": "网页插件不够用时（比如要跑 JNI 原生库、做大量计算、处理二进制），可以往插件包里放 dex 和 so。宿主会把它放进独立的 plugin 进程运行，崩溃不会拖垮主应用。",
+    "toc": [("when", "什么时候需要原生"), ("manifest", "manifest.native 声明"), ("contract", "入口类契约"), ("process", "进程与调用模型"), ("build", "构建 dex 与 so"), ("example", "完整示例"), ("scan", "安全扫描红线"), ("limits", "超时、崩溃与限制"), ("debug", "调试建议")],
+    "html": """
+<h1>原生插件开发指南</h1>
+<p class="lead">原生插件 = 一个带 <code>native</code> 声明的普通插件 + 包内的 dex（和可选的 so）。网页层仍可照常使用；原生入口在独立 <code>:plugin</code> 进程里执行。</p>
+
+<h2 id="when">什么时候需要原生</h2>
+<ul>
+  <li>要用 JNI / 第三方 so（图像处理、音视频、压缩、算法库等）。</li>
+  <li>需要大量计算或二进制处理，JS 性能不够。</li>
+  <li>需要接收后台任务（<code>submitJob</code>）、定时任务（<code>schedule</code>）或启动事件 <code>event:app_start</code>。</li>
+</ul>
+<p>纯 UI、网络请求、文件读写、任务提交与调度，网页层用 <code>window.AFFPlugin</code> 就能完成，不需要写 dex。</p>
+
+<h2 id="manifest">manifest.native 声明</h2>
+<pre><code>{
+  "id": "com.example.nativeplug",
+  "name": "原生示例",
+  "version": "1.0.0",
+  "entry": "assets/index.html",
+  "permissions": [],
+  "native": {
+    "service": "com.example.nativeplug.Entry",
+    "libs": ["libs/libcore.so"],
+    "abi": ["arm64-v8a"]
+  }
+}</code></pre>
+<ul>
+  <li><code>service</code>：入口类的<b>全限定类名</b>，必须属于插件自己的包，<b>不能</b>以 <code>com.mineways.</code> 开头（否则拒装）。</li>
+  <li><code>libs</code>：包内 so 的相对路径列表；安装时逐个校验文件存在。</li>
+  <li><code>abi</code>：可选声明；不设白名单，宿主只把插件自己的 <code>lib/</code> 作为库搜索路径，实际能否加载由设备 ABI 与 so 本身决定。</li>
+  <li>dex 文件放在插件根目录：<code>classes.dex</code> 或 <code>plugin.dex</code>，或根目录任意 <code>*.dex</code>（都会加入类路径）。</li>
+</ul>
+
+<h2 id="contract">入口类契约</h2>
+<p>入口类必须提供一个<b>公开静态方法</b>：</p>
+<pre><code>public static String invoke(String method, String args)</code></pre>
+<ul>
+  <li>宿主用反射调用：<code>Class.forName(service, true, pluginClassLoader)</code> → <code>getDeclaredMethod("invoke", String.class, String.class)</code> → <code>invoke(null, method, args)</code>。</li>
+  <li><code>method</code> 为空时传空串 <code>""</code>，<code>args</code> 为空时传 <code>""</code>；返回值 <code>null</code> 按空串处理，其余转成字符串返回给调用方。</li>
+  <li>抛异常会被捕获并返回 <code>"ERROR: 异常类名: 消息"</code>（取最内层 cause）。</li>
+  <li><b>没有 Context 参数</b>：入口类拿不到 Android Context。需要文件/配置/路径时由网页层通过 <code>args</code> 传进来（例如数据目录路径由 JS 侧拼好，或直接让网页层完成文件 I/O）。</li>
+  <li>入口类不要 <code>import</code> 或引用 <code>com.mineways.*</code> 的任何类：运行时类加载器会直接拒绝加载宿主包。</li>
+</ul>
+
+<h2 id="process">进程与调用模型</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>环节</th><th>行为</th></tr></thead>
+<tbody>
+<tr><td>运行进程</td><td><code>:plugin</code> 独立进程（<code>PluginProcessService</code>，<code>android:process=":plugin"</code>）</td></tr>
+<tr><td>加载方式</td><td><code>PluginClassLoader extends DexClassLoader</code>：类路径 = 插件目录下全部 <code>*.dex</code>；库搜索路径 = 插件目录下 <code>lib/</code>；父加载器为宿主类加载器但拦截 <code>com.mineways.*</code></td></tr>
+<tr><td>IPC</td><td>AIDL：<code>IPluginHost.invoke(String method, String args)</code>；宿主 <code>PluginNative.call(ctx, pluginId, method, args)</code> 负责绑定与调用</td></tr>
+<tr><td>绑定等待</td><td>30 秒；绑定失败返回 <code>"ERROR: bind failed"</code>，超时返回 <code>"ERROR: timeout connecting :plugin"</code></td></tr>
+<tr><td>单次调用超时</td><td>300 秒；超时后返回错误，不拖垮主进程</td></tr>
+<tr><td>类加载器生命周期</td><td><b>每次调用都会新建 ClassLoader</b>：静态变量不会跨调用保留；需要持久化请由网页层存数据目录、或通过 <code>args</code> 传入路径</td></tr>
+<tr><td>崩溃影响</td><td>只影响 <code>:plugin</code> 进程；宿主记录崩溃次数（5 分钟内 3 次自动停用该插件）</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="build">构建 dex 与 so</h2>
+<p>先用 Java 8 语法编译，再用 Android SDK 自带 <code>d8</code> 转 dex：</p>
+<pre><code># 1) 编译（JDK 17 可以编译到 8 字节码）
+javac --release 8 -d out Entry.java
+
+# 2) 转 dex（ANDROID_HOME 指向 Android SDK）
+$ANDROID_HOME/build-tools/36.1.0/d8.bat --lib $ANDROID_HOME/platforms/android-34/android.jar \
+    --output out out/com/example/nativeplug/Entry.class
+
+# 3) 生成的 out/classes.dex 放到插件根目录</code></pre>
+<p>带 so 时用 NDK 或 clang 交叉编译，输出放到 <code>libs/</code> 并把 <code>libs/xxx.so</code> 写进 <code>native.libs</code>：</p>
+<pre><code>$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/windows-x86_64/bin/aarch64-linux-android26-clang \
+    -shared -fPIC -o libs/libcore.so core.c</code></pre>
+<p>入口类里用 <code>System.loadLibrary("core")</code>（去掉 <code>lib</code> 前缀与 <code>.so</code>）；宿主把 <code>库目录/lib</code> 设为库搜索路径，所以 so 必须放在插件目录的 <code>lib/</code> 下（不是 <code>libs/</code>，安装后两者不要混淆：<code>native.libs</code> 里写的是包内路径 <code>libs/libcore.so</code>，解压后也在 <code>libs/</code>；<b>库搜索路径是 <code>lib/</code></b>，所以建议直接把 so 放 <code>lib/libcore.so</code> 并在 <code>native.libs</code> 写 <code>lib/libcore.so</code>）。</p>
+<div class="callout"><b>路径建议</b>：so 统一放 <code>lib/</code>，清单写 <code>"libs": ["lib/libcore.so"]</code>；入口类里 <code>System.loadLibrary("core")</code>。这样安装校验与运行时库搜索路径一致，最不容易出错。</div>
+
+<h2 id="example">完整示例</h2>
+<pre><code>package com.example.nativeplug;
+
+public final class Entry {
+
+    // 宿主调用：method + args 由网页层 AFFPlugin.submitJob/schedule/callPlugin 或
+    // 启动事件 event:app_start 传入
+    public static String invoke(String method, String args) {
+        if (method == null) method = "";
+        if (args == null) args = "";
+        switch (method) {
+            case "ping":
+                return "pong";
+            case "echo":
+                return args;
+            case "sum":
+                try {
+                    String[] p = args.split(",");
+                    long a = Long.parseLong(p[0].trim());
+                    long b = Long.parseLong(p[1].trim());
+                    return String.valueOf(a + b);
+                } catch (Throwable t) {
+                    return "ERROR: bad args";
+                }
+            case "event:app_start":
+                // 启动事件：不要做耗时超过 30 秒的事
+                return "started";
+            default:
+                return "ERROR: unknown method " + method;
+        }
+    }
+}</code></pre>
+<p>网页层调用：</p>
+<pre><code>// 同步（找宿主另一个插件/自身）：callPlugin 是宿主中转，能直接调任何已启用插件的 invoke
+// 这里演示用 submitJob 跑后台任务
+var r = JSON.parse(AFFPlugin.submitJob('求和', 'sum', '3,4'));
+// 任务中心会执行 Entry.invoke("sum", "3,4") 并把返回值写进任务结果</code></pre>
+
+<h2 id="scan">安全扫描红线</h2>
+<p>安装时会扫描包内所有 dex / so 字符串（单文件 ≤ 256MB，分块扫描），命中下列任一符号<b>直接拒装</b>并列出命中项：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>类别</th><th>禁止出现的符号</th></tr></thead>
+<tbody>
+<tr><td>云控</td><td><code>com/mineways/cloud/CloudFlags</code>、<code>FeatureCatalog</code>、<code>CloudCatalog</code>、<code>FeatureGate</code></td></tr>
+<tr><td>更新闸门</td><td><code>UpdateGateActivity</code>、<code>UpdateState</code>、<code>policy.json</code>、<code>releases/latest</code></td></tr>
+<tr><td>签名 / 组件开关</td><td><code>setComponentEnabledSetting</code>、<code>GET_SIGNATURES</code>、<code>PackageManager.getPackageInfo</code></td></tr>
+<tr><td>宿主核心</td><td><code>MagicLoaderActivity</code>、<code>KgmCore</code>、<code>KgmStreamServer</code>、<code>NeteaseDecryptor</code>、<code>NeteaseSaveExporter</code>、<code>NeteaseWorldScanner</code>、<code>KugouSsa</code></td></tr>
+<tr><td>危险反射 / 二次加载</td><td><code>java.lang.Runtime</code>（或 <code>java/lang/Runtime</code>）、<code>DexClassLoader</code>、<code>PathClassLoader</code></td></tr>
+</tbody>
+</table></div>
+<p>运行时另有一层拦截：类加载器拒绝加载 <code>com.mineways.*</code>。因此原生插件里不要引用宿主类，也不要在代码里嵌入这些字符串（即使不调用，扫描命中也会拒装）。</p>
+
+<h2 id="limits">超时、崩溃与限制</h2>
+<ul>
+  <li>连接等待 30 秒、单次调用超时 300 秒；<code>invoke</code> 在 Binder 线程执行，宿主网页侧同步等待。</li>
+  <li>同一插件 5 分钟内崩溃 3 次 → 自动停用（管理页可恢复）；页面加载失败也会计一次失败。</li>
+  <li><code>native.service</code> 不能以 <code>com.mineways.</code> 开头；dex 至少有一个（否则运行返回 <code>ERROR: plugin has no dex</code>）。</li>
+  <li>没有 Context；每次调用重建类加载器；进程崩溃只影响 <code>:plugin</code>。</li>
+</ul>
+
+<h2 id="debug">调试建议</h2>
+<ul>
+  <li>先用 <code>ping</code> 这样的无副作用方法验证链路（通过 <code>submitJob</code> 提交后到「关于 → 快捷入口 → 任务中心」看结果）。</li>
+  <li>异常信息会以 <code>ERROR: ...</code> 字符串返回，不会让宿主崩溃；把返回值显示到插件页面上排查。</li>
+  <li>网页层 <code>AFFPlugin.log()</code> 写 logcat，tag 为 <code>MwPlugin:&lt;id&gt;</code>；原生层在 <code>:plugin</code> 进程里默认看不到宿主页面日志，建议把结果都通过返回值带回页面。</li>
+</ul>
+""",
+}
+
+PAGES["plugin/background.html"] = {
+    "title": "后台任务、定时与事件钩子",
+    "desc": "原生插件接入宿主后台体系：submitJob 任务中心、schedule 定时任务、event:app_start 启动事件与 unschedule 取消，含完整流程、限制与排错。",
+    "plain": "网页插件只在页面打开时活着；想让插件在后台干活，就用这三个入口：提交任务到任务中心（立刻在后台跑）、注册定时（到点自动跑）、监听启动事件（应用启动时跑）。它们都调用插件的原生入口。",
+    "toc": [("pre", "前提：原生入口"), ("job", "后台任务 submitJob"), ("schedule", "定时任务 schedule"), ("event", "启动事件 event:app_start"), ("cancel", "取消与清理"), ("limits", "限制与行为"), ("debug", "怎么看结果与排错")],
+    "html": """
+<h1>后台任务、定时与事件钩子</h1>
+<p class="lead">三者的共同点：都通过插件清单里的 <code>native.service</code> 调用 <code>public static String invoke(String method, String args)</code>。没有原生入口的插件调用 <code>submitJob / schedule</code> 会得到 <code>NO_NATIVE</code>。</p>
+
+<h2 id="pre">前提：原生入口</h2>
+<pre><code>"native": { "service": "com.example.nativeplug.Entry" }</code></pre>
+<p>入口实现见 <a href="native.html">原生插件开发指南</a>。下面的 <code>method</code> / <code>args</code> 会原样传给这个入口。</p>
+
+<h2 id="job">后台任务 submitJob</h2>
+<pre><code>var r = JSON.parse(AFFPlugin.submitJob('重建索引', 'rebuild', '{"force":true}'));
+if (r.ok) console.log('任务 id', r.id);   // 例如 jm3x9k2-0
+else console.warn(r.code);                 // NO_NATIVE / JOB_DENIED</code></pre>
+<ol class="steps">
+  <li>方法在任务中心提交一条任务：<code>kind = plugin_&lt;flagId&gt;</code>，标题是你传的 <code>title</code>（为空则默认「插件名 · 后台任务」）。</li>
+  <li>工作线程里先在后台调用 <code>PluginNative.call</code> 执行 <code>invoke(method, args)</code>（进度从 0.05 开始）。</li>
+  <li>入口返回后，返回值写入任务的「结果」，进度置 1.0，任务完成；入口抛异常或超时则任务失败，失败原因进任务记录。</li>
+  <li>任务出现在「关于 → 快捷入口 → 任务中心」：可看进度 / 结果 / 取消；提交返回的 <code>id</code> 可用来对账。</li>
+</ol>
+<ul>
+  <li><b>取消是协作式的</b>：<code>invoke</code> 执行期间宿主只是打取消标记；等原生调用返回后任务线程检查取消并标记为已取消。原生入口本身不能被打断。</li>
+  <li>任务中心受云控总闸控制：总闸关闭时 <code>submitJob</code> 返回 <code>JOB_DENIED</code>。</li>
+  <li>任务全局并发由宿主任务中心决定（默认 2）；插件任务与导出 / 转换等任务共享队列。</li>
+  <li>本插件任务没有登记「重试 Factory」，因此在任务中心不能点重试，需要重新导回插件页发起。</li>
+</ul>
+
+<h2 id="schedule">定时任务 schedule</h2>
+<pre><code>// 每 60 分钟调用一次 Entry.invoke("heartbeat", "")
+var s = JSON.parse(AFFPlugin.schedule(60, 'heartbeat', ''));
+if (s.ok) {
+  AFFPlugin.storageSet('sched_id', s.id);
+  console.log('定时任务 id', s.id);   // 形如 s1m2n3o4_0
+}</code></pre>
+<ul>
+  <li><b>最小间隔 15 分钟</b>：传小于 15 的值会被钳到 15；单位是分钟。</li>
+  <li><b>调度存储</b>：调度表保存在 <code>aff_plugins</code> 的 <code>schedules</code> 里（id、pluginId、method、args、intervalMin）。</li>
+  <li><b>触发方式</b>：AlarmManager 一次性闹钟（<code>setAndAllowWhileIdle</code>）；<code>PluginScheduleReceiver</code> 收到广播后在后台线程调用 <code>PluginNative.call</code>，完成后排下一次。若此时插件已被停用或卸载，自动移除该调度。</li>
+  <li><b>开机与覆盖安装</b>：系统发送 <code>BOOT_COMPLETED</code> / <code>MY_PACKAGE_REPLACED</code> 后，宿主按原间隔重新排程（从头算一个完整间隔）。</li>
+  <li><b>省电影响</b>：系统进入深度休眠时闹钟可能延后触发（Doze 机制），不会丢失，但触发时间不保证精确到分钟。</li>
+</ul>
+
+<h2 id="event">启动事件 event:app_start</h2>
+<ul>
+  <li>应用启动完成插件初始化后（<code>PluginManager.init()</code> 之后），宿主对<b>所有已启用且带原生入口</b>的插件各起一个独立线程，调用 <code>invoke("event:app_start", "")</code>。</li>
+  <li>每个插件独立线程、异步执行，不阻塞启动流程；返回值被忽略。</li>
+  <li>适合做：轻量预热、检查本地缓存、上报计数等；不要在这里做耗时操作（会占用 <code>:plugin</code> 进程线程），重活请从事件里记录，或由用户操作触发 <code>submitJob</code>。</li>
+  <li>目前只有 <code>app_start</code> 一个事件；其它自定义方法可以通过 <code>callPlugin</code> / <code>submitJob</code> 主动触发。</li>
+</ul>
+
+<h2 id="cancel">取消与清理</h2>
+<pre><code>// 取消定时任务（保存 schedule 返回的 id）
+var ok = AFFPlugin.unschedule(savedId);</code></pre>
+<ul>
+  <li><code>unschedule(id)</code> 从调度表删除并取消 AlarmManager 闹钟，返回是否找到并删除。</li>
+  <li>插件停用 / 云端关闭 / 卸载：触发时发现插件不可用会自动清掉调度；卸载还会调用 <code>PluginScheduler.forgetPlugin</code> 一次性清理该插件的全部定时任务。</li>
+  <li>后台任务在任务中心里随时可以点取消；卸载插件不会自动取消已提交的在途任务。</li>
+</ul>
+
+<h2 id="limits">限制与行为</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>项目</th><th>值 / 说明</th></tr></thead>
+<tbody>
+<tr><td>原生调用超时</td><td>300 秒（连接等待 30 秒）</td></tr>
+<tr><td>定时最小间隔</td><td>15 分钟</td></tr>
+<tr><td>定时数量</td><td>不设硬上限（调度表随 <code>aff_plugins</code> 保存）；每个调度每周期一次调用</td></tr>
+<tr><td>任务并发</td><td>任务中心全局并发（默认 2）</td></tr>
+<tr><td>启动事件</td><td>每次应用启动派发一次，仅带原生入口且启用的插件</td></tr>
+<tr><td>没有原生入口</td><td><code>submitJob / schedule</code> 返回 <code>NO_NATIVE</code></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="debug">怎么看结果与排错</h2>
+<ol class="steps">
+  <li><b>任务</b>：任务中心里找标题对应的记录，结果栏就是 <code>invoke</code> 的返回值；失败时显示异常信息。返回 <code>ERROR: ...</code> 表示入口内部出错（看异常类名与消息）。</li>
+  <li><b>定时</b>：确认 <code>schedule</code> 返回 <code>ok:true</code>；确认间隔 ≥ 15；确认插件仍启用；省电模式 / 强杀后台可能延迟。可在 <code>invoke</code> 里把执行记录写到由网页层传入的 <code>args</code> 路径（或让入口返回信息，由下一次页面打开时核对）。</li>
+  <li><b>事件</b>：入口返回内容不会展示，可在 <code>event:app_start</code> 分支直接用标准 Java 文件 API 写日志（路径写在插件内常量里，例如数据目录绝对路径不可得时由网页先写入配置）。</li>
+  <li><b>日志</b>：网页层用 <code>AFFPlugin.log(msg)</code>，logcat tag 为 <code>MwPlugin:&lt;id&gt;</code>；系统日志可在「关于 → 诊断 → 日志记录」查看和复制。</li>
+</ol>
+""",
+}
+
+PAGES["plugin/troubleshoot.html"] = {
+    "title": "报错与排查",
+    "desc": "插件安装、运行、能力桥、原生与定时阶段的常见报错原文、原因与处理步骤，以及日志与反馈渠道。",
+    "plain": "插件出问题分三类：装不上、打不开/调不通、后台不跑。这一页按提示原文对照原因与做法，最后给出取日志和反馈的渠道。",
+    "toc": [("install", "安装阶段报错"), ("run", "运行与打开"), ("bridge", "能力桥返回错误码"), ("native", "原生与定时"), ("debug", "排查步骤"), ("feedback", "取日志与反馈")],
+    "html": """
+<h1>报错与排查</h1>
+<p class="lead">先找提示原文，再看原因与处理。安装失败会在弹窗里列出具体原因；运行期桥调用返回 <code>{"ok":false,"code":"..."}</code>。</p>
+
+<h2 id="install">安装阶段报错</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>提示原文</th><th>原因</th><th>怎么做</th></tr></thead>
+<tbody>
+<tr><td>安装包超过 2GB 上限或读取失败</td><td>zip 超过 2GB，或系统选择器返回的流读不出来</td><td>精简资源（视频/大素材放网络或下载目录）；换文件管理器重新选择</td></tr>
+<tr><td>安装包是空文件</td><td>选到了 0 字节文件</td><td>确认导出/压缩成功、文件大小正常</td></tr>
+<tr><td>含敏感调用，已拒装：……</td><td>dex / so 命中安全扫描符号（见 <a href="review.html">安全与审核规范</a>）</td><td>去掉对宿主类与敏感 API 的引用；注意字符串常量也会命中</td></tr>
+<tr><td>安装包根目录缺少 manifest.json</td><td>zip 里多包了一层文件夹，或清单名字/位置不对</td><td>在插件文件夹<b>内部</b>打包，确保 zip 第一条是 <code>manifest.json</code></td></tr>
+<tr><td>manifest.json 过大</td><td>清单超过 1MB</td><td>把数据移到独立文件，清单只留字段</td></tr>
+<tr><td>清单不是合法 JSON：…</td><td>多了逗号、缺引号、注释等</td><td>用 JSON 校验器检查，UTF-8 保存</td></tr>
+<tr><td>id 不合法（要求小写字母/数字/点…）</td><td>id 不符合 <code>^[a-z0-9]+(\\.[a-z0-9_-]+)+$</code> 或用了大写</td><td>改成反向域名写法，如 <code>com.example.mytool</code></td></tr>
+<tr><td>id 不能以 plugin_ 开头</td><td>与宿主插件投影前缀冲突</td><td>换一个前缀</td></tr>
+<tr><td>缺少 name / version 必须是…</td><td>清单缺必填字段或版本不是数字点分</td><td>补 <code>name</code>；版本写 <code>1.0</code> 或 <code>1.0.0</code></td></tr>
+<tr><td>apiVersion N 高于本应用支持的 1</td><td>插件按未来接口编写</td><td>把 <code>apiVersion</code> 改为 1 或删除（默认 1）</td></tr>
+<tr><td>entry 路径不合法 / 安装包缺少入口文件：…</td><td>entry 含 <code>..</code>、绝对路径，或包内没有该文件</td><td>检查 entry 相对路径与包内实际文件名大小写</td></tr>
+<tr><td>清单里的 icon / native.libs 不存在：…</td><td>清单引用了包内没有的文件</td><td>补文件或删掉该引用</td></tr>
+<tr><td>安装包含非法路径（zip slip）：…</td><td>zip 条目含 <code>..</code> 或绝对路径/符号链接</td><td>用规范打包脚本重新打包，不要手工塞非常规路径</td></tr>
+<tr><td>安装包文件数超过 200000 上限 / 解压后体积超过 4GB 上限</td><td>包内文件太多或解压太大</td><td>减少文件（合并资源）、清理无用文件</td></tr>
+<tr><td>已有更高版本 X，降级安装需要强制覆盖</td><td>同 id 新包版本低于已安装版本</td><td>升版本号重新打包；或按界面提示强制覆盖（会替换旧版）</td></tr>
+<tr><td>插件数量已达上限（500 个）</td><td>安装数量到顶</td><td>卸载不用的插件</td></tr>
+<tr><td>插件 id 与内置功能冲突：…</td><td>id 与本地功能注册表 key 同名</td><td>换 id</td></tr>
+<tr><td>native.service 不能指向宿主类</td><td>入口类以 <code>com.mineways.</code> 开头</td><td>用插件自己的包名</td></tr>
+<tr><td>插件系统已被云端关闭</td><td>插件总开关被远程关闭</td><td>联系开发者申请恢复；见 <a href="../contribute/contact.html">联系与反馈</a></td></tr>
+<tr><td>安装失败：…</td><td>解压/落盘等 I/O 异常</td><td>看冒号后的消息；确认剩余存储空间足够</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="run">运行与打开</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>现象 / 提示</th><th>原因</th><th>怎么做</th></tr></thead>
+<tbody>
+<tr><td>插件不存在或已卸载</td><td>入口指向的插件已被卸载 / 注册表失效</td><td>回插件中心确认已安装并启用</td></tr>
+<tr><td>插件已被停用或已被云端关闭</td><td>用户停用、自动停用、云端关闭或命中黑名单</td><td>插件中心查看状态并启用；若显示「云端下架」需联系开发者</td></tr>
+<tr><td>缺少插件入口文件：…</td><td>安装后入口文件丢失（清理工具误删）</td><td>重新导入插件包</td></tr>
+<tr><td>插件页面加载失败：…</td><td>入口页无法加载（编码/路径/资源缺失）或 WebView 异常</td><td>确认 entry 文件存在且为合法 HTML；连续失败会触发自动停用，修复后重新导入</td></tr>
+<tr><td>页面白屏 / 脚本不执行</td><td>用了 ES module 被 file:// CORS 拦截、脚本报错、或 WebView 内核过旧</td><td>改用普通 <code>&lt;script&gt;</code> / 内联脚本；在页面显示 <code>window.onerror</code> 信息；更新系统 WebView</td></tr>
+<tr><td>插件反复崩溃已自动停用（5 分钟内 3 次）</td><td>页面加载失败或原生崩溃累计 3 次</td><td>修复后插件中心点启用/恢复；或重新导入新版本</td></tr>
+<tr><td>来源条不显示</td><td>清单 <code>hideSourceBar: true</code></td><td>改为 false；来源条用于让用户知道当前是插件页面</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="bridge">能力桥返回错误码</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>code</th><th>原因</th><th>怎么做</th></tr></thead>
+<tbody>
+<tr><td><code>PERM_DENIED</code></td><td>未在 <code>permissions</code> 声明对应权限（share / clipboard / notify / network / storage.read / storage.write），或 <code>cloudGet</code> 的 key 不是 <code>plugin_&lt;flagId&gt;_</code> 前缀</td><td>补声明后重新导入；cloudGet 换自己前缀</td></tr>
+<tr><td><code>ONLY_HTTP</code></td><td>fetch 的 URL 不是 http/https 开头</td><td>补协议头</td></tr>
+<tr><td><code>TOO_LARGE</code></td><td>单次数据超过 64MB</td><td>分片读写，或改走数据目录 / 下载目录分块</td></tr>
+<tr><td><code>NETWORK</code></td><td>连接/读取失败、证书/超时</td><td>看返回的 <code>error</code>；确认 URL 可达与超时（连接 30s / 读取 120s）</td></tr>
+<tr><td><code>CANCELLED</code></td><td>pickFile 用户取消，或 600 秒未选择</td><td>正常流程，提示用户重选</td></tr>
+<tr><td><code>READ_FAILED</code> / <code>WRITE_FAILED</code></td><td>文件流打不开，或存储空间/权限问题</td><td>确认文件仍在、剩余空间充足</td></tr>
+<tr><td><code>BAD_NAME</code> / <code>BAD_PATH</code></td><td>保存名或数据路径为空/非法（含 <code>..</code> 越界）</td><td>只传相对插件数据根的合法路径</td></tr>
+<tr><td><code>BAD_KEY</code> / <code>BAD_ID</code></td><td>openTool key 为空，或 callPlugin 的 pluginId 为空</td><td>传非空字符串</td></tr>
+<tr><td><code>NOT_FOUND</code></td><td>openTool 的 key 不存在；callPlugin 的目标插件未安装；pluginReadFile/pluginAssetRead 文件不存在</td><td>用 <code>hostTools()</code> 查 key；确认路径拼写与大小写</td></tr>
+<tr><td><code>DISABLED</code></td><td>目标功能被云控/本地开关关掉；目标插件被停用</td><td>换目标或等恢复</td></tr>
+<tr><td><code>NO_INTENT</code></td><td>openTool 目标是网页条目（没有本地页面）</td><td>网页条目用 <code>openUrl</code> 打开其 URL</td></tr>
+<tr><td><code>NO_NATIVE</code></td><td>调用 submitJob / schedule，但插件清单没有 <code>native.service</code></td><td>补 <code>native</code> 并放 dex；或改用网页层直接完成</td></tr>
+<tr><td><code>JOB_DENIED</code></td><td>任务中心被云控关闭或尚未初始化</td><td>等任务中心可用再试</td></tr>
+<tr><td><code>ERROR</code></td><td>宿主内部异常（文件 IO、JSON 等）</td><td>看 logcat / 日志记录；把复现步骤反馈</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="native">原生与定时</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>返回 / 现象</th><th>原因</th><th>怎么做</th></tr></thead>
+<tbody>
+<tr><td><code>ERROR: bind failed</code> / <code>ERROR: timeout connecting :plugin</code></td><td>无法绑定 <code>:plugin</code> 进程或 30 秒内未连接</td><td>确认宿主版本支持插件进程；稍后重试；看系统是否限制了后台进程</td></tr>
+<tr><td><code>ERROR: plugin has no dex</code></td><td>插件目录里没有 <code>*.dex</code></td><td>构建 dex 并放到插件根目录</td></tr>
+<tr><td><code>ERROR: not a native plugin</code></td><td>清单没有 <code>native.service</code></td><td>补声明并重新导入</td></tr>
+<tr><td><code>ERROR: ClassNotFoundException: 入口类</code></td><td><code>native.service</code> 类名写错、dex 包名不对、或类加载器拒绝了 <code>com.mineways.*</code></td><td>核对全限定类名与 dex 里的包路径；不要引用宿主包</td></tr>
+<tr><td><code>ERROR: NoSuchMethodException: invoke</code></td><td>入口类没有 <code>public static String invoke(String, String)</code></td><td>按契约补方法（必须 static、public、两个 String 参数）</td></tr>
+<tr><td><code>ERROR: 某异常: …</code></td><td>入口内部抛出异常</td><td>看异常类与消息，加 try/catch 返回可读错误</td></tr>
+<tr><td>定时任务不触发</td><td>间隔被钳到 15 分钟但用户预期更短；应用被强杀/系统深度休眠导致延后；插件被停用或卸载</td><td>确认 schedule 返回 ok 与间隔；保持插件启用；接受 Doze 延后；重启/覆盖安装后会自动重排</td></tr>
+<tr><td>任务一直是排队中</td><td>任务中心并发被占满，或总闸被关</td><td>等前面的任务完成；关闭其它长任务</td></tr>
+<tr><td>点取消后任务还在跑</td><td>取消是协作式：原生 <code>invoke</code> 返回后才退出</td><td>等它返回；设计入口方法时尽量让单次耗时可控</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="debug">排查步骤</h2>
+<ol class="steps">
+  <li><b>先看插件中心</b>：状态是「已启用 / 已停用 / 反复崩溃已自动停用 / 插件系统已被云端关闭 / 已被云端下架」，以及崩溃计数。</li>
+  <li><b>再复现并看返回</b>：在页面里把每次桥调用的返回值 <code>JSON.stringify</code> 显示出来，对照上面的错误码表。</li>
+  <li><b>看任务中心</b>：后台任务的进度、结果、失败原因是直接证据。</li>
+  <li><b>看日志</b>：<code>AFFPlugin.log()</code> 写 logcat（tag <code>MwPlugin:&lt;id&gt;</code>）；应用内「关于 → 诊断 → 日志记录」可复制全量日志。</li>
+  <li><b>做最小复现</b>：把页面和清单精简到最少代码，确认是哪个字段/哪个方法出的问题。</li>
+</ol>
+
+<h2 id="feedback">取日志与反馈</h2>
+<ul>
+  <li>发邮件到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>，主题写「插件问题：插件名」；附：应用版本（关于 → 概览）、插件 id 与版本、复现步骤、返回原文 / logcat 片段。</li>
+  <li>能访问 GitHub 时也可以到 <a href="https://github.com/151shi23/AshenFlameFoundry/issues" target="_blank" rel="noopener">Issues</a> 提；插件机制改进建议同样欢迎。</li>
+</ul>
+""",
+}
+
+PAGES["plugin/faq.html"] = {
+    "title": "插件开发 FAQ",
+    "desc": "插件开发的常见问题：定位与边界、能不能做什么、网页/原生/主题/注入细节、打包升级、调试与分发。",
+    "plain": "把开发者最常问的问题集中在这里：插件能做什么、不能做什么、网页里有哪些坑、怎么打包升级、怎么调试和分发。",
+    "toc": [("scope", "定位与边界"), ("web", "网页与前端"), ("native", "原生与后台"), ("theme", "主题与注入"), ("pack", "打包与升级"), ("debug", "调试与分发")],
+    "html": """
+<h1>插件开发 FAQ</h1>
+<p class="lead">按主题分组的常见问答。完整机制见 <a href="overview.html">插件机制概览</a> 与各专题页。</p>
+
+<h2 id="scope">定位与边界</h2>
+<h3>插件和内置功能有什么区别？</h3>
+<p>内置功能随安装包发布、由宿主代码实现；插件是独立的 zip，用户手动导入，能新增工具、站点、主题、内容包、注入，以及带 dex/so 的原生能力。插件不参与宿主签名与云控核心。</p>
+<h3>插件到底能做什么、不能做什么？</h3>
+<p>能：任意网页界面、调 40+ 宿主能力、读写自己的数据目录、读写下载目录、网络请求（http/https + 自定义头）、打开宿主功能、调其它插件、后台任务、定时任务、启动事件、全局主题、页面注入、原生 dex/so。<br>不能：修改云控 / 更新闸门 / APK 签名、调用网易解密与 KGM 解密核心、替换应用启动图标、绕过权限模型访问未声明能力。完整矩阵见 <a href="overview.html#freedom">最高自由度能力矩阵</a>。</p>
+<h3>插件能上架自己的页面/资源吗？</h3>
+<p>插件不能直接写资源广场数据；资源投稿仍按 <a href="../advanced/publish-resource.html">上架资源</a> 的流程发邮件或走仓库。插件可以在自己的页面里做本地管理和导出。</p>
+<h3>为什么安装时提示「含敏感调用，已拒装」？</h3>
+<p>插件包里 dex / so 出现了宿主禁止的符号（云控、闸门、签名、解密核心、危险反射）。即使只是字符串常量也会命中。见 <a href="review.html">安全与审核规范</a>。</p>
+
+<h2 id="web">网页与前端</h2>
+<h3>网页里能用 npm / 打包工具吗？</h3>
+<p>可以。用 Vite / esbuild 等把代码打成普通脚本（IIFE 或单文件），引用相对路径资源即可；不建议直接发布 <code>type="module"</code>，因为 <code>file://</code> 下模块加载可能被 CORS 拦截。</p>
+<h3>为什么 script 里取不到 AFFPlugin？</h3>
+<p><code>window.AFFPlugin</code> 只在插件宿主页（PluginHostActivity）注入；页面脚本需在 DOM 就绪后调用。注入到别的宿主页面的脚本没有 AFFPlugin。</p>
+<h3>fetch 为什么不能直接调接口？</h3>
+<p>页面自己发起的跨域 fetch 受 WebView 同源策略限制；联网请统一走 <code>AFFPlugin.fetch / fetchWithHeaders</code>（宿主代理，需要 <code>network</code> 权限）。</p>
+<h3>能读手机里的任意文件吗？</h3>
+<p>不能直接读。用户主动选的文件走 <code>pickFile</code>（SAF，≤64MB）；插件自己的数据目录随时读写；公共下载目录只能写自己插件的子目录；包内文件用相对路径或 <code>pluginAssetRead</code>。</p>
+<h3>页面状态存在哪？</h3>
+<p>三个选择：<code>localStorage</code>（页面级）、<code>storageSet/Get</code>（键值配置）、<code>pluginWriteFile</code> 等（数据目录，任意文件）。后两者卸载插件（默认删数据）会清空。</p>
+
+<h2 id="native">原生与后台</h2>
+<h3>原生插件能拿到 Context 吗？</h3>
+<p>不能。入口契约只有 <code>invoke(String method, String args)</code>；需要路径/参数时由网页层传 <code>args</code>。真实设备上的文件 I/O 也可以交给网页层用桥方法完成。</p>
+<h3>为什么原生入口的静态变量不生效？</h3>
+<p>宿主每次调用都会重建 <code>PluginClassLoader</code>，静态状态不跨调用保留。要持久化请在入口里用标准文件 I/O 写文件，或把状态保存在网页层的数据目录后通过 <code>args</code> 传入。</p>
+<h3>定时任务最小间隔是多少？能更频繁吗？</h3>
+<p>15 分钟；小于 15 的值会被钳到 15。需要更即时请在页面打开时用 <code>submitJob</code> 或直接调用。</p>
+<h3>插件能常驻后台服务吗？</h3>
+<p>不能自行拉起常驻 Service；后台能力通过任务中心、定时任务（≥15 分钟）与启动事件提供。原生代码在 <code>:plugin</code> 进程中执行。</p>
+<h3>为什么调 submitJob 返回 NO_NATIVE？</h3>
+<p>插件清单没有 <code>native.service</code>，或没放 dex。纯网页插件不能提交原生任务（网页层的网络/文件操作本身就是即时的）。</p>
+
+<h2 id="theme">主题与注入</h2>
+<h3>主题包能改哪些东西？会影响整个应用吗？</h3>
+<p>能全局改：强调色/第二强调色、背景、顶部底色、surface、描边、三级文字色、圆角、间距密度、卡片间距、玻璃强度/模糊/折射、字体族/缩放、圆角风格、卡片样式、列数、描边宽度、图标着色、玻璃色调。选中后在 <code>MwSkin.resolve</code> 最后合并，覆盖整个应用界面。见 <a href="theme.html">主题包规范</a>。</p>
+<h3>主题包为什么没生效？</h3>
+<p>确认三点：<code>contributes.theme.file</code> 指向的文件存在且是合法 JSON；在插件中心点了「使用」；颜色格式是 <code>#RRGGBB</code> 或 <code>#AARRGGBB</code>（写错会被忽略）。</p>
+<h3>注入生效范围为什么和预期不同？</h3>
+<p><code>pages</code> 按页面标识匹配：<code>plugin</code> 只匹配插件页，<code>web:*</code> 只匹配 WebView 宿主页，<code>*</code> 才全选。在线工具页标识是 <code>web:&lt;域名&gt;</code>。见 <a href="inject.html">页面注入指南</a>。</p>
+<h3>一条注入坏了会影响整个插件吗？</h3>
+<p>不会。同一条注入连续失败 3 次只熔断该条，插件其它功能照常。重新安装插件可重置失败计数。</p>
+
+<h2 id="pack">打包与升级</h2>
+<h3>为什么导入提示「根目录缺少 manifest.json」？</h3>
+<p>压缩时把外层文件夹也压进去了。要在插件目录内部全选文件压缩，或用 <a href="quickstart.html#zip">脚本打包</a>，确保 zip 第一条是 <code>manifest.json</code>。</p>
+<h3>升级要换 id 吗？</h3>
+<p>不要。同 id 直接导入新版本即可覆盖；<code>version</code> 必须不低于旧版（降级需要强制覆盖）。换 id 会被当成另一个新插件。</p>
+<h3>升级会丢数据吗？</h3>
+<p>不会。用户启用状态与插件数据目录/键值存储保留；定时任务按原记录继续。</p>
+<h3>插件包能多大？能装多少个？</h3>
+<p>包 2GB、解压 4GB、20 万文件、最多 500 个插件；单次传输 64MB；扫描单文件上限 256MB。见 <a href="package.html#limits">包体积与文件限制</a>。</p>
+
+<h2 id="debug">调试与分发</h2>
+<h3>怎么调试插件？</h3>
+<p>页面里把返回结果打印到界面；<code>AFFPlugin.log()</code> 写 logcat（tag <code>MwPlugin:&lt;id&gt;</code>）；应用内「关于 → 诊断 → 日志记录」可取全量日志；原生调用结果在任务中心看。插件中心显示崩溃计数与自动停用状态。</p>
+<h3>能做插件商店吗？</h3>
+<p>当前没有内置商店，第一版只支持本地 zip 导入。分发方式：把 zip 放网盘 / 聊天 / 仓库 Release，让用户在插件中心手动导入。安装时请提醒用户只装可信来源。</p>
+<h3>怎么申请收录或反馈问题？</h3>
+<p>发邮件到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>（主题写「插件合作」或「插件问题」），或到 <a href="https://github.com/151shi23/AshenFlameFoundry/issues" target="_blank" rel="noopener">GitHub Issues</a> 提。</p>
+</ul>
+""",
+}
+
 PAGES["contribute/contact.html"] = {
     "title": "联系与反馈",
     "desc": "联系开发者与反馈问题的方式：邮箱、GitHub 仓库、反馈模板与响应说明。",

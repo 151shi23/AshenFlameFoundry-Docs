@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "插件 API 参考", "description": "插件页可用的 window.AFFPlugin 全量能力：信息、存储、文件、分享、通知、网络、确认框、后台任务、定时任务、宿主工具、插件互调、设备信息与云控读取。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "参考", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-ref"}, {"@type": "ListItem", "position": 5, "name": "插件 API 参考", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "插件 API 参考", "description": "插件页可用的 window.AFFPlugin 全量能力：信息、存储、文件、分享、通知、网络、确认框、后台任务、定时任务、宿主工具、插件互调、设备信息与云控读取。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "网页插件与能力", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-web"}, {"@type": "ListItem", "position": 5, "name": "插件 API 参考", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -366,19 +366,43 @@
 <summary class="nav-sub">开始</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/overview.html">插件机制概览</a>
-<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单规范</a>
+<a class="nav-link nav-leaf" href="../plugin/extend.html">扩展能力总览（对标 Blockbench）</a>
+<a class="nav-link nav-leaf" href="../plugin/quickstart.html">5 分钟做一个插件</a>
+<a class="nav-link nav-leaf" href="../plugin/sample.html">示例插件逐行讲</a>
 </div></details>
-<details class="nav-subgroup has-active" data-nav-key="sub:dev/plugin/plugin-ref" open>
-<summary class="nav-sub">参考</summary>
+<details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-pkg">
+<summary class="nav-sub">清单与包</summary>
+<div class="nav-subgroup-body">
+<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单规范</a>
+<a class="nav-link nav-leaf" href="../plugin/package.html">目录结构与文件引用</a>
+</div></details>
+<details class="nav-subgroup has-active" data-nav-key="sub:dev/plugin/plugin-web" open>
+<summary class="nav-sub">网页插件与能力</summary>
+<div class="nav-subgroup-body">
+<a class="nav-link nav-leaf is-active" href="../plugin/api.html">插件 API 参考</a>
+<a class="nav-link nav-leaf" href="../plugin/cookbook.html">能力实战手册</a>
+<a class="nav-link nav-leaf" href="../plugin/theme.html">主题包规范（全局生效）</a>
+<a class="nav-link nav-leaf" href="../plugin/content.html">内容包与插件数据</a>
+<a class="nav-link nav-leaf" href="../plugin/inject.html">页面注入指南</a>
+</div></details>
+<details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-native">
+<summary class="nav-sub">原生插件</summary>
+<div class="nav-subgroup-body">
+<a class="nav-link nav-leaf" href="../plugin/native.html">原生插件开发指南</a>
+<a class="nav-link nav-leaf" href="../plugin/background.html">后台任务、定时与事件钩子</a>
+</div></details>
+<details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-life">
+<summary class="nav-sub">生命周期</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/lifecycle.html">生命周期与权限</a>
-<a class="nav-link nav-leaf is-active" href="../plugin/api.html">插件 API 参考</a>
 </div></details>
-<details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-publish">
-<summary class="nav-sub">发布</summary>
+<details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-ship">
+<summary class="nav-sub">发布与排错</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/publish.html">打包与发布</a>
-<a class="nav-link nav-leaf" href="../plugin/review.html">审核规范</a>
+<a class="nav-link nav-leaf" href="../plugin/review.html">安全与审核规范</a>
+<a class="nav-link nav-leaf" href="../plugin/troubleshoot.html">报错与排查</a>
+<a class="nav-link nav-leaf" href="../plugin/faq.html">插件开发 FAQ</a>
 </div></details>
 </div></details>
 </details>
@@ -406,11 +430,11 @@
   </aside>
   <div class="content-col">
     <main class="content" id="content">
-<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-ref">参考</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">插件 API 参考</span></nav>
+<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-web">网页插件与能力</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">插件 API 参考</span></nav>
 <article class="doc">
 <h1>插件 API 参考</h1>
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#init">怎么用</a><a href="#basic">基础信息与存储</a><a href="#device">文件 / 分享 / 通知 / 系统</a><a href="#net">网络</a><a href="#host">宿主能力与插件互调</a><a href="#jobs">后台任务与定时</a><a href="#files">插件专属数据目录</a><a href="#cloud">云控读取</a><a href="#native">原生插件入口</a><a href="#limits">带上限与限制</a></div></details>
-<p class="lead">插件页里用 <code>window.AFFPlugin</code> 调宿主能力。所有方法同步返回（JS 桥线程执行），失败返回错误码 JSON。</p>
+<p class="lead">插件页里用 <code>window.AFFPlugin</code> 调宿主能力。所有方法同步返回（JS 桥线程执行），失败返回错误码 JSON。按场景查的可复制脚本见 <a href="cookbook.html">能力实战手册</a>。</p>
 
 <h2 id="init">怎么用</h2>
 <pre><code>var info = JSON.parse(window.AFFPlugin.getInfo());
@@ -463,7 +487,7 @@ var tools = JSON.parse(window.AFFPlugin.hostTools());</code></pre>
 <div class="table-wrap"><div class="table-wrap"><table>
 <thead><tr><th>方法</th><th>权限</th><th>说明</th></tr></thead>
 <tbody>
-<tr><td><code>hostTools()</code></td><td>无</td><td>列出宿主当前可用本地功能：<code>{ok,tools:[{key,title,desc,flag}]}</code></td></tr>
+<tr><td><code>hostTools()</code></td><td>无</td><td>列出宿主可用功能（本地功能注册表 + 内置 47 个本地功能）：<code>{ok,tools:[{key,title,desc,flag,source}]}</code></td></tr>
 <tr><td><code>openTool(key, argsJson)</code></td><td>无</td><td>打开宿主本地功能；<code>argsJson</code> 作为 Intent extras 合并。返回 <code>{ok}</code> 或 <code>NOT_FOUND / DISABLED</code></td></tr>
 <tr><td><code>callPlugin(pluginId, method, args)</code></td><td>无</td><td>经宿主中转调用其它插件的原生入口，返回其字符串结果</td></tr>
 </tbody>
@@ -485,7 +509,8 @@ var tools = JSON.parse(window.AFFPlugin.hostTools());</code></pre>
 <thead><tr><th>方法</th><th>说明</th></tr></thead>
 <tbody>
 <tr><td><code>pluginWriteFile(relPath, base64)</code></td><td>写入文件（自动建父目录）；返回 <code>{ok,size}</code></td></tr>
-<tr><td><code>pluginReadFile(relPath)</code></td><td>读取文件；返回 <code>{ok,size,base64}</code> 或 <code>NOT_FOUND / TOO_LARGE</code></td></tr>
+<tr><td><code>pluginReadFile(relPath)</code></td><td>读取数据目录里的文件；返回 <code>{ok,size,base64}</code> 或 <code>NOT_FOUND / TOO_LARGE</code></td></tr>
+<tr><td><code>pluginAssetRead(relPath)</code></td><td>读取安装包内的只读文件（如内容包）；返回 <code>{ok,size,base64}</code></td></tr>
 <tr><td><code>pluginListFiles()</code></td><td>递归列出文件：<code>{ok,files:[{path,size}]}</code>（最多 5000 条）</td></tr>
 <tr><td><code>pluginDeleteFile(relPath)</code></td><td>删除文件或目录，返回 boolean</td></tr>
 </tbody>
@@ -523,7 +548,7 @@ public final class Entry {
 </ul>
 </article>
     </main>
-    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/lifecycle.html"><span>上一页</span>生命周期与权限</a><a class="pager-next" href="../plugin/publish.html"><span>下一页</span>打包与发布</a></nav>
+    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/package.html"><span>上一页</span>目录结构与文件引用</a><a class="pager-next" href="../plugin/cookbook.html"><span>下一页</span>能力实战手册</a></nav>
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">

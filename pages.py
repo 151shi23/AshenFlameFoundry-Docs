@@ -5328,7 +5328,7 @@ var r = JSON.parse(AFF.callService('bluefish.greet', 'aff'));
 <p>同一服务名后注册的覆盖先注册的；提供者被停用 / 卸载 / 云控下架后，服务自动失效并返回 <code>DISABLED</code>。宿主在设置页渲染的 <code>button</code> 类型设置项也会按 <code>service</code> 字段调用这里注册的服务。</p>
 
 <h2 id="settings">设置项</h2>
-<p>两种声明方式等价：清单 <code>contributes.settings</code>（静态数组）或脚本里 <code>AFF.defineSetting({...})</code>（动态）。登记后立即出现在「个性化（界面与主题）」设置页的「插件设置」分组。</p>
+<p>两种声明方式等价：清单 <code>contributes.settings</code>（静态数组）或脚本里 <code>AFF.defineSetting({...})</code>（动态）。登记后出现在两个地方：<b>插件中心里点该插件卡片（或「设置」按钮）进入的「插件设置」页</b>（该插件自己的全部设置项），以及「个性化（界面与主题）」设置页的「插件设置」分组（全部已启用插件汇总）。插件设置页支持 <code>switch / choice / text / number / textarea / slider / button / info</code> 八种控件，改动立刻写入 <code>aff_plugin_settings</code>，并带「恢复默认设置」按钮；停用的插件也能进入查看与预改，启用后生效。带 <code>script</code> 的插件进设置页时会在后台唤醒一次运行时，让 <code>AFF.defineSetting</code> 动态登记的项出现。</p>
 <pre><code>{
   "key": "bubbles",            // 必填，插件内唯一
   "title": "气泡动画",          // 显示标题
@@ -5345,9 +5345,12 @@ var r = JSON.parse(AFF.callService('bluefish.greet', 'aff'));
 <thead><tr><th>type</th><th>设置页控件</th><th>取值</th></tr></thead>
 <tbody>
 <tr><td><code>switch</code></td><td>开关</td><td><code>"true"</code> / <code>"false"</code>；脚本里 <code>AFF.getSetting('bubbles','true') === 'true'</code></td></tr>
-<tr><td><code>choice</code></td><td>一排单选 chip</td><td>选中项的 <code>value</code></td></tr>
-<tr><td><code>text</code></td><td>单行输入框</td><td>输入文本（设置页最多 24 字符）</td></tr>
-<tr><td><code>button</code></td><td>「执行」按钮</td><td>点击调用 <code>service</code> 指向的服务，返回字符串以 toast 显示</td></tr>
+<tr><td><code>choice</code></td><td>一排单选 chip</td><td>选中项的 <code>value</code>；没写 default 时默认第一个选项</td></tr>
+<tr><td><code>text</code></td><td>单行输入框</td><td>输入文本</td></tr>
+<tr><td><code>number</code></td><td>数字输入框</td><td>数字文本</td></tr>
+<tr><td><code>textarea</code></td><td>多行输入框</td><td>输入文本</td></tr>
+<tr><td><code>slider</code></td><td>滑杆（<code>min</code>/<code>max</code>，默认 0~100）</td><td>当前数值字符串</td></tr>
+<tr><td><code>button</code></td><td>「执行」按钮（<code>label</code> 可自定义）</td><td>点击调用 <code>service</code> 指向的服务，返回结果以弹窗显示</td></tr>
 <tr><td><code>info</code></td><td>只读说明行</td><td>—</td></tr>
 </tbody>
 </table></div>

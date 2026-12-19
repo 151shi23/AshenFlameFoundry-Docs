@@ -184,6 +184,7 @@ PLUGIN_SUBS = [
         ("扩展能力总览（对标 Blockbench）", "plugin/extend.html"),
         ("5 分钟做一个插件", "plugin/quickstart.html"),
         ("实战：蓝色大肥鱼全解", "plugin/bluefish.html"),
+        ("通用协议联动（网页 ↔ App）", "plugin/links.html"),
         ("示例插件逐行讲", "plugin/sample.html"),
     ]),
     ("plugin-pkg", "清单与包", "manifest 每个字段、目录结构与文件引用规则", [

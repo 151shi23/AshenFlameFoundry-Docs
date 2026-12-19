@@ -5998,3 +5998,85 @@ PAGES["start/probe-result.html"] = {
 <p>回到 <a href="probe.html">识别页</a> 重试；如果一直不生效，检查探针插件是否启用、App 是否还在后台运行，以及是否用了系统浏览器。</p>
 """,
 }
+
+
+# ───────────────────────────────────────────── 通用协议联动（links）
+
+PAGES["plugin/links.html"] = {
+    "title": "通用协议联动（网页 ↔ App）",
+    "desc": "用 contributes.links 让插件响应 aff:// 协议，实现网页唤起 App、自检状态、回调展示——不需要改宿主源码。",
+    "plain": "宿主只提供一条通用协议通道，插件自己声明允许的 action、回调白名单与处理脚本，全部判定在插件 JS 里完成。",
+    "toc": [("format", "协议格式"), ("declare", "清单声明"), ("js", "脚本接口"), ("example", "完整例子"), ("limit", "边界")],
+    "html": """
+<p class="lead">复杂插件经常需要「网页点按钮 → 唤起 App → 自检当前状态 → 跳回网页」这类联动。宿主提供一条<b>通用协议通道</b>，插件只靠清单声明和 JS 就能实现，<b>不需要再改原软件</b>。</p>
+
+<h2 id="format">协议格式</h2>
+<pre><code>aff://&lt;插件id&gt;/&lt;action&gt;?参数1=值1&amp;参数2=值2</code></pre>
+<ul>
+  <li><b>host</b> = 插件 id（宿主据此路由到对应插件，插件停用/下架则不响应）；</li>
+  <li><b>path 第一段</b> = action（必须在插件清单 <code>contributes.links[].actions</code> 里声明）；</li>
+  <li><b>查询参数</b>原样注入插件 JS（如 <code>cb</code> 回调地址、<code>feature</code> 功能标识，可任意扩展）。</li>
+</ul>
+<p>宿主另保留 <code>affprobe://probe?plugin=&lt;id&gt;&amp;...</code> 旧格式兼容老插件。</p>
+
+<h2 id="declare">清单声明</h2>
+<pre><code>{
+  "id": "com.example.myplugin",
+  "script": "probe.js",
+  "contributes": {
+    "links": [{
+      "actions": ["probe", "open"],
+      "script": "probe.js",
+      "hosts": ["example.github.io"],
+      "transparent": true,
+      "timeout": 8000,
+      "features": {
+        "ExportActivity": { "title": "存档转模型", "tutorial": "start/flow-model.html" }
+      }
+    }]
+  }
+}</code></pre>
+<table>
+<thead><tr><th>字段</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>actions</code></td><td>允许响应的 action 列表；未声明的 action 直接静默结束。</td></tr>
+<tr><td><code>script</code></td><td>处理脚本（相对插件根目录）；缺省用清单顶层 <code>script</code>。</td></tr>
+<tr><td><code>hosts</code></td><td>回调域名白名单（支持子域）。带 <code>cb</code> 参数时宿主先校验，防任意网页探测。</td></tr>
+<tr><td><code>transparent</code></td><td>是否透明无界面（默认 true）。</td></tr>
+<tr><td><code>timeout</code></td><td>兜底结束毫秒数（默认 8000），超时静默 finish。</td></tr>
+<tr><td><code>features</code> 等</td><td>任意自定义字段，宿主原样注入 JS 的 <code>decl</code>，由插件自己解释。</td></tr>
+</tbody>
+</table>
+
+<h2 id="js">脚本接口</h2>
+<p>宿主在脚本前注入 <code>window.AFFLinkHost</code>：</p>
+<pre><code>{
+  state: { alive, foreground, lastActivity, lastAt, fresh },  // 宿主当前状态
+  args:  { cb, feature, ...全部查询参数 },                     // 协议参数
+  action: "probe",                                             // 当前 action
+  decl:  { ...link 声明原文 }                                  // 你自己的配置
+}</code></pre>
+<p>脚本判定后调用 <code>AFFLink</code> 桥（全部受清单白名单约束）：</p>
+<ul>
+  <li><code>AFFLink.done(ok, callbackUrl)</code> —— ok 且回调域名在 hosts 内才打开；</li>
+  <li><code>AFFLink.openTool(key, argsJson)</code> —— 打开宿主功能页（key 见 hostTools）；</li>
+  <li><code>AFFLink.openUrl(url)</code> —— 打开外部 URL（受 hosts 白名单约束）；</li>
+  <li><code>AFFLink.close()</code> —— 立即结束，不必等兜底。</li>
+</ul>
+
+<h2 id="example">完整例子</h2>
+<p>官方示例插件「教程识别探针」用这套机制实现了「文档首页按钮识别当前功能并跳对应教程」：
+文档页按钮指向 <code>aff://com.aff.tutorial.probe/probe?cb=&lt;回调页&gt;</code>，插件 <code>probe.js</code> 读
+<code>state.lastActivity</code> 与清单里的 <code>features</code> 表，命中就 <code>done(true, 回调页?ok=1&amp;feature=...)</code>。
+整个流程宿主只提供通道，功能表、判定、回调页全在插件和网页里——加新功能只改插件 manifest。</p>
+
+<h2 id="limit">边界</h2>
+<ul>
+  <li>网页无法直接读 App 状态，必须由插件在宿主页里自检后再回调。</li>
+  <li>App 没运行时仍可能被系统短暂拉起进程，但透明页秒退、无界面、不回调。</li>
+  <li>后台进程被系统杀掉后状态丢失，再点不生效。</li>
+  <li>微信 / QQ 内置浏览器通常拦截自定义协议，需引导用系统浏览器。</li>
+  <li>回调域名必须在清单 hosts 白名单内，否则宿主拒绝打开。</li>
+</ul>
+""",
+}

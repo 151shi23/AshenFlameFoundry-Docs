@@ -312,8 +312,10 @@ def sidebar_html(active, prefix):
             + (f'<span class="nav-count">{n_group} 组</span>' if n_group else "")
             + '</summary>')
         for g in sec["children"]:
-            # 分区首页本身不在任何子分类里：默认展开该分区全部分组，否则一进来只有标题、看不到页面。
-            g_open = act_open(g) or sec_active
+            # 组首页（plugin/index.html 等）本身不在任何子分类里：默认展开本组及其全部子分组，
+            # 否则一进来只看到「开始/清单与包/…」标题，看不到具体页面。
+            g_landing = active == g.get("path")
+            g_open = act_open(g) or sec_active or g_landing
             open_attr = " open" if g_open else ""
             gkey = g.get("id") or g.get("title", "")
             badge = f'<span class="nav-count">{esc(g["badge"])}</span>' if g.get("badge") else ""
@@ -323,7 +325,7 @@ def sidebar_html(active, prefix):
             out.append('<div class="nav-group-body">')
             for ch in g.get("children", []):
                 if ch.get("children"):
-                    ch_open = act_open(ch)
+                    ch_open = act_open(ch) or g_landing
                     ckey = ch.get("id") or ch.get("title", "")
                     out.append(f'<details class="nav-subgroup{" has-active" if ch_open else ""}" data-nav-key="sub:{esc(str(key))}/{esc(str(gkey))}/{esc(str(ckey))}"{" open" if ch_open else ""}>')
                     out.append(f'<summary class="nav-sub">{esc(ch["title"])}</summary>')

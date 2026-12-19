@@ -1243,3 +1243,16 @@ body:has(.notfound) .read-pct { display: none; }
   .read-pct { right: 62px; bottom: 25px; font-size: 11.5px; padding: 3px 9px; }
 }
 @media print { .read-pct { display: none !important; } }
+/* 顶栏「官网」互跳按钮：与主导航同排，强调色描边小胶囊 */
+.to-site {
+  display: inline-flex; align-items: center; gap: 3px; flex: none;
+  height: 28px; padding: 0 10px; margin-left: 8px;
+  border: 1px solid var(--border-strong); border-radius: 999px;
+  font-size: 12.5px; font-weight: 600; color: var(--text-2);
+  background: var(--bg); white-space: nowrap;
+  transition: color .15s ease, border-color .15s ease, background .15s ease;
+}
+.to-site:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); text-decoration: none; }
+.to-site span { font-size: 11px; opacity: .8; }
+@media (max-width: 1080px) { .to-site { margin-left: 0; } }
+@media (max-width: 720px) { .to-site { display: none; } }

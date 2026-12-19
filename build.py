@@ -590,6 +590,7 @@ def page_shell(rel_path, title, desc, body, toc=None, active="", jsonld=None, ed
     <span class="brand-sub">文档</span>
   </a>
   <nav class="topnav" aria-label="主导航">{nav_links}</nav>
+  <a class="to-site" href="https://151shi23.github.io/ACE-.github.io/" target="_blank" rel="noopener" title="打开 AFF 官网">官网<span aria-hidden="true">↗</span></a>
   <div class="topbar-spacer"></div>
   <div class="search" role="search">
     {ICON['search']}
@@ -615,6 +616,7 @@ def page_shell(rel_path, title, desc, body, toc=None, active="", jsonld=None, ed
       <a href="{prefix}contribute/guide.html">贡献指南</a>
       <a href="{prefix}contribute/credits.html#contact">联系与反馈</a>
       <a href="{REPO_URL}/edit/main/assets/style.css" target="_blank" rel="noopener">修改此界面</a>
+      <a href="https://151shi23.github.io/ACE-.github.io/" target="_blank" rel="noopener">官网首页 ↗</a>
       <a href="{REPO_URL}" target="_blank" rel="noopener">GitHub 仓库</a>
     </div>
   </aside>
@@ -737,6 +739,7 @@ def build_home():
     <a class="btn primary" href="start/what-is.html">我是新手，从这里开始</a>
     <a class="btn" href="local/index.html">按功能查找</a>
     <a class="btn" href="start/probe.html">识别当前功能并看教程</a>
+    <a class="btn" href="https://151shi23.github.io/ACE-.github.io/" target="_blank" rel="noopener">访问官网 ↗</a>
   </div>
   <ul class="home-stats">
     <li><b>{len(TOOLS)}</b><span>本机功能</span></li>

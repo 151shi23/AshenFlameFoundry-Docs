@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/style.css?v=f6c574ae">
+<link rel="stylesheet" href="../assets/style.css?v=366e18f8">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/save-load.html", "mainEntity": [{"@type": "Question", "name": "「这层目录里没有 level.dat（不是存档根目录）」", "acceptedAnswer": {"@type": "Answer", "text": "选到了世界文件夹的上一层，或点进了它里面的子文件夹。；打开文件管理器，找到你的世界文件夹，确认里面能直接看到 level.dat，以及 region（Java 版）或 db（基岩版）文件夹。；回到选择器，点进这一层再确认。；常见位置：Java 版 .../minecraft/saves/世界名/level.dat；基岩版 .../Android/data/com.mojang.minecraftpe/files/games/com.mojang/minecraftWorlds/世界名/level.dat。"}}, {"@type": "Question", "name": "提示「这是基岩版存档，不能直接导出 OBJ」", "acceptedAnswer": {"@type": "Answer", "text": "导出模型的内核只认 Java 版结构，基岩版要先转一次。；点弹窗里的「去「转换」页」（或导出页的「基岩版？去转换」）。；选同一个存档 → 「转换为」选 Java 版目标 → 点「开始转换」。；转换成功后点「去导出模型」，应用会把转好的世界自动带进导出页，直接点「开始导出 OBJ」。；转出的 converted/world 每次转换都会被覆盖，重要的结果先复制出去。"}}, {"@type": "Question", "name": "网易存档提示加密 / 解密未完成", "acceptedAnswer": {"@type": "Answer", "text": "网易版存档是加密的，必须先由应用解密出一份副本。；到「网易存档解密」点「扫描网易版存档」；扫不到就用「Shizuku 提权扫描」或「手动指定存档文件夹」（选到含 level.dat 那层）。；在列表里点中存档 → 点「解密并导出到下载目录」。；导出后副本在 Download/MinewaysMobile/网易存档/，并且已自动设为当前存档：回导出页直接点「开始导出 OBJ」。；列表里标「· 未加密」的存档不用解密，直接在导出页选它就行。"}}, {"@type": "Question", "name": "系统文件选择器看不到 Android/data 里的存档", "acceptedAnswer": {"@type": "Answer", "text": "Android 11 起系统限制文件选择器访问 Android/data。；办法一：用「网易存档解密」里的 Shizuku 提权扫描（需安装并运行 Shizuku）。；办法二：用支持 Shizuku 的文件管理器（如 MT 管理器，授权后能进 Android/data）把整个存档文件夹复制到 Download/，再在选择器里选 Download/ 下的那一层。；办法三：游戏自带「导出世界」的话先导出为 .mcworld 到下载目录，解压后再选。"}}], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "基础", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/base/index.html"}, {"@type": "ListItem", "position": 3, "name": "故障排查", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/index.html"}, {"@type": "ListItem", "position": 4, "name": "存档与导出", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/index.html#save"}, {"@type": "ListItem", "position": 5, "name": "存档识别与加载", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/save-load.html"}]}, "keywords": ["我的世界 存档 读取失败", "MC 存档 打不开", "存档 版本 不兼容"]}</script>
 </head>
@@ -33,6 +33,7 @@
     <span class="brand-sub">文档</span>
   </a>
   <nav class="topnav" aria-label="主导航"><a class="topnav-link is-active" href="../base/index.html">基础</a><a class="topnav-link" href="../dev/index.html">开发</a><a class="topnav-link" href="../contribute/index.html">贡献</a></nav>
+  <a class="to-site" href="https://151shi23.github.io/ACE-.github.io/" target="_blank" rel="noopener" title="打开 AFF 官网">官网<span aria-hidden="true">↗</span></a>
   <div class="topbar-spacer"></div>
   <div class="search" role="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
@@ -398,6 +399,7 @@
       <a href="../contribute/guide.html">贡献指南</a>
       <a href="../contribute/credits.html#contact">联系与反馈</a>
       <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener">修改此界面</a>
+      <a href="https://151shi23.github.io/ACE-.github.io/" target="_blank" rel="noopener">官网首页 ↗</a>
       <a href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener">GitHub 仓库</a>
     </div>
   </aside>

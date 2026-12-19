@@ -5921,8 +5921,8 @@ PAGES["start/probe.html"] = {
 (function () {
   var PLUGIN = 'com.aff.tutorial.probe';
   var CALLBACK = 'https://151shi23.github.io/AshenFlameFoundry-Docs/start/probe-result.html';
-  var SCHEME = 'affprobe://probe?plugin=' + encodeURIComponent(PLUGIN)
-             + '&cb=' + encodeURIComponent(CALLBACK);
+  // 通用协议：aff://<插件id>/<action>?参数 —— 宿主只路由，判定全在插件
+  var SCHEME = 'aff://' + PLUGIN + '/probe?cb=' + encodeURIComponent(CALLBACK);
   var status = document.getElementById('probe-status');
   var btn = document.getElementById('probe-btn');
   var kick = Date.now();

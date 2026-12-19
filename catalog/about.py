@@ -130,7 +130,7 @@ TOOLS = [
  ],
  [
   "找不到文件",
-  "按 <a href=\"../../start/t-find-files.html\">找不到导出的文件</a> 三步定位。"
+  "按 <a href=\"../../start/storage.html#find\">找不到导出的文件</a> 三步定位。"
  ]
 ],
  "outputs": [

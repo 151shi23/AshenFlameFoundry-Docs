@@ -1,11 +1,11 @@
 # AshenFlame Foundry 文档
 
-> AshenFlame Foundry（烬火工具箱）官方文档，分三大分类：基础（新手上路、实用教程、50 个本地功能、132 个在线工具、报错排查）、开发（上架资源、推荐收录网站、发版构建、二次开发、插件开发）、贡献（贡献指南、写作规范、署名与联系）。基于源码整理，静态 HTML 可直接抓取。
+> AshenFlame Foundry（烬火工具箱）官方文档，分三大分类：基础（教程、故障排查、50 个本地功能、132 个在线工具）、开发（资源收录、构建签名与发布、二次开发、插件开发）、贡献（贡献指南与写作规范、署名许可与联系反馈）。基于源码整理，静态 HTML 可直接抓取。
 
 - 站点：https://151shi23.github.io/AshenFlameFoundry-Docs/
 - 仓库：https://github.com/151shi23/AshenFlameFoundry-Docs
-- 主开发：151shi23（个人移植开发工具，不属于任何团队与组织）
-- 贡献者：AshenFlame·赤犹、AshenFlame·ZERO寂零、WINDQI
+- 开发人员：151shi123（123）（个人移植开发工具，不属于任何团队与组织）
+- 贡献人员：WINDQI2380570091、ZERO寂零、赤犹；特别感谢：犟去、天雨
 - 联系邮箱：1871915299@qq.com
 
 ## 基础
@@ -19,15 +19,14 @@
 #### 入门 — 先认识它，再把软件装到手机上
 - [这是什么](https://151shi23.github.io/AshenFlameFoundry-Docs/start/what-is.html): 第一次打开工具箱先看这一页：它是什么、能做什么、不能做什么、本地功能和在线工具有什么区别。
 - [5 分钟上手](https://151shi23.github.io/AshenFlameFoundry-Docs/start/quickstart.html): 从安装到完成第一个任务：选设备、安装、认界面、跑通一次导出，以及遇到问题怎么查。
-- [安装与更新](https://151shi23.github.io/AshenFlameFoundry-Docs/start/install.html): AshenFlame Foundry 的系统要求、覆盖安装、更新闸门规则与版本号说明。
+- [安装、更新与卸载](https://151shi23.github.io/AshenFlameFoundry-Docs/start/install.html): 系统要求、安装与覆盖、更新闸门与提示怎么处理、覆盖安装会不会丢数据、安装失败与解析包错误、被系统拦截、装完闪退的排查、卸载与清理，全在一页。
 - [界面与导航](https://151shi23.github.io/AshenFlameFoundry-Docs/start/ui.html): AshenFlame Foundry 的首页页签、搜索、关于页二级菜单、入口规则与主题。
 - [识别当前功能并看教程](https://151shi23.github.io/AshenFlameFoundry-Docs/start/probe.html): 在浏览器里点一下，识别 App 当前停留的功能页并跳到对应教程；未运行或不在目标页时静默提示。
 - [识别结果 · 对应教程](https://151shi23.github.io/AshenFlameFoundry-Docs/start/probe-result.html): App 自检通过后跳回的回调页：读取功能标识，展示对应教程入口。
 
-#### 配置 — 权限、Shizuku、文件位置、存档目录，一次配好
-- [权限与 Shizuku](https://151shi23.github.io/AshenFlameFoundry-Docs/start/permissions.html): AshenFlame Foundry 需要哪些权限、用在哪里，以及 Shizuku 的安装与授权方式。
-- [Shizuku 从零安装](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-shizuku.html): 哪些功能需要 Shizuku、怎么安装、无线调试或 ADB 怎么启动服务、怎么给工具箱授权。
-- [数据与文件位置](https://151shi23.github.io/AshenFlameFoundry-Docs/start/storage.html): AshenFlame Foundry 的产物、缓存、日志与任务历史分别保存在哪里，怎么取出与清理。
+#### 配置 — 权限与 Shizuku、文件位置与空间清理、存档目录，一次配好
+- [权限、Shizuku 与兼容性](https://151shi23.github.io/AshenFlameFoundry-Docs/start/permissions.html): 相机、通知、悬浮窗、存储、无障碍逐项说明；Shizuku 从零安装与授权（无线调试 / 电脑 ADB）、服务停了怎么办、安全提醒；重新授权排查与系统兼容注意。
+- [数据与文件位置](https://151shi23.github.io/AshenFlameFoundry-Docs/start/storage.html): 文件位置地图；找不到导出文件时的三步定位法与产物位置速查；为什么文件管理器里找不到、怎么取出应用私有目录文件；空间不足时按顺序清理与常见占用大户。
 - [存档目录怎么选](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-find-save.html): 找不到 level.dat？分不清 Java、基岩和网易存档？这一页教你把目录选对。
 
 #### 核心教程 · 存档变模型 — 从存档到 3D 模型：每条路线每一步都写清点哪里、看到什么
@@ -45,15 +44,8 @@
 - [资源广场：找资源到用上](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-plaza.html): 资源广场怎么逛、详情页看什么、下载与预览限额怎么算、下载完的文件在哪和怎么用。
 - [Blender 渲染入门](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-blender.html): 需要 Shizuku；安装渲染环境、选工程、选引擎与分辨率、预检、开始渲染与导出产物，附参数怎么选。
 
-#### 常见麻烦 · 下载与安装 — 下载慢、GitHub 打不开、装不上、更新提示
-- [下载慢 / 下载失败](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-slow-download.html): 安装包、更新、资源广场、开源商店与 Blender 环境下载慢或被限次时的具体做法：镜像链接、多线程下载器、校验大小与 SHA256。
-- [GitHub 访问不了](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-github-access.html): 手机打不开 GitHub 时，哪些功能照常可用、下载安装包的具体镜像链接、浏览器打不开的逐步做法。
-- [安装失败与解析包错误](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-install-fail.html): 安装时提示「解析包错误」「应用未安装」「签名不一致」或安装后闪退，按提示对号入座处理。
-- [更新提示与覆盖安装](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-update.html): 启动时的更新提示是什么意思、能不能跳过、怎么下载安装新版、更新后数据会不会丢。
-
-#### 常见麻烦 · 文件与空间 — 找不到文件、手机空间不足
-- [找不到导出的文件](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-find-files.html): 导出、转换、修图后的文件在哪：三步定位法、各功能产物位置速查、Android/data 进不去怎么办。
-- [手机空间不足怎么清](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-free-space.html): 用存储中心看清缓存与产物占用，按顺序清理，不误删导出的成果。
+#### 常见麻烦 — 下载慢、GitHub 访问不了；装不上、更新提示、找文件、清空间已并入「安装与卸载」「数据与文件位置」
+- [下载慢与 GitHub 访问不了](https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-slow-download.html): 安装包与更新下载慢、资源广场限次、Blender 大文件、开源商店限流、在线工具站内下载的处理；GitHub 打不开时用镜像 / 改 DNS / jsDelivr，以及哪些功能不受影响。
 
 #### 词典与问答 — 看不懂的词、最常见的疑问
 - [术语表](https://151shi23.github.io/AshenFlameFoundry-Docs/start/glossary.html): 文档里常见名词的通俗解释：存档、level.dat、region、db、OBJ、材质包、Shizuku、arm64、任务中心等。
@@ -212,35 +204,22 @@
 ### 资源与收录
 把资源上架到资源广场，或推荐一个好用的网站
 
-#### 资源广场 — 把地图、模型、材质、附加包、皮肤上架到资源广场
-- [上架资源（投稿流程）](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/publish-resource.html): 怎么把地图、模型、材质、附加包、皮肤等资源上架到资源广场：准备材料、投稿、建 Release、写条目、过校验。
+#### 投稿与收录 — 把资源上架到资源广场，或推荐在线网站被收录
+- [上架资源与推荐收录](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/publish-resource.html): 把地图、模型、材质、附加包、皮肤上架到资源广场（Issue 投稿或自己提 PR），以及把好用的在线网站推荐进工具箱收录清单：材料、步骤、发布约束、被拒原因。
 - [资源条目与协议字段](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/resource-schema.html): 资源广场数据格式参考：items.json 条目、模型协议对象、15 个大分类与 35 个小分类、云盘字段与校验规则。
-
-#### 在线网站 — 把你觉得好用的网站推荐给工具箱收录
-- [推荐收录在线网站](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/submit-site.html): 怎么把一个好用的 Minecraft 相关网站推荐给工具箱收录：收录标准、推荐方式、收录后在哪看到。
 
 ### 发版
 从改版本号到构建、签名出包、写更新说明
 
-#### 发布 — 改版本号、写更新说明、发布 Release
-- [版本发布流程](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/release.html): 从改版本号、写更新说明、构建签名到发布 Release 的完整步骤与自检清单。
-
-#### 构建与签名 — 编译环境、增量构建与证书管理
-- [构建环境与编译](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/build-env.html): 编译 AshenFlame Foundry 需要哪些工具、工程目录结构、常用构建命令、增量构建原则与常见编译错误。
-- [签名与证书管理](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/signing.html): 为什么签名决定能不能覆盖安装、怎么生成密钥库、怎么签名与验证、证书丢了怎么办。
+#### 构建、签名与发布 — 改版本号、写更新说明、编译环境、对齐签名、出包核验、发布 Release
+- [构建、签名与发布](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/release.html): 发版全流程：改版本号、写更新说明、构建环境与工程结构、第一次构建与增量原则、常见编译错误、对齐签名与证书管理、出包核验、GitHub Release 发布与自检清单。
 
 ### 二次开发
 本地功能层、任务中心、统一 Kit 与主题令牌
 
-#### 本地功能 — 一条声明接入 / 下架本地功能
-- [新增 / 下架本地功能](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/local-feature.html): 本地功能层用法：一条声明搞定入口、图标、云控开关与本地开关，不用再改四处。
-
-#### 任务与 Kit — 后台任务调度与统一提示 / 分享 / 存储层
-- [接入任务中心](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/jobcenter-dev.html): 把耗时操作接进统一后台任务调度中心：提交任务、报进度、响应取消、登记重试工厂。
-- [统一层 Kit](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/kits.html): FeedbackKit（提示与对话框）、ShareKit（复制与分享）、StorageCenter（占用统计与清缓存）的接口与约定。
-
-#### 界面 — 主题令牌与界面约定
-- [界面与主题令牌](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/ui-theme.html): Compose 用 MwTokens，View 用 MwViews；深浅色、强调色与圆角如何统一，以及压在强调色上的文字怎么取色。
+#### 界面与入口 — 主题令牌、新增本地功能、任务中心与统一层 Kit
+- [界面主题令牌与新增本地功能](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/ui-theme.html): MwTokens（Compose）与 MwViews（View）颜色令牌、压在强调色上的文字对比度、界面约定；以及本地功能层：一条声明接入新增 / 下架本地功能（Builder 字段、显示条件、注意事项）。
+- [接入任务中心与统一层 Kit](https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/jobcenter-dev.html): 耗时操作接入 JobCenter（JobSpec / JobContext / 取消 / 重试 / 状态持久化），以及统一层 Kit：FeedbackKit 提示与对话框、ShareKit 复制分享、StorageCenter 占用统计与清缓存、统一约定。
 
 ### 插件开发
 已实现：网页功能、站点、主题与节庆、内容包、注入、能力桥、原生界面改写、整页接管、声明式组件、管理钩子与原生 dex/so；17 页，含全量参考与排错。
@@ -251,9 +230,8 @@
 - [5 分钟做一个插件](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/quickstart.html): 从零做便签插件：建目录、写 manifest、写入口页调 AFFPlugin、打包 zip、导入验证；示例四合一逐文件拆解与下一步。
 - [全量参考：参数 · API · 事件](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/reference.html): 一页查全：manifest 字段、contributes 全表、ui 规则（含 remove/replace/move）、页面接管、插槽与声明式组件、管理钩子、图标定义、设置项、自绘背景、事件、AFF 18 方法、原生 v2 与错误码。
 
-#### 清单与包 — manifest 每个字段、contributes 全表、目录结构与打包发布
-- [插件清单与包结构](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/manifest.html): manifest.json 字段、contributes 全表、标准目录、路径与引用规则、包体积上限、入口页 file:// 加载环境、包内读取与写文件去处。
-- [打包与发布](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/publish.html): 插件 zip 目录结构、四合一示例包、打包步骤、导入手机、版本与更新、分发与反馈。
+#### 清单与打包 — manifest 每个字段、contributes 全表、目录结构、校验限制与打包发布
+- [插件清单、目录与打包发布](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/manifest.html): manifest.json 字段与 contributes 全表、标准目录与路径规则、体积上限与加载环境；打包成 zip 的步骤、四合一示例包、导入手机、版本更新与分发反馈。
 
 #### 网页与能力 — 能力桥全量接口、宿主 JS 运行时、主题、内容包、页面注入
 - [插件 API 参考](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html): window.AFFPlugin 36 个桥方法全量说明与可复制示例：信息/主题/节庆、存储、文件、网络、宿主工具、插件互调、后台任务定时、数据目录、云控与错误码。
@@ -279,13 +257,11 @@
 
 ### 文档贡献
 怎么改文档、写作规范
-- [贡献指南](https://151shi23.github.io/AshenFlameFoundry-Docs/contribute/guide.html): 如何为 AshenFlame Foundry 官方文档贡献内容：仓库结构、修改流程与自检。
-- [写作规范](https://151shi23.github.io/AshenFlameFoundry-Docs/contribute/style.html): 文档写作规范：以源码为准、可操作、报错写法、风格与 AI 可抓取约定。
+- [贡献指南与写作规范](https://151shi23.github.io/AshenFlameFoundry-Docs/contribute/guide.html): 怎么改文档：仓库结构、修改一篇文档、新增一篇文档、提 PR 与发布前自检；以及写作规范：以源码为准、可操作、报错三件套、风格与 AI 可抓取约定。
 
 ### 关于项目
-署名口径、联系方式与许可
-- [署名与许可](https://151shi23.github.io/AshenFlameFoundry-Docs/contribute/credits.html): AshenFlame Foundry 文档主开发与贡献者署名，以及文档许可与取材说明。
-- [联系与反馈](https://151shi23.github.io/AshenFlameFoundry-Docs/contribute/contact.html): 联系开发者与反馈问题的方式：邮箱、GitHub 仓库、反馈模板与响应说明。
+署名口径、许可、联系方式与反馈渠道
+- [署名、许可与联系反馈](https://151shi23.github.io/AshenFlameFoundry-Docs/contribute/credits.html): 主开发与贡献者名单、署名口径、许可；邮箱与 GitHub 仓库分工、反馈模板四件套、写反馈的小技巧与响应说明。
 
 ## 机器可读
 

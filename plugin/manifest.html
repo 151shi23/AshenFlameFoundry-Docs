@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>插件清单与包结构 · AshenFlame Foundry 文档</title>
-<meta name="description" content="manifest.json 字段、contributes 全表、标准目录、路径与引用规则、包体积上限、入口页 file:// 加载环境、包内读取与写文件去处。">
+<title>插件清单、目录与打包发布 · AshenFlame Foundry 文档</title>
+<meta name="description" content="manifest.json 字段与 contributes 全表、标准目录与路径规则、体积上限与加载环境；打包成 zip 的步骤、四合一示例包、导入手机、版本更新与分发反馈。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/manifest.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
-<meta property="og:title" content="插件清单与包结构">
-<meta property="og:description" content="manifest.json 字段、contributes 全表、标准目录、路径与引用规则、包体积上限、入口页 file:// 加载环境、包内读取与写文件去处。">
+<meta property="og:title" content="插件清单、目录与打包发布">
+<meta property="og:description" content="manifest.json 字段与 contributes 全表、标准目录与路径规则、体积上限与加载环境；打包成 zip 的步骤、四合一示例包、导入手机、版本更新与分发反馈。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/manifest.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "插件清单与包结构", "description": "manifest.json 字段、contributes 全表、标准目录、路径与引用规则、包体积上限、入口页 file:// 加载环境、包内读取与写文件去处。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/manifest.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "清单与包", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-pkg"}, {"@type": "ListItem", "position": 5, "name": "插件清单与包结构", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/manifest.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "插件清单、目录与打包发布", "description": "manifest.json 字段与 contributes 全表、标准目录与路径规则、体积上限与加载环境；打包成 zip 的步骤、四合一示例包、导入手机、版本更新与分发反馈。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/manifest.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "清单与打包", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-pkg"}, {"@type": "ListItem", "position": 5, "name": "插件清单、目录与打包发布", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/manifest.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -43,20 +43,25 @@
   <a class="icon-btn" href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.35.95.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
   <button class="icon-btn" type="button" data-theme-toggle aria-label="切换深浅色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
 </header>
+<div class="ticker" aria-label="开发与致谢名单">
+  <div class="ticker-track"><span class="ticker-item">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span></div>
+</div>
+
+
 <div class="backdrop" data-nav-toggle></div>
 <div class="layout">
   <aside class="sidebar" id="sidebar" aria-label="文档目录">
     <nav class="nav" aria-label="文档导航">
 <details class="nav-sec" data-nav-key="sec:base">
 <summary class="nav-sec-sum"><a class="nav-sec-link" href="../base/index.html">基础</a><span class="nav-count">4 组</span></summary>
-<details class="nav-group" data-nav-key="grp:base/start"><summary><span class="sg-title">教程</span><span class="nav-count">27 篇</span></summary>
+<details class="nav-group" data-nav-key="grp:base/start"><summary><span class="sg-title">教程</span><span class="nav-count">21 篇</span></summary>
 <div class="nav-group-body">
 <details class="nav-subgroup" data-nav-key="sub:base/start/start-guide">
 <summary class="nav-sub">入门</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../start/what-is.html">这是什么</a>
 <a class="nav-link nav-leaf" href="../start/quickstart.html">5 分钟上手</a>
-<a class="nav-link nav-leaf" href="../start/install.html">安装与更新</a>
+<a class="nav-link nav-leaf" href="../start/install.html">安装、更新与卸载</a>
 <a class="nav-link nav-leaf" href="../start/ui.html">界面与导航</a>
 <a class="nav-link nav-leaf" href="../start/probe.html">识别当前功能并看教程</a>
 <a class="nav-link nav-leaf" href="../start/probe-result.html">识别结果 · 对应教程</a>
@@ -64,8 +69,7 @@
 <details class="nav-subgroup" data-nav-key="sub:base/start/start-setup">
 <summary class="nav-sub">配置</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../start/permissions.html">权限与 Shizuku</a>
-<a class="nav-link nav-leaf" href="../start/t-shizuku.html">Shizuku 从零安装</a>
+<a class="nav-link nav-leaf" href="../start/permissions.html">权限、Shizuku 与兼容性</a>
 <a class="nav-link nav-leaf" href="../start/storage.html">数据与文件位置</a>
 <a class="nav-link nav-leaf" href="../start/t-find-save.html">存档目录怎么选</a>
 </div></details>
@@ -90,19 +94,10 @@
 <a class="nav-link nav-leaf" href="../start/t-plaza.html">资源广场：找资源到用上</a>
 <a class="nav-link nav-leaf" href="../start/t-blender.html">Blender 渲染入门</a>
 </div></details>
-<details class="nav-subgroup" data-nav-key="sub:base/start/start-trouble-install">
-<summary class="nav-sub">常见麻烦 · 下载与安装</summary>
+<details class="nav-subgroup" data-nav-key="sub:base/start/start-trouble">
+<summary class="nav-sub">常见麻烦</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../start/t-slow-download.html">下载慢 / 下载失败</a>
-<a class="nav-link nav-leaf" href="../start/t-github-access.html">GitHub 访问不了</a>
-<a class="nav-link nav-leaf" href="../start/t-install-fail.html">安装失败与解析包错误</a>
-<a class="nav-link nav-leaf" href="../start/t-update.html">更新提示与覆盖安装</a>
-</div></details>
-<details class="nav-subgroup" data-nav-key="sub:base/start/start-trouble-file">
-<summary class="nav-sub">常见麻烦 · 文件与空间</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../start/t-find-files.html">找不到导出的文件</a>
-<a class="nav-link nav-leaf" href="../start/t-free-space.html">手机空间不足怎么清</a>
+<a class="nav-link nav-leaf" href="../start/t-slow-download.html">下载慢与 GitHub 访问不了</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:base/start/start-help">
 <summary class="nav-sub">词典与问答</summary>
@@ -317,49 +312,28 @@
 <summary class="nav-sec-sum"><a class="nav-sec-link" href="../dev/index.html">开发</a><span class="nav-count">4 组</span></summary>
 <details class="nav-group" data-nav-key="grp:dev/collect"><summary><span class="sg-title">资源与收录</span></summary>
 <div class="nav-group-body">
-<details class="nav-subgroup" data-nav-key="sub:dev/collect/collect-plaza">
-<summary class="nav-sub">资源广场</summary>
+<details class="nav-subgroup" data-nav-key="sub:dev/collect/collect">
+<summary class="nav-sub">投稿与收录</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/publish-resource.html">上架资源（投稿流程）</a>
+<a class="nav-link nav-leaf" href="../advanced/publish-resource.html">上架资源与推荐收录</a>
 <a class="nav-link nav-leaf" href="../advanced/resource-schema.html">资源条目与协议字段</a>
-</div></details>
-<details class="nav-subgroup" data-nav-key="sub:dev/collect/collect-site">
-<summary class="nav-sub">在线网站</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/submit-site.html">推荐收录在线网站</a>
 </div></details>
 </div></details>
 <details class="nav-group" data-nav-key="grp:dev/release"><summary><span class="sg-title">发版</span></summary>
 <div class="nav-group-body">
-<details class="nav-subgroup" data-nav-key="sub:dev/release/release-flow">
-<summary class="nav-sub">发布</summary>
+<details class="nav-subgroup" data-nav-key="sub:dev/release/release-all">
+<summary class="nav-sub">构建、签名与发布</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/release.html">版本发布流程</a>
-</div></details>
-<details class="nav-subgroup" data-nav-key="sub:dev/release/release-build">
-<summary class="nav-sub">构建与签名</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/build-env.html">构建环境与编译</a>
-<a class="nav-link nav-leaf" href="../advanced/signing.html">签名与证书管理</a>
+<a class="nav-link nav-leaf" href="../advanced/release.html">构建、签名与发布</a>
 </div></details>
 </div></details>
 <details class="nav-group" data-nav-key="grp:dev/devdev"><summary><span class="sg-title">二次开发</span></summary>
 <div class="nav-group-body">
-<details class="nav-subgroup" data-nav-key="sub:dev/devdev/dev-feature">
-<summary class="nav-sub">本地功能</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/local-feature.html">新增 / 下架本地功能</a>
-</div></details>
-<details class="nav-subgroup" data-nav-key="sub:dev/devdev/dev-kit">
-<summary class="nav-sub">任务与 Kit</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/jobcenter-dev.html">接入任务中心</a>
-<a class="nav-link nav-leaf" href="../advanced/kits.html">统一层 Kit</a>
-</div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/devdev/dev-ui">
-<summary class="nav-sub">界面</summary>
+<summary class="nav-sub">界面与入口</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/ui-theme.html">界面与主题令牌</a>
+<a class="nav-link nav-leaf" href="../advanced/ui-theme.html">界面主题令牌与新增本地功能</a>
+<a class="nav-link nav-leaf" href="../advanced/jobcenter-dev.html">接入任务中心与统一层 Kit</a>
 </div></details>
 </div></details>
 <details class="nav-group has-active" data-nav-key="grp:dev/plugin" open><summary><span class="sg-title">插件开发</span></summary>
@@ -372,10 +346,9 @@
 <a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
 </div></details>
 <details class="nav-subgroup has-active" data-nav-key="sub:dev/plugin/plugin-pkg" open>
-<summary class="nav-sub">清单与包</summary>
+<summary class="nav-sub">清单与打包</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf is-active" href="../plugin/manifest.html">插件清单与包结构</a>
-<a class="nav-link nav-leaf" href="../plugin/publish.html">打包与发布</a>
+<a class="nav-link nav-leaf is-active" href="../plugin/manifest.html">插件清单、目录与打包发布</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-web">
 <summary class="nav-sub">网页与能力</summary>
@@ -407,33 +380,30 @@
 <summary class="nav-sec-sum"><a class="nav-sec-link" href="../contribute/index.html">贡献</a><span class="nav-count">2 组</span></summary>
 <details class="nav-group" data-nav-key="grp:contribute/doc"><summary><span class="sg-title">文档贡献</span></summary>
 <div class="nav-group-body">
-<a class="nav-link" href="../contribute/guide.html">贡献指南</a>
-<a class="nav-link" href="../contribute/style.html">写作规范</a>
+<a class="nav-link" href="../contribute/guide.html">贡献指南与写作规范</a>
 </div></details>
 <details class="nav-group" data-nav-key="grp:contribute/project"><summary><span class="sg-title">关于项目</span></summary>
 <div class="nav-group-body">
-<a class="nav-link" href="../contribute/credits.html">署名与许可</a>
-<a class="nav-link" href="../contribute/contact.html">联系与反馈</a>
+<a class="nav-link" href="../contribute/credits.html">署名、许可与联系反馈</a>
 </div></details>
 </details>
 </nav>
     <div class="side-cta">
       <div class="side-cta-title">参与改进</div>
       <a href="../contribute/guide.html">贡献指南</a>
-      <a href="../contribute/contact.html">联系与反馈</a>
+      <a href="../contribute/credits.html#contact">联系与反馈</a>
       <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener">修改此界面</a>
       <a href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener">GitHub 仓库</a>
     </div>
   </aside>
   <div class="content-col">
     <main class="content" id="content">
-<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-pkg">清单与包</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">插件清单与包结构</span></nav>
+<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-pkg">清单与打包</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">插件清单、目录与打包发布</span></nav>
 <article class="doc">
-<h1>插件清单与包结构</h1>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#what">清单是什么</a><a href="#fields">字段说明</a><a href="#example">完整示例</a><a href="#rules">校验与上限</a><a href="#contrib">contributes 可写什么</a><a href="#tree">标准目录</a><a href="#pathrules">路径与引用规则</a><a href="#limits">包体积与文件限制</a><a href="#webview">入口页的加载环境</a><a href="#readasset">读取包内文件</a><a href="#writes">写文件的两个去处</a><a href="#encoding">文本与编码</a></div></details>
-<p class="lead">插件根目录必须有一个 <code>manifest.json</code>，其余文件按清单里的相对路径摆放。宿主先解析并校验清单、逐条校验路径，通过才允许安装。</p>
-
-<div class="plain-talk"><span class="pt-k">说人话</span><p>清单就是插件的身份证：写明它是谁、入口在哪、要什么权限、往工具箱里加什么；zip 根目录必须有 manifest.json，其余文件按清单里的相对路径摆。</p></div>
+<h1>插件清单、目录与打包发布</h1>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#what">清单是什么</a><a href="#fields">字段说明</a><a href="#example">完整示例</a><a href="#rules">校验与上限</a><a href="#contrib">contributes 可写什么</a><a href="#tree">标准目录</a><a href="#pathrules">路径与引用规则</a><a href="#limits">包体积与文件限制</a><a href="#webview">入口页的加载环境</a><a href="#readasset">读取包内文件</a><a href="#writes">写文件的两个去处</a><a href="#publish">打包与发布</a><a href="#encoding">文本与编码</a></div></details>
+<p class="lead">插件根目录必须有一个 <code>manifest.json</code>，其余文件按清单里的相对路径摆放。这一页覆盖从写清单、摆目录、校验限制到打包成 zip 导入手机的全过程。</p>
+<div class="plain-talk"><span class="pt-k">说人话</span><p>清单就是插件的身份证：写明它是谁、入口在哪、要什么权限、往工具箱里加什么。zip 根目录放 manifest.json，其余文件按清单里的相对路径摆，压好 zip 导入手机就装上了。</p></div>
 <h2 id="what">清单是什么</h2>
 <p>每个 zip 的根目录放一个 <code>manifest.json</code>（UTF-8 JSON，≤ 1 MB）。<code>entry</code>、<code>icon</code>、<code>contributes.*.file</code> 等路径都相对插件根目录，最终必须能对应到包里的真实文件。字段的类型、默认值与完整语义见 <a href="reference.html#manifest">全量参考 · manifest</a>，这里只讲怎么用与校验规则。</p>
 
@@ -619,6 +589,46 @@ if (r.ok) {
 </table></div>
 <p>读用户选的文件用 <code>pickFile(mime)</code>（需要 <code>storage.read</code>），一次最多 64 MB。详细示例见 <a href="content.html">内容包与插件数据</a>。</p>
 
+<h2 id="publish">打包与发布</h2>
+<p class="lead-inner">插件就是一个 zip：根目录放 <code>manifest.json</code>，其余资源按清单里写的路径摆放。</p>
+
+<h3 id="pub-sample">示例包</h3>
+<ul>
+  <li>应用仓库里的 <code>plugin-sample/</code> 是源码目录；打包好的四合一示例在 <code>产物/plugin-sample-fourinone.zip</code>。</li>
+  <li>它同时演示：网页工具（示例工具）、站点、两套主题（普通示例主题 + 新春节庆覆盖）、内容包、只作用于插件页的注入、5 种设置项控件、插件页签、SVG 图标（navIcons / icons / tabs）、页面接管（<code>pages/override.html</code> 接管 ExportActivity）、首页插槽组件（<code>slots</code> + <code>AFF.provideComponent</code>）与管理流程钩子（<code>main.js</code>），共 12 个文件。</li>
+  <li>可以直接导入手机看效果，再改成自己的；新能力（宿主工具、任务、定时、数据目录、节庆令牌）按 <a href="api.html">API</a> 在页面脚本里调用即可。</li>
+</ul>
+
+<h3 id="pub-zip">打包步骤</h3>
+<ol class="steps">
+  <li>新建一个文件夹，按上面的结构放 <code>manifest.json</code> 与资源。</li>
+  <li>写清单：<code>id</code> 用反向域名；<code>entry</code> 指向入口 HTML；需要能力就在 <code>permissions</code> 里写。</li>
+  <li>在文件夹<b>内部</b>全选所有文件与目录压缩成 zip（不要把外层文件夹一起压进去，<code>manifest.json</code> 必须在 zip 根目录）。</li>
+  <li>可选自检：<code>python -c "import zipfile;print(zipfile.ZipFile('my-plugin.zip').namelist())"</code> 确认第一项是 <code>manifest.json</code>。</li>
+</ol>
+
+<h3 id="pub-install">导入到手机</h3>
+<ol class="steps">
+  <li>把 zip 传到手机。</li>
+  <li>应用：关于 → 快捷入口 → 插件中心 →「导入插件（.zip）」→ 选包。</li>
+  <li>等待安装结果弹窗：成功会显示插件名与版本；失败会写明原因（如敏感符号拒装、zip slip、缺少入口）。</li>
+  <li>导入后首页工具卡 / 在线工具站点 / 插件中心主题选项随即出现；带原生入口的插件还会收到 <code>event:app_start</code>。新增底部页签需要重启应用后生效。</li>
+</ol>
+
+<h3 id="pub-version">版本与更新</h3>
+<ul>
+  <li>同 id 新版本直接导入即可覆盖安装（只保留最新版本目录）；降级需要强制覆盖（当前界面会提示「已有更高版本」）。</li>
+  <li>升级会保留用户的启用状态与插件存储数据。</li>
+  <li>每个插件包会记录 SHA-256，可在插件中心列表中核对版本信息。</li>
+</ul>
+
+<h3 id="pub-share">分发与反馈</h3>
+<ul>
+  <li>没有插件商店：把 zip 放在你能控制的地方（网盘 / 聊天 / 仓库 Release），让用户手动导入。</li>
+  <li>安装时提醒用户：只装可信来源的插件——插件页跑在 WebView 里，原生插件还有独立进程，恶意包能在自己范围内做它声明的事。</li>
+  <li>需要反馈或申请收录：发邮件到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>。</li>
+</ul>
+
 <h2 id="encoding">文本与编码</h2>
 <ul>
   <li><code>manifest.json</code> 与主题 / 内容 JSON 用 UTF-8。</li>
@@ -627,17 +637,17 @@ if (r.ok) {
 </ul>
 </article>
     </main>
-    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/reference.html"><span>上一页</span>全量参考：参数 · API · 事件</a><a class="pager-next" href="../plugin/publish.html"><span>下一页</span>打包与发布</a></nav>
+    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/reference.html"><span>上一页</span>全量参考：参数 · API · 事件</a><a class="pager-next" href="../plugin/api.html"><span>下一页</span>插件 API 参考</a></nav>
     <footer class="page-foot">
-      <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
+      <div class="foot-meta">开发人员 151shi123（123） · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/pages.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E6%8F%92%E4%BB%B6%E6%B8%85%E5%8D%95%E4%B8%8E%E5%8C%85%E7%BB%93%E6%9E%84&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/plugin/manifest.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E6%8F%92%E4%BB%B6%E6%B8%85%E5%8D%95%E3%80%81%E7%9B%AE%E5%BD%95%E4%B8%8E%E6%89%93%E5%8C%85%E5%8F%91%E5%B8%83&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/plugin/manifest.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#what">清单是什么</a><a href="#fields">字段说明</a><a href="#example">完整示例</a><a href="#rules">校验与上限</a><a href="#contrib">contributes 可写什么</a><a href="#tree">标准目录</a><a href="#pathrules">路径与引用规则</a><a href="#limits">包体积与文件限制</a><a href="#webview">入口页的加载环境</a><a href="#readasset">读取包内文件</a><a href="#writes">写文件的两个去处</a><a href="#encoding">文本与编码</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#what">清单是什么</a><a href="#fields">字段说明</a><a href="#example">完整示例</a><a href="#rules">校验与上限</a><a href="#contrib">contributes 可写什么</a><a href="#tree">标准目录</a><a href="#pathrules">路径与引用规则</a><a href="#limits">包体积与文件限制</a><a href="#webview">入口页的加载环境</a><a href="#readasset">读取包内文件</a><a href="#writes">写文件的两个去处</a><a href="#publish">打包与发布</a><a href="#encoding">文本与编码</a></details>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

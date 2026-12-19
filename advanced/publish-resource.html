@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>上架资源（投稿流程） · AshenFlame Foundry 文档</title>
-<meta name="description" content="怎么把地图、模型、材质、附加包、皮肤等资源上架到资源广场：准备材料、投稿、建 Release、写条目、过校验。">
+<title>上架资源与推荐收录 · AshenFlame Foundry 文档</title>
+<meta name="description" content="把地图、模型、材质、附加包、皮肤上架到资源广场（Issue 投稿或自己提 PR），以及把好用的在线网站推荐进工具箱收录清单：材料、步骤、发布约束、被拒原因。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/publish-resource.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
-<meta property="og:title" content="上架资源（投稿流程）">
-<meta property="og:description" content="怎么把地图、模型、材质、附加包、皮肤等资源上架到资源广场：准备材料、投稿、建 Release、写条目、过校验。">
+<meta property="og:title" content="上架资源与推荐收录">
+<meta property="og:description" content="把地图、模型、材质、附加包、皮肤上架到资源广场（Issue 投稿或自己提 PR），以及把好用的在线网站推荐进工具箱收录清单：材料、步骤、发布约束、被拒原因。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/publish-resource.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "上架资源（投稿流程）", "description": "怎么把地图、模型、材质、附加包、皮肤等资源上架到资源广场：准备材料、投稿、建 Release、写条目、过校验。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/publish-resource.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "资源与收录", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html#collect"}, {"@type": "ListItem", "position": 4, "name": "资源广场", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/publish-resource.html"}, {"@type": "ListItem", "position": 5, "name": "上架资源（投稿流程）", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/publish-resource.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "上架资源与推荐收录", "description": "把地图、模型、材质、附加包、皮肤上架到资源广场（Issue 投稿或自己提 PR），以及把好用的在线网站推荐进工具箱收录清单：材料、步骤、发布约束、被拒原因。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/publish-resource.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "资源与收录", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html#collect"}, {"@type": "ListItem", "position": 4, "name": "投稿与收录", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/publish-resource.html"}, {"@type": "ListItem", "position": 5, "name": "上架资源与推荐收录", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/publish-resource.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -43,20 +43,25 @@
   <a class="icon-btn" href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.35.95.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
   <button class="icon-btn" type="button" data-theme-toggle aria-label="切换深浅色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
 </header>
+<div class="ticker" aria-label="开发与致谢名单">
+  <div class="ticker-track"><span class="ticker-item">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span></div>
+</div>
+
+
 <div class="backdrop" data-nav-toggle></div>
 <div class="layout">
   <aside class="sidebar" id="sidebar" aria-label="文档目录">
     <nav class="nav" aria-label="文档导航">
 <details class="nav-sec" data-nav-key="sec:base">
 <summary class="nav-sec-sum"><a class="nav-sec-link" href="../base/index.html">基础</a><span class="nav-count">4 组</span></summary>
-<details class="nav-group" data-nav-key="grp:base/start"><summary><span class="sg-title">教程</span><span class="nav-count">27 篇</span></summary>
+<details class="nav-group" data-nav-key="grp:base/start"><summary><span class="sg-title">教程</span><span class="nav-count">21 篇</span></summary>
 <div class="nav-group-body">
 <details class="nav-subgroup" data-nav-key="sub:base/start/start-guide">
 <summary class="nav-sub">入门</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../start/what-is.html">这是什么</a>
 <a class="nav-link nav-leaf" href="../start/quickstart.html">5 分钟上手</a>
-<a class="nav-link nav-leaf" href="../start/install.html">安装与更新</a>
+<a class="nav-link nav-leaf" href="../start/install.html">安装、更新与卸载</a>
 <a class="nav-link nav-leaf" href="../start/ui.html">界面与导航</a>
 <a class="nav-link nav-leaf" href="../start/probe.html">识别当前功能并看教程</a>
 <a class="nav-link nav-leaf" href="../start/probe-result.html">识别结果 · 对应教程</a>
@@ -64,8 +69,7 @@
 <details class="nav-subgroup" data-nav-key="sub:base/start/start-setup">
 <summary class="nav-sub">配置</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../start/permissions.html">权限与 Shizuku</a>
-<a class="nav-link nav-leaf" href="../start/t-shizuku.html">Shizuku 从零安装</a>
+<a class="nav-link nav-leaf" href="../start/permissions.html">权限、Shizuku 与兼容性</a>
 <a class="nav-link nav-leaf" href="../start/storage.html">数据与文件位置</a>
 <a class="nav-link nav-leaf" href="../start/t-find-save.html">存档目录怎么选</a>
 </div></details>
@@ -90,19 +94,10 @@
 <a class="nav-link nav-leaf" href="../start/t-plaza.html">资源广场：找资源到用上</a>
 <a class="nav-link nav-leaf" href="../start/t-blender.html">Blender 渲染入门</a>
 </div></details>
-<details class="nav-subgroup" data-nav-key="sub:base/start/start-trouble-install">
-<summary class="nav-sub">常见麻烦 · 下载与安装</summary>
+<details class="nav-subgroup" data-nav-key="sub:base/start/start-trouble">
+<summary class="nav-sub">常见麻烦</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../start/t-slow-download.html">下载慢 / 下载失败</a>
-<a class="nav-link nav-leaf" href="../start/t-github-access.html">GitHub 访问不了</a>
-<a class="nav-link nav-leaf" href="../start/t-install-fail.html">安装失败与解析包错误</a>
-<a class="nav-link nav-leaf" href="../start/t-update.html">更新提示与覆盖安装</a>
-</div></details>
-<details class="nav-subgroup" data-nav-key="sub:base/start/start-trouble-file">
-<summary class="nav-sub">常见麻烦 · 文件与空间</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../start/t-find-files.html">找不到导出的文件</a>
-<a class="nav-link nav-leaf" href="../start/t-free-space.html">手机空间不足怎么清</a>
+<a class="nav-link nav-leaf" href="../start/t-slow-download.html">下载慢与 GitHub 访问不了</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:base/start/start-help">
 <summary class="nav-sub">词典与问答</summary>
@@ -317,49 +312,28 @@
 <summary class="nav-sec-sum"><a class="nav-sec-link" href="../dev/index.html">开发</a><span class="nav-count">4 组</span></summary>
 <details class="nav-group has-active" data-nav-key="grp:dev/collect" open><summary><span class="sg-title">资源与收录</span></summary>
 <div class="nav-group-body">
-<details class="nav-subgroup has-active" data-nav-key="sub:dev/collect/collect-plaza" open>
-<summary class="nav-sub">资源广场</summary>
+<details class="nav-subgroup has-active" data-nav-key="sub:dev/collect/collect" open>
+<summary class="nav-sub">投稿与收录</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf is-active" href="../advanced/publish-resource.html">上架资源（投稿流程）</a>
+<a class="nav-link nav-leaf is-active" href="../advanced/publish-resource.html">上架资源与推荐收录</a>
 <a class="nav-link nav-leaf" href="../advanced/resource-schema.html">资源条目与协议字段</a>
-</div></details>
-<details class="nav-subgroup" data-nav-key="sub:dev/collect/collect-site">
-<summary class="nav-sub">在线网站</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/submit-site.html">推荐收录在线网站</a>
 </div></details>
 </div></details>
 <details class="nav-group" data-nav-key="grp:dev/release"><summary><span class="sg-title">发版</span></summary>
 <div class="nav-group-body">
-<details class="nav-subgroup" data-nav-key="sub:dev/release/release-flow">
-<summary class="nav-sub">发布</summary>
+<details class="nav-subgroup" data-nav-key="sub:dev/release/release-all">
+<summary class="nav-sub">构建、签名与发布</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/release.html">版本发布流程</a>
-</div></details>
-<details class="nav-subgroup" data-nav-key="sub:dev/release/release-build">
-<summary class="nav-sub">构建与签名</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/build-env.html">构建环境与编译</a>
-<a class="nav-link nav-leaf" href="../advanced/signing.html">签名与证书管理</a>
+<a class="nav-link nav-leaf" href="../advanced/release.html">构建、签名与发布</a>
 </div></details>
 </div></details>
 <details class="nav-group" data-nav-key="grp:dev/devdev"><summary><span class="sg-title">二次开发</span></summary>
 <div class="nav-group-body">
-<details class="nav-subgroup" data-nav-key="sub:dev/devdev/dev-feature">
-<summary class="nav-sub">本地功能</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/local-feature.html">新增 / 下架本地功能</a>
-</div></details>
-<details class="nav-subgroup" data-nav-key="sub:dev/devdev/dev-kit">
-<summary class="nav-sub">任务与 Kit</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/jobcenter-dev.html">接入任务中心</a>
-<a class="nav-link nav-leaf" href="../advanced/kits.html">统一层 Kit</a>
-</div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/devdev/dev-ui">
-<summary class="nav-sub">界面</summary>
+<summary class="nav-sub">界面与入口</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/ui-theme.html">界面与主题令牌</a>
+<a class="nav-link nav-leaf" href="../advanced/ui-theme.html">界面主题令牌与新增本地功能</a>
+<a class="nav-link nav-leaf" href="../advanced/jobcenter-dev.html">接入任务中心与统一层 Kit</a>
 </div></details>
 </div></details>
 <details class="nav-group" data-nav-key="grp:dev/plugin"><summary><span class="sg-title">插件开发</span></summary>
@@ -372,10 +346,9 @@
 <a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-pkg">
-<summary class="nav-sub">清单与包</summary>
+<summary class="nav-sub">清单与打包</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单与包结构</a>
-<a class="nav-link nav-leaf" href="../plugin/publish.html">打包与发布</a>
+<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单、目录与打包发布</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-web">
 <summary class="nav-sub">网页与能力</summary>
@@ -407,32 +380,42 @@
 <summary class="nav-sec-sum"><a class="nav-sec-link" href="../contribute/index.html">贡献</a><span class="nav-count">2 组</span></summary>
 <details class="nav-group" data-nav-key="grp:contribute/doc"><summary><span class="sg-title">文档贡献</span></summary>
 <div class="nav-group-body">
-<a class="nav-link" href="../contribute/guide.html">贡献指南</a>
-<a class="nav-link" href="../contribute/style.html">写作规范</a>
+<a class="nav-link" href="../contribute/guide.html">贡献指南与写作规范</a>
 </div></details>
 <details class="nav-group" data-nav-key="grp:contribute/project"><summary><span class="sg-title">关于项目</span></summary>
 <div class="nav-group-body">
-<a class="nav-link" href="../contribute/credits.html">署名与许可</a>
-<a class="nav-link" href="../contribute/contact.html">联系与反馈</a>
+<a class="nav-link" href="../contribute/credits.html">署名、许可与联系反馈</a>
 </div></details>
 </details>
 </nav>
     <div class="side-cta">
       <div class="side-cta-title">参与改进</div>
       <a href="../contribute/guide.html">贡献指南</a>
-      <a href="../contribute/contact.html">联系与反馈</a>
+      <a href="../contribute/credits.html#contact">联系与反馈</a>
       <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener">修改此界面</a>
       <a href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener">GitHub 仓库</a>
     </div>
   </aside>
   <div class="content-col">
     <main class="content" id="content">
-<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html#collect">资源与收录</a><span class="sep sep-mid" aria-hidden="true">/</span><span class="crumb-mid" aria-current="page">资源广场</span><span class="sep" aria-hidden="true">/</span><span aria-current="page">上架资源（投稿流程）</span></nav>
+<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html#collect">资源与收录</a><span class="sep sep-mid" aria-hidden="true">/</span><span class="crumb-mid" aria-current="page">投稿与收录</span><span class="sep" aria-hidden="true">/</span><span aria-current="page">上架资源与推荐收录</span></nav>
 <article class="doc">
-<h1>上架资源（投稿流程）</h1>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#what">先搞清楚资源放在哪</a><a href="#prepare">准备材料</a><a href="#submit">方式一：投稿 Issue</a><a href="#pr">方式二：自己提 PR</a><a href="#rules">发布约束</a><a href="#update">更新已有资源</a><a href="#reject">常见被拒原因</a></div></details>
-<p class="lead">资源广场里的资源不放在应用安装包里，而是放在一个独立的公开仓库。客户端启动后拉取目录，校验通过才显示。所以「上架资源」= 把文件传到那个仓库、再在目录里登记一条。</p>
-
+<h1>上架资源与推荐收录</h1>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#choice">先选：上架资源还是推荐网站</a><a href="#what">先搞清楚资源放在哪</a><a href="#prepare">准备材料</a><a href="#submit">方式一：投稿 Issue（最简单）</a><a href="#pr">方式二：自己提 PR（适合批量或频繁更新）</a><a href="#rules">发布约束</a><a href="#update">更新已有资源</a><a href="#reject">常见被拒原因</a><a href="#site">推荐收录在线网站</a><a href="#pub-checklist">投稿前检查表</a></div></details>
+<p class="lead">这一页面向资源作者与站长：把你做的地图 / 模型 / 材质 / 皮肤上架到资源广场，或者把好用的在线网站推荐进工具箱收录清单。资源广场里的资源不放在应用安装包里，而是放在一个独立的公开仓库——客户端启动后拉取目录，校验通过才显示，所以「上架资源」= 把文件传到那个仓库、再在目录里登记一条。</p>
+<div class="plain-talk"><span class="pt-k">说人话</span><p>资源广场的资源和在线工具清单都不在安装包里：上架资源是把文件传进独立仓库并登记一条；推荐网站是发邮件让维护者加进在线工具列表。</p></div>
+<h2 id="choice">先选：上架资源还是推荐网站</h2>
+<p>两条路都通过同一套审核，但交付的东西不一样：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>对比</th><th>上架资源（资源广场）</th><th>推荐收录网站（在线工具）</th></tr></thead>
+<tbody>
+<tr><td>放什么</td><td>地图、模型、材质、附加包、皮肤等文件</td><td>别人做好的网页工具 / 网站链接</td></tr>
+<tr><td>放在哪</td><td>独立资源仓库 <code>MinewaysMobile-Resources</code> 的 Release + 目录 JSON</td><td>应用内在线工具清单（维护者统一维护）</td></tr>
+<tr><td>怎么提交</td><td>资源广场「投稿」Issue 模板，或自己提 PR</td><td>邮件主题「网站收录推荐」或主仓库 Issue</td></tr>
+<tr><td>要准备什么</td><td>压缩包、封面、许可、sha256、分类、作者</td><td>网站名称、https 网址、一句话功能、分类、是否要登录</td></tr>
+<tr><td>审核</td><td>维护者审核（或 CI 校验 + 人工合并 PR）</td><td>维护者试用后决定是否收录</td></tr>
+</tbody>
+</table></div>
 <h2 id="what">先搞清楚资源放在哪</h2>
 <ul>
   <li><b>资源仓库</b><a href="https://github.com/151shi23/MinewaysMobile-Resources" target="_blank" rel="noopener">151shi23/MinewaysMobile-Resources</a>，公开仓库。</li>
@@ -519,19 +502,77 @@ python tools/validate_resources.py</code></pre>
 <tr><td>版权 / 授权不明</td><td>没有写 <code>license</code>，或明显搬运他人作品。需要提供作者授权说明。</td></tr>
 </tbody>
 </table></div>
+
+<h2 id="site">推荐收录在线网站</h2>
+<p class="lead-inner">工具箱的「在线工具」是一份人工挑选的网站清单：点开在内置浏览器里打开，不需要安装。清单由维护者统一维护，你只需要把好网站推荐过来。</p>
+
+<h3 id="site-what">在线工具从哪来</h3>
+<ul>
+  <li>一部分是<b>内置</b>在应用里的站点，安装后就有。</li>
+  <li>另一部分由维护者<b>后续补充</b>，应用联网时会自动拿到最新清单，不用更新安装包。</li>
+  <li>目前收录 132 个站点，分成 11 类：皮肤、模型、材质、像素画、音乐、自制工具站、建筑规划、命令数据、服务器、免版权素材、中文社区。</li>
+</ul>
+
+<h3 id="site-standard">什么样的网站会被收录</h3>
+<ul>
+  <li>和 Minecraft 创作相关：皮肤、模型、材质、地图、建筑、命令、工具、社区等。</li>
+  <li>地址是 <code>https://</code>，手机浏览器能正常打开和使用。</li>
+  <li>公开可访问，不需要邀请码或付费才能看到主要内容。</li>
+  <li>没有恶意脚本、诱导下载、赌博色情等违规内容。</li>
+  <li>尽量是原创或获得授权的站点；搬运站、镜像站一般不收。</li>
+</ul>
+<p>收录不收费，也不代表合作或背书；维护者保留最终取舍权。</p>
+
+<h3 id="site-how">怎么推荐</h3>
+<ol class="steps">
+  <li>发邮件到 <a href="mailto:1871915299@qq.com?subject=%E7%BD%91%E7%AB%99%E6%94%B6%E5%BD%95%E6%8E%A8%E8%8D%90">1871915299@qq.com</a>，主题写「网站收录推荐」；或到 <a href="https://github.com/151shi23/AshenFlameFoundry/issues" target="_blank" rel="noopener">主仓库</a> 提 Issue。</li>
+  <li>按下面五项写清楚：
+    <ul>
+      <li><b>网站名称</b>简短好认，例如「皮肤站」。</li>
+      <li><b>网址</b>完整的 <code>https://</code> 链接。</li>
+      <li><b>一句话功能</b>能干什么，例如「在线画皮肤，导出 PNG」。</li>
+      <li><b>建议分类</b>皮肤 / 模型 / 材质 / 像素 / 音乐 / 工具 / 建筑 / 命令 / 服务器 / 素材 / 社区。</li>
+      <li><b>是否需要登录 / 收费</b>以及手机上的使用体验如何。</li>
+    </ul>
+  </li>
+  <li>维护者试用后会回复是否收录；收录后通常会在下一次清单更新时出现在应用里。</li>
+</ol>
+
+<h3 id="site-after">收录之后</h3>
+<ul>
+  <li>站点会出现在首页「资源」页签和 <a href="../online/index.html">在线工具</a> 文档里，点开走内置浏览器。</li>
+  <li>站点改域名、改名、改简介：同样发邮件说明，旧链接失效时请一并告知新地址。</li>
+  <li>网站打不开：先换网络或浏览器重试；确认是站点本身问题后发邮件反馈。</li>
+</ul>
+
+<h3 id="site-remove">更正与下架</h3>
+<ul>
+  <li>如果你是站长，希望更正信息或从清单里移除，发邮件到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> 说明站点名称与要求即可。</li>
+  <li>发现违规或失效站点也欢迎反馈，维护者会核实后处理。</li>
+</ul>
+
+<h2 id="pub-checklist">投稿前检查表</h2>
+<ul>
+  <li><b>资源类</b>：名称不重复；压缩包能正常解压；封面与 3D 预览在同一个 Release；许可协议写明；<code>sha256</code> / <code>size</code> / <code>asset_name</code> 填对；大分类与小分类匹配。</li>
+  <li><b>云盘类</b>：<code>third_party=true</code>、<code>attribution</code>、<code>reviewed_at</code> 齐全；<code>provider</code> 在允许列表内；链接无需提取码或已注明。</li>
+  <li><b>更新已有资源</b>：新建 Release（旧的不动），更新 <code>items.json</code> 中的 tag / 资产名 / 大小 / sha256 并重新生成 <code>catalog.json</code>。</li>
+  <li><b>网站推荐</b>：https 可直开、公开可访问、与 Minecraft 创作相关、无违规内容；写清名称 / 网址 / 一句话功能 / 建议分类 / 是否需登录。</li>
+  <li><b>通用</b>：不要搬运未授权作品；不要引用别的 Release 的图；提 PR 说明依据与授权。</li>
+</ul>
+
 </article>
     </main>
     <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../dev/index.html"><span>上一页</span>开发</a><a class="pager-next" href="../advanced/resource-schema.html"><span>下一页</span>资源条目与协议字段</a></nav>
     <footer class="page-foot">
-      <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
+      <div class="foot-meta">开发人员 151shi123（123） · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/pages.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E4%B8%8A%E6%9E%B6%E8%B5%84%E6%BA%90%EF%BC%88%E6%8A%95%E7%A8%BF%E6%B5%81%E7%A8%8B%EF%BC%89&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/advanced/publish-resource.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E4%B8%8A%E6%9E%B6%E8%B5%84%E6%BA%90%E4%B8%8E%E6%8E%A8%E8%8D%90%E6%94%B6%E5%BD%95&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/advanced/publish-resource.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#what">先搞清楚资源放在哪</a><a href="#prepare">准备材料</a><a href="#submit">方式一：投稿 Issue</a><a href="#pr">方式二：自己提 PR</a><a href="#rules">发布约束</a><a href="#update">更新已有资源</a><a href="#reject">常见被拒原因</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#choice">先选：上架资源还是推荐网站</a><a href="#what">先搞清楚资源放在哪</a><a href="#prepare">准备材料</a><a href="#submit">方式一：投稿 Issue（最简单）</a><a href="#pr">方式二：自己提 PR（适合批量或频繁更新）</a><a href="#rules">发布约束</a><a href="#update">更新已有资源</a><a href="#reject">常见被拒原因</a><a href="#site">推荐收录在线网站</a><a href="#pub-checklist">投稿前检查表</a></details>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

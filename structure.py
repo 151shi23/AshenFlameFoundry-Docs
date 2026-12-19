@@ -97,14 +97,13 @@ START_SUBS = [
     ("start-guide", "入门", "先认识它，再把软件装到手机上", [
         ("这是什么", "start/what-is.html"),
         ("5 分钟上手", "start/quickstart.html"),
-        ("安装与更新", "start/install.html"),
+        ("安装、更新与卸载", "start/install.html"),
         ("界面与导航", "start/ui.html"),
         ("识别当前功能并看教程", "start/probe.html"),
         ("识别结果 · 对应教程", "start/probe-result.html"),
     ]),
-    ("start-setup", "配置", "权限、Shizuku、文件位置、存档目录，一次配好", [
-        ("权限与 Shizuku", "start/permissions.html"),
-        ("Shizuku 从零安装", "start/t-shizuku.html"),
+    ("start-setup", "配置", "权限与 Shizuku、文件位置与空间清理、存档目录，一次配好", [
+        ("权限、Shizuku 与兼容性", "start/permissions.html"),
         ("数据与文件位置", "start/storage.html"),
         ("存档目录怎么选", "start/t-find-save.html"),
     ]),
@@ -123,15 +122,8 @@ START_SUBS = [
         ("资源广场：找资源到用上", "start/t-plaza.html"),
         ("Blender 渲染入门", "start/t-blender.html"),
     ]),
-    ("start-trouble-install", "常见麻烦 · 下载与安装", "下载慢、GitHub 打不开、装不上、更新提示", [
-        ("下载慢 / 下载失败", "start/t-slow-download.html"),
-        ("GitHub 访问不了", "start/t-github-access.html"),
-        ("安装失败与解析包错误", "start/t-install-fail.html"),
-        ("更新提示与覆盖安装", "start/t-update.html"),
-    ]),
-    ("start-trouble-file", "常见麻烦 · 文件与空间", "找不到文件、手机空间不足", [
-        ("找不到导出的文件", "start/t-find-files.html"),
-        ("手机空间不足怎么清", "start/t-free-space.html"),
+    ("start-trouble", "常见麻烦", "下载慢、GitHub 访问不了；装不上、更新提示、找文件、清空间已并入「安装与卸载」「数据与文件位置」", [
+        ("下载慢与 GitHub 访问不了", "start/t-slow-download.html"),
     ]),
     ("start-help", "词典与问答", "看不懂的词、最常见的疑问", [
         ("术语表", "start/glossary.html"),
@@ -141,37 +133,24 @@ START_SUBS = [
 
 # ── 开发 · 资源与收录：子分类
 COLLECT_SUBS = [
-    ("collect-plaza", "资源广场", "把地图、模型、材质、附加包、皮肤上架到资源广场", [
-        ("上架资源（投稿流程）", "advanced/publish-resource.html"),
+    ("collect", "投稿与收录", "把资源上架到资源广场，或推荐在线网站被收录", [
+        ("上架资源与推荐收录", "advanced/publish-resource.html"),
         ("资源条目与协议字段", "advanced/resource-schema.html"),
-    ]),
-    ("collect-site", "在线网站", "把你觉得好用的网站推荐给工具箱收录", [
-        ("推荐收录在线网站", "advanced/submit-site.html"),
     ]),
 ]
 
 # ── 开发 · 发版：子分类
 RELEASE_SUBS = [
-    ("release-flow", "发布", "改版本号、写更新说明、发布 Release", [
-        ("版本发布流程", "advanced/release.html"),
-    ]),
-    ("release-build", "构建与签名", "编译环境、增量构建与证书管理", [
-        ("构建环境与编译", "advanced/build-env.html"),
-        ("签名与证书管理", "advanced/signing.html"),
+    ("release-all", "构建、签名与发布", "改版本号、写更新说明、编译环境、对齐签名、出包核验、发布 Release", [
+        ("构建、签名与发布", "advanced/release.html"),
     ]),
 ]
 
 # ── 开发 · 二次开发：子分类
 DEV_SUBS = [
-    ("dev-feature", "本地功能", "一条声明接入 / 下架本地功能", [
-        ("新增 / 下架本地功能", "advanced/local-feature.html"),
-    ]),
-    ("dev-kit", "任务与 Kit", "后台任务调度与统一提示 / 分享 / 存储层", [
-        ("接入任务中心", "advanced/jobcenter-dev.html"),
-        ("统一层 Kit", "advanced/kits.html"),
-    ]),
-    ("dev-ui", "界面", "主题令牌与界面约定", [
-        ("界面与主题令牌", "advanced/ui-theme.html"),
+    ("dev-ui", "界面与入口", "主题令牌、新增本地功能、任务中心与统一层 Kit", [
+        ("界面主题令牌与新增本地功能", "advanced/ui-theme.html"),
+        ("接入任务中心与统一层 Kit", "advanced/jobcenter-dev.html"),
     ]),
 ]
 
@@ -182,9 +161,8 @@ PLUGIN_SUBS = [
         ("5 分钟做一个插件", "plugin/quickstart.html"),
         ("全量参考：参数 · API · 事件", "plugin/reference.html"),
     ]),
-    ("plugin-pkg", "清单与包", "manifest 每个字段、contributes 全表、目录结构与打包发布", [
-        ("插件清单与包结构", "plugin/manifest.html"),
-        ("打包与发布", "plugin/publish.html"),
+    ("plugin-pkg", "清单与打包", "manifest 每个字段、contributes 全表、目录结构、校验限制与打包发布", [
+        ("插件清单、目录与打包发布", "plugin/manifest.html"),
     ]),
     ("plugin-web", "网页与能力", "能力桥全量接口、宿主 JS 运行时、主题、内容包、页面注入", [
         ("插件 API 参考", "plugin/api.html"),
@@ -209,12 +187,10 @@ PLUGIN_SUBS = [
 # ── 贡献：子分类
 CONTRIBUTE_SUBS = [
     ("doc", "文档贡献", "怎么改文档、写作规范", [
-        ("贡献指南", "contribute/guide.html"),
-        ("写作规范", "contribute/style.html"),
+        ("贡献指南与写作规范", "contribute/guide.html"),
     ]),
-    ("project", "关于项目", "署名口径、联系方式与许可", [
-        ("署名与许可", "contribute/credits.html"),
-        ("联系与反馈", "contribute/contact.html"),
+    ("project", "关于项目", "署名口径、许可、联系方式与反馈渠道", [
+        ("署名、许可与联系反馈", "contribute/credits.html"),
     ]),
 ]
 

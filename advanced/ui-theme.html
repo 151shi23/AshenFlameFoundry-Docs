@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>界面与主题令牌 · AshenFlame Foundry 文档</title>
-<meta name="description" content="Compose 用 MwTokens，View 用 MwViews；深浅色、强调色与圆角如何统一，以及压在强调色上的文字怎么取色。">
+<title>界面主题令牌与新增本地功能 · AshenFlame Foundry 文档</title>
+<meta name="description" content="MwTokens（Compose）与 MwViews（View）颜色令牌、压在强调色上的文字对比度、界面约定；以及本地功能层：一条声明接入新增 / 下架本地功能（Builder 字段、显示条件、注意事项）。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/ui-theme.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
-<meta property="og:title" content="界面与主题令牌">
-<meta property="og:description" content="Compose 用 MwTokens，View 用 MwViews；深浅色、强调色与圆角如何统一，以及压在强调色上的文字怎么取色。">
+<meta property="og:title" content="界面主题令牌与新增本地功能">
+<meta property="og:description" content="MwTokens（Compose）与 MwViews（View）颜色令牌、压在强调色上的文字对比度、界面约定；以及本地功能层：一条声明接入新增 / 下架本地功能（Builder 字段、显示条件、注意事项）。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/ui-theme.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "界面与主题令牌", "description": "Compose 用 MwTokens，View 用 MwViews；深浅色、强调色与圆角如何统一，以及压在强调色上的文字怎么取色。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/ui-theme.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "二次开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html#devdev"}, {"@type": "ListItem", "position": 4, "name": "界面", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/ui-theme.html"}, {"@type": "ListItem", "position": 5, "name": "界面与主题令牌", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/ui-theme.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "界面主题令牌与新增本地功能", "description": "MwTokens（Compose）与 MwViews（View）颜色令牌、压在强调色上的文字对比度、界面约定；以及本地功能层：一条声明接入新增 / 下架本地功能（Builder 字段、显示条件、注意事项）。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/ui-theme.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "二次开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html#devdev"}, {"@type": "ListItem", "position": 4, "name": "界面与入口", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/ui-theme.html"}, {"@type": "ListItem", "position": 5, "name": "界面主题令牌与新增本地功能", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/ui-theme.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -43,20 +43,25 @@
   <a class="icon-btn" href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.35.95.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
   <button class="icon-btn" type="button" data-theme-toggle aria-label="切换深浅色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
 </header>
+<div class="ticker" aria-label="开发与致谢名单">
+  <div class="ticker-track"><span class="ticker-item">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span></div>
+</div>
+
+
 <div class="backdrop" data-nav-toggle></div>
 <div class="layout">
   <aside class="sidebar" id="sidebar" aria-label="文档目录">
     <nav class="nav" aria-label="文档导航">
 <details class="nav-sec" data-nav-key="sec:base">
 <summary class="nav-sec-sum"><a class="nav-sec-link" href="../base/index.html">基础</a><span class="nav-count">4 组</span></summary>
-<details class="nav-group" data-nav-key="grp:base/start"><summary><span class="sg-title">教程</span><span class="nav-count">27 篇</span></summary>
+<details class="nav-group" data-nav-key="grp:base/start"><summary><span class="sg-title">教程</span><span class="nav-count">21 篇</span></summary>
 <div class="nav-group-body">
 <details class="nav-subgroup" data-nav-key="sub:base/start/start-guide">
 <summary class="nav-sub">入门</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../start/what-is.html">这是什么</a>
 <a class="nav-link nav-leaf" href="../start/quickstart.html">5 分钟上手</a>
-<a class="nav-link nav-leaf" href="../start/install.html">安装与更新</a>
+<a class="nav-link nav-leaf" href="../start/install.html">安装、更新与卸载</a>
 <a class="nav-link nav-leaf" href="../start/ui.html">界面与导航</a>
 <a class="nav-link nav-leaf" href="../start/probe.html">识别当前功能并看教程</a>
 <a class="nav-link nav-leaf" href="../start/probe-result.html">识别结果 · 对应教程</a>
@@ -64,8 +69,7 @@
 <details class="nav-subgroup" data-nav-key="sub:base/start/start-setup">
 <summary class="nav-sub">配置</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../start/permissions.html">权限与 Shizuku</a>
-<a class="nav-link nav-leaf" href="../start/t-shizuku.html">Shizuku 从零安装</a>
+<a class="nav-link nav-leaf" href="../start/permissions.html">权限、Shizuku 与兼容性</a>
 <a class="nav-link nav-leaf" href="../start/storage.html">数据与文件位置</a>
 <a class="nav-link nav-leaf" href="../start/t-find-save.html">存档目录怎么选</a>
 </div></details>
@@ -90,19 +94,10 @@
 <a class="nav-link nav-leaf" href="../start/t-plaza.html">资源广场：找资源到用上</a>
 <a class="nav-link nav-leaf" href="../start/t-blender.html">Blender 渲染入门</a>
 </div></details>
-<details class="nav-subgroup" data-nav-key="sub:base/start/start-trouble-install">
-<summary class="nav-sub">常见麻烦 · 下载与安装</summary>
+<details class="nav-subgroup" data-nav-key="sub:base/start/start-trouble">
+<summary class="nav-sub">常见麻烦</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../start/t-slow-download.html">下载慢 / 下载失败</a>
-<a class="nav-link nav-leaf" href="../start/t-github-access.html">GitHub 访问不了</a>
-<a class="nav-link nav-leaf" href="../start/t-install-fail.html">安装失败与解析包错误</a>
-<a class="nav-link nav-leaf" href="../start/t-update.html">更新提示与覆盖安装</a>
-</div></details>
-<details class="nav-subgroup" data-nav-key="sub:base/start/start-trouble-file">
-<summary class="nav-sub">常见麻烦 · 文件与空间</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../start/t-find-files.html">找不到导出的文件</a>
-<a class="nav-link nav-leaf" href="../start/t-free-space.html">手机空间不足怎么清</a>
+<a class="nav-link nav-leaf" href="../start/t-slow-download.html">下载慢与 GitHub 访问不了</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:base/start/start-help">
 <summary class="nav-sub">词典与问答</summary>
@@ -317,49 +312,28 @@
 <summary class="nav-sec-sum"><a class="nav-sec-link" href="../dev/index.html">开发</a><span class="nav-count">4 组</span></summary>
 <details class="nav-group" data-nav-key="grp:dev/collect"><summary><span class="sg-title">资源与收录</span></summary>
 <div class="nav-group-body">
-<details class="nav-subgroup" data-nav-key="sub:dev/collect/collect-plaza">
-<summary class="nav-sub">资源广场</summary>
+<details class="nav-subgroup" data-nav-key="sub:dev/collect/collect">
+<summary class="nav-sub">投稿与收录</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/publish-resource.html">上架资源（投稿流程）</a>
+<a class="nav-link nav-leaf" href="../advanced/publish-resource.html">上架资源与推荐收录</a>
 <a class="nav-link nav-leaf" href="../advanced/resource-schema.html">资源条目与协议字段</a>
-</div></details>
-<details class="nav-subgroup" data-nav-key="sub:dev/collect/collect-site">
-<summary class="nav-sub">在线网站</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/submit-site.html">推荐收录在线网站</a>
 </div></details>
 </div></details>
 <details class="nav-group" data-nav-key="grp:dev/release"><summary><span class="sg-title">发版</span></summary>
 <div class="nav-group-body">
-<details class="nav-subgroup" data-nav-key="sub:dev/release/release-flow">
-<summary class="nav-sub">发布</summary>
+<details class="nav-subgroup" data-nav-key="sub:dev/release/release-all">
+<summary class="nav-sub">构建、签名与发布</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/release.html">版本发布流程</a>
-</div></details>
-<details class="nav-subgroup" data-nav-key="sub:dev/release/release-build">
-<summary class="nav-sub">构建与签名</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/build-env.html">构建环境与编译</a>
-<a class="nav-link nav-leaf" href="../advanced/signing.html">签名与证书管理</a>
+<a class="nav-link nav-leaf" href="../advanced/release.html">构建、签名与发布</a>
 </div></details>
 </div></details>
 <details class="nav-group has-active" data-nav-key="grp:dev/devdev" open><summary><span class="sg-title">二次开发</span></summary>
 <div class="nav-group-body">
-<details class="nav-subgroup" data-nav-key="sub:dev/devdev/dev-feature">
-<summary class="nav-sub">本地功能</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/local-feature.html">新增 / 下架本地功能</a>
-</div></details>
-<details class="nav-subgroup" data-nav-key="sub:dev/devdev/dev-kit">
-<summary class="nav-sub">任务与 Kit</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/jobcenter-dev.html">接入任务中心</a>
-<a class="nav-link nav-leaf" href="../advanced/kits.html">统一层 Kit</a>
-</div></details>
 <details class="nav-subgroup has-active" data-nav-key="sub:dev/devdev/dev-ui" open>
-<summary class="nav-sub">界面</summary>
+<summary class="nav-sub">界面与入口</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf is-active" href="../advanced/ui-theme.html">界面与主题令牌</a>
+<a class="nav-link nav-leaf is-active" href="../advanced/ui-theme.html">界面主题令牌与新增本地功能</a>
+<a class="nav-link nav-leaf" href="../advanced/jobcenter-dev.html">接入任务中心与统一层 Kit</a>
 </div></details>
 </div></details>
 <details class="nav-group" data-nav-key="grp:dev/plugin"><summary><span class="sg-title">插件开发</span></summary>
@@ -372,10 +346,9 @@
 <a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-pkg">
-<summary class="nav-sub">清单与包</summary>
+<summary class="nav-sub">清单与打包</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单与包结构</a>
-<a class="nav-link nav-leaf" href="../plugin/publish.html">打包与发布</a>
+<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单、目录与打包发布</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-web">
 <summary class="nav-sub">网页与能力</summary>
@@ -407,32 +380,30 @@
 <summary class="nav-sec-sum"><a class="nav-sec-link" href="../contribute/index.html">贡献</a><span class="nav-count">2 组</span></summary>
 <details class="nav-group" data-nav-key="grp:contribute/doc"><summary><span class="sg-title">文档贡献</span></summary>
 <div class="nav-group-body">
-<a class="nav-link" href="../contribute/guide.html">贡献指南</a>
-<a class="nav-link" href="../contribute/style.html">写作规范</a>
+<a class="nav-link" href="../contribute/guide.html">贡献指南与写作规范</a>
 </div></details>
 <details class="nav-group" data-nav-key="grp:contribute/project"><summary><span class="sg-title">关于项目</span></summary>
 <div class="nav-group-body">
-<a class="nav-link" href="../contribute/credits.html">署名与许可</a>
-<a class="nav-link" href="../contribute/contact.html">联系与反馈</a>
+<a class="nav-link" href="../contribute/credits.html">署名、许可与联系反馈</a>
 </div></details>
 </details>
 </nav>
     <div class="side-cta">
       <div class="side-cta-title">参与改进</div>
       <a href="../contribute/guide.html">贡献指南</a>
-      <a href="../contribute/contact.html">联系与反馈</a>
+      <a href="../contribute/credits.html#contact">联系与反馈</a>
       <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener">修改此界面</a>
       <a href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener">GitHub 仓库</a>
     </div>
   </aside>
   <div class="content-col">
     <main class="content" id="content">
-<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html#devdev">二次开发</a><span class="sep sep-mid" aria-hidden="true">/</span><span class="crumb-mid" aria-current="page">界面</span><span class="sep" aria-hidden="true">/</span><span aria-current="page">界面与主题令牌</span></nav>
+<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html#devdev">二次开发</a><span class="sep sep-mid" aria-hidden="true">/</span><span class="crumb-mid" aria-current="page">界面与入口</span><span class="sep" aria-hidden="true">/</span><span aria-current="page">界面主题令牌与新增本地功能</span></nav>
 <article class="doc">
-<h1>界面与主题令牌</h1>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#tokens">MwTokens（Compose）</a><a href="#views">MwViews（View）</a><a href="#contrast">压在强调色上的文字</a><a href="#rules">界面约定</a></div></details>
-<p class="lead">应用的界面颜色、圆角、间距统一由 <code>com.mineways.ui</code> 提供：Compose 用 <code>MwTokens</code>，传统 View 用 <code>MwViews</code>。新页面不要再另造一套配色和圆角。</p>
-
+<h1>界面主题令牌与新增本地功能</h1>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#tokens">MwTokens（Compose）</a><a href="#views">MwViews（View）</a><a href="#contrast">压在强调色上的文字</a><a href="#rules">界面约定</a><a href="#local-feature">新增 / 下架本地功能</a></div></details>
+<p class="lead">开发一个新功能时要守住两件事：界面统一走 <code>com.mineways.ui</code> 的令牌（Compose 用 <code>MwTokens</code>，传统 View 用 <code>MwViews</code>），入口统一走本地功能注册表。前半页讲颜色、圆角、间距与对比度约定，后半页讲怎么用一条声明接入或下架本地功能。</p>
+<div class="plain-talk"><span class="pt-k">说人话</span><p>开发新功能守住两件事：界面颜色圆角统一走令牌，不要另造一套；入口统一在本地功能注册表加一条声明。</p></div>
 <h2 id="tokens">MwTokens（Compose）</h2>
 <div class="table-wrap"><div class="table-wrap"><table>
 <thead><tr><th>令牌</th><th>用途</th></tr></thead>
@@ -469,21 +440,90 @@
   <li>图标用矢量 SVG / VectorDrawable，<b>不使用 emoji</b>。</li>
   <li>按钮文字、卡片标题、说明文字层级清楚；禁用态要能一眼看出。</li>
   <li>主题变化后所有页面（包括本地功能页）都要跟着变；不要缓存写死的颜色值。</li>
-  <li>弹窗与提示统一走 <code>FeedbackKit</code>，见 <a href="../advanced/kits.html">统一层 Kit</a>。</li>
+  <li>弹窗与提示统一走 <code>FeedbackKit</code>，见 <a href="../advanced/jobcenter-dev.html#kit">统一层 Kit</a>。</li>
+</ul>
+
+<h2 id="local-feature">新增 / 下架本地功能</h2>
+<p class="lead-inner">本地功能层（<code>com.mineways.localfeat</code>）把「入口、图标、点击跳转、云端开关、本地开关」收进一条声明。新增一个本地功能只需要：写页面 + 加一行声明。</p>
+
+<h3 id="lf-why">为什么要有这一层</h3>
+<p>以前新增一个本地工具要同时改四处：<code>MainActivity.LOCAL_TOOLS</code> 加行、<code>rows()</code> 里补门禁判断、<code>HomeIndex.iconFor()</code> 加图标分支、<code>HomeIndex.target()</code> 加跳转分支。漏一处就会出现「列表里有但点不进 / 图标是通用扳手 / 关不掉」。现在这些全部由一条声明推导。</p>
+
+<h3 id="lf-files">涉及的文件</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>文件</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td><code>localfeat/LocalFeature.java</code></td><td>一条功能声明（Builder + 不可变字段）</td></tr>
+<tr><td><code>localfeat/LocalFeatures.java</code></td><td>注册表：<code>add / all / find / size / on / setEnabled / invalidate</code></td></tr>
+<tr><td><code>AndroidManifest.xml</code></td><td>新 Activity 必须在这里注册</td></tr>
+<tr><td><code>res/drawable/ic_*.xml</code></td><td>功能图标（矢量图）</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="lf-add">新增一个本地功能</h3>
+<ol class="steps">
+  <li><strong>写页面</strong>新建 Activity（例如 <code>StorageCenterActivity</code>），并在 <code>AndroidManifest.xml</code> 里注册。</li>
+  <li><strong>准备图标</strong>在 <code>res/drawable/</code> 放一个矢量图标。</li>
+  <li><strong>加一行声明</strong>在 <code>LocalFeatures</code> 的静态块里 <code>add(...)</code>：
+<pre><code>static {
+    add(new LocalFeature.Builder("storage", "存储中心",
+            "看本机占用：缓存、导出产物各占多少；一键清理缓存，不碰已导出的文件",
+            R.drawable.ic_storage, StorageCenterActivity.class)
+            .flag("storage_on", true)
+            .build());
+}</code></pre></li>
+  <li><strong>编译验证</strong>首页列表、图标、点击跳转、关于页快捷入口计数会自动生效。</li>
+</ol>
+
+<h3 id="lf-builder">Builder 字段说明</h3>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>方法 / 参数</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>Builder(key, title, desc, iconRes, target)</code></td><td><code>key</code> 是唯一键（图标、本地开关、云端 page 键共用）；<code>target</code> 是入口 Activity，必须已在 Manifest 注册；只用自定义 Intent 时可传 <code>null</code>。</td></tr>
+<tr><td><code>paid()</code></td><td>标成白名单档，只影响标签与默认档位展示。</td></tr>
+<tr><td><code>flag(cloudFlag, defaultValue)</code></td><td>绑定云端开关：开关为 0 时入口和页面一起下架；不绑就不受云端控制。</td></tr>
+<tr><td><code>disabledByDefault()</code></td><td>出厂默认不上架，适合「先发代码、再开放」的灰度功能。</td></tr>
+<tr><td><code>gate(Gate)</code></td><td>追加自定义门禁，和云端开关是「且」的关系。</td></tr>
+<tr><td><code>intentFactory(IntentFactory)</code></td><td>需要带 extra 等自定义 Intent 时使用。</td></tr>
+</tbody>
+</table></div></div>
+
+<h3 id="lf-state">什么时候显示</h3>
+<p>一个本地功能上架需要同时满足：</p>
+<ol class="steps">
+  <li>出厂开关 <code>enabled</code> 为真（没有调用 <code>disabledByDefault()</code>）；</li>
+  <li>本地开关 <code>aff_local_features</code> 里的 <code>on_&lt;key&gt;</code> 为真（默认开）；</li>
+  <li>如果绑定了云端开关，该开关为真；</li>
+  <li>如果设置了 <code>gate</code>，门禁通过。</li>
+</ol>
+<p>云端读取异常时按默认值放行，不会因为开关解析失败把功能弄丢。</p>
+
+<h3 id="lf-remove">下架一个本地功能</h3>
+<ul>
+  <li><b>临时</b>把绑定的云端开关置 0，或运行时调用 <code>LocalFeatures.setEnabled(context, key, false)</code>。</li>
+  <li><b>永久</b>删掉声明行，实现类可留可删。</li>
+</ul>
+
+<h3 id="lf-notes">注意事项</h3>
+<ul>
+  <li><code>key</code> 不要重复：重复时后声明的会覆盖前面的。</li>
+  <li>目前旧的 47 条功能还在 <code>MainActivity.LOCAL_TOOLS</code> 里，由同一套 <code>HomeIndex</code> 合并展示；新功能一律走注册表。</li>
+  <li>关于页「快捷入口」只展示注册表里当前可用的条目；首页列表不重复摆统一层入口。</li>
+  <li>加了新功能记得在文档站 <code>catalog/</code> 里补一页，并挂到 <code>structure.py</code> 的对应小分类。</li>
 </ul>
 </article>
     </main>
-    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../advanced/kits.html"><span>上一页</span>统一层 Kit</a><a class="pager-next" href="../plugin/index.html"><span>下一页</span>插件开发</a></nav>
+    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../advanced/release.html"><span>上一页</span>构建、签名与发布</a><a class="pager-next" href="../advanced/jobcenter-dev.html"><span>下一页</span>接入任务中心与统一层 Kit</a></nav>
     <footer class="page-foot">
-      <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
+      <div class="foot-meta">开发人员 151shi123（123） · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/pages.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E7%95%8C%E9%9D%A2%E4%B8%8E%E4%B8%BB%E9%A2%98%E4%BB%A4%E7%89%8C&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/advanced/ui-theme.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E7%95%8C%E9%9D%A2%E4%B8%BB%E9%A2%98%E4%BB%A4%E7%89%8C%E4%B8%8E%E6%96%B0%E5%A2%9E%E6%9C%AC%E5%9C%B0%E5%8A%9F%E8%83%BD&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/advanced/ui-theme.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#tokens">MwTokens（Compose）</a><a href="#views">MwViews（View）</a><a href="#contrast">压在强调色上的文字</a><a href="#rules">界面约定</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#tokens">MwTokens（Compose）</a><a href="#views">MwViews（View）</a><a href="#contrast">压在强调色上的文字</a><a href="#rules">界面约定</a><a href="#local-feature">新增 / 下架本地功能</a></details>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "安装与更新", "description": "AshenFlame Foundry 的系统要求、覆盖安装、更新闸门规则与版本号说明。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/install.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "基础", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/base/index.html"}, {"@type": "ListItem", "position": 3, "name": "教程", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/index.html"}, {"@type": "ListItem", "position": 4, "name": "入门", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/index.html#start-guide"}, {"@type": "ListItem", "position": 5, "name": "安装与更新", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/install.html"}]}, "keywords": ["我的世界 工具箱 安装", "MC 工具 APK 安装失败", "安卓 安装 未知来源"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "安装、更新与卸载", "description": "系统要求、安装与覆盖、更新闸门与提示怎么处理、覆盖安装会不会丢数据、安装失败与解析包错误、被系统拦截、装完闪退的排查、卸载与清理，全在一页。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/install.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "基础", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/base/index.html"}, {"@type": "ListItem", "position": 3, "name": "教程", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/index.html"}, {"@type": "ListItem", "position": 4, "name": "入门", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/index.html#start-guide"}, {"@type": "ListItem", "position": 5, "name": "安装、更新与卸载", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/install.html"}]}, "keywords": ["我的世界 工具箱 安装", "MC 工具 APK 安装失败", "安卓 安装 未知来源"]}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -43,20 +43,25 @@
   <a class="icon-btn" href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.35.95.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
   <button class="icon-btn" type="button" data-theme-toggle aria-label="切换深浅色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
 </header>
+<div class="ticker" aria-label="开发与致谢名单">
+  <div class="ticker-track"><span class="ticker-item">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span></div>
+</div>
+
+
 <div class="backdrop" data-nav-toggle></div>
 <div class="layout">
   <aside class="sidebar" id="sidebar" aria-label="文档目录">
     <nav class="nav" aria-label="文档导航">
 <details class="nav-sec has-active" data-nav-key="sec:base" open>
 <summary class="nav-sec-sum"><a class="nav-sec-link" href="../base/index.html">基础</a><span class="nav-count">4 组</span></summary>
-<details class="nav-group has-active" data-nav-key="grp:base/start" open><summary><span class="sg-title">教程</span><span class="nav-count">27 篇</span></summary>
+<details class="nav-group has-active" data-nav-key="grp:base/start" open><summary><span class="sg-title">教程</span><span class="nav-count">21 篇</span></summary>
 <div class="nav-group-body">
 <details class="nav-subgroup has-active" data-nav-key="sub:base/start/start-guide" open>
 <summary class="nav-sub">入门</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../start/what-is.html">这是什么</a>
 <a class="nav-link nav-leaf" href="../start/quickstart.html">5 分钟上手</a>
-<a class="nav-link nav-leaf is-active" href="../start/install.html">安装与更新</a>
+<a class="nav-link nav-leaf is-active" href="../start/install.html">安装、更新与卸载</a>
 <a class="nav-link nav-leaf" href="../start/ui.html">界面与导航</a>
 <a class="nav-link nav-leaf" href="../start/probe.html">识别当前功能并看教程</a>
 <a class="nav-link nav-leaf" href="../start/probe-result.html">识别结果 · 对应教程</a>
@@ -64,8 +69,7 @@
 <details class="nav-subgroup" data-nav-key="sub:base/start/start-setup">
 <summary class="nav-sub">配置</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../start/permissions.html">权限与 Shizuku</a>
-<a class="nav-link nav-leaf" href="../start/t-shizuku.html">Shizuku 从零安装</a>
+<a class="nav-link nav-leaf" href="../start/permissions.html">权限、Shizuku 与兼容性</a>
 <a class="nav-link nav-leaf" href="../start/storage.html">数据与文件位置</a>
 <a class="nav-link nav-leaf" href="../start/t-find-save.html">存档目录怎么选</a>
 </div></details>
@@ -90,19 +94,10 @@
 <a class="nav-link nav-leaf" href="../start/t-plaza.html">资源广场：找资源到用上</a>
 <a class="nav-link nav-leaf" href="../start/t-blender.html">Blender 渲染入门</a>
 </div></details>
-<details class="nav-subgroup" data-nav-key="sub:base/start/start-trouble-install">
-<summary class="nav-sub">常见麻烦 · 下载与安装</summary>
+<details class="nav-subgroup" data-nav-key="sub:base/start/start-trouble">
+<summary class="nav-sub">常见麻烦</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../start/t-slow-download.html">下载慢 / 下载失败</a>
-<a class="nav-link nav-leaf" href="../start/t-github-access.html">GitHub 访问不了</a>
-<a class="nav-link nav-leaf" href="../start/t-install-fail.html">安装失败与解析包错误</a>
-<a class="nav-link nav-leaf" href="../start/t-update.html">更新提示与覆盖安装</a>
-</div></details>
-<details class="nav-subgroup" data-nav-key="sub:base/start/start-trouble-file">
-<summary class="nav-sub">常见麻烦 · 文件与空间</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../start/t-find-files.html">找不到导出的文件</a>
-<a class="nav-link nav-leaf" href="../start/t-free-space.html">手机空间不足怎么清</a>
+<a class="nav-link nav-leaf" href="../start/t-slow-download.html">下载慢与 GitHub 访问不了</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:base/start/start-help">
 <summary class="nav-sub">词典与问答</summary>
@@ -317,49 +312,28 @@
 <summary class="nav-sec-sum"><a class="nav-sec-link" href="../dev/index.html">开发</a><span class="nav-count">4 组</span></summary>
 <details class="nav-group" data-nav-key="grp:dev/collect"><summary><span class="sg-title">资源与收录</span></summary>
 <div class="nav-group-body">
-<details class="nav-subgroup" data-nav-key="sub:dev/collect/collect-plaza">
-<summary class="nav-sub">资源广场</summary>
+<details class="nav-subgroup" data-nav-key="sub:dev/collect/collect">
+<summary class="nav-sub">投稿与收录</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/publish-resource.html">上架资源（投稿流程）</a>
+<a class="nav-link nav-leaf" href="../advanced/publish-resource.html">上架资源与推荐收录</a>
 <a class="nav-link nav-leaf" href="../advanced/resource-schema.html">资源条目与协议字段</a>
-</div></details>
-<details class="nav-subgroup" data-nav-key="sub:dev/collect/collect-site">
-<summary class="nav-sub">在线网站</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/submit-site.html">推荐收录在线网站</a>
 </div></details>
 </div></details>
 <details class="nav-group" data-nav-key="grp:dev/release"><summary><span class="sg-title">发版</span></summary>
 <div class="nav-group-body">
-<details class="nav-subgroup" data-nav-key="sub:dev/release/release-flow">
-<summary class="nav-sub">发布</summary>
+<details class="nav-subgroup" data-nav-key="sub:dev/release/release-all">
+<summary class="nav-sub">构建、签名与发布</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/release.html">版本发布流程</a>
-</div></details>
-<details class="nav-subgroup" data-nav-key="sub:dev/release/release-build">
-<summary class="nav-sub">构建与签名</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/build-env.html">构建环境与编译</a>
-<a class="nav-link nav-leaf" href="../advanced/signing.html">签名与证书管理</a>
+<a class="nav-link nav-leaf" href="../advanced/release.html">构建、签名与发布</a>
 </div></details>
 </div></details>
 <details class="nav-group" data-nav-key="grp:dev/devdev"><summary><span class="sg-title">二次开发</span></summary>
 <div class="nav-group-body">
-<details class="nav-subgroup" data-nav-key="sub:dev/devdev/dev-feature">
-<summary class="nav-sub">本地功能</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/local-feature.html">新增 / 下架本地功能</a>
-</div></details>
-<details class="nav-subgroup" data-nav-key="sub:dev/devdev/dev-kit">
-<summary class="nav-sub">任务与 Kit</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/jobcenter-dev.html">接入任务中心</a>
-<a class="nav-link nav-leaf" href="../advanced/kits.html">统一层 Kit</a>
-</div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/devdev/dev-ui">
-<summary class="nav-sub">界面</summary>
+<summary class="nav-sub">界面与入口</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/ui-theme.html">界面与主题令牌</a>
+<a class="nav-link nav-leaf" href="../advanced/ui-theme.html">界面主题令牌与新增本地功能</a>
+<a class="nav-link nav-leaf" href="../advanced/jobcenter-dev.html">接入任务中心与统一层 Kit</a>
 </div></details>
 </div></details>
 <details class="nav-group" data-nav-key="grp:dev/plugin"><summary><span class="sg-title">插件开发</span></summary>
@@ -372,10 +346,9 @@
 <a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-pkg">
-<summary class="nav-sub">清单与包</summary>
+<summary class="nav-sub">清单与打包</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单与包结构</a>
-<a class="nav-link nav-leaf" href="../plugin/publish.html">打包与发布</a>
+<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单、目录与打包发布</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-web">
 <summary class="nav-sub">网页与能力</summary>
@@ -407,33 +380,32 @@
 <summary class="nav-sec-sum"><a class="nav-sec-link" href="../contribute/index.html">贡献</a><span class="nav-count">2 组</span></summary>
 <details class="nav-group" data-nav-key="grp:contribute/doc"><summary><span class="sg-title">文档贡献</span></summary>
 <div class="nav-group-body">
-<a class="nav-link" href="../contribute/guide.html">贡献指南</a>
-<a class="nav-link" href="../contribute/style.html">写作规范</a>
+<a class="nav-link" href="../contribute/guide.html">贡献指南与写作规范</a>
 </div></details>
 <details class="nav-group" data-nav-key="grp:contribute/project"><summary><span class="sg-title">关于项目</span></summary>
 <div class="nav-group-body">
-<a class="nav-link" href="../contribute/credits.html">署名与许可</a>
-<a class="nav-link" href="../contribute/contact.html">联系与反馈</a>
+<a class="nav-link" href="../contribute/credits.html">署名、许可与联系反馈</a>
 </div></details>
 </details>
 </nav>
     <div class="side-cta">
       <div class="side-cta-title">参与改进</div>
       <a href="../contribute/guide.html">贡献指南</a>
-      <a href="../contribute/contact.html">联系与反馈</a>
+      <a href="../contribute/credits.html#contact">联系与反馈</a>
       <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener">修改此界面</a>
       <a href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener">GitHub 仓库</a>
     </div>
   </aside>
   <div class="content-col">
     <main class="content" id="content">
-<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../base/index.html">基础</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../start/index.html">教程</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../start/index.html#start-guide">入门</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">安装与更新</span></nav>
+<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../base/index.html">基础</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../start/index.html">教程</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../start/index.html#start-guide">入门</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">安装、更新与卸载</span></nav>
 <article class="doc">
-<h1>安装与更新</h1>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#require">系统要求</a><a href="#install">安装与覆盖</a><a href="#gate">更新闸门</a><a href="#version">版本号</a><a href="#chain">和其他功能一起用</a></div></details>
-<p class="lead">这一页只讲三件事：设备要求、怎么装、启动时那个更新提示怎么看。</p>
+<h1>安装、更新与卸载</h1>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#require">系统要求</a><a href="#install">安装与覆盖</a><a href="#gate">更新闸门</a><a href="#version">版本号</a><a href="#first-run">第一次启动会发生什么</a><a href="#howto-update">更新提示与覆盖安装</a><a href="#install-fail">安装失败与解析包错误</a><a href="#uninstall">卸载与清理</a><a href="#faq-install">安装与更新小问答</a><a href="#quick-check">安装与更新速查</a><a href="#chain">和其他功能一起用</a></div></details>
+<p class="lead">从「装到手机上」到「卸载干净」的全部内容都在这一页：设备要求、安装与覆盖、更新闸门与提示怎么处理、安装失败排查、卸载后会清掉什么。只装应用的用户读这一页就够了。</p>
+<div class="plain-talk"><span class="pt-k">说人话</span><p>装它和装普通手机软件一样：下载 APK、点开、允许安装。以后出新版直接再装一次覆盖上去就行，不用先卸载，数据也不会丢；装不上、更新弹窗怎么看、卸载会清掉什么，也都写在这一页。</p></div>
+<div class="callout"><b>这一页包含</b><ul><li>第一台设备能不能装 → <a href="#require">系统要求</a></li><li>怎么安装、以后怎么覆盖升级 → <a href="#install">安装与覆盖</a></li><li>启动时那个更新弹窗怎么看、点哪个 → <a href="#gate">更新闸门</a> 与 <a href="#howto-update">更新提示与覆盖安装</a></li><li>提示「解析包错误」「应用未安装」「签名不一致」→ <a href="#install-fail">安装失败与解析包错误</a></li><li>不想用了怎么卸、卸完什么会没 → <a href="#uninstall">卸载与清理</a></li></ul></div>
 
-<div class="plain-talk"><span class="pt-k">说人话</span><p>装它和装普通手机软件一样：下载 APK、点开、允许安装。以后出新版直接再装一次覆盖上去就行，不用先卸载，数据也不会丢。</p></div>
 <h2 id="require">系统要求</h2>
 <ul>
   <li><b>系统</b>Android 8.0（API 26）及以上。</li>
@@ -449,7 +421,7 @@
 </ul>
 
 <h2 id="gate">更新闸门</h2>
-<p>启动时会读取最新版本说明，按第一行的规则决定怎么处理：</p>
+<p>启动时会读取最新版本说明，按第一行的规则决定怎么处理；更新说明的写法是维护者约定，见 <a href="../advanced/release.html#rel-notes">构建、签名与发布 · 写更新说明</a>。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>首行写法</th><th>行为</th></tr></thead>
 <tbody>
@@ -459,7 +431,7 @@
 </table></div>
 <ul>
   <li>网络不通时会退回读取仓库里的 <code>policy.json</code>；仍然读不到则放行。</li>
-  <li>提示更新时，点链接下载新版即可，下载链接支持断点续传。</li>
+  <li>更新检查失败不代表应用坏了，可以照常使用离线功能。</li>
 </ul>
 
 <h2 id="version">版本号</h2>
@@ -468,12 +440,144 @@
   <li>应用内「关于」页顶部身份卡会显示实际版本号、内置功能数与收录工具数。</li>
 </ul>
 
+<h2 id="first-run">第一次启动会发生什么</h2>
+<ol class="steps">
+  <li><b>引导窗口</b>首次打开若弹出引导窗口，按提示读完后关闭即可，不会反复出现。</li>
+  <li><b>版本与数量</b>「关于」页顶部身份卡会显示实际版本号、内置功能数与收录工具数；本站对应 <b>v5.61+</b>。</li>
+  <li><b>权限不会一上来全要</b>只有真正用到某个功能时才弹窗申请（相机、通知、Shizuku 等）；拒绝只影响对应功能，详见 <a href="../start/permissions.html">权限、Shizuku 与兼容性</a>。</li>
+  <li><b>离线也能用</b>导出、转换、建模、修图、预览等本地功能不需要联网；联网只用于在线工具、资源广场、更新检查、公告与开源商店。</li>
+</ol>
+
+<h2 id="howto-update">更新提示与覆盖安装</h2>
+<p class="lead-inner">启动时如果检测到新版本，会按更新说明的写法给出提示：大多数时候只是提醒，可以直接跳过；只有开发者标记为强制更新时才会拦截启动。</p>
+
+<h3 id="upd-skip">提示更新能不能跳过</h3>
+<ul>
+  <li>可以。提示更新时直接关闭弹窗或按返回，就能继续用当前版本。</li>
+  <li>建议还是尽量更新：新版本通常修复了问题和兼容性。</li>
+</ul>
+
+<h3 id="upd-do">怎么更新</h3>
+<ol class="steps">
+  <li>在更新提示里点下载，会打开新版本的下载链接（GitHub Release）。</li>
+  <li>下载慢或打不开：看 <a href="../start/t-slow-download.html">下载慢 / 下载失败</a> 与 <a href="../start/t-slow-download.html#github">GitHub 访问不了</a>。</li>
+  <li>下载完成后直接点安装包安装，<b>不需要先卸载旧版</b>。</li>
+  <li>安装失败：看 <a href="../start/install.html#install-fail">安装失败与解析包错误</a>。</li>
+</ol>
+
+<h3 id="upd-keep">覆盖安装会丢数据吗</h3>
+<ul>
+  <li><b>不会丢</b>应用设置、任务历史、偏好都保留；公共下载目录 <code>Download/MinewaysMobile/</code> 里的导出文件不受影响。</li>
+  <li><b>注意</b>只有「卸载重装」才会清空应用私有目录（<code>files/exports/</code>、<code>files/converted/</code>、日志与任务记录）。遇到安装问题优先覆盖安装或重新下载，不要直接卸载。</li>
+  <li>如果确实要卸载（例如签名冲突），先把重要产物通过页面「分享 / 导出」或复制到 <code>Download</code>。</li>
+</ul>
+
+<h3 id="upd-after">更新之后</h3>
+<ol class="steps">
+  <li>打开「关于」页，看顶部身份卡显示的版本号是不是新版。</li>
+  <li>首次启动稍慢是正常现象（要重建缓存、检查配置）。</li>
+  <li>如果发现某个入口不见了，可能是该功能被临时下架，不是更新弄丢了；恢复后会自动回来。</li>
+  <li>更新后遇到问题：带版本号、操作步骤和日志反馈到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>。</li>
+</ol>
+
+<h3 id="upd-data">覆盖安装、卸载对数据的影响</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>数据放在哪</th><th>覆盖安装（同签名）</th><th>卸载应用</th></tr></thead>
+<tbody>
+<tr><td>应用设置、偏好、任务历史、插件配置</td><td>保留</td><td>清空</td></tr>
+<tr><td>应用私有目录 <code>Android/data/com.mineways/files/</code>（exports、converted、logs、jobs、plugin_data 等）</td><td>保留</td><td>清空</td></tr>
+<tr><td>公共下载目录 <code>Download/MinewaysMobile/</code>（导出 ZIP、网易存档、真实世界地图等）</td><td>保留</td><td>保留（不随卸载删除）</td></tr>
+<tr><td>已安装插件（<code>files/plugins/</code>）</td><td>保留</td><td>清空，需要重新导入 zip</td></tr>
+</tbody>
+</table></div>
+<div class="callout"><b>两条原则</b>：能覆盖安装就别卸载——签名相同的版本直接装新版，设置与任务历史都在；如果确实要卸载（例如必须换签名），先把重要产物从页面「分享 / 导出」到 <code>Download/</code> 或电脑。</div>
+
+<h2 id="install-fail">安装失败与解析包错误</h2>
+<p class="lead-inner">安装失败大多不是手机坏了，而是包没下完、空间不够、架构不对或者签名对不上。照着提示逐条排查就行。</p>
+
+<h3 id="ins-table">先看提示</h3>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>系统提示</th><th>通常原因</th><th>怎么办</th></tr></thead>
+<tbody>
+<tr><td>解析包错误 / 解析软件包时出现问题</td><td>安装包没下完整或已损坏</td><td>删掉重新下载，核对文件大小（约 200 MB）；换网络或换下载方式</td></tr>
+<tr><td>应用未安装 / 安装失败</td><td>空间不足、签名冲突、系统拦截，或旧版本残留</td><td>先看下面「通用排查步骤」</td></tr>
+<tr><td>签名不一致 / 与已安装应用冲突</td><td>手机上已有一个同包名但不同证书的版本</td><td>先备份需要的数据，再卸载旧版，装新版</td></tr>
+<tr><td>无法安装 / 此应用与您的手机不兼容</td><td>系统低于 Android 8.0，或处理器不是 64 位 ARM</td><td>本应用只支持 Android 8.0+ 的 arm64 设备，无法绕过</td></tr>
+<tr><td>安装被阻止 / 发现风险</td><td>未知来源限制、纯净模式或安全检测</td><td>见下面「被系统拦截」</td></tr>
+</tbody>
+</table></div></div>
+
+<h3 id="ins-steps">通用排查步骤</h3>
+<ol class="steps">
+  <li><strong>核对文件大小</strong>到文件管理器看安装包大小，和下载页显示的对不上就是没下完。删掉重下。</li>
+  <li><strong>留出空间</strong>安装过程需要额外空间，至少留 1 GB 以上。</li>
+  <li><strong>重新下载</strong>换 Wi-Fi / 流量，或按 <a href="../start/t-slow-download.html">下载慢 / 下载失败</a> 的办法下载。</li>
+  <li><strong>允许安装未知应用</strong>系统设置 → 应用 → 特殊权限 → 安装未知应用，给浏览器或文件管理器放行。</li>
+  <li><strong>确认不是旧包</strong>如果之前装过别的渠道的同名应用，先备份数据再卸载旧版。</li>
+</ol>
+
+<h3 id="ins-block">被系统拦截</h3>
+<ul>
+  <li><b>纯净模式 / 安全检测（华为、小米、OPPO、vivo 等）</b>按弹窗提示选择「继续安装」「仍要安装」或临时关闭纯净模式；安装完可以再打开。</li>
+  <li><b>Play 保护机制</b>提示「未知开发者」时选择「仍然安装」。</li>
+  <li><b>安装按钮点不动</b>检查是否开了护眼 / 悬浮窗遮挡了按钮，关掉悬浮球再点。</li>
+  <li><b>企业管控 / 学生模式</b>被系统策略禁止安装应用，需要先解除管控。</li>
+</ul>
+
+<h3 id="ins-crash">装上了但闪退</h3>
+<ol class="steps">
+  <li>彻底退出应用（从最近任务划掉）再打开一次。</li>
+  <li>到系统设置 → 应用 → 本应用 → 存储，先「清除缓存」再试（不要点「清除数据」，会清掉偏好与任务历史）。</li>
+  <li>更新系统 WebView：部分页面依赖系统网页内核，版本太老会白屏或闪退。</li>
+  <li>打开「关于 → 诊断与日志」看最近错误；崩溃会记录到 <code>logs/last-error.txt</code>，下次启动可能弹出来。</li>
+  <li>还是闪退：把机型和系统版本、操作步骤、日志发到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>。</li>
+</ol>
+
+<h2 id="uninstall">卸载与清理</h2>
+<ol class="steps">
+  <li><b>普通卸载</b>桌面图标长按 →「卸载」，或在系统设置 → 应用 → 本应用里卸载；也可以先到「关于 → 快捷入口 → 存储中心」确认占用，留下还需要的数据。</li>
+  <li><b>卸载前</b>把需要的产物通过页面「分享 / 导出」存到 <code>Download/</code> 或电脑；<code>Download/MinewaysMobile/</code> 里的文件本来就不受卸载影响。</li>
+  <li><b>卸载后</b>应用私有目录、任务历史、日志、插件与数据目录会被系统清空；公共下载目录留下；系统闹钟等由系统回收。</li>
+  <li><b>想保留数据重装</b>不用卸载：直接选新版本覆盖安装即可（见上表）。</li>
+</ol>
+<ul>
+  <li><b>降级安装</b>同 <code>id</code> 的旧版本需要卸载新版再装（或按维护者提示强制覆盖）；普通用户不建议降级。</li>
+  <li><b>换手机</b>设置不能跨机自动同步：把旧机 <code>Download/MinewaysMobile/</code> 与 <code>files/exports/</code> 里要留的文件复制到新机，再装同一版本。</li>
+</ul>
+
+<h2 id="faq-install">安装与更新小问答</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>问题</th><th>回答</th></tr></thead>
+<tbody>
+<tr><td>更新后版本号没变？</td><td>看「关于 → 概览」顶部身份卡的版本号；如果仍是旧的，可能装错了包或没装成功，按本页「安装失败」排查。</td></tr>
+<tr><td>更新后入口少了几个？</td><td>多半是该功能被云端临时收起，不是更新弄丢；恢复后入口自动回来，见 <a href="../start/faq.html">常见问题</a>。</td></tr>
+<tr><td>能不能不更新？</td><td>提示更新（「更新 全部」）可以直接关掉继续用旧版；只有被标记为强制更新的版本才必须装。</td></tr>
+<tr><td>为什么安装包是 200 多 MB？</td><td>包内自带原生内核与离线网页工具（Blockbench、皮肤工作室、视频剪辑等），装好后大部分功能无需联网。</td></tr>
+<tr><td>电脑 / 苹果 / 32 位手机能装吗？</td><td>不能。只提供 Android 8.0+ 的 64 位 ARM（arm64-v8a）版本。</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="quick-check">安装与更新速查</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>你现在的状态</th><th>该看哪一节</th><th>一句话做法</th></tr></thead>
+<tbody>
+<tr><td>第一次装</td><td><a href="#require">系统要求</a> → <a href="#install">安装与覆盖</a></td><td>确认 Android 8.0+ / 64 位 ARM；下载约 209 MB 的 APK 点开安装，允许「安装未知应用」。</td></tr>
+<tr><td>提示要更新</td><td><a href="#gate">更新闸门</a> → <a href="#howto-update">更新提示与覆盖安装</a></td><td>「更新 全部」可直接关掉继续用旧版；要更新就点下载，同签名直接覆盖，不用卸载。</td></tr>
+<tr><td>更新后想回退</td><td><a href="#uninstall">卸载与清理</a></td><td>先备份产物，再卸载后装旧版；普通用户不建议降级。</td></tr>
+<tr><td>提示「解析包错误」</td><td><a href="#install-fail">安装失败与解析包错误</a></td><td>先核对大小（约 209 MB）和剩余空间，偏小就删掉重下。</td></tr>
+<tr><td>提示「签名不一致」</td><td><a href="#install-fail">安装失败与解析包错误</a></td><td>备份 <code>files/exports/</code> 等产物后卸载旧版再装新版。</td></tr>
+<tr><td>装完闪退 / 白屏</td><td><a href="#install-fail">安装失败与解析包错误</a></td><td>划掉重进；更新系统 WebView；仍不行到「关于 → 诊断与日志」取日志反馈。</td></tr>
+<tr><td>想卸载 / 换手机</td><td><a href="#uninstall">卸载与清理</a></td><td>公共下载目录不随卸载删除；私有目录与插件会被清空，先分享 / 导出。</td></tr>
+</tbody>
+</table></div>
+
+
 <h2 id="chain">和其他功能一起用</h2>
-<ul class="chain-list"><li><b>装完先跑通一次</b>：安装后按「<a href="quickstart.html">5 分钟上手</a>」跑一次「<a href="flow-model.html">存档转模型</a>」，能导出就说明核心环境正常。</li><li><b>更新下载慢</b>：更新弹窗打开的是 GitHub 直链；慢时按「<a href="t-slow-download.html">下载慢 / 下载失败</a>」里的镜像链接下载。</li></ul></article>
+<ul class="chain-list"><li><b>装完先跑通一次</b>：安装后按「<a href="quickstart.html">5 分钟上手</a>」跑一次「<a href="flow-model.html">存档转模型</a>」，能导出就说明核心环境正常。</li><li><b>更新下载慢</b>：更新弹窗打开的是 GitHub 直链；慢时按「<a href="t-slow-download.html">下载慢 / 下载失败</a>」里的镜像链接下载。</li><li><b>提示更新</b>：「更新 全部」只是提示，点「继续使用当前版本」即可；强制更新要装新版才能进。</li><li><b>下载慢</b>：更新按钮用浏览器打开 GitHub 直链；慢时按「<a href="t-slow-download.html">下载慢 / 下载失败</a>」换镜像链接。</li><li><b>覆盖后</b>：同签名直接覆盖，数据不丢；装完建议跑一次「<a href="quickstart.html">5 分钟上手</a>」验证。</li><li><b>先拿到完整包</b>：解析包错误通常是没下完：用「<a href="t-slow-download.html">下载慢 / 下载失败</a>」的镜像链接重下，并核对大小与 SHA256。</li><li><b>装不上先查环境</b>：更新闸门与覆盖安装说明见「<a href="install.html#howto-update">更新提示与覆盖安装</a>」。</li><li><b>闪退带日志</b>：按「<a href="../local/system/log-diagnosis.html">日志诊断</a>」复制日志反馈。</li></ul></article>
     </main>
     <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../start/quickstart.html"><span>上一页</span>5 分钟上手</a><a class="pager-next" href="../start/ui.html"><span>下一页</span>界面与导航</a></nav>
     <footer class="page-foot">
-      <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
+      <div class="foot-meta">开发人员 151shi123（123） · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/pages.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
@@ -481,7 +585,7 @@
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#require">系统要求</a><a href="#install">安装与覆盖</a><a href="#gate">更新闸门</a><a href="#version">版本号</a><a href="#chain">和其他功能一起用</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#require">系统要求</a><a href="#install">安装与覆盖</a><a href="#gate">更新闸门</a><a href="#version">版本号</a><a href="#first-run">第一次启动会发生什么</a><a href="#howto-update">更新提示与覆盖安装</a><a href="#install-fail">安装失败与解析包错误</a><a href="#uninstall">卸载与清理</a><a href="#faq-install">安装与更新小问答</a><a href="#quick-check">安装与更新速查</a><a href="#chain">和其他功能一起用</a></details>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

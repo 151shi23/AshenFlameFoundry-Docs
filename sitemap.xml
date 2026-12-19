@@ -9,7 +9,6 @@
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/probe.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/probe-result.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/permissions.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-shizuku.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/storage.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-find-save.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/flow-model.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -22,11 +21,6 @@
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-plaza.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-blender.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-slow-download.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-github-access.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-install-fail.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-update.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-find-files.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-free-space.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/glossary.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/start/faq.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/errors/index.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -111,20 +105,14 @@
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/publish-resource.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/resource-schema.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/submit-site.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/release.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/build-env.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/signing.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/local-feature.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/jobcenter-dev.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/kits.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/ui-theme.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/advanced/jobcenter-dev.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/overview.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/quickstart.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/reference.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/manifest.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/publish.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/host-script.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/theme.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -139,7 +127,5 @@
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/troubleshoot.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/contribute/index.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/contribute/guide.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/contribute/style.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/contribute/credits.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://151shi23.github.io/AshenFlameFoundry-Docs/contribute/contact.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>

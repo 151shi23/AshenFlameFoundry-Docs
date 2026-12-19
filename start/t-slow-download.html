@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>下载慢 / 下载失败怎么办 · AshenFlame Foundry 文档</title>
-<meta name="description" content="安装包、更新、资源广场、开源商店与 Blender 环境下载慢或被限次时的具体做法：镜像链接、多线程下载器、校验大小与 SHA256。">
+<title>下载慢与 GitHub 访问不了 · AshenFlame Foundry 文档</title>
+<meta name="description" content="安装包与更新下载慢、资源广场限次、Blender 大文件、开源商店限流、在线工具站内下载的处理；GitHub 打不开时用镜像 / 改 DNS / jsDelivr，以及哪些功能不受影响。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-slow-download.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
-<meta property="og:title" content="下载慢 / 下载失败怎么办">
-<meta property="og:description" content="安装包、更新、资源广场、开源商店与 Blender 环境下载慢或被限次时的具体做法：镜像链接、多线程下载器、校验大小与 SHA256。">
+<meta property="og:title" content="下载慢与 GitHub 访问不了">
+<meta property="og:description" content="安装包与更新下载慢、资源广场限次、Blender 大文件、开源商店限流、在线工具站内下载的处理；GitHub 打不开时用镜像 / 改 DNS / jsDelivr，以及哪些功能不受影响。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-slow-download.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "下载慢 / 下载失败怎么办", "description": "安装包、更新、资源广场、开源商店与 Blender 环境下载慢或被限次时的具体做法：镜像链接、多线程下载器、校验大小与 SHA256。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-slow-download.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "基础", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/base/index.html"}, {"@type": "ListItem", "position": 3, "name": "教程", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/index.html"}, {"@type": "ListItem", "position": 4, "name": "常见麻烦 · 下载与安装", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/index.html#start-trouble-install"}, {"@type": "ListItem", "position": 5, "name": "下载慢 / 下载失败", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-slow-download.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "下载慢与 GitHub 访问不了", "description": "安装包与更新下载慢、资源广场限次、Blender 大文件、开源商店限流、在线工具站内下载的处理；GitHub 打不开时用镜像 / 改 DNS / jsDelivr，以及哪些功能不受影响。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-slow-download.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "基础", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/base/index.html"}, {"@type": "ListItem", "position": 3, "name": "教程", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/index.html"}, {"@type": "ListItem", "position": 4, "name": "常见麻烦", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/index.html#start-trouble"}, {"@type": "ListItem", "position": 5, "name": "下载慢与 GitHub 访问不了", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/start/t-slow-download.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -43,20 +43,25 @@
   <a class="icon-btn" href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.35.95.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
   <button class="icon-btn" type="button" data-theme-toggle aria-label="切换深浅色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
 </header>
+<div class="ticker" aria-label="开发与致谢名单">
+  <div class="ticker-track"><span class="ticker-item">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span></div>
+</div>
+
+
 <div class="backdrop" data-nav-toggle></div>
 <div class="layout">
   <aside class="sidebar" id="sidebar" aria-label="文档目录">
     <nav class="nav" aria-label="文档导航">
 <details class="nav-sec has-active" data-nav-key="sec:base" open>
 <summary class="nav-sec-sum"><a class="nav-sec-link" href="../base/index.html">基础</a><span class="nav-count">4 组</span></summary>
-<details class="nav-group has-active" data-nav-key="grp:base/start" open><summary><span class="sg-title">教程</span><span class="nav-count">27 篇</span></summary>
+<details class="nav-group has-active" data-nav-key="grp:base/start" open><summary><span class="sg-title">教程</span><span class="nav-count">21 篇</span></summary>
 <div class="nav-group-body">
 <details class="nav-subgroup" data-nav-key="sub:base/start/start-guide">
 <summary class="nav-sub">入门</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../start/what-is.html">这是什么</a>
 <a class="nav-link nav-leaf" href="../start/quickstart.html">5 分钟上手</a>
-<a class="nav-link nav-leaf" href="../start/install.html">安装与更新</a>
+<a class="nav-link nav-leaf" href="../start/install.html">安装、更新与卸载</a>
 <a class="nav-link nav-leaf" href="../start/ui.html">界面与导航</a>
 <a class="nav-link nav-leaf" href="../start/probe.html">识别当前功能并看教程</a>
 <a class="nav-link nav-leaf" href="../start/probe-result.html">识别结果 · 对应教程</a>
@@ -64,8 +69,7 @@
 <details class="nav-subgroup" data-nav-key="sub:base/start/start-setup">
 <summary class="nav-sub">配置</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../start/permissions.html">权限与 Shizuku</a>
-<a class="nav-link nav-leaf" href="../start/t-shizuku.html">Shizuku 从零安装</a>
+<a class="nav-link nav-leaf" href="../start/permissions.html">权限、Shizuku 与兼容性</a>
 <a class="nav-link nav-leaf" href="../start/storage.html">数据与文件位置</a>
 <a class="nav-link nav-leaf" href="../start/t-find-save.html">存档目录怎么选</a>
 </div></details>
@@ -90,19 +94,10 @@
 <a class="nav-link nav-leaf" href="../start/t-plaza.html">资源广场：找资源到用上</a>
 <a class="nav-link nav-leaf" href="../start/t-blender.html">Blender 渲染入门</a>
 </div></details>
-<details class="nav-subgroup has-active" data-nav-key="sub:base/start/start-trouble-install" open>
-<summary class="nav-sub">常见麻烦 · 下载与安装</summary>
+<details class="nav-subgroup has-active" data-nav-key="sub:base/start/start-trouble" open>
+<summary class="nav-sub">常见麻烦</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf is-active" href="../start/t-slow-download.html">下载慢 / 下载失败</a>
-<a class="nav-link nav-leaf" href="../start/t-github-access.html">GitHub 访问不了</a>
-<a class="nav-link nav-leaf" href="../start/t-install-fail.html">安装失败与解析包错误</a>
-<a class="nav-link nav-leaf" href="../start/t-update.html">更新提示与覆盖安装</a>
-</div></details>
-<details class="nav-subgroup" data-nav-key="sub:base/start/start-trouble-file">
-<summary class="nav-sub">常见麻烦 · 文件与空间</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../start/t-find-files.html">找不到导出的文件</a>
-<a class="nav-link nav-leaf" href="../start/t-free-space.html">手机空间不足怎么清</a>
+<a class="nav-link nav-leaf is-active" href="../start/t-slow-download.html">下载慢与 GitHub 访问不了</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:base/start/start-help">
 <summary class="nav-sub">词典与问答</summary>
@@ -317,49 +312,28 @@
 <summary class="nav-sec-sum"><a class="nav-sec-link" href="../dev/index.html">开发</a><span class="nav-count">4 组</span></summary>
 <details class="nav-group" data-nav-key="grp:dev/collect"><summary><span class="sg-title">资源与收录</span></summary>
 <div class="nav-group-body">
-<details class="nav-subgroup" data-nav-key="sub:dev/collect/collect-plaza">
-<summary class="nav-sub">资源广场</summary>
+<details class="nav-subgroup" data-nav-key="sub:dev/collect/collect">
+<summary class="nav-sub">投稿与收录</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/publish-resource.html">上架资源（投稿流程）</a>
+<a class="nav-link nav-leaf" href="../advanced/publish-resource.html">上架资源与推荐收录</a>
 <a class="nav-link nav-leaf" href="../advanced/resource-schema.html">资源条目与协议字段</a>
-</div></details>
-<details class="nav-subgroup" data-nav-key="sub:dev/collect/collect-site">
-<summary class="nav-sub">在线网站</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/submit-site.html">推荐收录在线网站</a>
 </div></details>
 </div></details>
 <details class="nav-group" data-nav-key="grp:dev/release"><summary><span class="sg-title">发版</span></summary>
 <div class="nav-group-body">
-<details class="nav-subgroup" data-nav-key="sub:dev/release/release-flow">
-<summary class="nav-sub">发布</summary>
+<details class="nav-subgroup" data-nav-key="sub:dev/release/release-all">
+<summary class="nav-sub">构建、签名与发布</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/release.html">版本发布流程</a>
-</div></details>
-<details class="nav-subgroup" data-nav-key="sub:dev/release/release-build">
-<summary class="nav-sub">构建与签名</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/build-env.html">构建环境与编译</a>
-<a class="nav-link nav-leaf" href="../advanced/signing.html">签名与证书管理</a>
+<a class="nav-link nav-leaf" href="../advanced/release.html">构建、签名与发布</a>
 </div></details>
 </div></details>
 <details class="nav-group" data-nav-key="grp:dev/devdev"><summary><span class="sg-title">二次开发</span></summary>
 <div class="nav-group-body">
-<details class="nav-subgroup" data-nav-key="sub:dev/devdev/dev-feature">
-<summary class="nav-sub">本地功能</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/local-feature.html">新增 / 下架本地功能</a>
-</div></details>
-<details class="nav-subgroup" data-nav-key="sub:dev/devdev/dev-kit">
-<summary class="nav-sub">任务与 Kit</summary>
-<div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/jobcenter-dev.html">接入任务中心</a>
-<a class="nav-link nav-leaf" href="../advanced/kits.html">统一层 Kit</a>
-</div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/devdev/dev-ui">
-<summary class="nav-sub">界面</summary>
+<summary class="nav-sub">界面与入口</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../advanced/ui-theme.html">界面与主题令牌</a>
+<a class="nav-link nav-leaf" href="../advanced/ui-theme.html">界面主题令牌与新增本地功能</a>
+<a class="nav-link nav-leaf" href="../advanced/jobcenter-dev.html">接入任务中心与统一层 Kit</a>
 </div></details>
 </div></details>
 <details class="nav-group" data-nav-key="grp:dev/plugin"><summary><span class="sg-title">插件开发</span></summary>
@@ -372,10 +346,9 @@
 <a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-pkg">
-<summary class="nav-sub">清单与包</summary>
+<summary class="nav-sub">清单与打包</summary>
 <div class="nav-subgroup-body">
-<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单与包结构</a>
-<a class="nav-link nav-leaf" href="../plugin/publish.html">打包与发布</a>
+<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单、目录与打包发布</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-web">
 <summary class="nav-sub">网页与能力</summary>
@@ -407,33 +380,30 @@
 <summary class="nav-sec-sum"><a class="nav-sec-link" href="../contribute/index.html">贡献</a><span class="nav-count">2 组</span></summary>
 <details class="nav-group" data-nav-key="grp:contribute/doc"><summary><span class="sg-title">文档贡献</span></summary>
 <div class="nav-group-body">
-<a class="nav-link" href="../contribute/guide.html">贡献指南</a>
-<a class="nav-link" href="../contribute/style.html">写作规范</a>
+<a class="nav-link" href="../contribute/guide.html">贡献指南与写作规范</a>
 </div></details>
 <details class="nav-group" data-nav-key="grp:contribute/project"><summary><span class="sg-title">关于项目</span></summary>
 <div class="nav-group-body">
-<a class="nav-link" href="../contribute/credits.html">署名与许可</a>
-<a class="nav-link" href="../contribute/contact.html">联系与反馈</a>
+<a class="nav-link" href="../contribute/credits.html">署名、许可与联系反馈</a>
 </div></details>
 </details>
 </nav>
     <div class="side-cta">
       <div class="side-cta-title">参与改进</div>
       <a href="../contribute/guide.html">贡献指南</a>
-      <a href="../contribute/contact.html">联系与反馈</a>
+      <a href="../contribute/credits.html#contact">联系与反馈</a>
       <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener">修改此界面</a>
       <a href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener">GitHub 仓库</a>
     </div>
   </aside>
   <div class="content-col">
     <main class="content" id="content">
-<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../base/index.html">基础</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../start/index.html">教程</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../start/index.html#start-trouble-install">常见麻烦 · 下载与安装</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">下载慢 / 下载失败</span></nav>
+<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../base/index.html">基础</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../start/index.html">教程</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../start/index.html#start-trouble">常见麻烦</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">下载慢与 GitHub 访问不了</span></nav>
 <article class="doc">
-<h1>下载慢 / 下载失败怎么办</h1>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#apk">安装包 / 更新下载慢（最常见）</a><a href="#why">为什么这几步有用</a><a href="#plaza">资源广场：被限次怎么办</a><a href="#big">Blender 环境等大文件</a><a href="#store">开源商店 / GitHub 文件</a><a href="#site">在线工具站内下载</a><a href="#still">试完还不行</a><a href="#chain">和其他功能一起用</a></div></details>
-<p class="lead">先看你下的是哪一类。90% 的情况是「安装包 / 更新」走 GitHub 直链被限速——下面第一条就给完整的镜像链接，照着复制粘贴即可。</p>
-
-<div class="plain-talk"><span class="pt-k">说人话</span><p>装包放在 GitHub 上，国内直连经常慢到断。这一页不只告诉你「换网络」：直接给你能点的镜像链接、能粘贴的下载器用法，以及下完怎么确认文件是完整的。</p></div>
+<h1>下载慢与 GitHub 访问不了</h1>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#apk">一、安装包 / 更新下载慢（最常见）</a><a href="#why">为什么这几步有用</a><a href="#plaza">二、资源广场：下载慢 / 被限次</a><a href="#big">三、Blender 环境等大文件</a><a href="#store">四、开源商店 / GitHub 文件</a><a href="#site">五、在线工具站内下载</a><a href="#still">六、试完还不行</a><a href="#github">GitHub 访问不了怎么办</a><a href="#dl-faq">下载与 GitHub 常见误区</a><a href="#chain">和其他功能一起用</a></div></details>
+<p class="lead">先看你下的是哪一类：安装包 / 更新 / 资源广场 / 大文件，还是浏览器里 GitHub 打不开。90% 的情况是「安装包 / 更新」走 GitHub 直链被限速——下面第一条就给完整的镜像链接，照着复制粘贴即可；GitHub 打不开的处理在页面后半。</p>
+<div class="plain-talk"><span class="pt-k">说人话</span><p>90% 的下载慢是安装包走了 GitHub 直链被限速；换成镜像链接或用多线程下载器即可。GitHub 打不开也不影响离线功能和启动。</p></div>
 <h2 id="apk">一、安装包 / 更新下载慢（最常见）</h2>
 <p>更新弹窗里的「前往下载更新」会用系统浏览器打开 GitHub 直链。直连慢时，把链接换成镜像地址，或者用多线程下载器抓镜像地址。</p>
 <h3>1. 直接复制下面的链接（以 5.61 为例）</h3>
@@ -446,7 +416,7 @@
 
 <h3>2. 用镜像链接下载</h3>
 <ol class="steps">
-  <li><strong>长按复制「镜像 1」的整段链接</strong>，粘到手机浏览器地址栏打开。能直接下就开始下；浏览器打不开页面时，看 <a href="../start/t-github-access.html">GitHub 访问不了</a>。</li>
+  <li><strong>长按复制「镜像 1」的整段链接</strong>，粘到手机浏览器地址栏打开。能直接下就开始下；浏览器打不开页面时，看 <a href="../start/t-slow-download.html#github">GitHub 访问不了</a>。</li>
   <li><strong>浏览器单线程慢 → 换下载器</strong>装一个支持多线程与断点续传的下载器（ADM、1DM、迅雷等），新建下载 → 粘贴镜像 1 的链接 → 线程数调到 8～16。</li>
   <li><strong>断了不用从头来</strong>镜像支持断点续传（HTTP Range），下载器里点「继续」会从断点接着下；浏览器下载失败则删掉重新开始。</li>
   <li><strong>下完核对大小</strong>文件应约 <b>209 MB</b>。偏小就是没下完，删掉重下。</li>
@@ -460,9 +430,9 @@
 <tbody>
 <tr><td>浏览器里进度一直是 0 / 几 KB 每秒</td><td>换成镜像 1 的链接；或把链接交给多线程下载器</td></tr>
 <tr><td>下到一半断了</td><td>下载器里点继续（断点续传）；浏览器则重下镜像 1</td></tr>
-<tr><td>下完提示「解析包错误」</td><td>看大小是否 209 MB；偏小删掉重下。仍不行见 <a href="../start/t-install-fail.html">安装失败</a></td></tr>
+<tr><td>下完提示「解析包错误」</td><td>看大小是否 209 MB；偏小删掉重下。仍不行见 <a href="../start/install.html#install-fail">安装失败</a></td></tr>
 <tr><td>镜像 1 也慢</td><td>换镜像 2；或切 Wi‑Fi / 流量后再试；隔几分钟重试</td></tr>
-<tr><td>手机空间不够</td><td>先清出 1 GB 以上空间（见 <a href="../start/t-free-space.html">空间不足</a>），安装包 + 解压安装约需 500 MB</td></tr>
+<tr><td>手机空间不够</td><td>先清出 1 GB 以上空间（见 <a href="../start/storage.html#freespace">空间不足</a>），安装包 + 解压安装约需 500 MB</td></tr>
 </tbody>
 </table></div></div>
 
@@ -514,20 +484,78 @@
   <li>也不要装来路不明的「加速器」「破解工具」；不要因为更新下载失败就卸载重装（会清掉应用数据）。</li>
 </ul>
 
+<h2 id="github">GitHub 访问不了怎么办</h2>
+<p class="lead-inner">打不开 GitHub 不影响离线功能，也不影响应用启动。真正需要处理的只有两件事：下载安装包、在浏览器里看 GitHub 页面。</p>
+
+<h3 id="gh-what">先确认：哪件事做不了</h3>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>你想做的事</th><th>要处理吗</th><th>直接这样做</th></tr></thead>
+<tbody>
+<tr><td>下载 / 更新安装包</td><td><b>要</b></td><td>用镜像链接下载，见本页上面「一、安装包 / 更新下载慢」</td></tr>
+<tr><td>看更新说明、公告</td><td>不用</td><td>应用内照常显示；失败时用缓存或仓库里的静态配置兜底</td></tr>
+<tr><td>逛资源广场</td><td>不用</td><td>目录有镜像与快照兜底，下载会自动在直连和镜像间切换</td></tr>
+<tr><td>开源商店</td><td>偶尔</td><td>接口限流时换网络；或在浏览器打开项目 Releases 页下载</td></tr>
+<tr><td>投稿资源、推荐网站、提 Issue</td><td>不用</td><td>直接发邮件到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a></td></tr>
+</tbody>
+</table></div></div>
+
+<h3 id="gh-browser">二、浏览器打不开 GitHub 页面</h3>
+<ol class="steps">
+  <li><strong>换网络</strong>Wi‑Fi 和流量互换试一次，很多地区换一个就能打开。</li>
+  <li><strong>重置网络</strong>开飞行模式 10 秒再关；或换一个浏览器。</li>
+  <li><strong>改私人 DNS（可选）</strong>系统设置 → 网络和互联网 → 私人 DNS，填 <code>dns.alidns.com</code> 或 <code>dot.pub</code>；不行改回「自动」。（Android 9 以上才有，路径各品牌略有差异。）</li>
+  <li><strong>用镜像打开网页</strong>在地址前加 <code>https://gh-proxy.com/</code>，例如 <code>https://gh-proxy.com/https://github.com/151shi23/AshenFlameFoundry</code>。</li>
+  <li><strong>仓库里的文本文件</strong>用 jsDelivr，例如 <code>https://cdn.jsdelivr.net/gh/151shi23/AshenFlameFoundry@main/policy.json</code>（只适合仓库文件，Release 附件不能用）。</li>
+</ol>
+
+<h3 id="gh-affect">三、哪些功能不受影响</h3>
+<ul>
+  <li>启动时的更新检查：会依次尝试 GitHub 接口、仓库 policy.json 和镜像，全部失败按放行处理，照常进。</li>
+  <li>公告、更新说明：失败时用上次缓存。</li>
+  <li>资源广场：有镜像地址与上一份完整快照兜底。</li>
+  <li>所有离线功能：导出、转换、建模、预览、修图、剪辑、本地播放器等，完全不需要 GitHub。</li>
+</ul>
+
+<h3 id="gh-dont">四、不要做的事</h3>
+<ul>
+  <li>不要安装来路不明的「加速器」「破解工具」。</li>
+  <li>不要为了访问 GitHub 关闭系统安全校验或改 hosts（需要 root，很快失效）。</li>
+  <li>不要因为更新检查失败就卸载重装——检查失败会自动放行，应用照常能用。</li>
+</ul>
+
+<h3 id="gh-still">五、还是不行</h3>
+<ul>
+  <li>把「你要打开哪个链接、什么提示、截图」发到 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a>。</li>
+  <li>到 <a href="https://www.douyin.com/search/32811719925" target="_blank" rel="noopener">抖音主页</a> 看开发进度与新版本演示，也可以直接留言。</li>
+</ul>
+
+<h2 id="dl-faq">下载与 GitHub 常见误区</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>说法</th><th>实际</th></tr></thead>
+<tbody>
+<tr><td>「换 Wi-Fi 或流量就能重置资源广场次数」</td><td>没用：计数按「同一设备」和「同一公网 IP」各算一份，窗口到了自动恢复</td></tr>
+<tr><td>「GitHub 打不开就是手机坏了」</td><td>不是：离线功能完全不受影响，启动时更新检查失败也会放行</td></tr>
+<tr><td>「jsDelivr 能下 Release 附件」</td><td>不能：jsDelivr 只适合仓库里的文本文件（如 <code>policy.json</code>）</td></tr>
+<tr><td>「下载失败就卸载重装」</td><td>不要：卸载会清掉私有目录与任务历史；先换链接 / 换网络重试</td></tr>
+<tr><td>「用加速器 / 改 hosts 更快」</td><td>不建议：来路不明的加速器有风险；改 hosts 需 root 且很快失效</td></tr>
+</tbody>
+</table></div>
+
+
 <h2 id="chain">和其他功能一起用</h2>
-<ul class="chain-list"><li><b>下载完接着用</b>：安装包覆盖安装后，按「<a href="quickstart.html">5 分钟上手</a>」跑一次导出，确认环境正常。</li><li><b>资源广场限次</b>：资源广场的下载与预览是分开计数的（默认每 60 分钟 3 次 / 10 次），规则见「<a href="t-plaza.html">资源广场：找资源到用上</a>」。</li><li><b>失败反馈</b>：看「<a href="../local/system/log-diagnosis.html">日志诊断</a>」取日志，或到「<a href="../errors/network.html">网络与在线功能报错</a>」按现象查。</li></ul></article>
+<ul class="chain-list"><li><b>下载完接着用</b>：安装包覆盖安装后，按「<a href="quickstart.html">5 分钟上手</a>」跑一次导出，确认环境正常。</li><li><b>资源广场限次</b>：资源广场的下载与预览是分开计数的（默认每 60 分钟 3 次 / 10 次），规则见「<a href="t-plaza.html">资源广场：找资源到用上</a>」。</li><li><b>失败反馈</b>：看「<a href="../local/system/log-diagnosis.html">日志诊断</a>」取日志，或到「<a href="../errors/network.html">网络与在线功能报错</a>」按现象查。</li><li><b>离线功能照常用</b>：导出、转换、建模、修图、剪辑、本地播放器都不依赖 GitHub；只有下载安装包与在线目录需要换线路。</li><li><b>下载走镜像</b>：安装包镜像直链在「<a href="t-slow-download.html">下载慢 / 下载失败</a>」里，能点、能复制。</li><li><b>投稿不用 GitHub</b>：投稿资源、推荐网站直接发邮件，见「<a href="../advanced/publish-resource.html">上架资源</a>」与「<a href="../advanced/publish-resource.html#site">推荐收录在线网站</a>」。</li></ul></article>
     </main>
-    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../start/t-blender.html"><span>上一页</span>Blender 渲染入门</a><a class="pager-next" href="../start/t-github-access.html"><span>下一页</span>GitHub 访问不了</a></nav>
+    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../start/t-blender.html"><span>上一页</span>Blender 渲染入门</a><a class="pager-next" href="../start/glossary.html"><span>下一页</span>术语表</a></nav>
     <footer class="page-foot">
-      <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
+      <div class="foot-meta">开发人员 151shi123（123） · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/pages.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E4%B8%8B%E8%BD%BD%E6%85%A2%20/%20%E4%B8%8B%E8%BD%BD%E5%A4%B1%E8%B4%A5%E6%80%8E%E4%B9%88%E5%8A%9E&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/start/t-slow-download.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E4%B8%8B%E8%BD%BD%E6%85%A2%E4%B8%8E%20GitHub%20%E8%AE%BF%E9%97%AE%E4%B8%8D%E4%BA%86&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/start/t-slow-download.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#apk">安装包 / 更新下载慢（最常见）</a><a href="#why">为什么这几步有用</a><a href="#plaza">资源广场：被限次怎么办</a><a href="#big">Blender 环境等大文件</a><a href="#store">开源商店 / GitHub 文件</a><a href="#site">在线工具站内下载</a><a href="#still">试完还不行</a><a href="#chain">和其他功能一起用</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#apk">一、安装包 / 更新下载慢（最常见）</a><a href="#why">为什么这几步有用</a><a href="#plaza">二、资源广场：下载慢 / 被限次</a><a href="#big">三、Blender 环境等大文件</a><a href="#store">四、开源商店 / GitHub 文件</a><a href="#site">五、在线工具站内下载</a><a href="#still">六、试完还不行</a><a href="#github">GitHub 访问不了怎么办</a><a href="#dl-faq">下载与 GitHub 常见误区</a><a href="#chain">和其他功能一起用</a></details>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

@@ -41,10 +41,12 @@ FEATURED = {
 }
 
 CONTRIBUTORS = [
-    ("151shi23", "主开发", "个人移植开发工具，不属于任何团队与组织；移植（桌面版 Mineways → 安卓）与全部实现均由开发者本人主导。", "https://github.com/151shi23"),
-    ("AshenFlame·赤犹", "贡献者 · 测试", "测试反馈：找出导出选项失效、3D 预览、0 方块、玻璃漏导、维度错误、选择器三态等多个问题并给出可复现现象与日志。", "https://github.com/151shi23/AshenFlameFoundry"),
-    ("AshenFlame·ZERO寂零", "贡献者 · 策划与新功能建议", "功能取舍与优先级、方向提案；不少工具入口与改进建议最初来自他的提案。", "https://github.com/ZEROJILING"),
-    ("WINDQI", "贡献者 · 界面与主题", "浅色主题、Google Sans 字体、设计令牌与连续曲率圆角（PR #1）。", "https://github.com/151shi23/AshenFlameFoundry/pulls"),
+    ("151shi123（123）", "开发人员", "个人移植开发工具，不属于任何团队与组织；移植（桌面版 Mineways → 安卓）与全部实现均由开发者本人主导。", "https://github.com/151shi23"),
+    ("WINDQI2380570091", "贡献人员 · 界面与主题", "浅色主题、Google Sans 字体、设计令牌与连续曲率圆角（PR #1）。", "https://github.com/151shi23/AshenFlameFoundry/pulls"),
+    ("ZERO寂零", "贡献人员 · 策划与新功能建议", "功能取舍与优先级、方向提案；不少工具入口与改进建议最初来自他的提案。", "https://github.com/ZEROJILING"),
+    ("赤犹", "贡献人员 · 测试", "测试反馈：找出导出选项失效、3D 预览、0 方块、玻璃漏导、维度错误、选择器三态等多个问题并给出可复现现象与日志。", "https://github.com/151shi23/AshenFlameFoundry"),
+    ("犟去", "特别感谢", "感谢在反馈、测试与建议上的帮助。", ""),
+    ("天雨", "特别感谢", "感谢在反馈、测试与建议上的帮助。", ""),
 ]
 
 # ── 主题图标（线性，24 网格） ──────────────────────────────────────
@@ -565,6 +567,11 @@ def page_shell(rel_path, title, desc, body, toc=None, active="", jsonld=None, ed
   <a class="icon-btn" href="{REPO_URL}" target="_blank" rel="noopener" aria-label="GitHub 仓库">{ICON['github']}</a>
   <button class="icon-btn" type="button" data-theme-toggle aria-label="切换深浅色">{ICON['theme']}</button>
 </header>
+<div class="ticker" aria-label="开发与致谢名单">
+  <div class="ticker-track"><span class="ticker-item">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span></div>
+</div>
+
+
 <div class="backdrop" data-nav-toggle></div>
 <div class="layout">
   <aside class="sidebar" id="sidebar" aria-label="文档目录">
@@ -572,7 +579,7 @@ def page_shell(rel_path, title, desc, body, toc=None, active="", jsonld=None, ed
     <div class="side-cta">
       <div class="side-cta-title">参与改进</div>
       <a href="{prefix}contribute/guide.html">贡献指南</a>
-      <a href="{prefix}contribute/contact.html">联系与反馈</a>
+      <a href="{prefix}contribute/credits.html#contact">联系与反馈</a>
       <a href="{REPO_URL}/edit/main/assets/style.css" target="_blank" rel="noopener">修改此界面</a>
       <a href="{REPO_URL}" target="_blank" rel="noopener">GitHub 仓库</a>
     </div>
@@ -583,7 +590,7 @@ def page_shell(rel_path, title, desc, body, toc=None, active="", jsonld=None, ed
     </main>
     {prev_next_html(active, prefix)}
     <footer class="page-foot">
-      <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> · <a href="{prefix}contribute/credits.html">署名与许可</a></div>
+      <div class="foot-meta">开发人员 151shi123（123） · 联系 <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> · <a href="{prefix}contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
         <a href="{edit_url}" target="_blank" rel="noopener">{ICON['edit']}修改此页</a>
         <a href="{REPO_URL}/edit/main/assets/style.css" target="_blank" rel="noopener">{ICON['edit']}修改此界面</a>
@@ -654,20 +661,20 @@ def build_home():
             ("术语表", "不认识的词在这里查", "start/glossary.html"),
         ]),
         ("遇到问题", [
-            ("下载慢 / 下载失败", "换网络、镜像与断点续传", "start/t-slow-download.html"),
-            ("GitHub 访问不了", "浏览器打不开、下载不了怎么办", "start/t-github-access.html"),
-            ("安装失败", "解析包错误、签名冲突与系统拦截", "start/t-install-fail.html"),
-            ("找不到导出的文件", "三步定位与产物位置速查", "start/t-find-files.html"),
-            ("常见问题", "第一次用最常问的十个问题", "start/faq.html"),
-            ("联系与反馈", "邮箱、反馈模板与响应说明", "contribute/contact.html"),
+            ("下载慢与 GitHub 访问不了", "换网络、镜像链接与断点续传", "start/t-slow-download.html"),
+            ("安装、更新与卸载", "设备要求、更新弹窗、解析包错误与卸载清理", "start/install.html"),
+            ("数据与文件位置", "找不到导出的文件、空间不足怎么清", "start/storage.html"),
+            ("权限、Shizuku 与兼容性", "每个权限用在哪、Shizuku 怎么装", "start/permissions.html"),
+            ("常见问题", "第一次用最常问的问题", "start/faq.html"),
+            ("联系与反馈", "邮箱、反馈模板与响应说明", "contribute/credits.html#contact"),
         ]),
         ("资源与开发", [
-            ("上架资源", "把地图、模型、材质投稿到资源广场", "advanced/publish-resource.html"),
-            ("推荐收录网站", "把你觉得好用的站点推荐过来", "advanced/submit-site.html"),
-            ("新增本地功能", "开发者一条声明接入新功能", "advanced/local-feature.html"),
-            ("版本发布流程", "从改版本号到发 Release", "advanced/release.html"),
-            ("界面与主题令牌", "配色、圆角与皮肤怎么改", "advanced/ui-theme.html"),
+            ("上架资源与推荐收录", "投稿资源到资源广场、推荐在线网站", "advanced/publish-resource.html"),
+            ("构建、签名与发布", "构建环境、签名证书、出包核验与发 Release", "advanced/release.html"),
+            ("界面主题令牌与新增本地功能", "主题令牌、一条声明接入新功能", "advanced/ui-theme.html"),
+            ("接入任务中心与统一层 Kit", "耗时任务排队、提示/分享/存储统一层", "advanced/jobcenter-dev.html"),
             ("插件开发", "网页功能、站点、主题与安全边界", "plugin/overview.html"),
+            ("贡献指南与写作规范", "怎么改文档、写作规范与自检", "contribute/guide.html"),
         ]),
     ]
     quick_html = "".join(
@@ -685,7 +692,7 @@ def build_home():
     <div class="home-hero-text">
       <p class="eyebrow">官方文档 · {VERSION_LABEL}</p>
       <h1>AshenFlame Foundry 文档</h1>
-      <p class="lead"><span class="lead-wide">烬火工具箱的使用文档，分三大分类：<b>基础</b>（<b>教程</b>、<b>故障排查</b>、功能手册、在线工具）、<b>开发</b>（上架资源、发版、二次开发、插件开发）、<b>贡献</b>（改文档与联系）。教程是文档重点，按 8 个子分类组织。</span><span class="lead-narrow">烬火工具箱官方文档：教程、故障排查、功能手册与在线工具，按你要做的事分类。</span></p>
+      <p class="lead"><span class="lead-wide">烬火工具箱的使用文档，分三大分类：<b>基础</b>（<b>教程</b>、<b>故障排查</b>、功能手册、在线工具）、<b>开发</b>（上架资源、发版、二次开发、插件开发）、<b>贡献</b>（改文档与联系）。教程是文档重点，按入门 / 配置 / 核心教程 / 常见麻烦 / 词典与问答组织。</span><span class="lead-narrow">烬火工具箱官方文档：教程、故障排查、功能手册与在线工具，按你要做的事分类。</span></p>
     </div>
   </div>
   <div class="home-hero-actions">
@@ -717,7 +724,7 @@ def build_home():
 </section>
 
 <div class="home-note">
-  <p><b>联系与反馈</b>：<a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> · <a href="contribute/contact.html">反馈模板</a> · <a href="contribute/credits.html">署名与许可</a></p>
+  <p><b>联系与反馈</b>：<a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> · <a href="contribute/credits.html#contact">反馈模板</a> · <a href="contribute/credits.html">署名与许可</a></p>
   <p><b>给 AI 与爬虫</b>：每个页面都有独立 URL、结构化数据与 <code>meta description</code>，正文不依赖 JavaScript；另提供 <a href="llms.txt">llms.txt</a>、<a href="sitemap.xml">sitemap.xml</a> 与 <a href="search.json">search.json</a>。</p>
 </div>
 """
@@ -742,7 +749,7 @@ LANDING = {
     "dev": {
         "eyebrow": "开发",
         "title": "上架、发版与二次开发",
-        "lead": "面向资源作者、站长与维护者：把资源上架到资源广场、推荐网站被收录、新版本怎么发、新功能怎么接；插件开发已开放，可做网页功能、站点、主题与内容包。",
+        "lead": "面向资源作者、站长与维护者：把资源上架到资源广场、推荐网站被收录、新版本从构建签名到发 Release、新增本地功能与统一层 Kit；插件开发已开放，可做网页功能、站点、主题与节庆、内容包、注入、整页接管与管理钩子。",
         "cta": ("先看上架资源", "advanced/publish-resource.html"),
     },
     "contribute": {
@@ -1091,7 +1098,7 @@ def build_online():
   <li><b>说明</b>：站点内容与可用性由各站点自行维护，站点无法访问不影响离线功能。</li>
 </ul>
 <h2 id="submit">推荐收录</h2>
-<p>发现好用的站点？可以推荐给维护者，收录后会出现在这个列表里。需要准备什么、怎么推荐见 <a href="../advanced/submit-site.html">推荐收录在线网站</a>。</p>
+<p>发现好用的站点？可以推荐给维护者，收录后会出现在这个列表里。需要准备什么、怎么推荐见 <a href="../advanced/publish-resource.html#site">推荐收录在线网站</a>。</p>
 </article>
 """
     page_shell("online/index.html", "在线工具",
@@ -1178,7 +1185,7 @@ def build_errors():
 <article class="doc">
 <h1>报错排查</h1>
 <p class="lead">按你看到的现象点进去。每个分组里每一条都写清三件事：<b>怎么回事</b>、<b>照这样做的具体步骤</b>、<b>还不行走哪个渠道</b>。</p>
-<div class="callout"><b>不是报错，是常见麻烦？</b>下载慢 / GitHub 打不开 / 装不上 / 找不到文件：<a href="../start/t-slow-download.html">下载慢</a> · <a href="../start/t-github-access.html">GitHub 访问不了</a> · <a href="../start/t-install-fail.html">安装失败</a> · <a href="../start/t-find-files.html">找不到导出的文件</a>。</div>
+<div class="callout"><b>不是报错，是常见麻烦？</b>下载慢 / GitHub 打不开 / 装不上 / 找不到文件：<a href="../start/t-slow-download.html">下载慢</a> · <a href="../start/install.html#install-fail">安装失败与解析包错误</a> · <a href="../start/storage.html#find">找不到导出的文件</a> · <a href="../start/storage.html#freespace">空间不足怎么清</a>。</div>
 <div class="err-grid">{''.join(blocks)}</div>
 {HELP_CHANNELS}
 <h2 id="per-tool">按功能查报错</h2>
@@ -1328,12 +1335,12 @@ def build_indexes():
     lines = [
         f"# {SITE_NAME}",
         "",
-        "> AshenFlame Foundry（烬火工具箱）官方文档，分三大分类：基础（新手上路、实用教程、50 个本地功能、132 个在线工具、报错排查）、开发（上架资源、推荐收录网站、发版构建、二次开发、插件开发）、贡献（贡献指南、写作规范、署名与联系）。基于源码整理，静态 HTML 可直接抓取。",
+        "> AshenFlame Foundry（烬火工具箱）官方文档，分三大分类：基础（教程、故障排查、50 个本地功能、132 个在线工具）、开发（资源收录、构建签名与发布、二次开发、插件开发）、贡献（贡献指南与写作规范、署名许可与联系反馈）。基于源码整理，静态 HTML 可直接抓取。",
         "",
         f"- 站点：{SITE_URL}/",
         f"- 仓库：{REPO_URL}",
-        "- 主开发：151shi23（个人移植开发工具，不属于任何团队与组织）",
-        "- 贡献者：AshenFlame·赤犹、AshenFlame·ZERO寂零、WINDQI",
+        "- 开发人员：151shi123（123）（个人移植开发工具，不属于任何团队与组织）",
+        "- 贡献人员：WINDQI2380570091、ZERO寂零、赤犹；特别感谢：犟去、天雨",
         f"- 联系邮箱：{CONTACT_EMAIL}",
         "",
     ]
@@ -1387,16 +1394,15 @@ AshenFlame Foundry（烬火工具箱）官方文档站点。覆盖 {len(TOOLS)} 
 
 | 大分类 | 小分类 | 内容 |
 |---|---|---|
-| 基础 | 新手上路 | 这是什么、5 分钟上手、安装与更新、界面与导航、权限与 Shizuku、Shizuku 从零安装、文件位置、三条上手流程、术语表、常见问题 |
-| 基础 | 实用教程 | 下载慢、GitHub 访问不了、安装失败、更新提示、找不到文件、清空间、存档目录、模型打开 |
+| 基础 | 教程 | 入门（这是什么、5 分钟上手、安装更新与卸载、界面与导航、功能识别）、配置（权限与 Shizuku、数据与文件位置、存档目录）、核心教程（存档转模型、基岩转 Java、网易解密、模型与素材、资源与渲染）、常见麻烦（下载慢与 GitHub）、词典与问答（术语表、常见问题） |
+| 基础 | 故障排查 | {len(GLOBAL_ERRORS)} 个分组，按现象查原因与步骤 |
 | 基础 | 功能手册 | {len(TOOLS)} 个功能，{len(CATEGORIES)} 个小分类、{sum(len(v) for v in SUBS_BY_CAT.values())} 个子分类 |
 | 基础 | 在线工具 | {len(WEB_SITES)} 个站点，3 组 {len(WEB_CATS)} 类 |
-| 基础 | 报错排查 | {len(GLOBAL_ERRORS)} 个分组，按现象查原因 |
-| 开发 | 资源与收录 | 上架资源（投稿流程）、资源条目与协议字段、推荐收录在线网站 |
-| 开发 | 发版 | 版本发布流程、构建环境与编译、签名与证书管理 |
-| 开发 | 二次开发 | 新增 / 下架本地功能、接入任务中心、统一层 Kit、界面与主题令牌 |
-| 开发 | 插件开发 | 机制概览、5 分钟上手、全量参考、清单与包结构、打包发布、API 参考、宿主 JS 运行时（AFF）、主题包（含节庆与自绘背景）、内容包、页面注入、协议联动、原生界面改写与页签、原生插件与后台定时、蓝色大肥鱼实战、生命周期与权限、安全与审核规范、报错排查 + FAQ |
-| 贡献 | 文档贡献 / 关于项目 | 贡献指南、写作规范、署名与许可、联系与反馈 |
+| 开发 | 资源与收录 | 上架资源与推荐收录、资源条目与协议字段 |
+| 开发 | 发版 | 构建、签名与发布（版本号、更新说明、编译环境、证书管理、出包核验、Release） |
+| 开发 | 二次开发 | 界面主题令牌与新增本地功能、接入任务中心与统一层 Kit |
+| 开发 | 插件开发 | 机制概览、5 分钟上手、全量参考、清单目录与打包发布、API 参考、宿主 JS 运行时（AFF）、主题包（含节庆与自绘背景）、内容包、页面注入、协议联动、原生界面改写与页签、原生插件与后台定时、蓝色大肥鱼实战、生命周期与权限、安全与审核规范、报错排查 + FAQ |
+| 贡献 | 文档贡献 / 关于项目 | 贡献指南与写作规范、署名许可与联系反馈 |
 
 目录层级（大分类 → 小分类 → 子分类 → 页面）定义在 `structure.py`。
 
@@ -1415,8 +1421,9 @@ python -m http.server 8000
 
 ## 署名
 
-- 主开发：151shi23（个人移植开发工具，不属于任何团队与组织）
-- 贡献者：AshenFlame·赤犹（测试）、AshenFlame·ZERO寂零（策划与新功能建议）、WINDQI（界面与主题）
+- 开发人员：151shi123（123）（个人移植开发工具，不属于任何团队与组织）
+- 贡献人员：WINDQI2380570091（界面与主题）、ZERO寂零（策划与新功能建议）、赤犹（测试）
+- 特别感谢：犟去、天雨
 
 ## 许可
 
@@ -1522,6 +1529,35 @@ def build_redirects():
                                    "「后台任务、定时与事件钩子」已并入「原生插件开发指南」的「后台任务、定时与事件钩子」一节。"),
         "plugin/faq.html": ("plugin/troubleshoot.html#faq", "troubleshoot.html#faq",
                             "「插件开发 FAQ」已并入「报错与排查 + FAQ」的「常见问答」一节。"),
+        # ── 整站重排（44 篇主页面）：14 个偏薄/重叠页并入对应主页面
+        "start/t-update.html": ("start/install.html#howto-update", "install.html#howto-update",
+                                "「更新提示与覆盖安装」已并入「安装、更新与卸载」的「更新提示与覆盖安装」一节。"),
+        "start/t-install-fail.html": ("start/install.html#install-fail", "install.html#install-fail",
+                                      "「安装失败与解析包错误」已并入「安装、更新与卸载」的「安装失败与解析包错误」一节。"),
+        "start/t-shizuku.html": ("start/permissions.html#shizuku", "permissions.html#shizuku",
+                                 "「Shizuku 从零安装与授权」已并入「权限、Shizuku 与兼容性」的「Shizuku」一节。"),
+        "start/t-find-files.html": ("start/storage.html#find", "storage.html#find",
+                                    "「找不到导出的文件？」已并入「数据与文件位置」的「找不到导出的文件？」一节。"),
+        "start/t-free-space.html": ("start/storage.html#freespace", "storage.html#freespace",
+                                    "「手机空间不足怎么清理」已并入「数据与文件位置」的「手机空间不足怎么清理」一节。"),
+        "start/t-github-access.html": ("start/t-slow-download.html#github", "t-slow-download.html#github",
+                                       "「GitHub 访问不了怎么办」已并入「下载慢与 GitHub 访问不了」的「GitHub 访问不了怎么办」一节。"),
+        "advanced/submit-site.html": ("advanced/publish-resource.html#site", "publish-resource.html#site",
+                                      "「推荐收录在线网站」已并入「上架资源与推荐收录」的「推荐收录在线网站」一节。"),
+        "advanced/build-env.html": ("advanced/release.html#rel-env", "release.html#rel-env",
+                                    "「构建环境与编译」已并入「构建、签名与发布」的「构建环境与编译」一节。"),
+        "advanced/signing.html": ("advanced/release.html#rel-sign", "release.html#rel-sign",
+                                  "「签名与证书管理」已并入「构建、签名与发布」的「对齐与签名」一节。"),
+        "advanced/local-feature.html": ("advanced/ui-theme.html#local-feature", "ui-theme.html#local-feature",
+                                        "「新增 / 下架本地功能」已并入「界面主题令牌与新增本地功能」的「新增 / 下架本地功能」一节。"),
+        "advanced/kits.html": ("advanced/jobcenter-dev.html#kit", "jobcenter-dev.html#kit",
+                               "「统一层 Kit」已并入「接入任务中心与统一层 Kit」的「统一层 Kit」一节。"),
+        "contribute/style.html": ("contribute/guide.html#style", "guide.html#style",
+                                  "「写作规范」已并入「贡献指南与写作规范」的「写作规范」一节。"),
+        "contribute/contact.html": ("contribute/credits.html#contact", "credits.html#contact",
+                                    "「联系与反馈」已并入「署名、许可与联系反馈」的「联系与反馈」一节。"),
+        "plugin/publish.html": ("plugin/manifest.html#publish", "manifest.html#publish",
+                                "「打包与发布」已并入「插件清单、目录与打包发布」的「打包与发布」一节。"),
     }
     for old, (target, href, note) in merged.items():
         out = ROOT / old

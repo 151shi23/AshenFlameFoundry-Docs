@@ -99,6 +99,8 @@ START_SUBS = [
         ("5 分钟上手", "start/quickstart.html"),
         ("安装与更新", "start/install.html"),
         ("界面与导航", "start/ui.html"),
+        ("识别当前功能并看教程", "start/probe.html"),
+        ("识别结果 · 对应教程", "start/probe-result.html"),
     ]),
     ("start-setup", "配置", "权限、Shizuku、文件位置、存档目录，一次配好", [
         ("权限与 Shizuku", "start/permissions.html"),

@@ -5897,3 +5897,100 @@ PAGES["plugin/extend.html"] = {
 </table></div>
 """,
 }
+
+
+# ───────────────────────────────────────────── 识别当前功能并看教程（协议探测）
+
+PAGES["start/probe.html"] = {
+    "title": "识别当前功能并看教程",
+    "desc": "在浏览器里点一下，识别 App 当前停留的功能页并跳到对应教程；未运行或不在目标页时静默提示。",
+    "plain": "这是文档站与 App 联动的入口页：点按钮尝试唤起 App，App 自检当前功能页，满足条件才跳回文档显示对应教程。",
+    "toc": [("how", "怎么用"), ("how-it-works", "怎么判断"), ("limits", "限制")],
+    "html": """
+<p class="lead">在 App 里打开某个功能（例如「存档转模型」）后切到这个页面，点下面的按钮，文档会自动识别你停在哪一页并打开对应教程。</p>
+
+<div class="callout">
+  <b>需要先做两件事</b>：① 安装并启用「教程识别探针」插件；② 在 App 里打开你要看的功能页，再切回浏览器。没做到就不回调，页面会给出提示。
+</div>
+
+<p id="probe-status" class="lead">准备就绪。点下面的按钮开始识别。</p>
+<p><button class="btn primary" type="button" id="probe-btn">识别当前功能并看教程</button>
+<a class="btn" href="../start/what-is.html">直接看「这是什么」</a></p>
+
+<script>
+(function () {
+  var PLUGIN = 'com.aff.tutorial.probe';
+  var CALLBACK = 'https://151shi23.github.io/AshenFlameFoundry-Docs/start/probe-result.html';
+  var SCHEME = 'affprobe://probe?plugin=' + encodeURIComponent(PLUGIN)
+             + '&cb=' + encodeURIComponent(CALLBACK);
+  var status = document.getElementById('probe-status');
+  var btn = document.getElementById('probe-btn');
+  var kick = Date.now();
+  window.addEventListener('pageshow', function () {
+    // 回调页跳转前，这里先给出等待提示；8 秒内 App 没回调就报未检测到
+    setTimeout(function () {
+      if (Date.now() - kick < 9000 && document.visibilityState === 'visible') {
+        status.textContent = '未检测到运行中的功能：请确认 App 在后台、已启用探针插件，并停留在目标功能页。';
+      }
+    }, 8000);
+  });
+  btn.addEventListener('click', function () {
+    status.textContent = '正在唤起 App 自检…';
+    kick = Date.now();
+    window.location.href = SCHEME;
+  });
+})();
+</script>
+
+<h2 id="how-it-works">怎么判断</h2>
+<p>网页不能直接读 App 状态。按钮唤起 App 的透明探测页，插件脚本检查「App 是否存活、最后停留的功能页」，只有满足条件才带功能标识跳回回调页；否则静默结束。回调域名白名单由插件清单声明，宿主不认识任何具体功能。</p>
+
+<h2 id="limits">限制</h2>
+<ul>
+  <li>App 没运行时不会回调，可能短暂拉起进程后立刻退出（无界面）。</li>
+  <li>微信 / QQ 内置浏览器通常拦截自定义协议，请点右上角用系统浏览器打开。</li>
+  <li>后台进程被系统杀掉后状态丢失，再点不生效。</li>
+</ul>
+""",
+}
+
+PAGES["start/probe-result.html"] = {
+    "title": "识别结果 · 对应教程",
+    "desc": "App 自检通过后跳回的回调页：读取功能标识，展示对应教程入口。",
+    "plain": "这是协议探测的回调页，只有 App 确认当前停留在目标功能页时才会打开。",
+    "toc": [("result", "识别结果"), ("more", "没有识别到")],
+    "html": """
+<p class="lead" id="result-line">正在读取识别结果…</p>
+<div id="result-box"></div>
+
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var ok = params.get('ok') === '1';
+  var feature = params.get('feature') || '';
+  var MAP = {
+    'ExportActivity': ['存档转模型', 'flow-model.html'],
+    'MainActivity': ['工具箱首页', 'what-is.html'],
+    'SkinActivity': ['界面与主题', '../advanced/ui-theme.html'],
+    'PluginCenterActivity': ['插件中心', '../plugin/overview.html']
+  };
+  var line = document.getElementById('result-line');
+  var box = document.getElementById('result-box');
+  if (!ok || !MAP[feature]) {
+    line.textContent = '这次没有识别到可用的功能页。';
+    box.innerHTML = '<p>请确认 App 在后台、已启用探针插件，并停留在目标功能页，然后重新点击首页的识别按钮。</p>'
+                  + '<p><a class="btn" href="probe.html">返回重试</a></p>';
+    return;
+  }
+  var name = MAP[feature][0], href = MAP[feature][1];
+  line.textContent = '已识别当前功能：' + name;
+  box.innerHTML = '<div class="callout"><b>当前停留在「' + name + '」</b><br>下面是对应的教程，照着做即可。</div>'
+                + '<p><a class="btn primary" href="' + href + '">打开「' + name + '」教程</a>'
+                + '<a class="btn" href="probe.html">换一个功能</a></p>';
+})();
+</script>
+
+<h2 id="more">没有识别到？</h2>
+<p>回到 <a href="probe.html">识别页</a> 重试；如果一直不生效，检查探针插件是否启用、App 是否还在后台运行，以及是否用了系统浏览器。</p>
+""",
+}

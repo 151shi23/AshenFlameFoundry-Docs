@@ -21,6 +21,8 @@
 - [5 分钟上手](https://151shi23.github.io/AshenFlameFoundry-Docs/start/quickstart.html): 从安装到完成第一个任务：选设备、安装、认界面、跑通一次导出，以及遇到问题怎么查。
 - [安装与更新](https://151shi23.github.io/AshenFlameFoundry-Docs/start/install.html): AshenFlame Foundry 的系统要求、覆盖安装、更新闸门规则与版本号说明。
 - [界面与导航](https://151shi23.github.io/AshenFlameFoundry-Docs/start/ui.html): AshenFlame Foundry 的首页页签、搜索、关于页二级菜单、入口规则与主题。
+- [识别当前功能并看教程](https://151shi23.github.io/AshenFlameFoundry-Docs/start/probe.html): 在浏览器里点一下，识别 App 当前停留的功能页并跳到对应教程；未运行或不在目标页时静默提示。
+- [识别结果 · 对应教程](https://151shi23.github.io/AshenFlameFoundry-Docs/start/probe-result.html): App 自检通过后跳回的回调页：读取功能标识，展示对应教程入口。
 
 #### 配置 — 权限、Shizuku、文件位置、存档目录，一次配好
 - [权限与 Shizuku](https://151shi23.github.io/AshenFlameFoundry-Docs/start/permissions.html): AshenFlame Foundry 需要哪些权限、用在哪里，以及 Shizuku 的安装与授权方式。

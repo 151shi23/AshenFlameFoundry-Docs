@@ -691,6 +691,7 @@ def build_home():
   <div class="home-hero-actions">
     <a class="btn primary" href="start/what-is.html">我是新手，从这里开始</a>
     <a class="btn" href="local/index.html">按功能查找</a>
+    <a class="btn" href="start/probe.html">识别当前功能并看教程</a>
   </div>
   <ul class="home-stats">
     <li><b>{len(TOOLS)}</b><span>本机功能</span></li>

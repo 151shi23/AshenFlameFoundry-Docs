@@ -370,6 +370,7 @@
 <a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
 <a class="nav-link nav-leaf" href="../plugin/extend.html">扩展能力总览（对标 Blockbench）</a>
 <a class="nav-link nav-leaf is-active" href="../plugin/quickstart.html">5 分钟做一个插件</a>
+<a class="nav-link nav-leaf" href="../plugin/bluefish.html">实战：蓝色大肥鱼全解</a>
 <a class="nav-link nav-leaf" href="../plugin/sample.html">示例插件逐行讲</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-pkg">
@@ -437,7 +438,7 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-start">开始</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">5 分钟做一个插件</span></nav>
 <article class="doc">
 <h1>5 分钟做一个插件</h1>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#need">开始前准备</a><a href="#dir">第 1 步：建目录</a><a href="#manifest">第 2 步：写 manifest.json</a><a href="#page">第 3 步：写入口页</a><a href="#zip">第 4 步：打包 zip</a><a href="#install">第 5 步：导入手机验证</a><a href="#more">继续加站点 / 主题 / 内容包</a><a href="#next">下一步</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#need">开始前准备</a><a href="#dir">第 1 步：建目录</a><a href="#manifest">第 2 步：写 manifest.json</a><a href="#page">第 3 步：写入口页</a><a href="#zip">第 4 步：打包 zip</a><a href="#install">第 5 步：导入手机验证</a><a href="#more">继续加：界面 / 主题 / 设置 / 导出</a><a href="#next">下一步</a></div></details>
 <p class="lead">目标：做一个「便签」插件——能保存文字、弹出宿主提示、复制到剪贴板、并把内容存成下载目录里的文件。全程只用到 HTML + JavaScript。</p>
 
 <div class="plain-talk"><span class="pt-k">说人话</span><p>做一个插件就是建一个文件夹：放一个说明文件 manifest.json，再放一个网页文件 index.html。把文件夹压成 zip，传到手机从插件中心导入，首页就多出你的工具。</p></div>
@@ -558,8 +559,15 @@ python -c "import zipfile,os; z=zipfile.ZipFile('../my-note-plugin.zip','w',zipf
   <li>导出文件应出现在 <code>Download/MinewaysMobile/插件/我的便签/notes/</code>。</li>
 </ol>
 
-<h2 id="more">继续加站点 / 主题 / 内容包</h2>
+<h2 id="more">继续加：界面 / 主题 / 设置 / 导出</h2>
 <ul>
+  <li><b>改宿主界面</b>：manifest 的 <code>contributes.ui</code> 一条规则就能改任意页面的文字 / 颜色 / 尺寸，或在控件旁插新按钮：
+    <code>{ "page": "*", "find": { "text": "工具箱" }, "set": { "text": "我的工具箱" } }</code>；
+    插入控件用 <code>"add": { "text": "我的按钮", "click": "url:https://example.com" }</code>。见 <a href="native-ui.html">原生界面改写</a>。</li>
+  <li><b>宿主脚本（AFF）</b>：manifest 写 <code>"script": "main.js"</code>，脚本里 <code>AFF.on('export_after', fn)</code> 订阅事件、<code>AFF.registerService(name, fn)</code> 注册服务、<code>AFF.provide(point, id, title, desc)</code> 插条目。见 <a href="host-script.html">宿主 JS 运行时</a>。</li>
+  <li><b>设置页加项目</b>：manifest 写 <code>"settings": [{ "key": "glow", "title": "发光描边", "type": "switch", "default": true }]</code>，设置页「插件设置」里就出现开关；脚本用 <code>AFF.getSetting('glow','true')</code> 读值。见 <a href="host-script.html#settings">设置项</a>。</li>
+  <li><b>主题自绘背景</b>：主题 JSON 写 <code>"backdrop": "themes/backdrop.html"</code>，用 CSS / Canvas / SVG 画背景与动画，盖在所有页面最上层且不挡触摸。见 <a href="theme.html#backdrop">主题自绘</a>。</li>
+  <li><b>导出过程切入</b>：脚本里 <code>AFF.on('export_grid', fn)</code> 用 <code>AFF.readFile / writeFile</code> 改 OBJ / MTL，<code>AFF.on('export_texture', fn)</code> 用 <code>AFF.writeBase64</code> 覆盖贴图，<code>AFF.on('export_options', fn)</code> 返回 <code>{opts}</code> 改写内核选项。见 <a href="host-script.html#export">导出过程切入</a>。</li>
   <li><b>站点</b>：已经写在 <code>contributes.sites</code>，首页「在线工具」里能看到；<code>cat</code> 不填默认 <code>w_sinc</code>。</li>
   <li><b>主题包</b>：放 <code>themes/seed.json</code>，在 manifest 加 <code>"theme": {"file":"themes/seed.json","name":"我的主题"}</code>，导入后在插件中心选它，整个应用界面跟着变。字段见 <a href="theme.html">主题包规范</a>。</li>
   <li><b>内容包</b>：放 <code>data/notes.json</code>，manifest 里写 <code>"content":[{"key":"notes","title":"便签模板","file":"data/notes.json"}]</code>，页面里用 <code>pluginAssetRead('data/notes.json')</code> 读出来。见 <a href="content.html">内容包与插件数据</a>。</li>
@@ -569,12 +577,13 @@ python -c "import zipfile,os; z=zipfile.ZipFile('../my-note-plugin.zip','w',zipf
 <h2 id="next">下一步</h2>
 <ul>
   <li>把示例插件从头看一遍：<a href="sample.html">示例插件逐行讲</a>。</li>
+  <li>想一次看满全部扩展点：<a href="bluefish.html">实战：蓝色大肥鱼全解</a>（主题令牌 + Canvas 自绘 + 设置项 + 导出切入 + 插槽 + 服务）。</li>
   <li>要调宿主更多能力：<a href="cookbook.html">能力实战手册</a>；完整方法表：<a href="api.html">插件 API 参考</a>。</li>
   <li>要写原生代码（dex / so）：<a href="native.html">原生插件开发指南</a>。</li>
 </ul>
 </article>
     </main>
-    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/extend.html"><span>上一页</span>扩展能力总览（对标 Blockbench）</a><a class="pager-next" href="../plugin/sample.html"><span>下一页</span>示例插件逐行讲</a></nav>
+    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/extend.html"><span>上一页</span>扩展能力总览（对标 Blockbench）</a><a class="pager-next" href="../plugin/bluefish.html"><span>下一页</span>实战：蓝色大肥鱼全解</a></nav>
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
@@ -584,7 +593,7 @@ python -c "import zipfile,os; z=zipfile.ZipFile('../my-note-plugin.zip','w',zipf
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#need">开始前准备</a><a href="#dir">第 1 步：建目录</a><a href="#manifest">第 2 步：写 manifest.json</a><a href="#page">第 3 步：写入口页</a><a href="#zip">第 4 步：打包 zip</a><a href="#install">第 5 步：导入手机验证</a><a href="#more">继续加站点 / 主题 / 内容包</a><a href="#next">下一步</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#need">开始前准备</a><a href="#dir">第 1 步：建目录</a><a href="#manifest">第 2 步：写 manifest.json</a><a href="#page">第 3 步：写入口页</a><a href="#zip">第 4 步：打包 zip</a><a href="#install">第 5 步：导入手机验证</a><a href="#more">继续加：界面 / 主题 / 设置 / 导出</a><a href="#next">下一步</a></details>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

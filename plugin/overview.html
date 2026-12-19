@@ -370,6 +370,7 @@
 <a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
 <a class="nav-link nav-leaf" href="../plugin/extend.html">扩展能力总览（对标 Blockbench）</a>
 <a class="nav-link nav-leaf" href="../plugin/quickstart.html">5 分钟做一个插件</a>
+<a class="nav-link nav-leaf" href="../plugin/bluefish.html">实战：蓝色大肥鱼全解</a>
 <a class="nav-link nav-leaf" href="../plugin/sample.html">示例插件逐行讲</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-pkg">
@@ -481,8 +482,12 @@
 <tr><td>原生代码</td><td>任意 dex + so（JNI/OpenCV/FFmpeg/自研引擎），独立进程，AIDL 调用，单次 300 秒</td></tr>
 <tr><td>后台与定时</td><td>任务中心提交（进度/结果/取消/通知）；定时任务最小 15 分钟，开机自动重排；启动事件 <code>event:app_start</code></td></tr>
 <tr><td>注入宿主页面</td><td>CSS/JS 注入插件页 + 全部 16 个内置 WebView 宿主页（在线工具、Blockbench、OpenCut、皮肤工作室、粒子、蓝图等）</td></tr>
-<tr><td>改宿主外观</td><td>主题包全局覆盖：色板、圆角、间距、字体、字号、玻璃、卡片样式、图标着色</td></tr>
+<tr><td>改宿主外观</td><td>主题包全局覆盖：色板、圆角、间距、字体、字号、玻璃、卡片样式、图标着色；<b>主题自绘背景</b>（HTML / JS / Canvas 动画）</td></tr>
+<tr><td>改宿主原生界面</td><td><code>contributes.ui</code>：任意页面任意控件改 16 种属性、换图、悬浮贴图、<b>控件旁插入新控件</b>（<code>add</code>）、绑定点击动作</td></tr>
+<tr><td>改宿主设置页</td><td><code>contributes.settings</code> / <code>AFF.defineSetting</code>：设置页「插件设置」分组出现开关 / 选项 / 输入框 / 按钮</td></tr>
 <tr><td>改宿主条目</td><td><code>overrides</code> 覆盖标题与描述（云控优先级更高）</td></tr>
+<tr><td>扩展点插槽</td><td><code>slot:home.bottom</code> / <code>slot:about.bottom</code> / <code>slot:settings.extra</code> / <code>slot:global.bottom</code> / <code>slot:&lt;Activity&gt;.bottom</code></td></tr>
+<tr><td>事件、服务与导出切入</td><td><code>AFF.on</code> 订阅 <code>app_start</code> / <code>export_before</code> / <code>export_after</code>；同步切入 <code>export_options</code> / <code>export_grid</code> / <code>export_texture</code> 改写选项、OBJ/MTL 与贴图；<code>AFF.registerService</code> 注册服务</td></tr>
 <tr><td>联动宿主功能</td><td><code>hostTools()</code> 查询宿主可用功能；<code>openTool(key, extras)</code> 直接打开并传参</td></tr>
 <tr><td>插件互调</td><td><code>callPlugin(id, method, args)</code> 经宿主中转调用其它插件原生入口</td></tr>
 <tr><td>自由数据与文件</td><td>插件专属数据目录可建子目录、读写、列目录、删除（64MB/文件）；SAF 选文件 64MB；写公共下载目录（含子目录）64MB</td></tr>
@@ -507,7 +512,7 @@
 
 <h2 id="start">从哪开始</h2>
 <ul>
-  <li>第一次写插件先看 <a href="quickstart.html">5 分钟做一个插件</a>，再对照 <a href="sample.html">示例插件逐行讲</a>。</li>
+  <li>第一次写插件先看 <a href="quickstart.html">5 分钟做一个插件</a>，再对照 <a href="sample.html">示例插件逐行讲</a> 与 <a href="bluefish.html">实战：蓝色大肥鱼全解</a>。</li>
   <li>照着 <a href="manifest.html">插件清单规范</a> 写 <code>manifest.json</code>；目录规则见 <a href="package.html">目录结构与文件引用</a>。</li>
   <li>能力接口见 <a href="api.html">插件 API 参考</a>；生命周期与权限见 <a href="lifecycle.html">生命周期与权限</a>。</li>
   <li>打包和导入见 <a href="publish.html">打包与发布</a>；示例包在仓库的 <code>plugin-sample/</code>，成品 zip 在 <code>产物/plugin-sample-fourinone.zip</code>。</li>

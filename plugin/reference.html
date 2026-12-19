@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>全量参考：参数 · API · 事件 · AshenFlame Foundry 文档</title>
-<meta name="description" content="一页查全：manifest 字段、contributes 字段、插槽、事件、宿主 JS 运行时 AFF API、原生 v2 接口与错误码。">
+<meta name="description" content="一页查全：manifest 16 字段、contributes 字段、ui 规则、settings 项、backdrop 字段、插槽、事件、AFF 18 个 API、原生 v2 接口与错误码。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/reference.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="全量参考：参数 · API · 事件">
-<meta property="og:description" content="一页查全：manifest 字段、contributes 字段、插槽、事件、宿主 JS 运行时 AFF API、原生 v2 接口与错误码。">
+<meta property="og:description" content="一页查全：manifest 16 字段、contributes 字段、ui 规则、settings 项、backdrop 字段、插槽、事件、AFF 18 个 API、原生 v2 接口与错误码。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/reference.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "全量参考：参数 · API · 事件", "description": "一页查全：manifest 字段、contributes 字段、插槽、事件、宿主 JS 运行时 AFF API、原生 v2 接口与错误码。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/reference.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "开始", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-start"}, {"@type": "ListItem", "position": 5, "name": "全量参考：参数 · API · 事件", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/reference.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "全量参考：参数 · API · 事件", "description": "一页查全：manifest 16 字段、contributes 字段、ui 规则、settings 项、backdrop 字段、插槽、事件、AFF 18 个 API、原生 v2 接口与错误码。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/reference.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "开始", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-start"}, {"@type": "ListItem", "position": 5, "name": "全量参考：参数 · API · 事件", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/reference.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -370,6 +370,7 @@
 <a class="nav-link nav-leaf is-active" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
 <a class="nav-link nav-leaf" href="../plugin/extend.html">扩展能力总览（对标 Blockbench）</a>
 <a class="nav-link nav-leaf" href="../plugin/quickstart.html">5 分钟做一个插件</a>
+<a class="nav-link nav-leaf" href="../plugin/bluefish.html">实战：蓝色大肥鱼全解</a>
 <a class="nav-link nav-leaf" href="../plugin/sample.html">示例插件逐行讲</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-pkg">
@@ -437,8 +438,8 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-start">开始</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">全量参考：参数 · API · 事件</span></nav>
 <article class="doc">
 <h1>全量参考：参数 · API · 事件</h1>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#manifest">manifest 字段</a><a href="#contributes">contributes 字段</a><a href="#slots">插槽列表</a><a href="#events">事件列表</a><a href="#aff">宿主 JS 运行时 AFF</a><a href="#native">原生 v2 接口</a><a href="#codes">错误码</a></div></details>
-<p class="lead">写插件时查这一页就够了。字段表给类型、必填、默认值；API 给签名、参数、返回与示例。</p>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#manifest">manifest 字段</a><a href="#contributes">contributes 字段</a><a href="#ui">ui 规则字段</a><a href="#settings">settings 项字段</a><a href="#backdrop">自绘背景字段</a><a href="#slots">插槽列表</a><a href="#events">事件列表</a><a href="#aff">宿主 JS 运行时 AFF</a><a href="#native">原生 v2 接口</a><a href="#codes">错误码</a></div></details>
+<p class="lead">写插件时查这一页就够了。字段表给类型、必填、默认值；API 给签名、参数、返回与示例；每一项都对应宿主已实现的能力。</p>
 
 <div class="plain-talk"><span class="pt-k">说人话</span><p>写插件时要查的都在这一页：字段、插槽、事件、API、错误码。</p></div>
 <h2 id="manifest">manifest 字段</h2>
@@ -466,20 +467,61 @@
 
 <h2 id="contributes">contributes 字段</h2>
 <div class="table-wrap"><div class="table-wrap"><table>
-<thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+<thead><tr><th>字段</th><th>类型</th><th>说明</th><th>详见</th></tr></thead>
 <tbody>
-<tr><td><code>tools</code></td><td>array</td><td>网页工具卡：<code>{key,title,desc}</code></td></tr>
-<tr><td><code>sites</code></td><td>array</td><td>收录站点：<code>{title,desc,url,cat}</code></td></tr>
-<tr><td><code>theme</code></td><td>object</td><td>主题包：<code>{file,name}</code>；主题文件可写 <code>"script":"theme.js"</code> 用 JS 计算令牌</td></tr>
-<tr><td><code>content</code></td><td>array</td><td>内容包：<code>[{key,title,file}]</code></td></tr>
-<tr><td><code>inject</code></td><td>array</td><td>页面注入：<code>[{pages[],css,js}]</code></td></tr>
-<tr><td><code>ui</code></td><td>array</td><td>原生界面改写：<code>[{page,find,set,icon,image}]</code>，见 <a href="native-ui.html">原生界面改写</a></td></tr>
-<tr><td><code>icons</code></td><td>object</td><td>按功能标题换首页图标：<code>{"标题":"images/x.png"}</code></td></tr>
-<tr><td><code>tabs</code></td><td>array</td><td>底部导航页签：<code>[{title,page,icon}]</code>，最多 4 个</td></tr>
-<tr><td><code>slots</code></td><td>array</td><td><b>扩展点插槽条目</b>：<code>[{point,id,title,desc,action,url}]</code></td></tr>
-<tr><td><code>overrides</code></td><td>array</td><td>覆盖内置/插件条目标题与描述（云控优先）</td></tr>
+<tr><td><code>tools</code></td><td>array</td><td>网页工具卡：<code>{key,title,desc}</code></td><td>—</td></tr>
+<tr><td><code>sites</code></td><td>array</td><td>收录站点：<code>{title,desc,url,cat}</code></td><td>—</td></tr>
+<tr><td><code>theme</code></td><td>object</td><td>主题包：<code>{file,name}</code>；主题文件可写 <code>"script":"theme.js"</code> 与 <code>"backdrop":"themes/bg.html"</code></td><td><a href="theme.html">主题包</a></td></tr>
+<tr><td><code>settings</code></td><td>array</td><td><b>设置页插件项</b>：<code>[{key,title,desc,type,default,options,service}]</code>，见下</td><td><a href="host-script.html#settings">设置项</a></td></tr>
+<tr><td><code>content</code></td><td>array</td><td>内容包：<code>[{key,title,file}]</code></td><td><a href="content.html">内容包</a></td></tr>
+<tr><td><code>inject</code></td><td>array</td><td>页面注入：<code>[{pages[],css,js}]</code></td><td><a href="inject.html">页面注入</a></td></tr>
+<tr><td><code>ui</code></td><td>array</td><td><b>原生界面改写</b>：<code>[{page,find,set,icon,image,add}]</code>，见下</td><td><a href="native-ui.html">原生界面改写</a></td></tr>
+<tr><td><code>icons</code></td><td>object</td><td>按功能标题换首页图标：<code>{"标题":"images/x.png"}</code></td><td><a href="native-ui.html#icons">图标</a></td></tr>
+<tr><td><code>tabs</code></td><td>array</td><td>底部导航页签：<code>[{title,page,icon}]</code>，最多 4 个</td><td><a href="native-ui.html#tabs">页签</a></td></tr>
+<tr><td><code>slots</code></td><td>array</td><td><b>扩展点插槽条目</b>：<code>[{point,id,title,desc,action,url}]</code></td><td><a href="#slots">插槽列表</a></td></tr>
+<tr><td><code>overrides</code></td><td>array</td><td>覆盖内置/插件条目标题与描述（云控优先）</td><td>—</td></tr>
 </tbody>
 </table></div></div>
+
+<h2 id="ui">contributes.ui 规则字段</h2>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>page</code></td><td>string</td><td><code>"*"</code> 全部页面；Activity 简单类名（<code>MainActivity</code> / <code>ExportActivity</code>）；或别名 <code>main / export / local-player / music / plaza / fourd / opencut / brand-scrub</code></td></tr>
+<tr><td><code>find</code></td><td>object</td><td>定位命中控件，四选一：<code>tag</code>（前缀匹配 <code>slot:xxx</code>）、<code>text</code>（TextView 文字包含）、<code>id</code>（资源名）、<code>cls</code>（类名包含）</td></tr>
+<tr><td><code>set</code></td><td>object</td><td>改已有属性：<code>text / textColor / textSize / bgColor / corner / visible / enabled / alpha / tint / width / height / padding / rotation / scale / elevation / click</code></td></tr>
+<tr><td><code>icon</code></td><td>string</td><td>把命中的 ImageView 换成插件目录里的图片</td></tr>
+<tr><td><code>image</code></td><td>object</td><td>悬浮贴图：<code>{src,x,y,w,h,gravity}</code>；<code>gravity</code> 如 <code>top|start</code> / <code>center</code> / <code>bottom|end</code></td></tr>
+<tr><td><code>add</code></td><td>object / array</td><td><b>在命中控件旁插入新控件</b>：<code>{text,textSize,textColor,bgColor,corner,padding,bold,where,click}</code>；<code>where</code> = <code>append</code>（容器末尾）/ <code>prepend</code>（容器开头）/ <code>before</code> / <code>after</code>（默认：容器 append，普通控件 after）</td></tr>
+</tbody>
+</table></div></div>
+<p><code>click</code> 三种取值：<code>url:https://…</code>（打开网址）、<code>service:&lt;服务名&gt;</code>（调用插件服务）、<code>close</code>（关闭当前页面）。同一规则每次页面 resume 都会套用，插入的控件按规则哈希去重，不会重复叠加。</p>
+
+<h2 id="settings">contributes.settings 项字段</h2>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>字段</th><th>类型</th><th>必填</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>key</code></td><td>string</td><td>是</td><td>插件内唯一，值存在 <code>aff_plugin_settings</code> 的 <code>&lt;pluginId&gt;.&lt;key&gt;</code></td></tr>
+<tr><td><code>title</code></td><td>string</td><td>否</td><td>设置页显示标题，默认用 key</td></tr>
+<tr><td><code>desc</code></td><td>string</td><td>否</td><td>标题下的一行说明</td></tr>
+<tr><td><code>type</code></td><td>string</td><td>否</td><td><code>switch</code>（默认）/ <code>choice</code> / <code>text</code> / <code>button</code> / <code>info</code></td></tr>
+<tr><td><code>default</code></td><td>bool / string</td><td>否</td><td>默认值；switch 默认 <code>false</code></td></tr>
+<tr><td><code>options</code></td><td>array</td><td>否</td><td>choice 专用：<code>["a","b"]</code> 或 <code>[{"value":"a","label":"甲"}]</code></td></tr>
+<tr><td><code>service</code></td><td>string</td><td>否</td><td>button 专用：点击时调用的服务名</td></tr>
+</tbody>
+</table></div></div>
+<p>同样可以用 <code>AFF.defineSetting(def)</code> 在脚本里动态登记（支持单个对象或数组）。</p>
+
+<h2 id="backdrop">主题自绘背景字段</h2>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>backdrop</code></td><td>string</td><td>相对插件根目录的 <code>.html</code> 或 <code>.js</code>；HTML 自己写完整页面，JS 由宿主套一层空白页（<code>html,body</code> 透明、<code>overflow:hidden</code>）后执行</td></tr>
+<tr><td><code>backdropOpacity</code></td><td>0–1</td><td>整层不透明度，默认 1</td></tr>
+<tr><td><code>script</code></td><td>string</td><td>JS 主题：<code>AFF.themeTokens()</code> 返回值里也可以带 <code>backdrop</code> / <code>backdropOpacity</code></td></tr>
+</tbody>
+</table></div></div>
+<p>绘制层上下文里的 <code>AFF</code>：<code>dark</code>（bool）、<code>tokens</code>（{accent,background,surface,textPrimary,textSecondary,radius,gap,name,pluginId}）、<code>setting(key, def)</code>、<code>log(msg)</code>、<code>toast(msg)</code>、<code>onResize(fn)</code>。详见 <a href="theme.html#backdrop">主题自绘</a>。</p>
 
 <h2 id="slots">插槽列表</h2>
 <div class="table-wrap"><div class="table-wrap"><table>
@@ -487,41 +529,51 @@
 <tbody>
 <tr><td><code>slot:home.bottom</code></td><td>首页</td><td>最后一个分组「插件扩展」</td></tr>
 <tr><td><code>slot:about.bottom</code></td><td>关于页</td><td>底部「插件扩展」区块</td></tr>
-<tr><td><code>slot:global.bottom</code></td><td><b>所有 Activity</b></td><td>任意页面底部的插件条目条（自动挂载，不用页面改代码）</td></tr>
-<tr><td><code>slot:&lt;Activity简单类名&gt;.bottom</code></td><td>指定页面</td><td>如 <code>slot:ExportActivity.bottom</code>，只在该页面底部出现</td></tr>
+<tr><td><code>slot:settings.extra</code></td><td>设置页（个性化 / 界面与主题）</td><td>「插件设置」分组里的入口按钮行（点开打开 url 或调服务）</td></tr>
 <tr><td><code>slot:global.bottom</code></td><td><b>所有 Activity</b></td><td>任意页面底部的插件条目条（自动挂载，不用页面改代码）</td></tr>
 <tr><td><code>slot:&lt;Activity简单类名&gt;.bottom</code></td><td>指定页面</td><td>如 <code>slot:ExportActivity.bottom</code>，只在该页面底部出现</td></tr>
 </tbody>
 </table></div></div>
-<p>登记方式：清单 <code>contributes.slots</code>，或 JS <code>AFF.provide(point, id, title, desc)</code>，或原生 <code>onProvideSlots()</code> 返回 JSON 数组。</p>
+<p>登记方式：清单 <code>contributes.slots</code>，或 JS <code>AFF.provide(point, id, title, desc)</code>，或原生 <code>onProvideSlots()</code> 返回 JSON 数组。条目字段：<code>{point,id,title,desc,action,url}</code>；<code>action</code> 可写 <code>open:page</code> / <code>url:&lt;地址&gt;</code> / <code>service:&lt;服务名&gt;</code>。</p>
 
 <h2 id="events">事件列表</h2>
 <div class="table-wrap"><div class="table-wrap"><table>
-<thead><tr><th>事件</th><th>触发时机</th><th>payload</th></tr></thead>
+<thead><tr><th>事件</th><th>类型</th><th>触发时机</th><th>payload</th></tr></thead>
 <tbody>
-<tr><td><code>app_start</code></td><td>应用启动后</td><td><code>""</code></td></tr>
-<tr><td><code>export_before</code></td><td>点「开始导出」时</td><td><code>{"dir":"/path/to/world"}</code></td></tr>
-<tr><td><code>export_before</code></td><td>点「开始导出」时</td><td><code>{"dir":"/path/to/world"}</code></td></tr>
-<tr><td><code>export_after</code></td><td>导出完成后</td><td><code>{"ok":bool,"report":"...","zip":"..."}</code></td></tr>
+<tr><td><code>app_start</code></td><td>异步</td><td>应用启动后</td><td><code>""</code></td></tr>
+<tr><td><code>export_before</code></td><td>异步</td><td>点「开始导出」时</td><td><code>{"dir":"/path/to/world"}</code></td></tr>
+<tr><td><code>export_options</code></td><td>同步</td><td>内核启动前，可返回 <code>{opts}</code> 覆盖选项</td><td><code>{"opts":"...","dir":"...","min":[x,y,z],"max":[x,y,z]}</code></td></tr>
+<tr><td><code>export_grid</code></td><td>同步</td><td>核心导出后、打包前，可改写 OBJ/MTL</td><td><code>{"dir","obj","mtl","tex","ok","min","max"}</code></td></tr>
+<tr><td><code>export_texture</code></td><td>同步</td><td>与 export_grid 同时机，可覆盖贴图</td><td>同上</td></tr>
+<tr><td><code>export_after</code></td><td>异步</td><td>导出完成、ZIP 发布后</td><td><code>{"ok":bool,"report":"...","zip":"..."}</code></td></tr>
 </tbody>
 </table></div></div>
+<p>同步事件按插件顺序串行执行（单插件单次 5 秒超时），返回值会被宿主收集：<code>{changed, report}</code> 写进导出报告，<code>{opts}</code> 覆盖选项串。</p>
 
 <h2 id="aff">宿主 JS 运行时 AFF</h2>
 <div class="table-wrap"><div class="table-wrap"><table>
 <thead><tr><th>API</th><th>参数</th><th>返回</th><th>示例</th></tr></thead>
 <tbody>
-<tr><td><code>AFF.on(ev, fn)</code></td><td><code>ev:string, fn:(payload)=&gt;void</code></td><td>—</td><td><code>AFF.on('export_after', fn)</code></td></tr>
+<tr><td><code>AFF.on(ev, fn)</code></td><td><code>ev:string, fn:(payload)=&gt;void|object</code></td><td>—</td><td><code>AFF.on('export_after', fn)</code></td></tr>
 <tr><td><code>AFF.off(ev)</code></td><td><code>ev:string</code></td><td>—</td><td><code>AFF.off('app_start')</code></td></tr>
+<tr><td><code>AFF.log(msg)</code></td><td>string</td><td>—</td><td><code>AFF.log('hi')</code></td></tr>
+<tr><td><code>AFF.toast(msg)</code></td><td>string</td><td>—</td><td><code>AFF.toast('已保存')</code></td></tr>
+<tr><td><code>AFF.info()</code></td><td>—</td><td><code>{ok,id,name,version}</code></td><td><code>AFF.info().version</code></td></tr>
+<tr><td><code>AFF.theme()</code></td><td>—</td><td><code>{dark:boolean}</code></td><td><code>var dark = AFF.theme().dark</code></td></tr>
 <tr><td><code>AFF.provide(point,id,title,desc)</code></td><td>四个 string</td><td>—</td><td><code>AFF.provide('slot:about.bottom','x','标题','说明')</code></td></tr>
 <tr><td><code>AFF.registerService(name, fn)</code></td><td><code>name:string, fn:(args)=&gt;string</code></td><td>—</td><td><code>AFF.registerService('p.greet', fn)</code></td></tr>
 <tr><td><code>AFF.callService(name, args)</code></td><td>两个 string</td><td>JSON 字符串</td><td><code>JSON.parse(AFF.callService('p.greet','a'))</code></td></tr>
-<tr><td><code>AFF.theme()</code></td><td>—</td><td><code>{dark:boolean}</code></td><td><code>var dark = AFF.theme().dark</code></td></tr>
-<tr><td><code>AFF.info()</code></td><td>—</td><td><code>{id,name,version}</code></td><td><code>AFF.info().version</code></td></tr>
-<tr><td><code>AFF.log(msg)</code></td><td>string</td><td>—</td><td><code>AFF.log('hi')</code></td></tr>
-<tr><td><code>AFF.toast(msg)</code></td><td>string</td><td>—</td><td><code>AFF.toast('已保存')</code></td></tr>
+<tr><td><code>AFF.defineSetting(def)</code></td><td>对象或对象数组</td><td>—</td><td><code>AFF.defineSetting({key:'hud',type:'switch'})</code></td></tr>
+<tr><td><code>AFF.getSetting(key, def)</code></td><td>两个 string</td><td>string</td><td><code>AFF.getSetting('hud','true')</code></td></tr>
+<tr><td><code>AFF.setSetting(key, val)</code></td><td>两个 string</td><td>—</td><td><code>AFF.setSetting('density','high')</code></td></tr>
+<tr><td><code>AFF.readFile(path)</code></td><td>string</td><td>string / null</td><td><code>var s = AFF.readFile(ev.obj)</code></td></tr>
+<tr><td><code>AFF.writeFile(path, text)</code></td><td>两个 string</td><td>boolean</td><td><code>AFF.writeFile(ev.obj, s)</code></td></tr>
+<tr><td><code>AFF.writeBase64(path, b64)</code></td><td>两个 string</td><td>boolean</td><td><code>AFF.writeBase64(png, dataUrl)</code></td></tr>
+<tr><td><code>AFF.listFiles(dir)</code></td><td>string</td><td>string[]</td><td><code>AFF.listFiles(ev.tex)</code></td></tr>
+<tr><td><code>AFF.exists(path)</code></td><td>string</td><td>boolean</td><td><code>AFF.exists(ev.obj)</code></td></tr>
 </tbody>
 </table></div></div>
-<p>服务返回统一：<code>{"ok":true,"value":...}</code> 或 <code>{"ok":false,"code":"NO_SERVICE|DISABLED|NO_RUNTIME|ERROR"}</code>。</p>
+<p>服务返回统一：<code>{"ok":true,"value":...}</code> 或 <code>{"ok":false,"code":"NO_SERVICE|DISABLED|NO_RUNTIME|ERROR"}</code>。文件方法只允许插件目录与本次导出目录。</p>
 
 <h2 id="native">原生 v2 接口</h2>
 <p>入口类（<code>manifest.native.service</code>）可以按需实现以下静态方法，宿主反射调用；都没有时退回 v1 的 <code>invoke</code>：</p>
@@ -540,7 +592,7 @@
 <div class="table-wrap"><div class="table-wrap"><table>
 <thead><tr><th>code</th><th>含义</th><th>处理</th></tr></thead>
 <tbody>
-<tr><td><code>NO_SERVICE</code></td><td>服务名未注册</td><td>检查注册方是否启用</td></tr>
+<tr><td><code>NO_SERVICE</code></td><td>服务名未注册</td><td>检查注册方是否启用、脚本顶层是否调用了 <code>AFF.registerService</code></td></tr>
 <tr><td><code>DISABLED</code></td><td>插件被停用 / 云控下架 / 总开关关闭</td><td>停用即失效，不是 bug</td></tr>
 <tr><td><code>NO_RUNTIME</code></td><td>JS 运行时未就绪或脚本未加载</td><td>确认清单 <code>script</code> 存在</td></tr>
 <tr><td><code>ERROR</code></td><td>插件内部抛错</td><td>看 logcat <code>MwPlugin:&lt;id&gt;</code></td></tr>
@@ -559,7 +611,7 @@
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#manifest">manifest 字段</a><a href="#contributes">contributes 字段</a><a href="#slots">插槽列表</a><a href="#events">事件列表</a><a href="#aff">宿主 JS 运行时 AFF</a><a href="#native">原生 v2 接口</a><a href="#codes">错误码</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#manifest">manifest 字段</a><a href="#contributes">contributes 字段</a><a href="#ui">ui 规则字段</a><a href="#settings">settings 项字段</a><a href="#backdrop">自绘背景字段</a><a href="#slots">插槽列表</a><a href="#events">事件列表</a><a href="#aff">宿主 JS 运行时 AFF</a><a href="#native">原生 v2 接口</a><a href="#codes">错误码</a></details>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

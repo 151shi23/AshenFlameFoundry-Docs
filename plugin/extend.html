@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>扩展能力总览（对标 Blockbench 插件） · AshenFlame Foundry 文档</title>
-<meta name="description" content="以 Blockbench 插件的能力面为参照，逐项列出本插件系统能扩展什么、怎么做、自由度与未开放的边界。">
+<title>扩展能力总览（对标 Blockbench） · AshenFlame Foundry 文档</title>
+<meta name="description" content="对照 Blockbench 的插件能力表：界面控件、插入新控件、主题自绘、设置页项目、导出过程切入、插槽、服务、原生扩展的完整覆盖与未开放项。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/extend.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
-<meta property="og:title" content="扩展能力总览（对标 Blockbench 插件）">
-<meta property="og:description" content="以 Blockbench 插件的能力面为参照，逐项列出本插件系统能扩展什么、怎么做、自由度与未开放的边界。">
+<meta property="og:title" content="扩展能力总览（对标 Blockbench）">
+<meta property="og:description" content="对照 Blockbench 的插件能力表：界面控件、插入新控件、主题自绘、设置页项目、导出过程切入、插槽、服务、原生扩展的完整覆盖与未开放项。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/extend.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "扩展能力总览（对标 Blockbench 插件）", "description": "以 Blockbench 插件的能力面为参照，逐项列出本插件系统能扩展什么、怎么做、自由度与未开放的边界。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/extend.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "开始", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-start"}, {"@type": "ListItem", "position": 5, "name": "扩展能力总览（对标 Blockbench）", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/extend.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "扩展能力总览（对标 Blockbench）", "description": "对照 Blockbench 的插件能力表：界面控件、插入新控件、主题自绘、设置页项目、导出过程切入、插槽、服务、原生扩展的完整覆盖与未开放项。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/extend.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "开始", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-start"}, {"@type": "ListItem", "position": 5, "name": "扩展能力总览（对标 Blockbench）", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/extend.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -370,6 +370,7 @@
 <a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
 <a class="nav-link nav-leaf is-active" href="../plugin/extend.html">扩展能力总览（对标 Blockbench）</a>
 <a class="nav-link nav-leaf" href="../plugin/quickstart.html">5 分钟做一个插件</a>
+<a class="nav-link nav-leaf" href="../plugin/bluefish.html">实战：蓝色大肥鱼全解</a>
 <a class="nav-link nav-leaf" href="../plugin/sample.html">示例插件逐行讲</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-pkg">
@@ -438,65 +439,70 @@
 <article class="doc">
 <h1>扩展能力总览（对标 Blockbench 插件）</h1>
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#map">能力对照表</a><a href="#detail">逐项说明</a><a href="#free">自由度原则</a><a href="#notyet">未开放 / 替代做法</a></div></details>
-<p class="lead">设计目标是「插件能力上限极大、自由度最高」：对照 Blockbench 这类成熟建模器的插件体系，把能扩展的面尽量都开放出来，而不是只给一个受限小沙箱。</p>
+<p class="lead">设计目标是「插件能力上限极大、自由度最高」：对照 Blockbench 这类成熟建模器的插件体系，把能扩展的面尽量都开放出来，而不是只给一个受限小沙箱。当前版本已经把界面、控件、设置、主题、导出五条线全部打通。</p>
 
-<div class="plain-talk"><span class="pt-k">说人话</span><p>把 Blockbench 插件能做的事列成一张表，每一项告诉你本系统怎么做到：面板、按钮、菜单、主题、注入、格式处理、事件、存储、布局重排，几乎都能实现。</p></div>
+<div class="plain-talk"><span class="pt-k">说人话</span><p>设计目标是插件能力上限极大：界面、控件、设置、主题、导出五条线全部开放，只守内核完整性红线。</p></div>
 <h2 id="map">能力对照表</h2>
 <div class="table-wrap"><div class="table-wrap"><table>
 <thead><tr><th>Blockbench 里的能力</th><th>本系统对应能力</th><th>怎么做</th></tr></thead>
 <tbody>
 <tr><td>自定义对话框 / 面板 / 窗口（HTML UI）</td><td>插件页 WebView，任意 HTML/CSS/JS/Canvas/WebGL/音视频</td><td><code>contributes.tools</code> 入口 + <code>assets/index.html</code>；<a href="quickstart.html">快速上手</a></td></tr>
-<tr><td>自定义动作 / 工具栏按钮 / 菜单项</td><td>首页工具卡 + 关于页快捷入口；调宿主已有动作；调其它插件</td><td><code>contributes.tools</code>、<code>hostTools()</code>、<code>openTool()</code>、<code>callPlugin()</code>；<a href="cookbook.html">实战手册</a></td></tr>
-<tr><td>主题 / 换肤</td><td>主题包全局覆盖：色板、圆角、间距、字体、玻璃、页签强调色、首页重排、外部背景图</td><td><code>contributes.theme</code>；<a href="theme.html">主题包规范</a></td></tr>
+<tr><td>自定义动作 / 工具栏按钮 / 菜单项</td><td>首页工具卡 + 关于页快捷入口 + <b>任意控件旁插入新按钮/卡片</b>；调宿主动作；调其它插件</td><td><code>contributes.tools</code>、<code>contributes.ui[].add</code>、<code>hostTools()</code>、<code>openTool()</code>、<code>callPlugin()</code>；<a href="native-ui.html#add">插入新控件</a></td></tr>
+<tr><td>主题 / 换肤</td><td>主题包全局覆盖：色板、圆角、间距、字体、玻璃、页签强调色、首页重排、外部背景图；<b>还能自己画背景与动画</b></td><td><code>contributes.theme</code> + <code>backdrop</code>；<a href="theme.html">主题包规范</a>、<a href="theme.html#backdrop">主题自绘</a></td></tr>
 <tr><td>页面 / DOM 注入（改界面）</td><td>CSS/JS 注入插件页 + 16 个内置 WebView 宿主页</td><td><code>contributes.inject</code>；<a href="inject.html">页面注入指南</a></td></tr>
-<tr><td>改宿主原生界面（非网页）</td><td>任意页面的任意控件改文案 / 颜色 / 尺寸 / 显隐，任意坐标盖图</td><td><code>contributes.ui</code>；<a href="native-ui.html">原生界面改写</a></td></tr>
-<tr><td>往侧边栏 / 标签栏加面板</td><td>底部导航新增页签，最多 4 个</td><td><code>contributes.tabs</code>；<a href="native-ui.html">原生界面改写</a></td></tr>
-<tr><td>替换功能图标</td><td>按条目标题换首页图标，两条列表路径都生效</td><td><code>contributes.icons</code>；<a href="native-ui.html">原生界面改写</a></td></tr>
-<tr><td>改宿主原生界面（非网页）</td><td>任意页面的任意控件改文案 / 颜色 / 尺寸 / 显隐，任意坐标盖图</td><td><code>contributes.ui</code>；<a href="native-ui.html">原生界面改写</a></td></tr>
-<tr><td>往侧边栏 / 标签栏加面板</td><td>底部导航新增页签，最多 4 个</td><td><code>contributes.tabs</code>；<a href="native-ui.html">原生界面改写</a></td></tr>
-<tr><td>替换功能图标</td><td>按条目标题换首页图标，两条列表路径都生效</td><td><code>contributes.icons</code>；<a href="native-ui.html">原生界面改写</a></td></tr>
-<tr><td>修改宿主文案 / 条目标题</td><td>覆盖内置与插件条目的标题、描述</td><td><code>contributes.overrides</code>；<a href="manifest.html">清单规范</a></td></tr>
+<tr><td>改宿主原生界面（非网页）</td><td><b>任意页面任意控件</b>：改文字 / 颜色 / 字号 / 背景 / 圆角 / 显隐 / 透明度 / 尺寸 / 内边距 / 旋转 / 缩放 / 阴影 / 着色 / 点击；任意坐标盖图；<b>任意控件旁加新控件</b></td><td><code>contributes.ui</code>（<code>set</code> / <code>add</code> / <code>icon</code> / <code>image</code>）；<a href="native-ui.html">原生界面改写</a></td></tr>
+<tr><td>往侧边栏 / 标签栏加面板</td><td>底部导航新增页签（最多 4 个）；首页 / 关于页 / 设置页 / 任意页面底部插槽</td><td><code>contributes.tabs</code> / <code>contributes.slots</code>；<a href="reference.html#slots">插槽列表</a></td></tr>
+<tr><td>设置面板 / 偏好项</td><td><b>在宿主设置页（个性化 / 界面与主题）增加插件设置项</b>：开关 / 选项 / 输入框 / 按钮；值持久保存，脚本可读</td><td><code>contributes.settings</code> / <code>AFF.defineSetting</code>；<a href="host-script.html#settings">设置项</a></td></tr>
+<tr><td>替换功能图标</td><td>按条目标题换首页图标，两条列表路径都生效</td><td><code>contributes.icons</code>；<a href="native-ui.html#icons">图标</a></td></tr>
+<tr><td>修改宿主文案 / 条目标题</td><td>覆盖内置与插件条目的标题、描述；Compose 页文案精确替换</td><td><code>contributes.overrides</code> / <code>ui</code>；<a href="manifest.html">清单规范</a></td></tr>
+<tr><td>导出 / 编译流程钩子</td><td><b>导出过程三处切入</b>：启动前改写选项串、核心导出后改写 OBJ/MTL、覆盖贴图；完成后收事件</td><td><code>export_options</code> / <code>export_grid</code> / <code>export_texture</code> / <code>export_after</code>；<a href="host-script.html#export">导出过程切入</a></td></tr>
 <tr><td>自定义格式 / 编解码器 / 算法扩展</td><td>网页 JS（任意库）+ 原生 dex / so（JNI、FFmpeg、算法库）</td><td>网页层直接实现，或 <a href="native.html">原生插件</a> + <code>submitJob</code></td></tr>
 <tr><td>原生代码 / 原生加速</td><td>任意 dex + so，独立 <code>:plugin</code> 进程，AIDL 调用，单次 300s</td><td><a href="native.html">原生插件开发指南</a></td></tr>
 <tr><td>后台任务 / 进度条 / 可取消</td><td>宿主任务中心（进度、结果、取消、通知）</td><td><code>submitJob</code>；<a href="background.html">后台任务与定时</a></td></tr>
 <tr><td>定时 / 周期任务</td><td>AlarmManager 定时，最小 15 分钟，开机自动重排</td><td><code>schedule / unschedule</code>；<a href="background.html">后台任务与定时</a></td></tr>
-<tr><td>生命周期 / 启动钩子</td><td>启动事件 <code>event:app_start</code>；页面加载 <code>onPageFinished</code> 注入时机</td><td><a href="background.html">事件钩子</a></td></tr>
-<tr><td>本地存储 / 配置</td><td>键值存储 + 插件专属数据目录（任意文件、子目录、不限总配额）+ 只读内容包</td><td><a href="content.html">内容包与插件数据</a></td></tr>
+<tr><td>生命周期 / 启动钩子</td><td>启动事件 <code>app_start</code>、导出前后事件、页面加载 <code>onPageFinished</code> 注入时机</td><td><code>AFF.on</code> / <a href="background.html">事件钩子</a></td></tr>
+<tr><td>本地存储 / 配置</td><td>键值存储 + 插件专属数据目录（任意文件、子目录、不限总配额）+ 只读内容包 + 设置项存储</td><td><a href="content.html">内容包与插件数据</a></td></tr>
 <tr><td>网络请求</td><td>宿主代理 http/https + 自定义请求头，单次 ≤ 64MB</td><td><code>fetch / fetchWithHeaders</code>；<a href="api.html">API 参考</a></td></tr>
-<tr><td>文件读写 / 导出</td><td>SAF 选文件（64MB）、写公共下载目录（含子目录，64MB）、分享 / 剪贴板</td><td><a href="cookbook.html#files">文件实战</a></td></tr>
+<tr><td>文件读写 / 导出</td><td>SAF 选文件（64MB）、写公共下载目录（含子目录，64MB）、分享 / 剪贴板；导出沙箱内读写 OBJ/MTL/贴图</td><td><a href="cookbook.html#files">文件实战</a>、<a href="host-script.html#export">导出切入</a></td></tr>
 <tr><td>通知 / 对话框</td><td>独立通知渠道（2000 条/日）、宿主风格确认框、Toast、振动</td><td><a href="api.html">API 参考</a></td></tr>
-<tr><td>插件间通信 / 依赖</td><td><code>callPlugin</code> 宿主中转调用其它插件原生入口；<code>depends</code> 字段（当前仅保存）</td><td><a href="cookbook.html#interop">插件互调</a></td></tr>
-<tr><td>首页布局 / 主题排版重排</td><td>主题包 <code>sectionOrder / sectionHidden</code> 重排/隐藏 7 个首页区块；<code>scopeMode/scopeTabs</code> 限定页签；列数/样式/圆角/间距令牌</td><td><a href="theme.html#layout">首页区块重排</a></td></tr>
-<tr><td>自定义图片 / 外部资源</td><td>主题包引用外部背景图（URL 或包内图片，30MB 缓存）；插件页可加载任意 https 图片 / 包内图片；数据目录可存二进制素材</td><td><a href="theme.html#bgimage">外部背景图</a>、<a href="package.html#readasset">读取包内文件</a></td></tr>
-<tr><td>站点 / 内容收录</td><td>在线工具新增站点；内容包数据文件</td><td><code>contributes.sites / content</code></td></tr>
-<tr><td>发布 / 分发</td><td>本地 zip 导入（包 2GB、解压 4GB、20 万文件、最多 500 插件），同 id 覆盖升级</td><td><a href="publish.html">打包与发布</a></td></tr>
+<tr><td>插件间通信 / 依赖</td><td>服务注册表（<code>AFF.registerService</code> / <code>callService</code>）；<code>callPlugin</code> 宿主中转调用其它插件原生入口；<code>depends</code> 字段（当前仅保存）</td><td><a href="host-script.html#services">服务</a>、<a href="cookbook.html#interop">插件互调</a></td></tr>
+<tr><td>首页布局 / 主题排版重排</td><td>主题包 <code>sectionOrder / sectionHidden</code> 重排/隐藏 7 个首页区块；列数、图标尺寸、行高、间距</td><td><a href="theme.html#layout">首页重排</a></td></tr>
 </tbody>
 </table></div></div>
 
 <h2 id="detail">逐项说明</h2>
-<h3>界面与布局</h3>
+<h3>界面全开放</h3>
 <ul>
-  <li><b>自己的页面</b>：完全自由的前端；<code>window.AFFPlugin</code> 提供 40+ 宿主能力。想多窗口可以在页面里做路由 / 弹层。</li>
-  <li><b>改宿主页面</b>：注入 CSS/JS 到插件页和 16 个 WebView 宿主页（在线工具、Blockbench、OpenCut、皮肤工作室、粒子、蓝图、动效、小游戏、音乐、社交等）。</li>
-  <li><b>改宿主首页</b>：主题包的 <code>sectionOrder</code> 重排 7 个区块、<code>sectionHidden</code> 隐藏区块、布局/列数/卡片样式令牌；<code>overrides</code> 改条目文案；<code>tools</code> 增加入口卡。</li>
-  <li><b>改整个应用外观</b>：主题包全局令牌 + 页签强调色 + 外部背景图。</li>
+  <li><b>已有控件</b>：<code>contributes.ui</code> 的 <code>find</code>（tag / text / id / cls）定位，<code>set</code> 改 16 种属性，<code>click</code> 绑定链接 / 服务 / 关闭页面。</li>
+  <li><b>新增控件</b>：同一规则里写 <code>add</code>（单个或数组），指定文字、字号、颜色、底色、圆角、内边距、加粗、插入位置与点击动作。</li>
+  <li><b>图片与贴图</b>：<code>icon</code> 换 ImageView 图、<code>icons</code> 按标题换首页图标、<code>image</code> 任意坐标悬浮贴图。</li>
+  <li><b>插槽</b>：<code>slot:home.bottom</code> / <code>slot:about.bottom</code> / <code>slot:settings.extra</code> / <code>slot:global.bottom</code> / <code>slot:&lt;Activity&gt;.bottom</code>。</li>
+  <li><b>页面级</b>：<code>contributes.tabs</code> 加底部页签、<code>contributes.inject</code> 注入宿主 WebView 页面。</li>
 </ul>
-<h3>逻辑与原生</h3>
+<h3>主题全开放</h3>
 <ul>
-  <li>网页 JS 能做的直接做；需要性能 / 二进制 / 三方库时上原生 <code>dex + so</code>，独立进程 + AIDL，单次 300 秒。</li>
-  <li>重活进任务中心；周期性工作注册定时；启动预热挂 <code>event:app_start</code>。</li>
-  <li>插件之间通过 <code>callPlugin</code> 互调；宿主功能通过 <code>hostTools / openTool</code> 打开与联动。</li>
+  <li>预制字段：色板、圆角、间距、字体、玻璃、页签强调色、首页重排、外部背景图。</li>
+  <li>JS 主题：<code>"script": "theme.js"</code> 按深浅色计算令牌。</li>
+  <li>自绘背景：<code>"backdrop": "themes/backdrop.html"</code>（或 <code>.js</code>）—— CSS / Canvas / SVG / WebGL 自己画背景与动画，盖在窗口最上层且不挡触摸。</li>
 </ul>
-<h3>数据与网络</h3>
+<h3>设置页全开放</h3>
 <ul>
-  <li>键值、文件、只读资源三层存储；HTTP(S) 代理请求带自定义头；文件选择器与公共下载目录读写。</li>
-  <li>插件专属数据目录不设总配额（受设备剩余空间限制），随卸载清理。</li>
+  <li>清单 <code>contributes.settings</code> 或脚本 <code>AFF.defineSetting({...})</code> 登记项，设置页「插件设置」分组渲染。</li>
+  <li>五种类型：<code>switch</code> / <code>choice</code> / <code>text</code> / <code>button</code> / <code>info</code>；按钮可调服务。</li>
+  <li>脚本用 <code>AFF.getSetting / setSetting</code> 读写同一份值；停用插件项立刻消失，值保留。</li>
+</ul>
+<h3>导出流程全开放</h3>
+<ul>
+  <li><code>export_options</code>（同步）：返回 <code>{opts}</code> 覆盖内核选项串。</li>
+  <li><code>export_grid</code>（同步）：<code>AFF.readFile / writeFile</code> 改写 OBJ / MTL。</li>
+  <li><code>export_texture</code>（同步）：<code>AFF.writeBase64</code> 覆盖 <code>tex/</code> 下的贴图。</li>
+  <li><code>export_before</code> / <code>export_after</code>（异步）：通知、统计、后处理。</li>
 </ul>
 
 <h2 id="free">自由度原则</h2>
 <ul>
-  <li><b>不限制功能方向</b>：不按白名单限制插件只能做某类事；网页 + 原生 + 注入 + 主题 + 后台 + 定时 + 宿主工具 + 互调全部开放。</li>
-  <li><b>不限制资源规模</b>：包 2GB / 解压 4GB / 20 万文件 / 500 插件 / 单次传输 64MB / 通知 2000 条每日 / 原生 300 秒。</li>
+  <li><b>壳层全部可改</b>：界面、控件、设置、主题、导出、页签、图标、文案、WebView 页面、数据内容。</li>
+  <li><b>三种形态能力对等</b>：声明式 JSON、脚本式 JS、原生 dex / so，都能接同一套扩展点。</li>
   <li><b>只守完整性红线</b>：云控、更新闸门、APK 签名、解密核心不能被插件篡改（静态扫描拒装 + 运行时类加载器拦截）；云控仍可整体或单个下架插件。</li>
 </ul>
 
@@ -504,12 +510,12 @@
 <div class="table-wrap"><div class="table-wrap"><table>
 <thead><tr><th>做不到</th><th>原因</th><th>替代做法</th></tr></thead>
 <tbody>
-<tr><td>改写系统原生（非 WebView）页面的内部控件</td><td>原生 Compose / View 页面无法注入 DOM</td><td>用主题包改全局令牌与首页重排；<code>overrides</code> 改标题描述；需要新界面时插件自己开页面（<code>tools</code> 入口）</td></tr>
-<tr><td>替换 App 启动图标 / 桌面图标</td><td>属于系统与签名体系</td><td>主题包可换应用内全部色板与背景图</td></tr>
-<tr><td>让插件进入底部导航栏成为新页签</td><td>底部导航是宿主固定结构</td><td>插件工具卡进首页与关于页快捷入口；主题包可隐藏首页区块、调列数与布局</td></tr>
+<tr><td>逐个改 Compose 页面里的控件属性</td><td>Compose 没有 View 树可遍历</td><td>文案精确替换（<code>find.text</code> + <code>set.text</code>）+ 主题令牌 + 插槽 + 自绘背景层 + 设置页项目</td></tr>
+<tr><td>宿主内置功能主动按服务名消费</td><td>服务注册表已能跨插件调用、设置页按钮也能调；宿主具体功能尚未接入</td><td>用 <code>contributes.ui[].add</code> 的 <code>click: "service:…"</code> 把按钮挂到宿主界面上自行触发</td></tr>
+<tr><td>替换 App 启动图标 / 桌面图标</td><td>属于系统与签名体系</td><td>主题包可换应用内全部色板、背景图与自绘背景</td></tr>
 <tr><td>内容包进宿主首页全局搜索</td><td>尚未接入</td><td>插件页自己做搜索；把简介写进 <code>tools[].desc</code> 让首页搜索能搜到工具卡</td></tr>
 <tr><td>内置插件商店 / 在线仓库</td><td>第一版未做</td><td>网盘 / 聊天 / 仓库 Release 分发 zip，用户手动导入</td></tr>
-<tr><td>依赖检查 depends</td><td>字段已保留，尚未执行依赖校验</td><td>插件运行时用 <code>callPlugin</code> 探测并在页面提示</td></tr>
+<tr><td>依赖检查 depends</td><td>字段已保留，尚未执行依赖校验</td><td>插件运行时用 <code>callService</code> 探测并在页面提示</td></tr>
 <tr><td>修改云控 / 更新策略 / 签名 / 解密核心</td><td>完整性红线，永不开放</td><td>无（设计边界）</td></tr>
 </tbody>
 </table></div></div>
@@ -521,7 +527,7 @@
       <div class="foot-actions">
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/pages.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E6%89%A9%E5%B1%95%E8%83%BD%E5%8A%9B%E6%80%BB%E8%A7%88%EF%BC%88%E5%AF%B9%E6%A0%87%20Blockbench%20%E6%8F%92%E4%BB%B6%EF%BC%89&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/plugin/extend.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E6%89%A9%E5%B1%95%E8%83%BD%E5%8A%9B%E6%80%BB%E8%A7%88%EF%BC%88%E5%AF%B9%E6%A0%87%20Blockbench%EF%BC%89&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/plugin/extend.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>

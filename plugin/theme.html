@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>主题包规范（全局 + 重排 + 外部图片） · AshenFlame Foundry 文档</title>
+<title>主题包规范（全局 + 重排 + 外部图片 + 自绘背景） · AshenFlame Foundry 文档</title>
 <meta name="description" content="主题包完整字段：全局色板、圆角、字体、玻璃、首页区块重排与隐藏、页签强调色、外部背景图（URL 或包内图片）与取值范围、合并顺序。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/theme.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
-<meta property="og:title" content="主题包规范（全局 + 重排 + 外部图片）">
+<meta property="og:title" content="主题包规范（全局 + 重排 + 外部图片 + 自绘背景）">
 <meta property="og:description" content="主题包完整字段：全局色板、圆角、字体、玻璃、首页区块重排与隐藏、页签强调色、外部背景图（URL 或包内图片）与取值范围、合并顺序。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/theme.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "主题包规范（全局 + 重排 + 外部图片）", "description": "主题包完整字段：全局色板、圆角、字体、玻璃、首页区块重排与隐藏、页签强调色、外部背景图（URL 或包内图片）与取值范围、合并顺序。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/theme.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "网页插件与能力", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-web"}, {"@type": "ListItem", "position": 5, "name": "主题包规范（全局生效）", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/theme.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "主题包规范（全局 + 重排 + 外部图片 + 自绘背景）", "description": "主题包完整字段：全局色板、圆角、字体、玻璃、首页区块重排与隐藏、页签强调色、外部背景图（URL 或包内图片）与取值范围、合并顺序。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/theme.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "网页插件与能力", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-web"}, {"@type": "ListItem", "position": 5, "name": "主题包规范（全局生效）", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/theme.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -370,6 +370,7 @@
 <a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
 <a class="nav-link nav-leaf" href="../plugin/extend.html">扩展能力总览（对标 Blockbench）</a>
 <a class="nav-link nav-leaf" href="../plugin/quickstart.html">5 分钟做一个插件</a>
+<a class="nav-link nav-leaf" href="../plugin/bluefish.html">实战：蓝色大肥鱼全解</a>
 <a class="nav-link nav-leaf" href="../plugin/sample.html">示例插件逐行讲</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-pkg">
@@ -436,8 +437,8 @@
     <main class="content" id="content">
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-web">网页插件与能力</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">主题包规范（全局生效）</span></nav>
 <article class="doc">
-<h1>主题包规范（全局 + 重排 + 外部图片）</h1>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#how">声明与选择</a><a href="#layout">首页区块重排与隐藏</a><a href="#bgimage">外部背景图（URL / 包内图片）</a><a href="#fields">全部字段与取值范围</a><a href="#example">完整示例</a><a href="#global">全局生效合并顺序</a><a href="#screens">各个界面能改什么</a><a href="#tips">建议与限制</a></div></details>
+<h1>主题包规范（全局 + 重排 + 外部图片 + 自绘背景）</h1>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#how">声明与选择</a><a href="#layout">首页区块重排与隐藏</a><a href="#bgimage">外部背景图（URL / 包内图片）</a><a href="#backdrop">主题自绘背景（HTML / JS）</a><a href="#fields">全部字段与取值范围</a><a href="#example">完整示例</a><a href="#global">全局生效合并顺序</a><a href="#screens">各个界面能改什么</a><a href="#tips">建议与限制</a></div></details>
 <p class="lead">主题包放在插件里，在插件中心选中后作用于<b>整个应用</b>（Compose 界面与旧 View 页面都走同一份合并后的主题）；除样式外还能重排首页区块、隐藏区块、给页签单独上色、引用外部图片作背景。</p>
 
 <div class="plain-talk"><span class="pt-k">说人话</span><p>主题包不只是换颜色：它能重排首页区块（谁在前谁在后、隐藏哪块）、改圆角/字体/间距/玻璃、给每个页签单独上色，还能引用外部图片当背景（网址或插件包里的图片）。选中后整个应用界面一起变。</p></div>
@@ -500,6 +501,82 @@
   <li><code>backgroundFit</code>：<code>crop</code> 裁切铺满（默认）/ <code>fit</code> 完整显示 / <code>stretch</code> 拉伸铺满。</li>
   <li><code>backgroundBlur</code> 0–24dp；<code>backgroundDim</code> 0–80（越大越暗，方便看清前景文字）；<code>backgroundZoom</code> 100–150（放大裁切）；<code>backgroundParallax</code> 是否跟随陀螺仪视差。</li>
   <li>背景图会用在首页与各页签屏的公共背板（<code>MwBackdropImage</code>）；玻璃面板会折射/模糊它。</li>
+</ul>
+
+
+<h2 id="backdrop">主题自绘背景（HTML / JS / Canvas 动画）</h2>
+<p>预制字段只能改颜色、圆角、布局；要让主题<b>自己画</b>背景、粒子、流光、波浪、雪花，就在主题文件里加 <code>backdrop</code>：</p>
+<pre><code>{
+  "accent": "#2F6BFF",
+  "background": "#0B1424",
+  "backdrop": "themes/backdrop.html",
+  "backdropOpacity": 1.0
+}</code></pre>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>backdrop</code></td><td>string</td><td>相对插件根目录的 <code>.html</code> 或 <code>.js</code>（≤ 512 KB）；空 = 不绘制</td></tr>
+<tr><td><code>backdropOpacity</code></td><td>0–1</td><td>整层不透明度，默认 1</td></tr>
+</tbody>
+</table></div></div>
+<p><b>它是怎么工作的</b>：宿主在每个页面 onResume 时把这一层（一个透明 WebView）盖在窗口最上层，<b>不接收触摸</b> —— 下面的列表、按钮、滑动全部照常，这一层只负责画。页面每次 resume 会比对「插件 id + 文件修改时间 + 深浅色 + 不透明度」的 key，没变就不重建，不会闪；插件被停用 / 卸载 / 云控下架时立刻移除。</p>
+<h3>写法 A：HTML（推荐，CSS / Canvas / SVG / WebGL 都能用）</h3>
+<pre><code>&lt;!doctype html&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+&lt;style&gt;html,body{margin:0;height:100%;background:transparent;overflow:hidden}&lt;/style&gt;
+&lt;/head&gt;&lt;body&gt;
+&lt;canvas id="c"&gt;&lt;/canvas&gt;
+&lt;script&gt;
+var cv = document.getElementById('c'), ctx = cv.getContext('2d');
+function resize() { cv.width = innerWidth; cv.height = innerHeight; }
+AFF.onResize(resize);
+(function loop(t) {
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  var g = ctx.createLinearGradient(0, 0, 0, cv.height);
+  g.addColorStop(0, 'rgba(79,140,255,0.12)');
+  g.addColorStop(1, 'rgba(79,140,255,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, cv.width, cv.height);
+  requestAnimationFrame(loop);
+})();
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;</code></pre>
+<h3>写法 B：JS（宿主套一层透明空白页再执行你的脚本）</h3>
+<pre><code>// themes/backdrop.js —— 自己建元素
+var c = document.createElement('canvas');
+document.body.appendChild(c);
+var ctx = c.getContext('2d');
+AFF.onResize(function (w, h) { c.width = w; c.height = h; });
+// …绘制逻辑同上</code></pre>
+<h3>绘制层里可用的 AFF</h3>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>成员</th><th>类型</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>AFF.dark</code></td><td>boolean</td><td>当前是否深色</td></tr>
+<tr><td><code>AFF.tokens</code></td><td>object</td><td>当前主题令牌：<code>accent / background / surface / textPrimary / textSecondary / radius / gap / name / pluginId</code></td></tr>
+<tr><td><code>AFF.setting(key, def)</code></td><td>string</td><td>读取本插件在设置页登记的项（和脚本里 <code>AFF.getSetting</code> 同一份数据）</td></tr>
+<tr><td><code>AFF.onResize(fn)</code></td><td>—</td><td>尺寸变化回调，注册时立即以当前宽高调用一次</td></tr>
+<tr><td><code>AFF.log(msg)</code> / <code>AFF.toast(msg)</code></td><td>—</td><td>日志 / 轻提示</td></tr>
+</tbody>
+</table></div></div>
+<h3>JS 主题令牌里也可以指定自绘背景</h3>
+<pre><code>// theme.js —— 按深浅色返回不同令牌，同时决定用哪张自绘层
+AFF.themeTokens = function () {
+  var dark = AFF.theme().dark;
+  return {
+    accent: dark ? '#4F8CFF' : '#2F6BFF',
+    background: dark ? '#0B1424' : '#F2F7FF',
+    backdrop: dark ? 'themes/backdrop-dark.html' : 'themes/backdrop-light.html',
+    backdropOpacity: 1.0
+  };
+};</code></pre>
+<h3>要点与限制</h3>
+<ul>
+  <li>背景层盖在界面<b>上面</b>：每帧先 <code>clearRect</code>，只画半透明元素；画不透明大色块会挡住界面。</li>
+  <li><code>html, body</code> 必须透明（默认透明，不要设 <code>background:#000</code>）。</li>
+  <li>不接收触摸，<code>onclick</code> / 按钮在绘制层里无效；要交互请用插件页或 <code>contributes.ui[].add</code>。</li>
+  <li>绘制层运行在隐藏 WebView 里，性能按手机 WebView 算：粒子数控制在几十个以内，省电可监听设置项关闭动画。</li>
+  <li>文件只允许在插件目录内（<code>..</code> 与绝对路径被拒绝）；插件停用 / 云控下架 → 立刻移除，界面回到原生。</li>
 </ul>
 
 <h2 id="fields">全部字段与取值范围</h2>
@@ -644,11 +721,11 @@
       <div class="foot-actions">
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/pages.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E4%B8%BB%E9%A2%98%E5%8C%85%E8%A7%84%E8%8C%83%EF%BC%88%E5%85%A8%E5%B1%80%20%2B%20%E9%87%8D%E6%8E%92%20%2B%20%E5%A4%96%E9%83%A8%E5%9B%BE%E7%89%87%EF%BC%89&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/plugin/theme.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E4%B8%BB%E9%A2%98%E5%8C%85%E8%A7%84%E8%8C%83%EF%BC%88%E5%85%A8%E5%B1%80%20%2B%20%E9%87%8D%E6%8E%92%20%2B%20%E5%A4%96%E9%83%A8%E5%9B%BE%E7%89%87%20%2B%20%E8%87%AA%E7%BB%98%E8%83%8C%E6%99%AF%EF%BC%89&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/plugin/theme.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#how">声明与选择</a><a href="#layout">首页区块重排与隐藏</a><a href="#bgimage">外部背景图（URL / 包内图片）</a><a href="#fields">全部字段与取值范围</a><a href="#example">完整示例</a><a href="#global">全局生效合并顺序</a><a href="#screens">各个界面能改什么</a><a href="#tips">建议与限制</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#how">声明与选择</a><a href="#layout">首页区块重排与隐藏</a><a href="#bgimage">外部背景图（URL / 包内图片）</a><a href="#backdrop">主题自绘背景（HTML / JS）</a><a href="#fields">全部字段与取值范围</a><a href="#example">完整示例</a><a href="#global">全局生效合并顺序</a><a href="#screens">各个界面能改什么</a><a href="#tips">建议与限制</a></details>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

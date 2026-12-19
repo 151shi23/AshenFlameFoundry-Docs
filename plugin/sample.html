@@ -370,6 +370,7 @@
 <a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
 <a class="nav-link nav-leaf" href="../plugin/extend.html">扩展能力总览（对标 Blockbench）</a>
 <a class="nav-link nav-leaf" href="../plugin/quickstart.html">5 分钟做一个插件</a>
+<a class="nav-link nav-leaf" href="../plugin/bluefish.html">实战：蓝色大肥鱼全解</a>
 <a class="nav-link nav-leaf is-active" href="../plugin/sample.html">示例插件逐行讲</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-pkg">
@@ -439,8 +440,9 @@
 <h1>示例插件逐行讲</h1>
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#where">文件在哪</a><a href="#tree">目录与清单</a><a href="#page">入口页 index.html</a><a href="#theme">主题包 seed.json</a><a href="#content">内容包 tutorial.json</a><a href="#inject">注入文件</a><a href="#modify">改造成自己的插件</a><a href="#repack">重新打包</a></div></details>
 <p class="lead">示例插件 id 是 <code>com.aff.sample.fourinone</code>，名叫「示例四合一」，同时演示网页功能 + 站点合集 + 主题包 + 内容包 + 页面注入。</p>
-
 <div class="plain-talk"><span class="pt-k">说人话</span><p>示例插件一次演示了四种扩展形态：网页工具、站点、主题包、内容包，还带一条注入。把它解压开照着改，就是最快的学习方式。</p></div>
+<div class="callout"><b>想要更完整的示例？</b>这一页讲的是最小可运行插件（页面 + 主题 + 内容包 + 注入）；<a href="bluefish.html">实战：蓝色大肥鱼全解</a> 把宿主 JS 运行时、自绘背景、设置页项目、导出过程切入、插槽、服务全部走了一遍。</div>
+
 <h2 id="where">文件在哪</h2>
 <ul>
   <li>源码目录：应用仓库根目录下的 <code>plugin-sample/</code>。</li>
@@ -547,7 +549,7 @@ python -c "import zipfile,os; z=zipfile.ZipFile('../my-plugin.zip','w',zipfile.Z
 <p>然后插件中心 → 导入插件（.zip）→ 选 <code>my-plugin.zip</code>；成功后可到首页与「关于 → 快捷入口」看到入口，到插件中心顶部看到主题包选项。</p>
 </article>
     </main>
-    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/quickstart.html"><span>上一页</span>5 分钟做一个插件</a><a class="pager-next" href="../plugin/manifest.html"><span>下一页</span>插件清单规范</a></nav>
+    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/bluefish.html"><span>上一页</span>实战：蓝色大肥鱼全解</a><a class="pager-next" href="../plugin/manifest.html"><span>下一页</span>插件清单规范</a></nav>
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">

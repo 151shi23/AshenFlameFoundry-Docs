@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>扩展点地图与插件宪法 · AshenFlame Foundry 文档</title>
-<meta name="description" content="插件系统能碰什么、不能碰什么：内核与壳层、事件 / 服务 / 插槽三件套、三种编写形态、云控是唯一硬边界。">
+<meta name="description" content="插件系统能碰什么、不能碰什么：内核与壳层、14 类扩展点、三种编写形态、界面/控件/主题/设置/导出能力对照、云控是唯一硬边界。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/extend-map.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="扩展点地图与插件宪法">
-<meta property="og:description" content="插件系统能碰什么、不能碰什么：内核与壳层、事件 / 服务 / 插槽三件套、三种编写形态、云控是唯一硬边界。">
+<meta property="og:description" content="插件系统能碰什么、不能碰什么：内核与壳层、14 类扩展点、三种编写形态、界面/控件/主题/设置/导出能力对照、云控是唯一硬边界。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/extend-map.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "扩展点地图与插件宪法", "description": "插件系统能碰什么、不能碰什么：内核与壳层、事件 / 服务 / 插槽三件套、三种编写形态、云控是唯一硬边界。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/extend-map.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "开始", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-start"}, {"@type": "ListItem", "position": 5, "name": "扩展点地图与插件宪法", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/extend-map.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "扩展点地图与插件宪法", "description": "插件系统能碰什么、不能碰什么：内核与壳层、14 类扩展点、三种编写形态、界面/控件/主题/设置/导出能力对照、云控是唯一硬边界。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/extend-map.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "开始", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-start"}, {"@type": "ListItem", "position": 5, "name": "扩展点地图与插件宪法", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/extend-map.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -370,6 +370,7 @@
 <a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
 <a class="nav-link nav-leaf" href="../plugin/extend.html">扩展能力总览（对标 Blockbench）</a>
 <a class="nav-link nav-leaf" href="../plugin/quickstart.html">5 分钟做一个插件</a>
+<a class="nav-link nav-leaf" href="../plugin/bluefish.html">实战：蓝色大肥鱼全解</a>
 <a class="nav-link nav-leaf" href="../plugin/sample.html">示例插件逐行讲</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-pkg">
@@ -437,8 +438,8 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-start">开始</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">扩展点地图与插件宪法</span></nav>
 <article class="doc">
 <h1>扩展点地图与插件宪法</h1>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#split">内核与壳层</a><a href="#constitution">插件宪法：云控红线</a><a href="#points">扩展点地图</a><a href="#forms">三种编写形态</a><a href="#gaps">还没开放的部分</a></div></details>
-<p class="lead">先看边界，再看能力。这一页回答两个问题：宿主哪些地方插件碰不到？哪些地方插件能接？</p>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#split">内核与壳层</a><a href="#constitution">插件宪法：云控红线</a><a href="#points">扩展点地图</a><a href="#forms">三种编写形态</a><a href="#matrix">能力对照表</a><a href="#gaps">仍然受限的部分</a></div></details>
+<p class="lead">先看边界，再看能力。这一页回答三个问题：宿主哪些地方插件碰不到？哪些地方插件能接？每一处怎么接？</p>
 
 <div class="plain-talk"><span class="pt-k">说人话</span><p>内核锁死（云控、闸门、签名、解密），其余全部可扩展；插件可以不适配云控，但必须服从云控。</p></div>
 <h2 id="split">内核与壳层</h2>
@@ -446,7 +447,7 @@
 <thead><tr><th>层</th><th>内容</th><th>插件能不能碰</th></tr></thead>
 <tbody>
 <tr><td><b>内核（Kernel）</b></td><td>云控（CloudFlags / 云端配置）、更新闸门、APK 签名、网易与 KGM 解密核心、权限模型</td><td><b>永远不能</b>：静态扫描拒装 + 运行时类加载器拦截 + 宿主侧判定</td></tr>
-<tr><td><b>壳层（Shell）</b></td><td>界面与主题、首页与页签、功能入口、导出流程、插件页、站点、内容包、注入、原生服务</td><td>可以，且按下面的扩展点接入</td></tr>
+<tr><td><b>壳层（Shell）</b></td><td>界面与主题、首页与页签、功能入口、任意页面任意控件、设置页、导出流程、插件页、站点、内容包、注入、原生服务</td><td>可以，且按下面的扩展点接入</td></tr>
 </tbody>
 </table></div></div>
 <p>判断标准只有一条：<b>改坏了会不会影响宿主完整性与用户安全</b>。会 → 内核；不会 → 壳层，应该开放。</p>
@@ -455,47 +456,73 @@
 <ol>
   <li><b>云控不可覆盖、不可剔除</b>：插件（含原生 dex / so）不能读取、修改、拦截云控逻辑，也不能引用宿主云控类（<code>com.mineways.*</code> 被类加载器拦截）。</li>
   <li><b>可以不"适配"云控，但必须"服从"云控</b>：插件可以完全不读云控下发的参数；但云控的<b>强制关闭 / 停用 / 下架 / 总开关</b>由宿主在每次能力调用前判定，不依赖插件配合。</li>
-  <li><b>停用即失效</b>：用户停用或云控停用后，插件页、页签、<code>ui</code> 规则、<code>icons</code>、悬浮层、JS 运行时、原生入口、服务注册全部立即失效，界面与行为回到原生样子。</li>
+  <li><b>停用即失效</b>：用户停用或云控停用后，插件页、页签、<code>ui</code> 规则、<code>icons</code>、悬浮层、主题令牌、主题自绘背景、设置页项目、JS 运行时、原生入口、服务注册、插槽条目全部立即失效，界面与行为回到原生样子。</li>
   <li><b>云控下架是删除</b>：命中 <code>plugin_block</code> 的插件会被删除目录、清数据、记入本地黑名单，不会自动回来。</li>
   <li><b>原生入口同样受限</b>：<code>:plugin</code> 进程调用前会检查 <code>PluginManager.enabled()</code>，被停用/下架时返回 <code>ERROR: DISABLED</code>。</li>
 </ol>
 <p>这五条写进架构，不靠文档约定：任何新扩展点上线前都必须先过这五条。</p>
 
 <h2 id="points">扩展点地图</h2>
+<p>宿主能开放的位置一共 14 类，全部已实现；每类都给出声明方式与对应章节。</p>
 <div class="table-wrap"><div class="table-wrap"><table>
-<thead><tr><th>扩展点</th><th>位置</th><th>形态</th><th>状态</th></tr></thead>
+<thead><tr><th>#</th><th>扩展点</th><th>位置 / 能力</th><th>接入方式</th><th>详见</th></tr></thead>
 <tbody>
-<tr><td><b>事件钩子</b></td><td>宿主关键节点广播：<code>app_start</code>、<code>export_after</code>（导出完成，带 ok/report/zip），插件 <code>AFF.on(event, fn)</code> 或原生 <code>onEvent(event, args)</code> 订阅</td><td>JS / 原生</td><td>已实现</td></tr>
-<tr><td><b>服务注册表</b></td><td>插件把能力注册成具名服务（<code>AFF.registerService</code>），其它插件 <code>AFF.callService</code> 调用；宿主可按服务名消费</td><td>JS / 原生</td><td>已实现</td></tr>
-<tr><td><b>UI 改写</b></td><td><code>contributes.ui</code> 声明式改文字/颜色/尺寸/显隐/贴图；<code>icons</code> 换图标；<code>tabs</code> 加底部页签</td><td>声明式</td><td>已实现</td></tr>
-<tr><td><b>UI 插槽</b></td><td>宿主固定位置留点（已开放 <code>slot:home.bottom</code>、<code>slot:about.bottom</code>），插件用 <code>contributes.slots</code> 或 JS <code>AFF.provide(point,id,title,desc)</code> 往里插条目</td><td>声明 / JS</td><td>已实现</td></tr>
-<tr><td><b>UI 插槽</b></td><td>宿主固定位置留点（已开放 <code>slot:home.bottom</code>、<code>slot:about.bottom</code>），插件用 <code>contributes.slots</code> 或 JS <code>AFF.provide(point,id,title,desc)</code> 往里插条目</td><td>声明 / JS</td><td>已实现</td></tr>
-<tr><td><b>主题包</b></td><td>预制字段（JSON）或 <code>"script": "theme.js"</code> 由 JS 计算令牌，三种写法同一入口</td><td>声明 / JS</td><td>已实现</td></tr>
-<tr><td><b>宿主 JS 运行时</b></td><td>清单 <code>script</code> 字段：在宿主进程隐藏 WebView 里运行插件脚本，提供 <code>AFF.*</code></td><td>JS</td><td>已实现</td></tr>
-<tr><td><b>原生插件 v2</b></td><td><code>:plugin</code> 进程：<code>onLoad()</code>、<code>onEvent(event,args)</code>、<code>invoke(method,args)</code> 三级回落</td><td>Java / dex / so</td><td>已实现</td></tr>
-<tr><td><b>网页能力桥</b></td><td>插件页 <code>window.AFFPlugin</code> 40+ 方法（文件、网络、通知、任务、定时、宿主工具…）</td><td>JS（WebView）</td><td>已实现</td></tr>
-<tr><td><b>页面注入</b></td><td>CSS / JS 注入宿主 WebView 页面（<code>contributes.inject</code>）</td><td>声明 + JS</td><td>已实现</td></tr>
-<tr><td><b>内容包</b></td><td><code>contributes.content</code> 数据型扩展</td><td>声明</td><td>已实现</td></tr>
+<tr><td>1</td><td><b>事件钩子（异步）</b></td><td>宿主关键节点广播：<code>app_start</code>、<code>export_before</code>、<code>export_after</code></td><td><code>AFF.on(event, fn)</code> / 原生 <code>onEvent(event, args)</code></td><td><a href="host-script.html">宿主 JS 运行时</a></td></tr>
+<tr><td>2</td><td><b>导出过程切入（同步）</b></td><td><code>export_options</code>（改写内核选项串）、<code>export_grid</code>（读写 OBJ/MTL）、<code>export_texture</code>（覆盖贴图）；宿主等插件跑完再继续，产物必进 ZIP</td><td><code>AFF.on(...)</code> + <code>AFF.readFile / writeFile / writeBase64</code></td><td><a href="host-script.html#files">导出过程切入</a></td></tr>
+<tr><td>3</td><td><b>服务注册表</b></td><td>插件把能力注册成具名服务，其它插件、宿主按钮按名字调用</td><td><code>AFF.registerService(name, fn)</code> / 原生 <code>onRegisterServices</code></td><td><a href="host-script.html#services">服务</a></td></tr>
+<tr><td>4</td><td><b>原生界面改写</b></td><td>任意页面任意控件：改文字 / 颜色 / 字号 / 背景 / 圆角 / 显隐 / 透明度 / 尺寸 / 内边距 / 旋转 / 缩放 / 阴影 / 着色 / 点击行为；换图片、悬浮贴图、换首页图标</td><td><code>contributes.ui</code>（<code>find</code> + <code>set</code> / <code>icon</code> / <code>image</code>）</td><td><a href="native-ui.html">原生界面改写</a></td></tr>
+<tr><td>5</td><td><b>任意位置插入新控件</b></td><td>在命中的控件旁边插入按钮 / 标签 / 卡片（单个或数组），支持位置（append / prepend / before / after）与点击动作（打开网址 / 调服务 / 关闭页面）</td><td><code>contributes.ui[].add</code></td><td><a href="native-ui.html#add">插入新控件</a></td></tr>
+<tr><td>6</td><td><b>UI 插槽</b></td><td>首页 <code>slot:home.bottom</code>、关于页 <code>slot:about.bottom</code>、设置页 <code>slot:settings.extra</code>、任意 Activity 底部 <code>slot:global.bottom</code> / <code>slot:&lt;Activity&gt;.bottom</code></td><td><code>contributes.slots</code> / <code>AFF.provide(...)</code> / 原生 <code>onProvideSlots()</code></td><td><a href="reference.html#slots">插槽列表</a></td></tr>
+<tr><td>7</td><td><b>设置页插件项</b></td><td>在「个性化（界面与主题）」设置页出现开关 / 选项 / 输入框 / 按钮；值持久保存，插件用 <code>AFF.getSetting</code> 读</td><td><code>contributes.settings</code> / <code>AFF.defineSetting({...})</code></td><td><a href="host-script.html#settings">设置项</a></td></tr>
+<tr><td>8</td><td><b>主题令牌</b></td><td>色板、圆角、间距、字体、玻璃、首页区块重排、背景图、页签配色，全局生效</td><td>主题 JSON（预制字段）或 <code>"script":"theme.js"</code> 由 JS 计算</td><td><a href="theme.html">主题包规范</a></td></tr>
+<tr><td>9</td><td><b>主题自绘背景</b></td><td>主题自己画背景与动画：CSS / Canvas 2D / SVG / WebGL，盖在所有页面最上层且不挡触摸</td><td>主题 JSON 写 <code>"backdrop": "themes/backdrop.html"</code>（或 <code>.js</code>），JS 主题可在令牌里返回 <code>backdrop</code></td><td><a href="theme.html#backdrop">主题自绘</a></td></tr>
+<tr><td>10</td><td><b>宿主 JS 运行时（AFF）</b></td><td>清单 <code>script</code> 字段：在宿主进程隐藏 WebView 里运行插件脚本，提供 <code>AFF.*</code> 全套能力</td><td><code>manifest.script</code></td><td><a href="host-script.html">AFF 全量 API</a></td></tr>
+<tr><td>11</td><td><b>原生插件 v2</b></td><td><code>:plugin</code> 进程：<code>onLoad()</code>、<code>onEvent</code>、<code>onProvideSlots</code>、<code>onRegisterServices</code>、<code>invoke</code> 三级回落</td><td>dex / so 入口类（<code>manifest.native.service</code>）</td><td><a href="native.html">原生插件开发指南</a></td></tr>
+<tr><td>12</td><td><b>网页能力桥</b></td><td>插件页 <code>window.AFFPlugin</code> 40+ 方法（文件、网络、通知、任务、定时、宿主工具…）</td><td>插件自己的 <code>entry</code> 页面</td><td><a href="api.html">插件 API 参考</a></td></tr>
+<tr><td>13</td><td><b>页面注入 / 内容包 / 站点 / 工具卡 / 页签</b></td><td>CSS/JS 注入宿主 WebView 页面；数据型内容包；收录站点；网页工具卡；底部导航页签（最多 4 个）</td><td><code>contributes.inject / content / sites / tools / tabs</code></td><td><a href="inject.html">页面注入</a> · <a href="content.html">内容包</a></td></tr>
+<tr><td>14</td><td><b>定时与后台任务</b></td><td>按周期触发插件脚本、长任务在后台执行</td><td><code>AFFPlugin.schedule</code> / <code>PluginScheduler</code></td><td><a href="background.html">后台任务与定时</a></td></tr>
 </tbody>
 </table></div></div>
 
-<h2 id="forms">三种编写形态</h2>
+<h2 id="forms">三种编写形态，能力对等</h2>
+<p>同一个效果往往有三条路，选你最顺手的；三条路都受同一套云控约束。</p>
 <div class="table-wrap"><div class="table-wrap"><table>
-<thead><tr><th>形态</th><th>写什么</th><th>适合</th></tr></thead>
+<thead><tr><th>形态</th><th>写什么</th><th>能做什么</th><th>适合</th></tr></thead>
 <tbody>
-<tr><td>声明式</td><td>JSON 预制字段（<code>contributes.*</code>、主题令牌）</td><td>换色、改文案、换图标、加页签、内容包</td></tr>
-<tr><td>脚本式</td><td>JS：<code>manifest.script</code> 或主题 <code>script</code>，跑在宿主隐藏 WebView 里</td><td>动态主题、事件响应、服务提供、跨插件调用</td></tr>
-<tr><td>原生式</td><td>dex / so：<code>manifest.native.service</code> 入口类</td><td>深度扩展、性能敏感、需要原生库</td></tr>
+<tr><td><b>声明式</b></td><td>JSON 预制字段（<code>contributes.*</code>、主题令牌、设置项）</td><td>换色、改文案、换图标、改控件、插入控件、加插槽、加设置项、加页签、内容包</td><td>不需要逻辑、装完就生效</td></tr>
+<tr><td><b>脚本式</b></td><td>JS：<code>manifest.script</code> 或主题 <code>script</code> / <code>backdrop</code>，跑在宿主隐藏 WebView 里</td><td>动态主题、自绘背景与动画、事件响应、导出切入改网格与贴图、服务提供、设置项读写、跨插件调用</td><td>需要计算、动画、流程介入</td></tr>
+<tr><td><b>原生式</b></td><td>dex / so：<code>manifest.native.service</code> 入口类</td><td>深度扩展、性能敏感、需要原生库；可提供插槽 / 服务 / 事件</td><td>重逻辑、JNI、复用已有 Java 代码</td></tr>
 </tbody>
 </table></div></div>
 
-<h2 id="gaps">还没开放的部分</h2>
+<h2 id="matrix">能力对照：界面、控件、主题、设置、导出</h2>
+<p>逐项对照宿主每一类东西是否"能改"，以及用哪个扩展点改：</p>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>宿主对象</th><th>能改什么</th><th>扩展点</th></tr></thead>
+<tbody>
+<tr><td>任意 Activity 的已有控件</td><td>文字、颜色、字号、背景、圆角、显隐、透明度、尺寸、内边距、旋转、缩放、阴影、着色、点击</td><td><code>contributes.ui[].set</code></td></tr>
+<tr><td>任意控件旁边</td><td>插入新按钮 / 标签 / 卡片（单个或数组），指定插入位置与点击动作</td><td><code>contributes.ui[].add</code></td></tr>
+<tr><td>图片 / 图标</td><td>换 ImageView 图片；按功能标题换首页图标；任意悬浮贴图（带位置、尺寸、对齐）</td><td><code>ui[].icon</code> / <code>icons</code> / <code>ui[].image</code></td></tr>
+<tr><td>Compose 页面文案</td><td>精确匹配替换文案（页签名、首页标题、卡片标题）</td><td><code>contributes.ui</code> 的 <code>find.text</code> + <code>set.text</code></td></tr>
+<tr><td>首页</td><td>区块顺序重排、隐藏区块、列数、图标尺寸、圆角、间距；末尾加「插件扩展」分组</td><td>主题令牌 + <code>slot:home.bottom</code></td></tr>
+<tr><td>关于页</td><td>末尾加「插件扩展」区块；文案替换</td><td><code>slot:about.bottom</code> + <code>ui</code></td></tr>
+<tr><td>设置页（个性化 / 界面与主题）</td><td>增加插件设置项（开关 / 选项 / 输入框 / 按钮）；增加入口按钮</td><td><code>contributes.settings</code> / <code>AFF.defineSetting</code> / <code>slot:settings.extra</code></td></tr>
+<tr><td>任意页面底部</td><td>全局或按 Activity 名称挂插件条目条</td><td><code>slot:global.bottom</code> / <code>slot:&lt;Activity&gt;.bottom</code></td></tr>
+<tr><td>主题</td><td>令牌（颜色、圆角、间距、字体、玻璃、背景图）＋ 自己画的背景与动画层</td><td>主题 JSON / JS 主题 / <code>backdrop</code></td></tr>
+<tr><td>导出流程</td><td>启动前改写选项串；核心导出后改写 OBJ/MTL；覆盖贴图；完成后收事件</td><td><code>export_options</code> / <code>export_grid</code> / <code>export_texture</code> / <code>export_after</code></td></tr>
+<tr><td>宿主 WebView 页面</td><td>注入 CSS / JS</td><td><code>contributes.inject</code></td></tr>
+<tr><td>底部导航</td><td>增加页签（最多 4 个）</td><td><code>contributes.tabs</code></td></tr>
+<tr><td>内核（云控 / 闸门 / 签名 / 解密）</td><td><b>不能改</b>，只能服从</td><td>—</td></tr>
+</tbody>
+</table></div></div>
+
+<h2 id="gaps">仍然受限的部分</h2>
 <p>诚实列出，避免把"现在能做"误当成"全部能做"：</p>
 <ul>
-  <li><b>UI 插槽</b>：已开放 <code>slot:home.bottom</code>（首页最后一个分组）与 <code>slot:about.bottom</code>（关于页「插件扩展」）；设置页 / 功能页的插槽还没开（下一步）。</li>
-  <li><b>导出管线钩子</b>：<code>export_after</code> 事件可订阅，但还不能在导出<b>过程中</b>替换网格/贴图（下一步）。</li>
-  <li><b>JS 主题</b>：只覆盖主题令牌字段，不能自定义绘制（下一步）。</li>
-  <li><b>宿主服务消费</b>：服务注册表已能跨插件调用；宿主内置功能主动按服务名消费还未接（下一步）。</li>
+  <li><b>内核五项</b>：云控、更新闸门、签名校验、解密核心、权限模型 —— 永不开放。</li>
+  <li><b>Compose 页面没有 View 树可遍历</b>：这类页面靠「文案替换 + 主题令牌 + 插槽 + 自绘层 + 设置页项目」组合改；不能像 View 页面那样逐个控件改属性。</li>
+  <li><b>宿主内置功能按服务名消费</b>：服务注册表已能跨插件调用、设置页按钮也能调；宿主某个具体功能主动按服务名调用还未接（下一步）。</li>
+  <li><b>系统级对象</b>：桌面图标、系统设置、其它 App 不在范围内。</li>
 </ul>
 </article>
     </main>
@@ -509,7 +536,7 @@
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#split">内核与壳层</a><a href="#constitution">插件宪法：云控红线</a><a href="#points">扩展点地图</a><a href="#forms">三种编写形态</a><a href="#gaps">还没开放的部分</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#split">内核与壳层</a><a href="#constitution">插件宪法：云控红线</a><a href="#points">扩展点地图</a><a href="#forms">三种编写形态</a><a href="#matrix">能力对照表</a><a href="#gaps">仍然受限的部分</a></details>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

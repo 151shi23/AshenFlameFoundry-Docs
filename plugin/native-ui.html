@@ -370,6 +370,7 @@
 <a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
 <a class="nav-link nav-leaf" href="../plugin/extend.html">扩展能力总览（对标 Blockbench）</a>
 <a class="nav-link nav-leaf" href="../plugin/quickstart.html">5 分钟做一个插件</a>
+<a class="nav-link nav-leaf" href="../plugin/bluefish.html">实战：蓝色大肥鱼全解</a>
 <a class="nav-link nav-leaf" href="../plugin/sample.html">示例插件逐行讲</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-pkg">
@@ -437,7 +438,7 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-native">原生插件</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">原生界面改写与页签</span></nav>
 <article class="doc">
 <h1>原生界面改写与页签</h1>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#tabs">底部导航页签</a><a href="#page">页面怎么匹配</a><a href="#find">四步定位控件</a><a href="#text">改文字（Compose 生效）</a><a href="#set">能改哪些属性</a><a href="#image">悬浮图片</a><a href="#icons">替换功能图标</a><a href="#example">完整示例</a><a href="#bluefish">完整示例：蓝色大肥鱼</a><a href="#cloud">云控边界</a><a href="#limits">限制</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#tabs">底部导航页签</a><a href="#page">页面怎么匹配</a><a href="#find">四步定位控件</a><a href="#text">改文字（Compose 生效）</a><a href="#set">能改哪些属性</a><a href="#add">插入新控件</a><a href="#image">悬浮图片</a><a href="#icons">替换功能图标</a><a href="#example">完整示例</a><a href="#bluefish">完整示例：蓝色大肥鱼</a><a href="#cloud">云控边界</a><a href="#limits">限制</a></div></details>
 <p class="lead">前面几篇讲的是网页层：插件页、CSS/JS 注入。这一篇讲另一半 —— 直接改应用自己的原生界面。两块能力都在 <code>contributes</code> 里声明，不需要写一行 Java。</p>
 
 <div class="plain-talk"><span class="pt-k">说人话</span><p>不只是网页：插件能往底部导航加页签，也能直接改应用里原生页面的字、颜色、尺寸和显隐，还能在任意位置盖一张图。</p></div>
@@ -522,6 +523,54 @@
 
 </tbody>
 </table></div></div>
+
+
+<h2 id="add">在任意位置插入新控件</h2>
+<p><code>set</code> 是改已有控件；<code>add</code> 是<b>在命中的控件旁边加新控件</b> —— 按钮、标签、提示条、卡片都行，单个对象或数组都可以。</p>
+<pre><code>{
+  "page": "*",
+  "find": { "text": "导出" },
+  "add": {
+    "text": "蓝色大肥鱼 · 一键美化",
+    "textSize": 13,
+    "textColor": "#FFFFFF",
+    "bgColor": "#2F6BFF",
+    "corner": 12,
+    "padding": 8,
+    "bold": true,
+    "where": "after",
+    "click": "service:bluefish.greet"
+  }
+}</code></pre>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>字段</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>text</code></td><td>string</td><td><code>插件</code></td><td>控件文字</td></tr>
+<tr><td><code>textSize</code></td><td>数字（sp）</td><td>13</td><td>字号</td></tr>
+<tr><td><code>textColor</code></td><td><code>#RRGGBB</code></td><td><code>#2F6BFF</code></td><td>文字颜色</td></tr>
+<tr><td><code>bgColor</code></td><td><code>#RRGGBB</code> / <code>#AARRGGBB</code></td><td>透明</td><td>背景色（写了才画底）</td></tr>
+<tr><td><code>corner</code></td><td>数字（dp）</td><td>0</td><td>圆角（单独写也会画底，默认底色 <code>#142F6BFF</code>）</td></tr>
+<tr><td><code>padding</code></td><td>数字（dp）</td><td>10</td><td>四边内边距</td></tr>
+<tr><td><code>bold</code></td><td>bool</td><td>false</td><td>加粗</td></tr>
+<tr><td><code>where</code></td><td>string</td><td>见说明</td><td><code>append</code> 加进命中容器末尾 / <code>prepend</code> 容器开头 / <code>before</code> 插在命中控件前面 / <code>after</code> 插在后面；不写时：命中 ViewGroup → <code>append</code>，命中普通控件 → <code>after</code></td></tr>
+<tr><td><code>click</code></td><td>string</td><td>—</td><td><code>url:https://…</code> 打开链接 / <code>service:&lt;服务名&gt;</code> 调插件服务 / <code>close</code> 关闭当前页面</td></tr>
+</tbody>
+</table></div></div>
+<h3>一次插多个</h3>
+<pre><code>{
+  "page": "MainActivity",
+  "find": { "tag": "slot:toolbar" },
+  "add": [
+    { "text": "主题设置", "where": "append", "click": "url:https://example.com/theme" },
+    { "text": "刷新主题", "where": "append", "click": "service:bluefish.reset" }
+  ]
+}</code></pre>
+<ul>
+  <li>规则每次页面 resume 都会重新套用；插入的控件带固定 tag（<code>aff_add:&lt;插件id&gt;:&lt;规则哈希&gt;</code>），已存在就跳过，<b>不会叠出一排重复按钮</b>。</li>
+  <li>插入的控件默认是普通 <code>TextView</code>；要改它的样式直接写在上面的字段里，不需要再写一条 <code>set</code> 规则。</li>
+  <li><code>click</code> 里的服务由插件脚本 <code>AFF.registerService</code> 或原生 <code>onRegisterServices</code> 注册；服务没注册时点击无效果。</li>
+  <li>插件停用 / 云控下架后规则失效，界面回到原生样子（下次 resume 时不再插入，已插入的随页面重建消失）。</li>
+</ul>
 
 <h2 id="image">悬浮图片</h2>
 <p>在任意页面的任意位置盖一张图，图片放在插件目录里：</p>
@@ -711,7 +760,7 @@ AFF.registerService('bluefish.greet', function (name) {
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#tabs">底部导航页签</a><a href="#page">页面怎么匹配</a><a href="#find">四步定位控件</a><a href="#text">改文字（Compose 生效）</a><a href="#set">能改哪些属性</a><a href="#image">悬浮图片</a><a href="#icons">替换功能图标</a><a href="#example">完整示例</a><a href="#bluefish">完整示例：蓝色大肥鱼</a><a href="#cloud">云控边界</a><a href="#limits">限制</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#tabs">底部导航页签</a><a href="#page">页面怎么匹配</a><a href="#find">四步定位控件</a><a href="#text">改文字（Compose 生效）</a><a href="#set">能改哪些属性</a><a href="#add">插入新控件</a><a href="#image">悬浮图片</a><a href="#icons">替换功能图标</a><a href="#example">完整示例</a><a href="#bluefish">完整示例：蓝色大肥鱼</a><a href="#cloud">云控边界</a><a href="#limits">限制</a></details>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

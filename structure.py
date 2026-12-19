@@ -175,12 +175,13 @@ DEV_SUBS = [
 
 # ── 开发 · 插件开发：子分类
 PLUGIN_SUBS = [
-    ("plugin-start", "开始", "插件是什么、5 分钟跑通、示例逐行讲、扩展能力对照", [
+    ("plugin-start", "开始", "插件是什么、5 分钟跑通、示例逐行讲、扩展点地图与全量参考", [
         ("插件机制概览", "plugin/overview.html"),
         ("扩展点地图与插件宪法", "plugin/extend-map.html"),
         ("全量参考：参数 · API · 事件", "plugin/reference.html"),
         ("扩展能力总览（对标 Blockbench）", "plugin/extend.html"),
         ("5 分钟做一个插件", "plugin/quickstart.html"),
+        ("实战：蓝色大肥鱼全解", "plugin/bluefish.html"),
         ("示例插件逐行讲", "plugin/sample.html"),
     ]),
     ("plugin-pkg", "清单与包", "manifest 每个字段、目录结构与文件引用规则", [

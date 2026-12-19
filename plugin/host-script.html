@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>宿主 JS 运行时（AFF） · AshenFlame Foundry 文档</title>
-<meta name="description" content="manifest.script 指定的脚本在宿主进程隐藏 WebView 里执行：AFF.on / registerService / callService / theme / info / log / toast，以及 JS 主题。">
+<meta name="description" content="manifest.script 指定的脚本在宿主进程隐藏 WebView 里执行：AFF 全量 18 个方法（事件、服务、设置项、沙箱文件、主题），同步导出切入，事件列表与限制。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/host-script.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="宿主 JS 运行时（AFF）">
-<meta property="og:description" content="manifest.script 指定的脚本在宿主进程隐藏 WebView 里执行：AFF.on / registerService / callService / theme / info / log / toast，以及 JS 主题。">
+<meta property="og:description" content="manifest.script 指定的脚本在宿主进程隐藏 WebView 里执行：AFF 全量 18 个方法（事件、服务、设置项、沙箱文件、主题），同步导出切入，事件列表与限制。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/host-script.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "宿主 JS 运行时（AFF）", "description": "manifest.script 指定的脚本在宿主进程隐藏 WebView 里执行：AFF.on / registerService / callService / theme / info / log / toast，以及 JS 主题。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/host-script.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "网页插件与能力", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-web"}, {"@type": "ListItem", "position": 5, "name": "宿主 JS 运行时（AFF）", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/host-script.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "宿主 JS 运行时（AFF）", "description": "manifest.script 指定的脚本在宿主进程隐藏 WebView 里执行：AFF 全量 18 个方法（事件、服务、设置项、沙箱文件、主题），同步导出切入，事件列表与限制。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/host-script.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "网页插件与能力", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-web"}, {"@type": "ListItem", "position": 5, "name": "宿主 JS 运行时（AFF）", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/host-script.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -370,6 +370,7 @@
 <a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
 <a class="nav-link nav-leaf" href="../plugin/extend.html">扩展能力总览（对标 Blockbench）</a>
 <a class="nav-link nav-leaf" href="../plugin/quickstart.html">5 分钟做一个插件</a>
+<a class="nav-link nav-leaf" href="../plugin/bluefish.html">实战：蓝色大肥鱼全解</a>
 <a class="nav-link nav-leaf" href="../plugin/sample.html">示例插件逐行讲</a>
 </div></details>
 <details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-pkg">
@@ -437,16 +438,17 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-web">网页插件与能力</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">宿主 JS 运行时（AFF）</span></nav>
 <article class="doc">
 <h1>宿主 JS 运行时（AFF）</h1>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#what">它是什么</a><a href="#manifest">怎么声明</a><a href="#api">AFF 全量 API</a><a href="#events">事件列表</a><a href="#services">服务注册与调用</a><a href="#theme">JS 主题</a><a href="#limits">限制与云控</a></div></details>
-<p class="lead">以前 JS 只能跑在插件自己的 WebView 页里，碰不到宿主事件、也算不了主题。宿主 JS 运行时补上这一层：清单写 <code>script</code>，宿主在进程内用隐藏 WebView 执行它。</p>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#what">它是什么</a><a href="#manifest">怎么声明</a><a href="#api">AFF 全量 API</a><a href="#events">事件列表</a><a href="#export">导出过程切入</a><a href="#services">服务注册与调用</a><a href="#settings">设置项</a><a href="#theme">JS 主题</a><a href="#limits">限制与云控</a></div></details>
+<p class="lead">插件不只能有自己的网页：清单写 <code>script</code>，宿主会在进程内用隐藏 WebView 替你跑脚本。事件、服务、设置项、导出切入、沙箱文件，全都通过全局对象 <code>AFF</code> 完成。</p>
 
-<div class="plain-talk"><span class="pt-k">说人话</span><p>插件不只能有自己的网页：写一个 script，宿主会替你跑，用来订阅事件、注册服务、计算主题。</p></div>
+<div class="plain-talk"><span class="pt-k">说人话</span><p>插件不只能有自己的网页：写一个 script，宿主会替你跑，用来订阅事件、注册服务、读写设置、切入导出、计算主题。</p></div>
 <h2 id="what">它是什么</h2>
 <ul>
   <li>每个插件一个独立隐藏 WebView，不显示界面、不占焦点。</li>
-  <li>全局对象 <code>AFF</code>，宿主通过 <code>AFFHost</code> 桥接能力。</li>
-  <li>脚本在首次需要时懒加载，加载后执行一次；之后靠事件唤醒。</li>
-  <li><b>云控</b>：插件被停用/下架/总开关关闭时，运行时销毁，后续调用直接返回失败。</li>
+  <li>全局对象 <code>AFF</code>，底层通过 <code>AFFHost</code> 桥接宿主能力。</li>
+  <li>脚本在首次需要时懒加载（应用启动的 <code>app_start</code> 广播也会触发），加载后执行一次；之后靠事件唤醒。</li>
+  <li>事件处理函数的参数统一是 <b>JSON 字符串</b>（不是对象），用 <code>JSON.parse(args)</code> 取字段。</li>
+  <li><b>云控</b>：插件被停用 / 下架 / 总开关关闭时，运行时立即销毁，后续任何调用直接返回失败；已注册的服务、设置项定义、插槽条目一并清除。</li>
 </ul>
 
 <h2 id="manifest">怎么声明</h2>
@@ -456,39 +458,133 @@
   "version": "1.0.0",
   "entry": "assets/index.html",
   "script": "main.js",
-  "contributes": { "theme": { "file": "theme.json" } }
+  "contributes": { "theme": { "file": "themes/bluefish.json" } }
 }</code></pre>
-<p><code>script</code> 相对插件根目录，最大 512 KB；<code>entry</code> 仍然必填（插件页入口）。</p>
+<p><code>script</code> 相对插件根目录，最大 512 KB；<code>entry</code> 仍然必填（插件页入口）。脚本报错只写日志，不会打断宿主。</p>
 
 <h2 id="api">AFF 全量 API</h2>
+<p>共 18 个方法，按能力分五组。</p>
+<h3>事件</h3>
 <div class="table-wrap"><div class="table-wrap"><table>
 <thead><tr><th>方法</th><th>返回</th><th>说明</th></tr></thead>
 <tbody>
-<tr><td><code>AFF.on(event, fn)</code></td><td>—</td><td>订阅宿主事件；同一事件可多个处理器</td></tr>
+<tr><td><code>AFF.on(event, fn)</code></td><td>—</td><td>订阅宿主事件；同一事件可注册多个处理器，按注册顺序执行。异步事件 <code>fn(args)</code> 返回值忽略；<b>同步事件</b>（<code>export_options</code> / <code>export_grid</code> / <code>export_texture</code>）的返回值会被宿主收集，必须返回对象或 <code>null</code>。</td></tr>
 <tr><td><code>AFF.off(event)</code></td><td>—</td><td>取消该事件的全部处理器</td></tr>
-<tr><td><code>AFF.log(msg)</code></td><td>—</td><td>写 logcat，tag <code>MwPlugin:&lt;id&gt;</code></td></tr>
-<tr><td><code>AFF.toast(msg)</code></td><td>—</td><td>宿主风格轻提示</td></tr>
-<tr><td><code>AFF.info()</code></td><td><code>{id,name,version}</code></td><td>插件自身信息</td></tr>
-<tr><td><code>AFF.theme()</code></td><td><code>{dark:boolean}</code></td><td>当前深浅色</td></tr>
-<tr><td><code>AFF.provide(point, id, title, desc)</code></td><td>—</td><td>往扩展点插槽登记一条（如 <code>slot:about.bottom</code>），宿主页面会渲染出来</td></tr>
-<tr><td><code>AFF.provide(point, id, title, desc)</code></td><td>—</td><td>往扩展点插槽登记一条（如 <code>slot:about.bottom</code>），宿主页面会渲染出来</td></tr>
-<tr><td><code>AFF.registerService(name, fn)</code></td><td>—</td><td>注册具名服务，<code>fn(args)</code> 返回字符串</td></tr>
-<tr><td><code>AFF.callService(name, args)</code></td><td>JSON 字符串</td><td>调用其它插件注册的服务</td></tr>
 </tbody>
 </table></div></div>
-<p>服务调用的统一返回：<code>{"ok":true,"value":...}</code> 或 <code>{"ok":false,"code":"NO_SERVICE|DISABLED|NO_RUNTIME|ERROR"}</code>。</p>
+
+<h3>基础</h3>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>方法</th><th>返回</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>AFF.log(msg)</code></td><td>—</td><td>写 logcat，tag <code>MwPlugin:&lt;id&gt;</code></td></tr>
+<tr><td><code>AFF.toast(msg)</code></td><td>—</td><td>宿主风格轻提示（主线程弹出）</td></tr>
+<tr><td><code>AFF.info()</code></td><td><code>{ok,id,name,version}</code></td><td>插件自身信息（对象）</td></tr>
+<tr><td><code>AFF.theme()</code></td><td><code>{dark:boolean}</code></td><td>当前是否深色模式（对象）</td></tr>
+</tbody>
+</table></div></div>
+
+<h3>插槽与服务</h3>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>方法</th><th>返回</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>AFF.provide(point, id, title, desc)</code></td><td>—</td><td>往扩展点插槽登记一条（如 <code>slot:about.bottom</code>、<code>slot:settings.extra</code>、<code>slot:global.bottom</code>），宿主页面按启用状态渲染</td></tr>
+<tr><td><code>AFF.registerService(name, fn)</code></td><td>—</td><td>注册具名服务；<code>fn(args)</code> 返回字符串（或可 JSON 化的值）。服务名建议带命名空间，如 <code>bluefish.greet</code></td></tr>
+<tr><td><code>AFF.callService(name, args)</code></td><td>JSON 字符串</td><td>调用其它插件注册的服务；返回 <code>{"ok":true,"value":...}</code> 或 <code>{"ok":false,"code":"..."}</code></td></tr>
+</tbody>
+</table></div></div>
+
+<h3>设置项</h3>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>方法</th><th>返回</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>AFF.defineSetting(def)</code></td><td>—</td><td>动态登记一个（或数组）设置项，出现在「个性化（界面与主题）」设置页；字段见下方<a href="#settings">设置项</a></td></tr>
+<tr><td><code>AFF.getSetting(key, def)</code></td><td>string</td><td>读取设置项当前值；没存过返回 <code>def</code>。开关项返回 <code>"true"</code> / <code>"false"</code></td></tr>
+<tr><td><code>AFF.setSetting(key, value)</code></td><td>—</td><td>写入设置项（立刻持久化到 SharedPreferences）</td></tr>
+</tbody>
+</table></div></div>
+
+<h3>沙箱文件（导出切入用）</h3>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>方法</th><th>返回</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>AFF.readFile(path)</code></td><td>string / null</td><td>读文本文件（≤ 16 MB）；不在沙箱内或读失败返回 <code>null</code></td></tr>
+<tr><td><code>AFF.writeFile(path, text)</code></td><td>boolean</td><td>写文本文件（UTF-8，覆盖）；父目录不存在会自动建</td></tr>
+<tr><td><code>AFF.writeBase64(path, b64)</code></td><td>boolean</td><td>写二进制文件，<code>b64</code> 可带 <code>data:image/png;base64,</code> 前缀；用于覆盖贴图</td></tr>
+<tr><td><code>AFF.listFiles(dir)</code></td><td>string[]</td><td>列目录下的文件名（数组）</td></tr>
+<tr><td><code>AFF.exists(path)</code></td><td>boolean</td><td>路径是否存在</td></tr>
+</tbody>
+</table></div></div>
+<p><b>沙箱范围</b>只有两处：插件自己的目录（<code>files/plugins/&lt;dir&gt;/</code>）与<b>本次导出目录</b>。其它路径一律拒绝（<code>null</code> / <code>false</code>），越界路径（<code>..</code>、符号链接跳出去）会被 canonical path 校验挡住。导出结束沙箱自动失效。</p>
 
 <h2 id="events">事件列表</h2>
 <div class="table-wrap"><div class="table-wrap"><table>
-<thead><tr><th>事件</th><th>触发时机</th><th>args</th></tr></thead>
+<thead><tr><th>事件</th><th>类型</th><th>触发时机</th><th>args / payload</th></tr></thead>
 <tbody>
-<tr><td><code>app_start</code></td><td>应用启动后</td><td><code>""</code></td></tr>
-<tr><td><code>export_after</code></td><td>导出完成后</td><td><code>{"ok":true,"report":"...","zip":"..."}</code></td></tr>
+<tr><td><code>app_start</code></td><td>异步</td><td>应用启动后</td><td><code>""</code></td></tr>
+<tr><td><code>export_before</code></td><td>异步</td><td>点「开始导出」时（校验之前）</td><td><code>{"dir":"/path/to/world"}</code></td></tr>
+<tr><td><code>export_options</code></td><td><b>同步</b></td><td>内核启动前；可返回 <code>{"opts":"新选项串"}</code> 覆盖选项</td><td><code>{"opts":"...","dir":"...","min":[x,y,z],"max":[x,y,z]}</code></td></tr>
+<tr><td><code>export_grid</code></td><td><b>同步</b></td><td>核心导出与模组合并之后、打包之前；可改写 OBJ / MTL</td><td><code>{"dir":"...","obj":"...","mtl":"...","tex":"...","ok":true,"min":[...],"max":[...]}</code></td></tr>
+<tr><td><code>export_texture</code></td><td><b>同步</b></td><td>与 <code>export_grid</code> 同一时机，专门覆盖贴图</td><td>同上</td></tr>
+<tr><td><code>export_after</code></td><td>异步</td><td>导出完成、ZIP 发布之后</td><td><code>{"ok":true,"report":"...","zip":"..."}</code></td></tr>
 </tbody>
 </table></div></div>
 <pre><code>AFF.on('app_start', function () {
   AFF.log('bluefish loaded, dark=' + AFF.theme().dark);
+});
+
+AFF.on('export_after', function (payload) {
+  var o = JSON.parse(payload);
+  AFF.log('export done ok=' + o.ok + ' zip=' + o.zip);
 });</code></pre>
+
+<h2 id="export">导出过程切入（同步事件）</h2>
+<p>异步事件只能"知道"，同步事件能"改"。宿主在三个位置等插件跑完再继续导出，单个插件单次处理超时 5 秒。</p>
+<ol>
+  <li><code>export_options</code>：返回 <code>{ opts: "…" }</code> 覆盖传给内核的选项串（例如追加 <code>;terrain=…</code>、关掉某个效果）。</li>
+  <li><code>export_grid</code>：读写导出目录里的 <code>*.obj</code> / <code>*.mtl</code>（重排、变换、删面、追加几何、改材质引用…）。</li>
+  <li><code>export_texture</code>：用 <code>AFF.writeBase64</code> 覆盖 <code>tex/</code> 下的 PNG（改贴图、换调色、加水印…）。</li>
+</ol>
+<pre><code>// ① 改写选项
+AFF.on('export_options', function (ev) {
+  var o = JSON.parse(ev);
+  if (o.opts.indexOf('decimate=1') &gt;= 0) return { opts: o.opts.replace('decimate=1', 'decimate=0') };
+  return null;
+});
+
+// ② 改网格：给 OBJ 顶部加署名头
+AFF.on('export_grid', function (ev) {
+  var o = JSON.parse(ev);
+  if (!o.ok || !o.obj) return { changed: false };
+  var s = AFF.readFile(o.obj);
+  if (s === null) return { changed: false };
+  AFF.writeFile(o.obj, '# patched by my plugin
+' + s);
+  return { changed: true, report: '已改写 OBJ（' + s.length + ' 字符）' };
+});
+
+// ③ 改贴图：覆盖第一张 PNG
+AFF.on('export_texture', function (ev) {
+  var o = JSON.parse(ev);
+  var files = AFF.listFiles(o.tex || '');
+  for (var i = 0; i &lt; files.length; i++) {
+    if (/[.]png$/i.test(files[i])) {
+      AFF.writeBase64(o.tex + '/' + files[i], MY_BASE64_PNG);
+      return { changed: true, report: '已替换贴图 ' + files[i] };
+    }
+  }
+  return null;
+});</code></pre>
+<p>处理函数返回值约定：</p>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>返回字段</th><th>类型</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td><code>changed</code></td><td>boolean</td><td>true 时报告里会多一行 <code>[插件 &lt;id&gt;] 已处理导出产物</code></td></tr>
+<tr><td><code>report</code></td><td>string</td><td>自定义报告行，出现在导出结果文本里</td></tr>
+<tr><td><code>opts</code></td><td>string</td><td>仅 <code>export_options</code>：覆盖传给内核的选项串</td></tr>
+</tbody>
+</table></div></div>
+<p>返回 <code>null</code> / 不返回 表示不改。插件抛错只写日志，不影响导出继续。</p>
 
 <h2 id="services">服务注册与调用</h2>
 <pre><code>// 插件 A：提供
@@ -499,7 +595,45 @@ AFF.registerService('bluefish.greet', function (name) {
 // 插件 B：消费
 var r = JSON.parse(AFF.callService('bluefish.greet', 'aff'));
 // {"ok":true,"value":"hello aff"}</code></pre>
-<p>同一服务名后注册的覆盖先注册的；提供者被停用/卸载/云控下架后，服务自动失效并返回 <code>DISABLED</code>。</p>
+<p>同一服务名后注册的覆盖先注册的；提供者被停用 / 卸载 / 云控下架后，服务自动失效并返回 <code>DISABLED</code>。宿主在设置页渲染的 <code>button</code> 类型设置项也会按 <code>service</code> 字段调用这里注册的服务。</p>
+
+<h2 id="settings">设置项</h2>
+<p>两种声明方式等价：清单 <code>contributes.settings</code>（静态数组）或脚本里 <code>AFF.defineSetting({...})</code>（动态）。登记后立即出现在「个性化（界面与主题）」设置页的「插件设置」分组。</p>
+<pre><code>{
+  "key": "bubbles",            // 必填，插件内唯一
+  "title": "气泡动画",          // 显示标题
+  "desc": "关闭后只保留静态光晕", // 可选说明
+  "type": "switch",            // switch | choice | text | button | info
+  "default": true,             // switch 用 true/false，其余用字符串
+  "options": [                 // choice 专用；可写字符串数组或 {value,label}
+    { "value": "low", "label": "稀疏" },
+    { "value": "normal", "label": "适中" }
+  ],
+  "service": "bluefish.reset"  // button 专用：点击时调用的服务名
+}</code></pre>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>type</th><th>设置页控件</th><th>取值</th></tr></thead>
+<tbody>
+<tr><td><code>switch</code></td><td>开关</td><td><code>"true"</code> / <code>"false"</code>；脚本里 <code>AFF.getSetting('bubbles','true') === 'true'</code></td></tr>
+<tr><td><code>choice</code></td><td>一排单选 chip</td><td>选中项的 <code>value</code></td></tr>
+<tr><td><code>text</code></td><td>单行输入框</td><td>输入文本（设置页最多 24 字符）</td></tr>
+<tr><td><code>button</code></td><td>「执行」按钮</td><td>点击调用 <code>service</code> 指向的服务，返回字符串以 toast 显示</td></tr>
+<tr><td><code>info</code></td><td>只读说明行</td><td>—</td></tr>
+</tbody>
+</table></div></div>
+<pre><code>AFF.defineSetting({ key: 'hud', title: '导出报告加署名', type: 'switch', default: true });
+
+AFF.on('export_grid', function (ev) {
+  if (AFF.getSetting('hud', 'true') !== 'true') return null;
+  // …
+});
+
+AFF.registerService('bluefish.reset', function () {
+  AFF.setSetting('bubbles', 'true');
+  AFF.setSetting('density', 'normal');
+  return '已恢复默认设置';
+});</code></pre>
+<p>插件停用 / 卸载 / 云控下架后，它的设置项立刻从设置页消失；已保存的值保留，重新启用后还在。</p>
 
 <h2 id="theme">JS 主题</h2>
 <p>主题文件里写 <code>"script": "theme.js"</code>，宿主会执行它并要求返回令牌对象（通过 <code>AFF.themeTokens()</code>）。返回值覆盖同文件里的预制字段：</p>
@@ -515,13 +649,14 @@ AFF.themeTokens = function () {
     radius: 18
   };
 };</code></pre>
-<p>脚本报错时返回 <code>{__error:...}</code>，主题退回预制字段，不影响应用启动。</p>
+<p>脚本报错时返回 <code>{__error:...}</code>，主题退回预制字段，不影响应用启动。令牌里还可以返回 <code>backdrop</code> 指向自绘背景文件，详见 <a href="theme.html#backdrop">主题自绘</a>。</p>
 
 <h2 id="limits">限制与云控</h2>
 <ul>
   <li>隐藏 WebView 只执行脚本，<b>不提供 DOM 界面</b>；要界面请写插件自己的 <code>entry</code> 页面。</li>
-  <li>脚本单次执行超时 5 秒；<code>script</code> 上限 512 KB。</li>
-  <li>停用 / 云控下架 / 总开关关闭 → 运行时销毁，<code>AFF.*</code> 不再可用；已注册服务一并清除。</li>
+  <li>脚本单次执行超时 5 秒；<code>script</code> 上限 512 KB；<code>readFile</code> 单文件上限 16 MB。</li>
+  <li>同步事件按插件顺序串行执行，别在里面做长任务（如大量网络请求），否则会拖慢导出。</li>
+  <li>停用 / 云控下架 / 总开关关闭 → 运行时销毁，<code>AFF.*</code> 不再可用；服务、设置项定义、插槽条目一并清除。</li>
   <li>不能引用宿主 <code>com.mineways.*</code> 类；云控不可读取或修改。</li>
 </ul>
 </article>
@@ -536,7 +671,7 @@ AFF.themeTokens = function () {
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#what">它是什么</a><a href="#manifest">怎么声明</a><a href="#api">AFF 全量 API</a><a href="#events">事件列表</a><a href="#services">服务注册与调用</a><a href="#theme">JS 主题</a><a href="#limits">限制与云控</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#what">它是什么</a><a href="#manifest">怎么声明</a><a href="#api">AFF 全量 API</a><a href="#events">事件列表</a><a href="#export">导出过程切入</a><a href="#services">服务注册与调用</a><a href="#settings">设置项</a><a href="#theme">JS 主题</a><a href="#limits">限制与云控</a></details>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

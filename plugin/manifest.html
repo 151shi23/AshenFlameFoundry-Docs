@@ -370,6 +370,7 @@
 <a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
 <a class="nav-link nav-leaf" href="../plugin/extend.html">扩展能力总览（对标 Blockbench）</a>
 <a class="nav-link nav-leaf" href="../plugin/quickstart.html">5 分钟做一个插件</a>
+<a class="nav-link nav-leaf" href="../plugin/bluefish.html">实战：蓝色大肥鱼全解</a>
 <a class="nav-link nav-leaf" href="../plugin/sample.html">示例插件逐行讲</a>
 </div></details>
 <details class="nav-subgroup has-active" data-nav-key="sub:dev/plugin/plugin-pkg" open>
@@ -454,6 +455,7 @@
 <tr><td><code>apiVersion</code></td><td>否</td><td>默认 1；高于应用支持的值会被拒装</td></tr>
 <tr><td><code>minAppVersion</code></td><td>否</td><td>最低应用 versionCode（预留字段，当前仅保存）</td></tr>
 <tr><td><code>entry</code></td><td>是</td><td>入口 HTML，如 <code>assets/index.html</code></td></tr>
+<tr><td><code>script</code></td><td>否</td><td>宿主 JS 运行时入口脚本（≤ 512 KB），如 <code>main.js</code>；见 <a href="host-script.html">宿主 JS 运行时</a></td></tr>
 <tr><td><code>icon</code></td><td>否</td><td>图标路径；写了就必须存在</td></tr>
 <tr><td><code>description</code></td><td>否</td><td>一句话说明</td></tr>
 <tr><td><code>author</code></td><td>否</td><td><code>{"name":"作者","homepage":"https://..."}</code></td></tr>
@@ -462,7 +464,7 @@
 <tr><td><code>screenOrientation</code></td><td>否</td><td><code>auto</code>（默认）/ <code>portrait</code> / <code>landscape</code></td></tr>
 <tr><td><code>hideSourceBar</code></td><td>否</td><td>默认 false；true 时插件页不显示来源条</td></tr>
 <tr><td><code>depends</code></td><td>否</td><td>依赖声明（当前仅保存，不做依赖检查）</td></tr>
-<tr><td><code>contributes</code></td><td>否</td><td>贡献内容：tools / sites / theme / content / inject / overrides</td></tr>
+<tr><td><code>contributes</code></td><td>否</td><td>贡献内容：tools / sites / theme / settings / content / inject / ui / icons / tabs / slots / overrides，逐字段见 <a href="reference.html#contributes">全量参考</a></td></tr>
 </tbody>
 </table></div></div>
 
@@ -473,6 +475,7 @@
   "version": "1.0.0",
   "apiVersion": 1,
   "entry": "assets/index.html",
+  "script": "main.js",
   "description": "在手机上快速调整皮肤配色并导出 PNG",
   "author": { "name": "示例作者", "homepage": "https://example.com" },
   "permissions": ["storage.read", "storage.write", "share", "clipboard", "notify", "network"],
@@ -481,6 +484,14 @@
     "tools": [{ "key": "skinedit", "title": "皮肤助手", "desc": "改配色并导出" }],
     "sites": [{ "title": "某素材站", "desc": "...", "url": "https://...", "cat": "w_sinc" }],
     "theme": { "file": "themes/seed.json", "name": "示例主题" },
+    "settings": [
+      { "key": "glow", "title": "发光描边", "desc": "给卡片加一圈发光边", "type": "switch", "default": true },
+      { "key": "mode", "title": "配色模式", "type": "choice", "default": "soft",
+        "options": [ { "value": "soft", "label": "柔和" }, { "value": "hard", "label": "锐利" } ] }
+    ],
+    "slots": [
+      { "point": "slot:settings.extra", "id": "skin-help", "title": "皮肤助手说明", "action": "open:page" }
+    ],
     "content": [{ "key": "tutorial", "title": "教程合集", "file": "data/tutorial.json" }],
     "overrides": [{ "target": "save-to-model", "title": "存档转模型（增强）", "desc": "由插件补充说明" }],
     "inject": [{ "pages": ["plugin", "web:*"], "css": "inject/a.css", "js": "inject/a.js" }],
@@ -488,6 +499,8 @@
     "icons": { "真实世界生成": "images/icon_real.png" },
     "ui": [
       { "page": "*", "find": { "text": "全部" }, "set": { "text": "我的工具", "textColor": "#FF3366" } },
+      { "page": "*", "find": { "text": "我的工具" },
+        "add": { "text": "皮肤助手", "where": "after", "click": "service:skin.open" } },
       { "page": "MainActivity",
         "image": { "src": "images/banner.png", "x": 16, "y": 120, "w": 320, "h": 90 } }
     ]
@@ -513,9 +526,6 @@
 <tr><td><code>content</code></td><td><code>[{key,title,file}]</code></td><td>内容包文件，插件用 <code>pluginReadFile</code> 读取</td></tr>
 <tr><td><code>overrides</code></td><td><code>[{target,title,desc}]</code></td><td>覆盖内置/插件条目的标题与描述（云控优先级更高）</td></tr>
 <tr><td><code>inject</code></td><td><code>[{pages,css,js}]</code></td><td>注入页面；<code>pages</code> 可用 <code>["plugin"]</code>、<code>["web:*"]</code>、<code>["*"]</code>、<code>["web:blockbench"]</code> 等；单文件 ≤ 8MB</td></tr>
-<tr><td><code>tabs</code></td><td><code>[{title,page,icon}]</code></td><td>把插件页挂到底部导航当新页签，最多 4 个；<code>icon</code> 只认内置 drawable 名（如 <code>ic_nav_all</code>），填错退回默认图标；装/卸后重启应用生效。见 <a href="native-ui.html">原生界面改写</a></td></tr>
-<tr><td><code>ui</code></td><td><code>[{page,find,set,icon,image}]</code></td><td><b>原生界面全开放改写</b>：任意页面的任意控件改文字、颜色、尺寸、显隐、透明度，<code>image</code> 还能在任意坐标盖一张图。见 <a href="native-ui.html">原生界面改写</a></td></tr>
-<tr><td><code>icons</code></td><td><code>{"条目标题": "图片路径"}</code></td><td>按条目标题替换首页功能图标，Compose 列表与旧 View 列表都生效</td></tr>
 <tr><td><code>tabs</code></td><td><code>[{title,page,icon}]</code></td><td>把插件页挂到底部导航当新页签，最多 4 个；<code>icon</code> 只认内置 drawable 名（如 <code>ic_nav_all</code>），填错退回默认图标；装/卸后重启应用生效。见 <a href="native-ui.html">原生界面改写</a></td></tr>
 <tr><td><code>ui</code></td><td><code>[{page,find,set,icon,image}]</code></td><td><b>原生界面全开放改写</b>：任意页面的任意控件改文字、颜色、尺寸、显隐、透明度，<code>image</code> 还能在任意坐标盖一张图。见 <a href="native-ui.html">原生界面改写</a></td></tr>
 <tr><td><code>icons</code></td><td><code>{"条目标题": "图片路径"}</code></td><td>按条目标题替换首页功能图标，Compose 列表与旧 View 列表都生效</td></tr>

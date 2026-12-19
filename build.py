@@ -312,7 +312,8 @@ def sidebar_html(active, prefix):
             + (f'<span class="nav-count">{n_group} 组</span>' if n_group else "")
             + '</summary>')
         for g in sec["children"]:
-            g_open = act_open(g)
+            # 分区首页本身不在任何子分类里：默认展开该分区全部分组，否则一进来只有标题、看不到页面。
+            g_open = act_open(g) or sec_active
             open_attr = " open" if g_open else ""
             gkey = g.get("id") or g.get("title", "")
             badge = f'<span class="nav-count">{esc(g["badge"])}</span>' if g.get("badge") else ""

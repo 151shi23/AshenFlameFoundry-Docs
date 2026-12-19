@@ -366,6 +366,7 @@
 <summary class="nav-sub">开始</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/overview.html">插件机制概览</a>
+<a class="nav-link nav-leaf" href="../plugin/extend-map.html">扩展点地图与插件宪法</a>
 <a class="nav-link nav-leaf" href="../plugin/extend.html">扩展能力总览（对标 Blockbench）</a>
 <a class="nav-link nav-leaf" href="../plugin/quickstart.html">5 分钟做一个插件</a>
 <a class="nav-link nav-leaf" href="../plugin/sample.html">示例插件逐行讲</a>
@@ -380,6 +381,7 @@
 <summary class="nav-sub">网页插件与能力</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/api.html">插件 API 参考</a>
+<a class="nav-link nav-leaf" href="../plugin/host-script.html">宿主 JS 运行时（AFF）</a>
 <a class="nav-link nav-leaf" href="../plugin/cookbook.html">能力实战手册</a>
 <a class="nav-link nav-leaf" href="../plugin/theme.html">主题包规范（全局生效）</a>
 <a class="nav-link nav-leaf" href="../plugin/content.html">内容包与插件数据</a>
@@ -641,11 +643,42 @@
 </tbody>
 </table></div></div>
 
+<h3>升级版：加上 JS 运行时（主题计算 + 事件 + 服务）</h3>
+<p>纯声明式只能改字和图标。同一个插件补上 <code>script</code> 后，还能<b>算主题、订阅事件、注册服务</b>：</p>
+<pre><code>{
+  "id": "com.example.bluefish",
+  "name": "蓝色大肥鱼 · 界面定制",
+  "version": "1.1.0",
+  "entry": "assets/index.html",
+  "script": "main.js",
+  "contributes": {
+    "theme": { "file": "theme.json" },
+    "ui": [ ... 同上面的规则 ... ]
+  }
+}</code></pre>
+<pre><code>// theme.json —— 预制字段兜底，script 算出的值会覆盖它们
+{ "accent": "#2F6BFF", "script": "theme.js" }
+
+// theme.js —— 宿主 JS 运行时执行，按深浅色给不同强调色
+AFF.themeTokens = function () {
+  var dark = AFF.theme().dark;
+  return { accent: dark ? '#7AA2FF' : '#2F6BFF', radius: 18 };
+};
+
+// main.js —— 订阅事件 + 注册服务
+AFF.on('app_start', function () { AFF.log('bluefish ready'); });
+
+AFF.registerService('bluefish.greet', function (name) {
+  return 'hello ' + (name || 'world');
+});</code></pre>
+<p>验证：<code>AFF.callService('bluefish.greet','aff')</code> 返回 <code>{"ok":true,"value":"hello aff"}</code>；插件停用后返回 <code>{"ok":false,"code":"DISABLED"}</code>。</p>
+
 <h3>这套做法的边界</h3>
 <ul>
   <li>只能改<b>文字、颜色、尺寸、显隐、图标、悬浮图</b>，不能给原生页面加按钮或交互逻辑 —— 这是声明式改写的天花板。</li>
   <li>需要复杂界面就写插件自己的 HTML 页，挂进底部页签（<code>contributes.tabs</code>）。</li>
   <li>改的是<b>显示</b>，不是功能：用户停用插件，一切回到原样。</li>
+  <li>JS 运行时同样受云控约束：停用 / 下架 / 总开关关闭 → 运行时销毁，主题与服务立即失效。</li>
 </ul>
 
 <h2 id="cloud">云控边界</h2>

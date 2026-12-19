@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>全部功能一览：50 个我的世界工具 · AshenFlame Foundry 文档</title>
-<meta name="description" content="工具箱全部功能的分类索引，含存档处理、3D 模型、媒体转换、在线站点与开发文档，共 50 个工具，每个都配逐步操作说明。">
-<link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/base/index.html">
+<title>扩展点地图与插件宪法 · AshenFlame Foundry 文档</title>
+<meta name="description" content="插件系统能碰什么、不能碰什么：内核与壳层、事件 / 服务 / 插槽三件套、三种编写形态、云控是唯一硬边界。">
+<link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/extend-map.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
-<meta property="og:title" content="全部功能一览：50 个我的世界工具">
-<meta property="og:description" content="工具箱全部功能的分类索引，含存档处理、3D 模型、媒体转换、在线站点与开发文档，共 50 个工具，每个都配逐步操作说明。">
-<meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/base/index.html">
+<meta property="og:title" content="扩展点地图与插件宪法">
+<meta property="og:description" content="插件系统能碰什么、不能碰什么：内核与壳层、事件 / 服务 / 插槽三件套、三种编写形态、云控是唯一硬边界。">
+<meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/extend-map.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
 <meta name="msvalidate.01" content="213AA91B19479FCCCD53052372A404ED">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "使用文档：教程优先", "description": "面向使用者：重点是教程——先按分类看完入门与核心教程，再去功能手册查具体工具、在线工具找网站；出问题到「故障排查」按现象查。", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/base/index.html", "inLanguage": "zh-CN", "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "基础", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/base/index.html"}]}, "keywords": ["我的世界 工具 大全", "Minecraft 工具箱 功能", "MC 工具 列表"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "扩展点地图与插件宪法", "description": "插件系统能碰什么、不能碰什么：内核与壳层、事件 / 服务 / 插槽三件套、三种编写形态、云控是唯一硬边界。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/extend-map.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "开始", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-start"}, {"@type": "ListItem", "position": 5, "name": "扩展点地图与插件宪法", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/extend-map.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -31,7 +31,7 @@
     <span class="brand-name-short">烬火文档</span>
     <span class="brand-sub">文档</span>
   </a>
-  <nav class="topnav" aria-label="主导航"><a class="topnav-link is-active" href="../base/index.html">基础</a><a class="topnav-link" href="../dev/index.html">开发</a><a class="topnav-link" href="../contribute/index.html">贡献</a></nav>
+  <nav class="topnav" aria-label="主导航"><a class="topnav-link" href="../base/index.html">基础</a><a class="topnav-link is-active" href="../dev/index.html">开发</a><a class="topnav-link" href="../contribute/index.html">贡献</a></nav>
   <div class="topbar-spacer"></div>
   <div class="search" role="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
@@ -47,9 +47,9 @@
 <div class="layout">
   <aside class="sidebar" id="sidebar" aria-label="文档目录">
     <nav class="nav" aria-label="文档导航">
-<details class="nav-sec has-active" data-nav-key="sec:base" open>
-<summary class="nav-sec-sum"><a class="nav-sec-link is-active" href="../base/index.html">基础</a><span class="nav-count">4 组</span></summary>
-<details class="nav-group has-active" data-nav-key="grp:base/start" open><summary><span class="sg-title">教程</span><span class="nav-count">25 篇</span></summary>
+<details class="nav-sec" data-nav-key="sec:base">
+<summary class="nav-sec-sum"><a class="nav-sec-link" href="../base/index.html">基础</a><span class="nav-count">4 组</span></summary>
+<details class="nav-group" data-nav-key="grp:base/start"><summary><span class="sg-title">教程</span><span class="nav-count">25 篇</span></summary>
 <div class="nav-group-body">
 <details class="nav-subgroup" data-nav-key="sub:base/start/start-guide">
 <summary class="nav-sub">入门</summary>
@@ -109,7 +109,7 @@
 <a class="nav-link nav-leaf" href="../start/faq.html">常见问题</a>
 </div></details>
 </div></details>
-<details class="nav-group has-active" data-nav-key="grp:base/errors" open><summary><span class="sg-title">故障排查</span><span class="nav-count">9 组</span></summary>
+<details class="nav-group" data-nav-key="grp:base/errors"><summary><span class="sg-title">故障排查</span><span class="nav-count">9 组</span></summary>
 <div class="nav-group-body">
 <details class="nav-subgroup" data-nav-key="sub:base/errors/startup">
 <summary class="nav-sub">启动与权限</summary>
@@ -137,7 +137,7 @@
 <a class="nav-link nav-leaf" href="../errors/logs.html">日志与问题回报</a>
 </div></details>
 </div></details>
-<details class="nav-group has-active" data-nav-key="grp:base/local" open><summary><span class="sg-title">功能手册</span><span class="nav-count">50 项</span></summary>
+<details class="nav-group" data-nav-key="grp:base/local"><summary><span class="sg-title">功能手册</span><span class="nav-count">50 项</span></summary>
 <div class="nav-group-body">
 <details class="nav-subgroup" data-nav-key="sub:base/local/world">
 <summary class="nav-sub">存档与世界</summary>
@@ -284,7 +284,7 @@
 </div></details>
 </div></details>
 </div></details>
-<details class="nav-group has-active" data-nav-key="grp:base/online" open><summary><span class="sg-title">在线工具</span><span class="nav-count">11 站</span></summary>
+<details class="nav-group" data-nav-key="grp:base/online"><summary><span class="sg-title">在线工具</span><span class="nav-count">11 站</span></summary>
 <div class="nav-group-body">
 <details class="nav-subgroup" data-nav-key="sub:base/online/make">
 <summary class="nav-sub">创作与素材</summary>
@@ -311,7 +311,7 @@
 </div></details>
 </div></details>
 </details>
-<details class="nav-sec" data-nav-key="sec:dev">
+<details class="nav-sec has-active" data-nav-key="sec:dev" open>
 <summary class="nav-sec-sum"><a class="nav-sec-link" href="../dev/index.html">开发</a><span class="nav-count">4 组</span></summary>
 <details class="nav-group" data-nav-key="grp:dev/collect"><summary><span class="sg-title">资源与收录</span></summary>
 <div class="nav-group-body">
@@ -360,12 +360,13 @@
 <a class="nav-link nav-leaf" href="../advanced/ui-theme.html">界面与主题令牌</a>
 </div></details>
 </div></details>
-<details class="nav-group" data-nav-key="grp:dev/plugin"><summary><span class="sg-title">插件开发</span></summary>
+<details class="nav-group has-active" data-nav-key="grp:dev/plugin" open><summary><span class="sg-title">插件开发</span></summary>
 <div class="nav-group-body">
-<details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-start">
+<details class="nav-subgroup has-active" data-nav-key="sub:dev/plugin/plugin-start" open>
 <summary class="nav-sub">开始</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/overview.html">插件机制概览</a>
+<a class="nav-link nav-leaf is-active" href="../plugin/extend-map.html">扩展点地图与插件宪法</a>
 <a class="nav-link nav-leaf" href="../plugin/extend.html">扩展能力总览（对标 Blockbench）</a>
 <a class="nav-link nav-leaf" href="../plugin/quickstart.html">5 分钟做一个插件</a>
 <a class="nav-link nav-leaf" href="../plugin/sample.html">示例插件逐行讲</a>
@@ -380,6 +381,7 @@
 <summary class="nav-sub">网页插件与能力</summary>
 <div class="nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/api.html">插件 API 参考</a>
+<a class="nav-link nav-leaf" href="../plugin/host-script.html">宿主 JS 运行时（AFF）</a>
 <a class="nav-link nav-leaf" href="../plugin/cookbook.html">能力实战手册</a>
 <a class="nav-link nav-leaf" href="../plugin/theme.html">主题包规范（全局生效）</a>
 <a class="nav-link nav-leaf" href="../plugin/content.html">内容包与插件数据</a>
@@ -430,30 +432,81 @@
     </div>
   </aside>
   <div class="content-col">
-    <main class="content content-wide" id="content">
+    <main class="content" id="content">
+<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-start">开始</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">扩展点地图与插件宪法</span></nav>
+<article class="doc">
+<h1>扩展点地图与插件宪法</h1>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#split">内核与壳层</a><a href="#constitution">插件宪法：云控红线</a><a href="#points">扩展点地图</a><a href="#forms">三种编写形态</a><a href="#gaps">还没开放的部分</a></div></details>
+<p class="lead">先看边界，再看能力。这一页回答两个问题：宿主哪些地方插件碰不到？哪些地方插件能接？</p>
 
-<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">基础</span></nav>
-<article class="doc landing">
-<p class="eyebrow">基础</p>
-<h1>使用文档：教程优先</h1>
-<p class="lead">面向使用者：重点是教程——先按分类看完入门与核心教程，再去功能手册查具体工具、在线工具找网站；出问题到「故障排查」按现象查。</p>
+<div class="plain-talk"><span class="pt-k">说人话</span><p>内核锁死（云控、闸门、签名、解密），其余全部可扩展；插件可以不适配云控，但必须服从云控。</p></div>
+<h2 id="split">内核与壳层</h2>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>层</th><th>内容</th><th>插件能不能碰</th></tr></thead>
+<tbody>
+<tr><td><b>内核（Kernel）</b></td><td>云控（CloudFlags / 云端配置）、更新闸门、APK 签名、网易与 KGM 解密核心、权限模型</td><td><b>永远不能</b>：静态扫描拒装 + 运行时类加载器拦截 + 宿主侧判定</td></tr>
+<tr><td><b>壳层（Shell）</b></td><td>界面与主题、首页与页签、功能入口、导出流程、插件页、站点、内容包、注入、原生服务</td><td>可以，且按下面的扩展点接入</td></tr>
+</tbody>
+</table></div></div>
+<p>判断标准只有一条：<b>改坏了会不会影响宿主完整性与用户安全</b>。会 → 内核；不会 → 壳层，应该开放。</p>
 
-<div class="hero-actions"><a class="btn primary" href="../start/what-is.html">我是新手，从这里开始</a></div>
-<section class="landing-group" id="start"><h2><a href="../start/index.html">教程</a><span class="sc-meta">25 篇</span></h2><p class="cat-desc">文档重点：按入门 → 配置 → 核心教程 → 常见麻烦 → 词典分类，每篇都写到点哪里、看到什么、怎么算成功。</p><div class="chip-row"><a class="sub-chip" href="../start/index.html#start-guide">入门</a><a class="sub-chip" href="../start/index.html#start-setup">配置</a><a class="sub-chip" href="../start/index.html#start-core-save">核心教程 · 存档变模型</a><a class="sub-chip" href="../start/index.html#start-core-model">核心教程 · 模型与素材</a><a class="sub-chip" href="../start/index.html#start-core-more">核心教程 · 资源与渲染</a><a class="sub-chip" href="../start/index.html#start-trouble-install">常见麻烦 · 下载与安装</a><a class="sub-chip" href="../start/index.html#start-trouble-file">常见麻烦 · 文件与空间</a><a class="sub-chip" href="../start/index.html#start-help">词典与问答</a></div></section><section class="landing-group" id="errors"><h2><a href="../errors/index.html">故障排查</a><span class="sc-meta">9 组</span></h2><p class="cat-desc">出问题了查这里：9 个分组，每条都有怎么回事、照这样做的步骤和还不行时找谁。</p><div class="chip-row"><a class="sub-chip" href="../errors/index.html#startup">启动与权限</a><a class="sub-chip" href="../errors/index.html#save">存档与导出</a><a class="sub-chip" href="../errors/index.html#media">文件与媒体</a><a class="sub-chip" href="../errors/index.html#feedback">反馈</a></div></section><section class="landing-group" id="local"><h2><a href="../local/index.html">功能手册</a><span class="sc-meta">50 项</span></h2><p class="cat-desc">50 个本机功能，按 6 个小分类、16 个子分类组织，每项一页。</p><div class="chip-row"><a class="sub-chip" href="../local/world/index.html">存档与世界</a><a class="sub-chip" href="../local/model/index.html">模型与 3D 创作</a><a class="sub-chip" href="../local/media/index.html">素材、转换与影音</a><a class="sub-chip" href="../local/play/index.html">资源、社区与娱乐</a><a class="sub-chip" href="../local/system/index.html">系统工具与进阶玩法</a><a class="sub-chip" href="../local/about/index.html">统一功能（关于页）</a></div></section><section class="landing-group" id="online"><h2><a href="../online/index.html">在线工具</a><span class="sc-meta">11 站</span></h2><p class="cat-desc">132 个在线站点，分 3 组、11 类，附原始链接。</p><div class="chip-row"><a class="sub-chip" href="../online/index.html#make">创作与素材</a><a class="sub-chip" href="../online/index.html#query">查询与工具箱</a><a class="sub-chip" href="../online/index.html#community">素材与社区</a></div></section>
+<h2 id="constitution">插件宪法：云控红线</h2>
+<ol>
+  <li><b>云控不可覆盖、不可剔除</b>：插件（含原生 dex / so）不能读取、修改、拦截云控逻辑，也不能引用宿主云控类（<code>com.mineways.*</code> 被类加载器拦截）。</li>
+  <li><b>可以不"适配"云控，但必须"服从"云控</b>：插件可以完全不读云控下发的参数；但云控的<b>强制关闭 / 停用 / 下架 / 总开关</b>由宿主在每次能力调用前判定，不依赖插件配合。</li>
+  <li><b>停用即失效</b>：用户停用或云控停用后，插件页、页签、<code>ui</code> 规则、<code>icons</code>、悬浮层、JS 运行时、原生入口、服务注册全部立即失效，界面与行为回到原生样子。</li>
+  <li><b>云控下架是删除</b>：命中 <code>plugin_block</code> 的插件会被删除目录、清数据、记入本地黑名单，不会自动回来。</li>
+  <li><b>原生入口同样受限</b>：<code>:plugin</code> 进程调用前会检查 <code>PluginManager.enabled()</code>，被停用/下架时返回 <code>ERROR: DISABLED</code>。</li>
+</ol>
+<p>这五条写进架构，不靠文档约定：任何新扩展点上线前都必须先过这五条。</p>
+
+<h2 id="points">扩展点地图</h2>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>扩展点</th><th>位置</th><th>形态</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td><b>事件钩子</b></td><td>宿主关键节点广播：<code>app_start</code>、<code>export_after</code> 等，插件 <code>AFF.on(event, fn)</code> 或原生 <code>onEvent(event, args)</code> 订阅</td><td>JS / 原生</td><td>已实现</td></tr>
+<tr><td><b>服务注册表</b></td><td>插件把能力注册成具名服务（<code>AFF.registerService</code>），其它插件 <code>AFF.callService</code> 调用；宿主可按服务名消费</td><td>JS / 原生</td><td>已实现</td></tr>
+<tr><td><b>UI 改写</b></td><td><code>contributes.ui</code> 声明式改文字/颜色/尺寸/显隐/贴图；<code>icons</code> 换图标；<code>tabs</code> 加底部页签</td><td>声明式</td><td>已实现</td></tr>
+<tr><td><b>主题包</b></td><td>预制字段（JSON）或 <code>"script": "theme.js"</code> 由 JS 计算令牌，三种写法同一入口</td><td>声明 / JS</td><td>已实现</td></tr>
+<tr><td><b>宿主 JS 运行时</b></td><td>清单 <code>script</code> 字段：在宿主进程隐藏 WebView 里运行插件脚本，提供 <code>AFF.*</code></td><td>JS</td><td>已实现</td></tr>
+<tr><td><b>原生插件 v2</b></td><td><code>:plugin</code> 进程：<code>onLoad()</code>、<code>onEvent(event,args)</code>、<code>invoke(method,args)</code> 三级回落</td><td>Java / dex / so</td><td>已实现</td></tr>
+<tr><td><b>网页能力桥</b></td><td>插件页 <code>window.AFFPlugin</code> 40+ 方法（文件、网络、通知、任务、定时、宿主工具…）</td><td>JS（WebView）</td><td>已实现</td></tr>
+<tr><td><b>页面注入</b></td><td>CSS / JS 注入宿主 WebView 页面（<code>contributes.inject</code>）</td><td>声明 + JS</td><td>已实现</td></tr>
+<tr><td><b>内容包</b></td><td><code>contributes.content</code> 数据型扩展</td><td>声明</td><td>已实现</td></tr>
+</tbody>
+</table></div></div>
+
+<h2 id="forms">三种编写形态</h2>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>形态</th><th>写什么</th><th>适合</th></tr></thead>
+<tbody>
+<tr><td>声明式</td><td>JSON 预制字段（<code>contributes.*</code>、主题令牌）</td><td>换色、改文案、换图标、加页签、内容包</td></tr>
+<tr><td>脚本式</td><td>JS：<code>manifest.script</code> 或主题 <code>script</code>，跑在宿主隐藏 WebView 里</td><td>动态主题、事件响应、服务提供、跨插件调用</td></tr>
+<tr><td>原生式</td><td>dex / so：<code>manifest.native.service</code> 入口类</td><td>深度扩展、性能敏感、需要原生库</td></tr>
+</tbody>
+</table></div></div>
+
+<h2 id="gaps">还没开放的部分</h2>
+<p>诚实列出，避免把"现在能做"误当成"全部能做"：</p>
+<ul>
+  <li><b>UI 插槽</b>：目前只能改已有控件/文字、加底部页签、盖悬浮图；还不能在任意位置<b>插入</b>新的卡片/按钮/设置项（下一步）。</li>
+  <li><b>导出管线钩子</b>：<code>export_after</code> 事件可订阅，但还不能在导出<b>过程中</b>替换网格/贴图（下一步）。</li>
+  <li><b>JS 主题</b>：只覆盖主题令牌字段，不能自定义绘制（下一步）。</li>
+  <li><b>宿主服务消费</b>：服务注册表已能跨插件调用；宿主内置功能主动按服务名消费还未接（下一步）。</li>
+</ul>
 </article>
-
     </main>
-    <nav class="pager" aria-label="上一页 / 下一页"><span></span><a class="pager-next" href="../start/index.html"><span>下一页</span>教程</a></nav>
+    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/overview.html"><span>上一页</span>插件机制概览</a><a class="pager-next" href="../plugin/extend.html"><span>下一页</span>扩展能力总览（对标 Blockbench）</a></nav>
     <footer class="page-foot">
       <div class="foot-meta">主开发 151shi23 · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
       <div class="foot-actions">
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/structure.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/pages.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
         <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
-        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E5%85%A8%E9%83%A8%E5%8A%9F%E8%83%BD%E4%B8%80%E8%A7%88%EF%BC%9A50%20%E4%B8%AA%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C%E5%B7%A5%E5%85%B7&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/base/index.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E6%89%A9%E5%B1%95%E7%82%B9%E5%9C%B0%E5%9B%BE%E4%B8%8E%E6%8F%92%E4%BB%B6%E5%AE%AA%E6%B3%95&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/plugin/extend-map.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
       </div>
     </footer>
   </div>
-  
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#split">内核与壳层</a><a href="#constitution">插件宪法：云控红线</a><a href="#points">扩展点地图</a><a href="#forms">三种编写形态</a><a href="#gaps">还没开放的部分</a></details>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

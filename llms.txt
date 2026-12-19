@@ -246,6 +246,7 @@
 
 #### 开始 — 插件是什么、5 分钟跑通、示例逐行讲、扩展能力对照
 - [插件机制概览](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/overview.html): 插件系统已实现：网页功能、站点合集、主题包、内容包、注入、宿主能力桥、后台任务、定时任务、原生 dex/so 与插件互调；最高自由度扩展。
+- [扩展点地图与插件宪法](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/extend-map.html): 插件系统能碰什么、不能碰什么：内核与壳层、事件 / 服务 / 插槽三件套、三种编写形态、云控是唯一硬边界。
 - [扩展能力总览（对标 Blockbench）](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/extend.html): 以 Blockbench 插件的能力面为参照，逐项列出本插件系统能扩展什么、怎么做、自由度与未开放的边界。
 - [5 分钟做一个插件](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/quickstart.html): 从零做一个能用的网页插件：建目录、写 manifest.json、写入口页调用 window.AFFPlugin、打包 zip、导入手机验证，再逐步加站点、主题与内容包。
 - [示例插件逐行讲](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/sample.html): 仓库 plugin-sample/ 四合一示例的完整拆解：一个网页工具、一个站点、一个主题包、一个内容包、一条注入，以及打包好的 zip 在哪、怎么改。
@@ -256,6 +257,7 @@
 
 #### 网页插件与能力 — JS 能力桥全量接口、实战脚本、主题包、内容包、页面注入
 - [插件 API 参考](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html): 插件页可用的 window.AFFPlugin 全量能力：信息、存储、文件、分享、通知、网络、确认框、后台任务、定时任务、宿主工具、插件互调、设备信息与云控读取。
+- [宿主 JS 运行时（AFF）](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/host-script.html): manifest.script 指定的脚本在宿主进程隐藏 WebView 里执行：AFF.on / registerService / callService / theme / info / log / toast，以及 JS 主题。
 - [能力实战手册](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/cookbook.html): window.AFFPlugin 的实战脚本合集：环境信息、宿主工具联动、HTTP 请求与请求头、文件选择与保存、通知确认、剪贴板、数据目录、包内资源、后台任务、定时任务、插件互调、云控读取与错误码对照。
 - [主题包规范（全局生效）](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/theme.html): 主题包完整字段：全局色板、圆角、字体、玻璃、首页区块重排与隐藏、页签强调色、外部背景图（URL 或包内图片）与取值范围、合并顺序。
 - [内容包与插件数据](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/content.html): 内容包（只读数据）与插件专属数据目录（可读写）：声明方式、读取方法、base64 与 UTF-8 编解码、增删列目录示例与上限。

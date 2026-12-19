@@ -177,6 +177,7 @@ DEV_SUBS = [
 PLUGIN_SUBS = [
     ("plugin-start", "开始", "插件是什么、5 分钟跑通、示例逐行讲、扩展能力对照", [
         ("插件机制概览", "plugin/overview.html"),
+        ("扩展点地图与插件宪法", "plugin/extend-map.html"),
         ("扩展能力总览（对标 Blockbench）", "plugin/extend.html"),
         ("5 分钟做一个插件", "plugin/quickstart.html"),
         ("示例插件逐行讲", "plugin/sample.html"),
@@ -187,6 +188,7 @@ PLUGIN_SUBS = [
     ]),
     ("plugin-web", "网页插件与能力", "JS 能力桥全量接口、实战脚本、主题包、内容包、页面注入", [
         ("插件 API 参考", "plugin/api.html"),
+        ("宿主 JS 运行时（AFF）", "plugin/host-script.html"),
         ("能力实战手册", "plugin/cookbook.html"),
         ("主题包规范（全局生效）", "plugin/theme.html"),
         ("内容包与插件数据", "plugin/content.html"),

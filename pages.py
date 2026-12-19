@@ -1846,11 +1846,42 @@ PAGES["plugin/native-ui.html"] = {
 </tbody>
 </table></div>
 
+<h3>升级版：加上 JS 运行时（主题计算 + 事件 + 服务）</h3>
+<p>纯声明式只能改字和图标。同一个插件补上 <code>script</code> 后，还能<b>算主题、订阅事件、注册服务</b>：</p>
+<pre><code>{
+  "id": "com.example.bluefish",
+  "name": "蓝色大肥鱼 · 界面定制",
+  "version": "1.1.0",
+  "entry": "assets/index.html",
+  "script": "main.js",
+  "contributes": {
+    "theme": { "file": "theme.json" },
+    "ui": [ ... 同上面的规则 ... ]
+  }
+}</code></pre>
+<pre><code>// theme.json —— 预制字段兜底，script 算出的值会覆盖它们
+{ "accent": "#2F6BFF", "script": "theme.js" }
+
+// theme.js —— 宿主 JS 运行时执行，按深浅色给不同强调色
+AFF.themeTokens = function () {
+  var dark = AFF.theme().dark;
+  return { accent: dark ? '#7AA2FF' : '#2F6BFF', radius: 18 };
+};
+
+// main.js —— 订阅事件 + 注册服务
+AFF.on('app_start', function () { AFF.log('bluefish ready'); });
+
+AFF.registerService('bluefish.greet', function (name) {
+  return 'hello ' + (name || 'world');
+});</code></pre>
+<p>验证：<code>AFF.callService('bluefish.greet','aff')</code> 返回 <code>{"ok":true,"value":"hello aff"}</code>；插件停用后返回 <code>{"ok":false,"code":"DISABLED"}</code>。</p>
+
 <h3>这套做法的边界</h3>
 <ul>
   <li>只能改<b>文字、颜色、尺寸、显隐、图标、悬浮图</b>，不能给原生页面加按钮或交互逻辑 —— 这是声明式改写的天花板。</li>
   <li>需要复杂界面就写插件自己的 HTML 页，挂进底部页签（<code>contributes.tabs</code>）。</li>
   <li>改的是<b>显示</b>，不是功能：用户停用插件，一切回到原样。</li>
+  <li>JS 运行时同样受云控约束：停用 / 下架 / 总开关关闭 → 运行时销毁，主题与服务立即失效。</li>
 </ul>
 
 <h2 id="cloud">云控边界</h2>
@@ -4995,3 +5026,323 @@ PAGES["start/t-blender.html"] = {
 """,
 }
 
+
+
+PAGES["plugin/extend-map.html"] = {
+    "title": "扩展点地图与插件宪法",
+    "desc": "插件系统能碰什么、不能碰什么：内核与壳层、事件 / 服务 / 插槽三件套、三种编写形态、云控是唯一硬边界。",
+    "plain": "内核锁死（云控、闸门、签名、解密），其余全部可扩展；插件可以不适配云控，但必须服从云控。",
+    "toc": [("split", "内核与壳层"), ("constitution", "插件宪法：云控红线"), ("points", "扩展点地图"), ("forms", "三种编写形态"), ("gaps", "还没开放的部分")],
+    "html": """
+<h1>扩展点地图与插件宪法</h1>
+<p class="lead">先看边界，再看能力。这一页回答两个问题：宿主哪些地方插件碰不到？哪些地方插件能接？</p>
+
+<h2 id="split">内核与壳层</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>层</th><th>内容</th><th>插件能不能碰</th></tr></thead>
+<tbody>
+<tr><td><b>内核（Kernel）</b></td><td>云控（CloudFlags / 云端配置）、更新闸门、APK 签名、网易与 KGM 解密核心、权限模型</td><td><b>永远不能</b>：静态扫描拒装 + 运行时类加载器拦截 + 宿主侧判定</td></tr>
+<tr><td><b>壳层（Shell）</b></td><td>界面与主题、首页与页签、功能入口、导出流程、插件页、站点、内容包、注入、原生服务</td><td>可以，且按下面的扩展点接入</td></tr>
+</tbody>
+</table></div>
+<p>判断标准只有一条：<b>改坏了会不会影响宿主完整性与用户安全</b>。会 → 内核；不会 → 壳层，应该开放。</p>
+
+<h2 id="constitution">插件宪法：云控红线</h2>
+<ol>
+  <li><b>云控不可覆盖、不可剔除</b>：插件（含原生 dex / so）不能读取、修改、拦截云控逻辑，也不能引用宿主云控类（<code>com.mineways.*</code> 被类加载器拦截）。</li>
+  <li><b>可以不"适配"云控，但必须"服从"云控</b>：插件可以完全不读云控下发的参数；但云控的<b>强制关闭 / 停用 / 下架 / 总开关</b>由宿主在每次能力调用前判定，不依赖插件配合。</li>
+  <li><b>停用即失效</b>：用户停用或云控停用后，插件页、页签、<code>ui</code> 规则、<code>icons</code>、悬浮层、JS 运行时、原生入口、服务注册全部立即失效，界面与行为回到原生样子。</li>
+  <li><b>云控下架是删除</b>：命中 <code>plugin_block</code> 的插件会被删除目录、清数据、记入本地黑名单，不会自动回来。</li>
+  <li><b>原生入口同样受限</b>：<code>:plugin</code> 进程调用前会检查 <code>PluginManager.enabled()</code>，被停用/下架时返回 <code>ERROR: DISABLED</code>。</li>
+</ol>
+<p>这五条写进架构，不靠文档约定：任何新扩展点上线前都必须先过这五条。</p>
+
+<h2 id="points">扩展点地图</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>扩展点</th><th>位置</th><th>形态</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td><b>事件钩子</b></td><td>宿主关键节点广播：<code>app_start</code>、<code>export_after</code> 等，插件 <code>AFF.on(event, fn)</code> 或原生 <code>onEvent(event, args)</code> 订阅</td><td>JS / 原生</td><td>已实现</td></tr>
+<tr><td><b>服务注册表</b></td><td>插件把能力注册成具名服务（<code>AFF.registerService</code>），其它插件 <code>AFF.callService</code> 调用；宿主可按服务名消费</td><td>JS / 原生</td><td>已实现</td></tr>
+<tr><td><b>UI 改写</b></td><td><code>contributes.ui</code> 声明式改文字/颜色/尺寸/显隐/贴图；<code>icons</code> 换图标；<code>tabs</code> 加底部页签</td><td>声明式</td><td>已实现</td></tr>
+<tr><td><b>主题包</b></td><td>预制字段（JSON）或 <code>"script": "theme.js"</code> 由 JS 计算令牌，三种写法同一入口</td><td>声明 / JS</td><td>已实现</td></tr>
+<tr><td><b>宿主 JS 运行时</b></td><td>清单 <code>script</code> 字段：在宿主进程隐藏 WebView 里运行插件脚本，提供 <code>AFF.*</code></td><td>JS</td><td>已实现</td></tr>
+<tr><td><b>原生插件 v2</b></td><td><code>:plugin</code> 进程：<code>onLoad()</code>、<code>onEvent(event,args)</code>、<code>invoke(method,args)</code> 三级回落</td><td>Java / dex / so</td><td>已实现</td></tr>
+<tr><td><b>网页能力桥</b></td><td>插件页 <code>window.AFFPlugin</code> 40+ 方法（文件、网络、通知、任务、定时、宿主工具…）</td><td>JS（WebView）</td><td>已实现</td></tr>
+<tr><td><b>页面注入</b></td><td>CSS / JS 注入宿主 WebView 页面（<code>contributes.inject</code>）</td><td>声明 + JS</td><td>已实现</td></tr>
+<tr><td><b>内容包</b></td><td><code>contributes.content</code> 数据型扩展</td><td>声明</td><td>已实现</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="forms">三种编写形态</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>形态</th><th>写什么</th><th>适合</th></tr></thead>
+<tbody>
+<tr><td>声明式</td><td>JSON 预制字段（<code>contributes.*</code>、主题令牌）</td><td>换色、改文案、换图标、加页签、内容包</td></tr>
+<tr><td>脚本式</td><td>JS：<code>manifest.script</code> 或主题 <code>script</code>，跑在宿主隐藏 WebView 里</td><td>动态主题、事件响应、服务提供、跨插件调用</td></tr>
+<tr><td>原生式</td><td>dex / so：<code>manifest.native.service</code> 入口类</td><td>深度扩展、性能敏感、需要原生库</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="gaps">还没开放的部分</h2>
+<p>诚实列出，避免把"现在能做"误当成"全部能做"：</p>
+<ul>
+  <li><b>UI 插槽</b>：目前只能改已有控件/文字、加底部页签、盖悬浮图；还不能在任意位置<b>插入</b>新的卡片/按钮/设置项（下一步）。</li>
+  <li><b>导出管线钩子</b>：<code>export_after</code> 事件可订阅，但还不能在导出<b>过程中</b>替换网格/贴图（下一步）。</li>
+  <li><b>JS 主题</b>：只覆盖主题令牌字段，不能自定义绘制（下一步）。</li>
+  <li><b>宿主服务消费</b>：服务注册表已能跨插件调用；宿主内置功能主动按服务名消费还未接（下一步）。</li>
+</ul>
+""",
+}
+
+PAGES["plugin/host-script.html"] = {
+    "title": "宿主 JS 运行时（AFF）",
+    "desc": "manifest.script 指定的脚本在宿主进程隐藏 WebView 里执行：AFF.on / registerService / callService / theme / info / log / toast，以及 JS 主题。",
+    "plain": "插件不只能有自己的网页：写一个 script，宿主会替你跑，用来订阅事件、注册服务、计算主题。",
+    "toc": [("what", "它是什么"), ("manifest", "怎么声明"), ("api", "AFF 全量 API"), ("events", "事件列表"), ("services", "服务注册与调用"), ("theme", "JS 主题"), ("limits", "限制与云控")],
+    "html": """
+<h1>宿主 JS 运行时（AFF）</h1>
+<p class="lead">以前 JS 只能跑在插件自己的 WebView 页里，碰不到宿主事件、也算不了主题。宿主 JS 运行时补上这一层：清单写 <code>script</code>，宿主在进程内用隐藏 WebView 执行它。</p>
+
+<h2 id="what">它是什么</h2>
+<ul>
+  <li>每个插件一个独立隐藏 WebView，不显示界面、不占焦点。</li>
+  <li>全局对象 <code>AFF</code>，宿主通过 <code>AFFHost</code> 桥接能力。</li>
+  <li>脚本在首次需要时懒加载，加载后执行一次；之后靠事件唤醒。</li>
+  <li><b>云控</b>：插件被停用/下架/总开关关闭时，运行时销毁，后续调用直接返回失败。</li>
+</ul>
+
+<h2 id="manifest">怎么声明</h2>
+<pre><code>{
+  "id": "com.example.bluefish",
+  "name": "蓝色大肥鱼",
+  "version": "1.0.0",
+  "entry": "assets/index.html",
+  "script": "main.js",
+  "contributes": { "theme": { "file": "theme.json" } }
+}</code></pre>
+<p><code>script</code> 相对插件根目录，最大 512 KB；<code>entry</code> 仍然必填（插件页入口）。</p>
+
+<h2 id="api">AFF 全量 API</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>方法</th><th>返回</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>AFF.on(event, fn)</code></td><td>—</td><td>订阅宿主事件；同一事件可多个处理器</td></tr>
+<tr><td><code>AFF.off(event)</code></td><td>—</td><td>取消该事件的全部处理器</td></tr>
+<tr><td><code>AFF.log(msg)</code></td><td>—</td><td>写 logcat，tag <code>MwPlugin:&lt;id&gt;</code></td></tr>
+<tr><td><code>AFF.toast(msg)</code></td><td>—</td><td>宿主风格轻提示</td></tr>
+<tr><td><code>AFF.info()</code></td><td><code>{id,name,version}</code></td><td>插件自身信息</td></tr>
+<tr><td><code>AFF.theme()</code></td><td><code>{dark:boolean}</code></td><td>当前深浅色</td></tr>
+<tr><td><code>AFF.registerService(name, fn)</code></td><td>—</td><td>注册具名服务，<code>fn(args)</code> 返回字符串</td></tr>
+<tr><td><code>AFF.callService(name, args)</code></td><td>JSON 字符串</td><td>调用其它插件注册的服务</td></tr>
+</tbody>
+</table></div>
+<p>服务调用的统一返回：<code>{"ok":true,"value":...}</code> 或 <code>{"ok":false,"code":"NO_SERVICE|DISABLED|NO_RUNTIME|ERROR"}</code>。</p>
+
+<h2 id="events">事件列表</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>事件</th><th>触发时机</th><th>args</th></tr></thead>
+<tbody>
+<tr><td><code>app_start</code></td><td>应用启动后</td><td><code>""</code></td></tr>
+<tr><td><code>export_after</code></td><td>导出完成后（预留）</td><td>JSON 字符串</td></tr>
+</tbody>
+</table></div>
+<pre><code>AFF.on('app_start', function () {
+  AFF.log('bluefish loaded, dark=' + AFF.theme().dark);
+});</code></pre>
+
+<h2 id="services">服务注册与调用</h2>
+<pre><code>// 插件 A：提供
+AFF.registerService('bluefish.greet', function (name) {
+  return 'hello ' + (name || 'world');
+});
+
+// 插件 B：消费
+var r = JSON.parse(AFF.callService('bluefish.greet', 'aff'));
+// {"ok":true,"value":"hello aff"}</code></pre>
+<p>同一服务名后注册的覆盖先注册的；提供者被停用/卸载/云控下架后，服务自动失效并返回 <code>DISABLED</code>。</p>
+
+<h2 id="theme">JS 主题</h2>
+<p>主题文件里写 <code>"script": "theme.js"</code>，宿主会执行它并要求返回令牌对象（通过 <code>AFF.themeTokens()</code>）。返回值覆盖同文件里的预制字段：</p>
+<pre><code>// theme.json
+{ "accent": "#2F6BFF", "script": "theme.js" }
+
+// theme.js
+AFF.themeTokens = function () {
+  var dark = AFF.theme().dark;
+  return {
+    accent: dark ? '#7AA2FF' : '#2F6BFF',
+    background: dark ? '#0B1424' : '#F2F5FA',
+    radius: 18
+  };
+};</code></pre>
+<p>脚本报错时返回 <code>{__error:...}</code>，主题退回预制字段，不影响应用启动。</p>
+
+<h2 id="limits">限制与云控</h2>
+<ul>
+  <li>隐藏 WebView 只执行脚本，<b>不提供 DOM 界面</b>；要界面请写插件自己的 <code>entry</code> 页面。</li>
+  <li>脚本单次执行超时 5 秒；<code>script</code> 上限 512 KB。</li>
+  <li>停用 / 云控下架 / 总开关关闭 → 运行时销毁，<code>AFF.*</code> 不再可用；已注册服务一并清除。</li>
+  <li>不能引用宿主 <code>com.mineways.*</code> 类；云控不可读取或修改。</li>
+</ul>
+""",
+}
+
+
+PAGES["plugin/extend-map.html"] = {
+    "title": "扩展点地图与插件宪法",
+    "desc": "插件系统能碰什么、不能碰什么：内核与壳层、事件 / 服务 / 插槽三件套、三种编写形态、云控是唯一硬边界。",
+    "plain": "内核锁死（云控、闸门、签名、解密），其余全部可扩展；插件可以不适配云控，但必须服从云控。",
+    "toc": [("split", "内核与壳层"), ("constitution", "插件宪法：云控红线"), ("points", "扩展点地图"), ("forms", "三种编写形态"), ("gaps", "还没开放的部分")],
+    "html": """
+<h1>扩展点地图与插件宪法</h1>
+<p class="lead">先看边界，再看能力。这一页回答两个问题：宿主哪些地方插件碰不到？哪些地方插件能接？</p>
+
+<h2 id="split">内核与壳层</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>层</th><th>内容</th><th>插件能不能碰</th></tr></thead>
+<tbody>
+<tr><td><b>内核（Kernel）</b></td><td>云控（CloudFlags / 云端配置）、更新闸门、APK 签名、网易与 KGM 解密核心、权限模型</td><td><b>永远不能</b>：静态扫描拒装 + 运行时类加载器拦截 + 宿主侧判定</td></tr>
+<tr><td><b>壳层（Shell）</b></td><td>界面与主题、首页与页签、功能入口、导出流程、插件页、站点、内容包、注入、原生服务</td><td>可以，且按下面的扩展点接入</td></tr>
+</tbody>
+</table></div>
+<p>判断标准只有一条：<b>改坏了会不会影响宿主完整性与用户安全</b>。会 → 内核；不会 → 壳层，应该开放。</p>
+
+<h2 id="constitution">插件宪法：云控红线</h2>
+<ol>
+  <li><b>云控不可覆盖、不可剔除</b>：插件（含原生 dex / so）不能读取、修改、拦截云控逻辑，也不能引用宿主云控类（<code>com.mineways.*</code> 被类加载器拦截）。</li>
+  <li><b>可以不"适配"云控，但必须"服从"云控</b>：插件可以完全不读云控下发的参数；但云控的<b>强制关闭 / 停用 / 下架 / 总开关</b>由宿主在每次能力调用前判定，不依赖插件配合。</li>
+  <li><b>停用即失效</b>：用户停用或云控停用后，插件页、页签、<code>ui</code> 规则、<code>icons</code>、悬浮层、JS 运行时、原生入口、服务注册全部立即失效，界面与行为回到原生样子。</li>
+  <li><b>云控下架是删除</b>：命中 <code>plugin_block</code> 的插件会被删除目录、清数据、记入本地黑名单，不会自动回来。</li>
+  <li><b>原生入口同样受限</b>：<code>:plugin</code> 进程调用前会检查 <code>PluginManager.enabled()</code>，被停用/下架时返回 <code>ERROR: DISABLED</code>。</li>
+</ol>
+<p>这五条写进架构，不靠文档约定：任何新扩展点上线前都必须先过这五条。</p>
+
+<h2 id="points">扩展点地图</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>扩展点</th><th>位置</th><th>形态</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td><b>事件钩子</b></td><td>宿主关键节点广播：<code>app_start</code>、<code>export_after</code> 等，插件 <code>AFF.on(event, fn)</code> 或原生 <code>onEvent(event, args)</code> 订阅</td><td>JS / 原生</td><td>已实现</td></tr>
+<tr><td><b>服务注册表</b></td><td>插件把能力注册成具名服务（<code>AFF.registerService</code>），其它插件 <code>AFF.callService</code> 调用；宿主可按服务名消费</td><td>JS / 原生</td><td>已实现</td></tr>
+<tr><td><b>UI 改写</b></td><td><code>contributes.ui</code> 声明式改文字/颜色/尺寸/显隐/贴图；<code>icons</code> 换图标；<code>tabs</code> 加底部页签</td><td>声明式</td><td>已实现</td></tr>
+<tr><td><b>主题包</b></td><td>预制字段（JSON）或 <code>"script": "theme.js"</code> 由 JS 计算令牌，三种写法同一入口</td><td>声明 / JS</td><td>已实现</td></tr>
+<tr><td><b>宿主 JS 运行时</b></td><td>清单 <code>script</code> 字段：在宿主进程隐藏 WebView 里运行插件脚本，提供 <code>AFF.*</code></td><td>JS</td><td>已实现</td></tr>
+<tr><td><b>原生插件 v2</b></td><td><code>:plugin</code> 进程：<code>onLoad()</code>、<code>onEvent(event,args)</code>、<code>invoke(method,args)</code> 三级回落</td><td>Java / dex / so</td><td>已实现</td></tr>
+<tr><td><b>网页能力桥</b></td><td>插件页 <code>window.AFFPlugin</code> 40+ 方法（文件、网络、通知、任务、定时、宿主工具…）</td><td>JS（WebView）</td><td>已实现</td></tr>
+<tr><td><b>页面注入</b></td><td>CSS / JS 注入宿主 WebView 页面（<code>contributes.inject</code>）</td><td>声明 + JS</td><td>已实现</td></tr>
+<tr><td><b>内容包</b></td><td><code>contributes.content</code> 数据型扩展</td><td>声明</td><td>已实现</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="forms">三种编写形态</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>形态</th><th>写什么</th><th>适合</th></tr></thead>
+<tbody>
+<tr><td>声明式</td><td>JSON 预制字段（<code>contributes.*</code>、主题令牌）</td><td>换色、改文案、换图标、加页签、内容包</td></tr>
+<tr><td>脚本式</td><td>JS：<code>manifest.script</code> 或主题 <code>script</code>，跑在宿主隐藏 WebView 里</td><td>动态主题、事件响应、服务提供、跨插件调用</td></tr>
+<tr><td>原生式</td><td>dex / so：<code>manifest.native.service</code> 入口类</td><td>深度扩展、性能敏感、需要原生库</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="gaps">还没开放的部分</h2>
+<p>诚实列出，避免把"现在能做"误当成"全部能做"：</p>
+<ul>
+  <li><b>UI 插槽</b>：目前只能改已有控件/文字、加底部页签、盖悬浮图；还不能在任意位置<b>插入</b>新的卡片/按钮/设置项（下一步）。</li>
+  <li><b>导出管线钩子</b>：<code>export_after</code> 事件可订阅，但还不能在导出<b>过程中</b>替换网格/贴图（下一步）。</li>
+  <li><b>JS 主题</b>：只覆盖主题令牌字段，不能自定义绘制（下一步）。</li>
+  <li><b>宿主服务消费</b>：服务注册表已能跨插件调用；宿主内置功能主动按服务名消费还未接（下一步）。</li>
+</ul>
+""",
+}
+
+PAGES["plugin/host-script.html"] = {
+    "title": "宿主 JS 运行时（AFF）",
+    "desc": "manifest.script 指定的脚本在宿主进程隐藏 WebView 里执行：AFF.on / registerService / callService / theme / info / log / toast，以及 JS 主题。",
+    "plain": "插件不只能有自己的网页：写一个 script，宿主会替你跑，用来订阅事件、注册服务、计算主题。",
+    "toc": [("what", "它是什么"), ("manifest", "怎么声明"), ("api", "AFF 全量 API"), ("events", "事件列表"), ("services", "服务注册与调用"), ("theme", "JS 主题"), ("limits", "限制与云控")],
+    "html": """
+<h1>宿主 JS 运行时（AFF）</h1>
+<p class="lead">以前 JS 只能跑在插件自己的 WebView 页里，碰不到宿主事件、也算不了主题。宿主 JS 运行时补上这一层：清单写 <code>script</code>，宿主在进程内用隐藏 WebView 执行它。</p>
+
+<h2 id="what">它是什么</h2>
+<ul>
+  <li>每个插件一个独立隐藏 WebView，不显示界面、不占焦点。</li>
+  <li>全局对象 <code>AFF</code>，宿主通过 <code>AFFHost</code> 桥接能力。</li>
+  <li>脚本在首次需要时懒加载，加载后执行一次；之后靠事件唤醒。</li>
+  <li><b>云控</b>：插件被停用/下架/总开关关闭时，运行时销毁，后续调用直接返回失败。</li>
+</ul>
+
+<h2 id="manifest">怎么声明</h2>
+<pre><code>{
+  "id": "com.example.bluefish",
+  "name": "蓝色大肥鱼",
+  "version": "1.0.0",
+  "entry": "assets/index.html",
+  "script": "main.js",
+  "contributes": { "theme": { "file": "theme.json" } }
+}</code></pre>
+<p><code>script</code> 相对插件根目录，最大 512 KB；<code>entry</code> 仍然必填（插件页入口）。</p>
+
+<h2 id="api">AFF 全量 API</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>方法</th><th>返回</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>AFF.on(event, fn)</code></td><td>—</td><td>订阅宿主事件；同一事件可多个处理器</td></tr>
+<tr><td><code>AFF.off(event)</code></td><td>—</td><td>取消该事件的全部处理器</td></tr>
+<tr><td><code>AFF.log(msg)</code></td><td>—</td><td>写 logcat，tag <code>MwPlugin:&lt;id&gt;</code></td></tr>
+<tr><td><code>AFF.toast(msg)</code></td><td>—</td><td>宿主风格轻提示</td></tr>
+<tr><td><code>AFF.info()</code></td><td><code>{id,name,version}</code></td><td>插件自身信息</td></tr>
+<tr><td><code>AFF.theme()</code></td><td><code>{dark:boolean}</code></td><td>当前深浅色</td></tr>
+<tr><td><code>AFF.registerService(name, fn)</code></td><td>—</td><td>注册具名服务，<code>fn(args)</code> 返回字符串</td></tr>
+<tr><td><code>AFF.callService(name, args)</code></td><td>JSON 字符串</td><td>调用其它插件注册的服务</td></tr>
+</tbody>
+</table></div>
+<p>服务调用的统一返回：<code>{"ok":true,"value":...}</code> 或 <code>{"ok":false,"code":"NO_SERVICE|DISABLED|NO_RUNTIME|ERROR"}</code>。</p>
+
+<h2 id="events">事件列表</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>事件</th><th>触发时机</th><th>args</th></tr></thead>
+<tbody>
+<tr><td><code>app_start</code></td><td>应用启动后</td><td><code>""</code></td></tr>
+<tr><td><code>export_after</code></td><td>导出完成后（预留）</td><td>JSON 字符串</td></tr>
+</tbody>
+</table></div>
+<pre><code>AFF.on('app_start', function () {
+  AFF.log('bluefish loaded, dark=' + AFF.theme().dark);
+});</code></pre>
+
+<h2 id="services">服务注册与调用</h2>
+<pre><code>// 插件 A：提供
+AFF.registerService('bluefish.greet', function (name) {
+  return 'hello ' + (name || 'world');
+});
+
+// 插件 B：消费
+var r = JSON.parse(AFF.callService('bluefish.greet', 'aff'));
+// {"ok":true,"value":"hello aff"}</code></pre>
+<p>同一服务名后注册的覆盖先注册的；提供者被停用/卸载/云控下架后，服务自动失效并返回 <code>DISABLED</code>。</p>
+
+<h2 id="theme">JS 主题</h2>
+<p>主题文件里写 <code>"script": "theme.js"</code>，宿主会执行它并要求返回令牌对象（通过 <code>AFF.themeTokens()</code>）。返回值覆盖同文件里的预制字段：</p>
+<pre><code>// theme.json
+{ "accent": "#2F6BFF", "script": "theme.js" }
+
+// theme.js
+AFF.themeTokens = function () {
+  var dark = AFF.theme().dark;
+  return {
+    accent: dark ? '#7AA2FF' : '#2F6BFF',
+    background: dark ? '#0B1424' : '#F2F5FA',
+    radius: 18
+  };
+};</code></pre>
+<p>脚本报错时返回 <code>{__error:...}</code>，主题退回预制字段，不影响应用启动。</p>
+
+<h2 id="limits">限制与云控</h2>
+<ul>
+  <li>隐藏 WebView 只执行脚本，<b>不提供 DOM 界面</b>；要界面请写插件自己的 <code>entry</code> 页面。</li>
+  <li>脚本单次执行超时 5 秒；<code>script</code> 上限 512 KB。</li>
+  <li>停用 / 云控下架 / 总开关关闭 → 运行时销毁，<code>AFF.*</code> 不再可用；已注册服务一并清除。</li>
+  <li>不能引用宿主 <code>com.mineways.*</code> 类；云控不可读取或修改。</li>
+</ul>
+""",
+}

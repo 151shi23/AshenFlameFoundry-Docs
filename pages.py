@@ -5064,6 +5064,7 @@ PAGES["plugin/extend-map.html"] = {
 <tr><td><b>事件钩子</b></td><td>宿主关键节点广播：<code>app_start</code>、<code>export_after</code> 等，插件 <code>AFF.on(event, fn)</code> 或原生 <code>onEvent(event, args)</code> 订阅</td><td>JS / 原生</td><td>已实现</td></tr>
 <tr><td><b>服务注册表</b></td><td>插件把能力注册成具名服务（<code>AFF.registerService</code>），其它插件 <code>AFF.callService</code> 调用；宿主可按服务名消费</td><td>JS / 原生</td><td>已实现</td></tr>
 <tr><td><b>UI 改写</b></td><td><code>contributes.ui</code> 声明式改文字/颜色/尺寸/显隐/贴图；<code>icons</code> 换图标；<code>tabs</code> 加底部页签</td><td>声明式</td><td>已实现</td></tr>
+<tr><td><b>UI 插槽</b></td><td>宿主固定位置留点（已开放 <code>slot:about.bottom</code>），插件用 <code>contributes.slots</code> 或 JS <code>AFF.provide(point,id,title,desc)</code> 往里插条目</td><td>声明 / JS</td><td>已实现（起步）</td></tr>
 <tr><td><b>主题包</b></td><td>预制字段（JSON）或 <code>"script": "theme.js"</code> 由 JS 计算令牌，三种写法同一入口</td><td>声明 / JS</td><td>已实现</td></tr>
 <tr><td><b>宿主 JS 运行时</b></td><td>清单 <code>script</code> 字段：在宿主进程隐藏 WebView 里运行插件脚本，提供 <code>AFF.*</code></td><td>JS</td><td>已实现</td></tr>
 <tr><td><b>原生插件 v2</b></td><td><code>:plugin</code> 进程：<code>onLoad()</code>、<code>onEvent(event,args)</code>、<code>invoke(method,args)</code> 三级回落</td><td>Java / dex / so</td><td>已实现</td></tr>
@@ -5086,7 +5087,7 @@ PAGES["plugin/extend-map.html"] = {
 <h2 id="gaps">还没开放的部分</h2>
 <p>诚实列出，避免把"现在能做"误当成"全部能做"：</p>
 <ul>
-  <li><b>UI 插槽</b>：目前只能改已有控件/文字、加底部页签、盖悬浮图；还不能在任意位置<b>插入</b>新的卡片/按钮/设置项（下一步）。</li>
+  <li><b>UI 插槽</b>：已开放 <code>slot:about.bottom</code>（关于页底部「插件扩展」区块）；首页 / 设置页 / 功能页的插槽还没开（下一步）。</li>
   <li><b>导出管线钩子</b>：<code>export_after</code> 事件可订阅，但还不能在导出<b>过程中</b>替换网格/贴图（下一步）。</li>
   <li><b>JS 主题</b>：只覆盖主题令牌字段，不能自定义绘制（下一步）。</li>
   <li><b>宿主服务消费</b>：服务注册表已能跨插件调用；宿主内置功能主动按服务名消费还未接（下一步）。</li>
@@ -5132,6 +5133,7 @@ PAGES["plugin/host-script.html"] = {
 <tr><td><code>AFF.toast(msg)</code></td><td>—</td><td>宿主风格轻提示</td></tr>
 <tr><td><code>AFF.info()</code></td><td><code>{id,name,version}</code></td><td>插件自身信息</td></tr>
 <tr><td><code>AFF.theme()</code></td><td><code>{dark:boolean}</code></td><td>当前深浅色</td></tr>
+<tr><td><code>AFF.provide(point, id, title, desc)</code></td><td>—</td><td>往扩展点插槽登记一条（如 <code>slot:about.bottom</code>），宿主页面会渲染出来</td></tr>
 <tr><td><code>AFF.registerService(name, fn)</code></td><td>—</td><td>注册具名服务，<code>fn(args)</code> 返回字符串</td></tr>
 <tr><td><code>AFF.callService(name, args)</code></td><td>JSON 字符串</td><td>调用其它插件注册的服务</td></tr>
 </tbody>
@@ -5224,6 +5226,7 @@ PAGES["plugin/extend-map.html"] = {
 <tr><td><b>事件钩子</b></td><td>宿主关键节点广播：<code>app_start</code>、<code>export_after</code> 等，插件 <code>AFF.on(event, fn)</code> 或原生 <code>onEvent(event, args)</code> 订阅</td><td>JS / 原生</td><td>已实现</td></tr>
 <tr><td><b>服务注册表</b></td><td>插件把能力注册成具名服务（<code>AFF.registerService</code>），其它插件 <code>AFF.callService</code> 调用；宿主可按服务名消费</td><td>JS / 原生</td><td>已实现</td></tr>
 <tr><td><b>UI 改写</b></td><td><code>contributes.ui</code> 声明式改文字/颜色/尺寸/显隐/贴图；<code>icons</code> 换图标；<code>tabs</code> 加底部页签</td><td>声明式</td><td>已实现</td></tr>
+<tr><td><b>UI 插槽</b></td><td>宿主固定位置留点（已开放 <code>slot:about.bottom</code>），插件用 <code>contributes.slots</code> 或 JS <code>AFF.provide(point,id,title,desc)</code> 往里插条目</td><td>声明 / JS</td><td>已实现（起步）</td></tr>
 <tr><td><b>主题包</b></td><td>预制字段（JSON）或 <code>"script": "theme.js"</code> 由 JS 计算令牌，三种写法同一入口</td><td>声明 / JS</td><td>已实现</td></tr>
 <tr><td><b>宿主 JS 运行时</b></td><td>清单 <code>script</code> 字段：在宿主进程隐藏 WebView 里运行插件脚本，提供 <code>AFF.*</code></td><td>JS</td><td>已实现</td></tr>
 <tr><td><b>原生插件 v2</b></td><td><code>:plugin</code> 进程：<code>onLoad()</code>、<code>onEvent(event,args)</code>、<code>invoke(method,args)</code> 三级回落</td><td>Java / dex / so</td><td>已实现</td></tr>
@@ -5246,7 +5249,7 @@ PAGES["plugin/extend-map.html"] = {
 <h2 id="gaps">还没开放的部分</h2>
 <p>诚实列出，避免把"现在能做"误当成"全部能做"：</p>
 <ul>
-  <li><b>UI 插槽</b>：目前只能改已有控件/文字、加底部页签、盖悬浮图；还不能在任意位置<b>插入</b>新的卡片/按钮/设置项（下一步）。</li>
+  <li><b>UI 插槽</b>：已开放 <code>slot:about.bottom</code>（关于页底部「插件扩展」区块）；首页 / 设置页 / 功能页的插槽还没开（下一步）。</li>
   <li><b>导出管线钩子</b>：<code>export_after</code> 事件可订阅，但还不能在导出<b>过程中</b>替换网格/贴图（下一步）。</li>
   <li><b>JS 主题</b>：只覆盖主题令牌字段，不能自定义绘制（下一步）。</li>
   <li><b>宿主服务消费</b>：服务注册表已能跨插件调用；宿主内置功能主动按服务名消费还未接（下一步）。</li>
@@ -5292,6 +5295,7 @@ PAGES["plugin/host-script.html"] = {
 <tr><td><code>AFF.toast(msg)</code></td><td>—</td><td>宿主风格轻提示</td></tr>
 <tr><td><code>AFF.info()</code></td><td><code>{id,name,version}</code></td><td>插件自身信息</td></tr>
 <tr><td><code>AFF.theme()</code></td><td><code>{dark:boolean}</code></td><td>当前深浅色</td></tr>
+<tr><td><code>AFF.provide(point, id, title, desc)</code></td><td>—</td><td>往扩展点插槽登记一条（如 <code>slot:about.bottom</code>），宿主页面会渲染出来</td></tr>
 <tr><td><code>AFF.registerService(name, fn)</code></td><td>—</td><td>注册具名服务，<code>fn(args)</code> 返回字符串</td></tr>
 <tr><td><code>AFF.callService(name, args)</code></td><td>JSON 字符串</td><td>调用其它插件注册的服务</td></tr>
 </tbody>

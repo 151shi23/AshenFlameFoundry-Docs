@@ -434,7 +434,7 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-native">原生插件</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">原生界面改写与页签</span></nav>
 <article class="doc">
 <h1>原生界面改写与页签</h1>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#tabs">底部导航页签</a><a href="#page">页面怎么匹配</a><a href="#find">四步定位控件</a><a href="#set">能改哪些属性</a><a href="#image">悬浮图片</a><a href="#icons">替换功能图标</a><a href="#example">完整示例</a><a href="#cloud">云控边界</a><a href="#limits">限制</a></div></details>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#tabs">底部导航页签</a><a href="#page">页面怎么匹配</a><a href="#find">四步定位控件</a><a href="#text">改文字（Compose 生效）</a><a href="#set">能改哪些属性</a><a href="#image">悬浮图片</a><a href="#icons">替换功能图标</a><a href="#example">完整示例</a><a href="#bluefish">完整示例：蓝色大肥鱼</a><a href="#cloud">云控边界</a><a href="#limits">限制</a></div></details>
 <p class="lead">前面几篇讲的是网页层：插件页、CSS/JS 注入。这一篇讲另一半 —— 直接改应用自己的原生界面。两块能力都在 <code>contributes</code> 里声明，不需要写一行 Java。</p>
 
 <div class="plain-talk"><span class="pt-k">说人话</span><p>不只是网页：插件能往底部导航加页签，也能直接改应用里原生页面的字、颜色、尺寸和显隐，还能在任意位置盖一张图。</p></div>
@@ -474,6 +474,30 @@
 </tbody>
 </table></div></div>
 <p>宿主会递归遍历整棵 View 树（最多 60 层），同一条件命中的所有控件都会被改 —— 想只改一处，条件写具体一点。</p>
+
+<h2 id="text">改文字（Compose 页面也生效）</h2>
+<p>Compose 页面不是 View 树，<code>find</code>/<code>set</code> 遍历不到里面的控件。这类页面改成在读数据时先问一次插件：宿主把页签名、首页大标题、页签说明、搜索占位、功能卡标题都交给 <code>PluginUi.text()</code> 过一遍，命中 <code>find.text</code> 就换成 <code>set.text</code>。</p>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>能改的文字</th><th>原文示例</th></tr></thead>
+<tbody>
+<tr><td>底部页签名</td><td>全部 / 免费 / 白名单功能 / 关于 / 资源</td></tr>
+<tr><td>首页大标题</td><td>工具箱</td></tr>
+<tr><td>页签说明与统计行</td><td>顶部那段说明、数量统计</td></tr>
+<tr><td>搜索占位</td><td>搜功能、站点、分类（如：皮肤 / 存档 / 光影）</td></tr>
+<tr><td>功能卡标题</td><td>每个工具卡的标题，按原文精确匹配</td></tr>
+</tbody>
+</table></div></div>
+<pre><code>{
+  "ui": [
+    { "page": "*", "find": { "text": "工具箱" }, "set": { "text": "蓝色大肥鱼" } },
+    { "page": "*", "find": { "text": "本地播放器" }, "set": { "text": "鲸歌播放器" } }
+  ]
+}</code></pre>
+<ul>
+  <li><b>精确匹配</b>：<code>find.text</code> 必须与原文完全一致（含空格、标点），差一个字就不生效。</li>
+  <li>同一条规则在 View 页面仍按「包含匹配」替换，在 Compose 页面按精确映射。</li>
+  <li>只改写进规则的那几条，没写的保持原样；插件停用或云控关闭后立即恢复原文。</li>
+</ul>
 
 <h2 id="set">能改哪些属性</h2>
 <div class="table-wrap"><div class="table-wrap"><table>
@@ -531,6 +555,99 @@
   ]
 }</code></pre>
 
+<h2 id="bluefish">完整示例：蓝色大肥鱼</h2>
+<p>前面是分项能力。这里给一个<b>能直接导入、整包跑通</b>的界面定制插件 —— 把工具箱改成「蓝色大肥鱼」：换标题、换页签名、换两个功能图标、首页盖一张横幅。整包 5 个文件，不写一行 Java。</p>
+
+<h3>目录结构</h3>
+<pre><code>bluefish/
+├── manifest.json
+├── assets/
+│   └── index.html          # 入口页（必须存在；只做界面定制时放个说明页即可）
+└── images/
+    ├── banner.png          # 首页横幅
+    ├── icon_real.png       # 替换「真实世界生成」的图标
+    └── icon_save.png       # 替换「存档转 3D 模型」的图标</code></pre>
+
+<h3>manifest.json</h3>
+<pre><code>{
+  "id": "com.example.bluefish",
+  "name": "蓝色大肥鱼 · 界面定制",
+  "version": "1.0.0",
+  "entry": "assets/index.html",
+  "description": "把工具箱改成蓝色大肥鱼：换标题、换图标、首页加横幅。",
+  "author": { "name": "示例作者", "homepage": "https://github.com/151shi23/AshenFlameFoundry" },
+  "contributes": {
+    "ui": [
+      { "page": "*", "find": { "text": "工具箱" },
+        "set": { "text": "蓝色大肥鱼" } },
+      { "page": "*", "find": { "text": "全部" },
+        "set": { "text": "大肥鱼", "textColor": "#2F6BFF" } },
+      { "page": "*", "find": { "text": "本地播放器" },
+        "set": { "text": "鲸歌播放器" } },
+      { "page": "*", "find": { "text": "搜功能、站点、分类（如：皮肤 / 存档 / 光影）" },
+        "set": { "text": "搜蓝色大肥鱼的宝贝" } },
+      { "page": "MainActivity",
+        "image": { "src": "images/banner.png", "x": 16, "y": 120, "w": 320, "h": 90, "gravity": "top|start" } }
+    ],
+    "icons": {
+      "真实世界生成": "images/icon_real.png",
+      "存档转 3D 模型": "images/icon_save.png"
+    }
+  }
+}</code></pre>
+
+<h3>每条规则在改什么</h3>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>规则</th><th>作用页面</th><th>效果</th><th>匹配方式</th></tr></thead>
+<tbody>
+<tr><td><code>工具箱 → 蓝色大肥鱼</code></td><td>全部</td><td>首页大标题</td><td>Compose 页精确匹配，View 页包含匹配</td></tr>
+<tr><td><code>全部 → 大肥鱼</code> + 颜色</td><td>全部</td><td>底部第一个页签名变蓝</td><td>同上；颜色只对 View 页签生效</td></tr>
+<tr><td><code>本地播放器 → 鲸歌播放器</code></td><td>全部</td><td>功能卡标题与页签</td><td>精确匹配原文</td></tr>
+<tr><td><code>搜索占位 → 搜蓝色大肥鱼的宝贝</code></td><td>全部</td><td>首页搜索框占位文字</td><td>必须整句一致，差一个字不生效</td></tr>
+<tr><td><code>image</code> 横幅</td><td>MainActivity</td><td>首页顶部盖一张图，不挡点击</td><td>只盖层，不改布局</td></tr>
+<tr><td><code>icons</code> 两条</td><td>首页列表</td><td>两个功能卡换图标</td><td>键是显示标题，写错不报错、不生效</td></tr>
+</tbody>
+</table></div></div>
+
+<h3>assets/index.html（入口页）</h3>
+<pre><code>&lt;!doctype html&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;title&gt;蓝色大肥鱼&lt;/title&gt;
+&lt;body style="font-family:sans-serif;padding:24px;line-height:1.7"&gt;
+  &lt;h2&gt;蓝色大肥鱼 · 界面定制&lt;/h2&gt;
+  &lt;p&gt;这个插件只改界面，没有自己的页面功能。&lt;br&gt;
+     想关闭定制：到插件中心停用本插件，界面立刻恢复原样。&lt;/p&gt;
+&lt;/body&gt;</code></pre>
+<p>入口页不需要复杂逻辑：宿主只要求 <code>entry</code> 指向的文件存在。它出现在插件中心与首页卡片里，用户点开能看到说明就够了。</p>
+
+<h3>安装与验证</h3>
+<ol class="steps">
+  <li>把 <code>bluefish/</code> 里的内容打包成 zip —— <b>manifest.json 必须在 zip 根目录</b>，不能多套一层 <code>bluefish/</code>。</li>
+  <li>传到手机 → 插件中心 →「导入插件（.zip）」→ 选中这个包。</li>
+  <li><b>重启应用</b>（页签与图标在启动时读取）。</li>
+  <li>看效果：首页大标题变成「蓝色大肥鱼」、底部第一个页签变成「大肥鱼」、首页出现横幅、两个功能卡换了图标。</li>
+  <li>到插件中心停用 → 界面立刻恢复原文；重新启用 → 恢复定制。</li>
+</ol>
+
+<h3>为什么不生效</h3>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead>
+<tbody>
+<tr><td>大标题没变，其它改了</td><td><code>find.text</code> 没对上原文（差空格/标点）</td><td>原文是「工具箱」三个字，照抄；Compose 页是精确匹配</td></tr>
+<tr><td>图标没换</td><td><code>icons</code> 的键不是首页显示标题</td><td>用功能卡的完整标题，如「真实世界生成」</td></tr>
+<tr><td>横幅没出现</td><td><code>page</code> 写成了别名或路径</td><td><code>image</code> 的 <code>page</code> 用 Activity 类名 <code>MainActivity</code></td></tr>
+<tr><td>装完没变化</td><td>没重启 / 插件没启用</td><td>重启应用，确认插件中心里是「已启用」</td></tr>
+<tr><td>部分文字恢复原样</td><td>插件被云控停用或下架</td><td>停用即失效是设计行为，不是 bug</td></tr>
+</tbody>
+</table></div></div>
+
+<h3>这套做法的边界</h3>
+<ul>
+  <li>只能改<b>文字、颜色、尺寸、显隐、图标、悬浮图</b>，不能给原生页面加按钮或交互逻辑 —— 这是声明式改写的天花板。</li>
+  <li>需要复杂界面就写插件自己的 HTML 页，挂进底部页签（<code>contributes.tabs</code>）。</li>
+  <li>改的是<b>显示</b>，不是功能：用户停用插件，一切回到原样。</li>
+</ul>
+
 <h2 id="cloud">云控边界</h2>
 <p>这一条不开放，插件改不了：</p>
 <ul>
@@ -558,7 +675,7 @@
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#tabs">底部导航页签</a><a href="#page">页面怎么匹配</a><a href="#find">四步定位控件</a><a href="#set">能改哪些属性</a><a href="#image">悬浮图片</a><a href="#icons">替换功能图标</a><a href="#example">完整示例</a><a href="#cloud">云控边界</a><a href="#limits">限制</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#tabs">底部导航页签</a><a href="#page">页面怎么匹配</a><a href="#find">四步定位控件</a><a href="#text">改文字（Compose 生效）</a><a href="#set">能改哪些属性</a><a href="#image">悬浮图片</a><a href="#icons">替换功能图标</a><a href="#example">完整示例</a><a href="#bluefish">完整示例：蓝色大肥鱼</a><a href="#cloud">云控边界</a><a href="#limits">限制</a></details>
 </div>
 <script>window.__BASE__ = "../";</script>
 <script src="../assets/app.js" defer></script>

@@ -1638,7 +1638,7 @@ PAGES["plugin/native-ui.html"] = {
     "title": "原生界面改写与页签",
     "desc": "插件/主题包改原生界面的全部手段：底部导航新页签、任意控件改文案与样式、任意位置悬浮图片、功能图标替换，以及云控边界。",
     "plain": "不只是网页：插件能往底部导航加页签，也能直接改应用里原生页面的字、颜色、尺寸和显隐，还能在任意位置盖一张图。",
-    "toc": [("tabs", "底部导航页签"), ("page", "页面怎么匹配"), ("find", "四步定位控件"), ("set", "能改哪些属性"), ("image", "悬浮图片"), ("icons", "替换功能图标"), ("example", "完整示例"), ("cloud", "云控边界"), ("limits", "限制")],
+    "toc": [("tabs", "底部导航页签"), ("page", "页面怎么匹配"), ("find", "四步定位控件"), ("text", "改文字（Compose 生效）"), ("set", "能改哪些属性"), ("image", "悬浮图片"), ("icons", "替换功能图标"), ("example", "完整示例"), ("bluefish", "完整示例：蓝色大肥鱼"), ("cloud", "云控边界"), ("limits", "限制")],
     "html": """
 <h1>原生界面改写与页签</h1>
 <p class="lead">前面几篇讲的是网页层：插件页、CSS/JS 注入。这一篇讲另一半 —— 直接改应用自己的原生界面。两块能力都在 <code>contributes</code> 里声明，不需要写一行 Java。</p>
@@ -1679,6 +1679,30 @@ PAGES["plugin/native-ui.html"] = {
 </tbody>
 </table></div>
 <p>宿主会递归遍历整棵 View 树（最多 60 层），同一条件命中的所有控件都会被改 —— 想只改一处，条件写具体一点。</p>
+
+<h2 id="text">改文字（Compose 页面也生效）</h2>
+<p>Compose 页面不是 View 树，<code>find</code>/<code>set</code> 遍历不到里面的控件。这类页面改成在读数据时先问一次插件：宿主把页签名、首页大标题、页签说明、搜索占位、功能卡标题都交给 <code>PluginUi.text()</code> 过一遍，命中 <code>find.text</code> 就换成 <code>set.text</code>。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>能改的文字</th><th>原文示例</th></tr></thead>
+<tbody>
+<tr><td>底部页签名</td><td>全部 / 免费 / 白名单功能 / 关于 / 资源</td></tr>
+<tr><td>首页大标题</td><td>工具箱</td></tr>
+<tr><td>页签说明与统计行</td><td>顶部那段说明、数量统计</td></tr>
+<tr><td>搜索占位</td><td>搜功能、站点、分类（如：皮肤 / 存档 / 光影）</td></tr>
+<tr><td>功能卡标题</td><td>每个工具卡的标题，按原文精确匹配</td></tr>
+</tbody>
+</table></div>
+<pre><code>{
+  "ui": [
+    { "page": "*", "find": { "text": "工具箱" }, "set": { "text": "蓝色大肥鱼" } },
+    { "page": "*", "find": { "text": "本地播放器" }, "set": { "text": "鲸歌播放器" } }
+  ]
+}</code></pre>
+<ul>
+  <li><b>精确匹配</b>：<code>find.text</code> 必须与原文完全一致（含空格、标点），差一个字就不生效。</li>
+  <li>同一条规则在 View 页面仍按「包含匹配」替换，在 Compose 页面按精确映射。</li>
+  <li>只改写进规则的那几条，没写的保持原样；插件停用或云控关闭后立即恢复原文。</li>
+</ul>
 
 <h2 id="set">能改哪些属性</h2>
 <div class="table-wrap"><table>
@@ -1736,126 +1760,99 @@ PAGES["plugin/native-ui.html"] = {
   ]
 }</code></pre>
 
-<h2 id="cloud">云控边界</h2>
-<p>这一条不开放，插件改不了：</p>
-<ul>
-  <li><b>停用即失效</b>：插件被用户停用或被云端关闭/下架后，它声明的页签、<code>ui</code> 规则、<code>icons</code>、悬浮层全部立刻失效，界面回到原生样子。</li>
-  <li><b>总开关优先</b>：插件系统总开关关闭时，上面所有能力一起停用。</li>
-</ul>
-<p>插件可以自己选择不读取云控下发的参数，但绕不过「停用即失效」这条。</p>
+<h2 id="bluefish">完整示例：蓝色大肥鱼</h2>
+<p>前面是分项能力。这里给一个<b>能直接导入、整包跑通</b>的界面定制插件 —— 把工具箱改成「蓝色大肥鱼」：换标题、换页签名、换两个功能图标、首页盖一张横幅。整包 5 个文件，不写一行 Java。</p>
 
-<h2 id="limits">限制</h2>
-<ul>
-  <li>原生界面改写是<b>声明式</b>的：能改外观、文案、位置，不能在原生页里执行插件代码。原生页面没有 WebView 那样的隔离边界，能执行代码等于把宿主交出去 —— 需要复杂交互请写进插件自己的 HTML 页面。</li>
-  <li>Compose 页面的内部控件无法按 View 遍历改（Compose 不是 View 树）；这些页面能改的是 <code>image</code> 悬浮层，以及页面主动读取的 <code>slot</code> 配置（如本地播放器的标题、封面、强调色）。</li>
-  <li>页签的导航目的地在每次启动时动态生成，进程被杀后恢复现场会退回第一个页签。</li>
-  <li>装/卸插件后需要重启应用，页签与图标才会刷新。</li>
-</ul>
-""",
-}
+<h3>目录结构</h3>
+<pre><code>bluefish/
+├── manifest.json
+├── assets/
+│   └── index.html          # 入口页（必须存在；只做界面定制时放个说明页即可）
+└── images/
+    ├── banner.png          # 首页横幅
+    ├── icon_real.png       # 替换「真实世界生成」的图标
+    └── icon_save.png       # 替换「存档转 3D 模型」的图标</code></pre>
 
-PAGES["plugin/native-ui.html"] = {
-    "title": "原生界面改写与页签",
-    "desc": "插件/主题包改原生界面的全部手段：底部导航新页签、任意控件改文案与样式、任意位置悬浮图片、功能图标替换，以及云控边界。",
-    "plain": "不只是网页：插件能往底部导航加页签，也能直接改应用里原生页面的字、颜色、尺寸和显隐，还能在任意位置盖一张图。",
-    "toc": [("tabs", "底部导航页签"), ("page", "页面怎么匹配"), ("find", "四步定位控件"), ("set", "能改哪些属性"), ("image", "悬浮图片"), ("icons", "替换功能图标"), ("example", "完整示例"), ("cloud", "云控边界"), ("limits", "限制")],
-    "html": """
-<h1>原生界面改写与页签</h1>
-<p class="lead">前面几篇讲的是网页层：插件页、CSS/JS 注入。这一篇讲另一半 —— 直接改应用自己的原生界面。两块能力都在 <code>contributes</code> 里声明，不需要写一行 Java。</p>
-
-<h2 id="tabs">底部导航页签</h2>
-<p>写 <code>contributes.tabs</code>，装好后重启应用，底部导航会在内置 5 个页签右边多出你的页签，点开就是插件自己的页面。</p>
-<pre><code>"tabs": [
-  { "title": "皮肤面板", "page": "assets/panel.html", "icon": "ic_nav_all" }
-]</code></pre>
-<ul>
-  <li><code>title</code>：页签文字，必填；空字符串会被忽略。</li>
-  <li><code>page</code>：插件目录内的页面，缺省用清单里的 <code>entry</code>。</li>
-  <li><code>icon</code>：只能填<b>应用内置 drawable 名</b>（如 <code>ic_nav_all</code>、<code>ic_plaza</code>）。插件自带的 PNG 变不成资源 id，填错或不填统一用默认图标。</li>
-  <li>最多 <b>4 个</b>，超出的忽略 —— 底部导航挤成一排按钮就没法用了。</li>
-  <li>只读<b>已启用</b>插件：停用或云端关闭后页签立刻消失，不会留点不动的空壳。</li>
-</ul>
-
-<h2 id="page">页面怎么匹配</h2>
-<p>每条 <code>ui</code> 规则都有 <code>page</code> 字段，有三种写法：</p>
-<div class="table-wrap"><table>
-<thead><tr><th>写法</th><th>含义</th></tr></thead>
-<tbody>
-<tr><td><code>"*"</code></td><td>所有页面都套用</td></tr>
-<tr><td><code>"MainActivity"</code> / <code>"LocalPlayerActivity"</code></td><td>按 Activity 简单类名精确匹配</td></tr>
-<tr><td><code>"local-player"</code> / <code>"plaza"</code> / <code>"main"</code></td><td>别名，内部转成对应 Activity</td></tr>
-</tbody>
-</table></div>
-
-<h2 id="find">四步定位控件</h2>
-<p><code>find</code> 写一个条件即可，四条都写时按 <code>tag → text → cls → id</code> 顺序取第一个命中的：</p>
-<div class="table-wrap"><table>
-<thead><tr><th>条件</th><th>匹配规则</th><th>例子</th></tr></thead>
-<tbody>
-<tr><td><code>tag</code></td><td>前缀匹配 View 的 tag</td><td><code>{"tag": "slot:title"}</code>、<code>{"tag": "icon:"}</code></td></tr>
-<tr><td><code>text</code></td><td>TextView 文本<b>包含</b>该串</td><td><code>{"text": "全部"}</code></td></tr>
-<tr><td><code>id</code></td><td>资源 id 名精确匹配</td><td><code>{"id": "btn_play"}</code></td></tr>
-<tr><td><code>cls</code></td><td>类名包含该串</td><td><code>{"cls": "ImageView"}</code></td></tr>
-</tbody>
-</table></div>
-<p>宿主会递归遍历整棵 View 树（最多 60 层），同一条件命中的所有控件都会被改 —— 想只改一处，条件写具体一点。</p>
-
-<h2 id="set">能改哪些属性</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>属性</th><th>取值</th><th>作用</th></tr></thead>
-<tbody>
-<tr><td><code>text</code></td><td>字符串</td><td>改 TextView 文字</td></tr>
-<tr><td><code>textColor</code></td><td><code>#RRGGBB</code></td><td>文字颜色</td></tr>
-<tr><td><code>textSize</code></td><td>数字（sp）</td><td>字号</td></tr>
-<tr><td><code>bgColor</code></td><td><code>#RRGGBB</code></td><td>背景色</td></tr>
-<tr><td><code>corner</code></td><td>数字（dp）</td><td>圆角，配合 <code>bgColor</code> 使用</td></tr>
-<tr><td><code>visible</code></td><td>true / false</td><td>显示或隐藏（隐藏后不占位）</td></tr>
-<tr><td><code>enabled</code></td><td>true / false</td><td>可点或置灰</td></tr>
-<tr><td><code>alpha</code></td><td>0 ~ 1</td><td>透明度</td></tr>
-<tr><td><code>width</code> / <code>height</code></td><td>数字（dp，&gt;0 生效）</td><td>尺寸</td></tr>
-<tr><td><code>padding</code></td><td>数字（dp）</td><td>四边内边距</td></tr>
-<tr><td><code>tint</code></td><td><code>#RRGGBB</code></td><td>ImageView 着色</td></tr>
-<tr><td><code>rotation</code> / <code>scale</code> / <code>elevation</code></td><td>数字</td><td>旋转角度 / 缩放 / 阴影高度</td></tr>
-</tbody>
-</table></div>
-
-<h2 id="image">悬浮图片</h2>
-<p>在任意页面的任意位置盖一张图，图片放在插件目录里：</p>
-<pre><code>{ "page": "MainActivity",
-  "image": { "src": "images/banner.png", "x": 16, "y": 120, "w": 320, "h": 90, "gravity": "top|start" } }</code></pre>
-<ul>
-  <li><code>x</code> / <code>y</code> / <code>w</code> / <code>h</code> 单位都是 dp；<code>w</code>、<code>h</code> 为 0 时按原图尺寸。</li>
-  <li><code>gravity</code> 支持 <code>top</code>、<code>bottom</code>、<code>start</code>、<code>end</code>、<code>center</code> 用 <code>|</code> 组合，缺省 <code>top|start</code>。</li>
-  <li>这一层挂在页面最上面，但<b>不接收触摸</b> —— 滑动、点击照样落到下面的真实控件上。</li>
-  <li>Compose 页也盖得住（Compose 内部控件遍历不到，但这一层永远在最上面）。</li>
-  <li>每次页面回到前台会重建，不会越积越多。</li>
-</ul>
-
-<h2 id="icons">替换功能图标</h2>
-<pre><code>"icons": { "真实世界生成": "images/icon_real.png" }</code></pre>
-<p>键是首页条目的显示标题，值是插件目录内的图片。新版 Compose 列表和旧 View 列表两条路径都生效，尺寸与着色口径跟原生图标一致，换图不会让列表节奏错乱。标题写错就不生效（不会报错）。</p>
-
-<h2 id="example">完整示例</h2>
-<pre><code>"contributes": {
-  "tabs": [
-    { "title": "我的面板", "page": "assets/panel.html", "icon": "ic_nav_all" }
-  ],
-  "icons": {
-    "真实世界生成": "images/icon_real.png",
-    "存档转 3D 模型": "images/icon_save.png"
-  },
-  "ui": [
-    { "page": "*", "find": { "text": "全部" },
-      "set": { "text": "我的工具", "textColor": "#FF3366" } },
-
-    { "page": "LocalPlayerActivity", "find": { "tag": "slot:title" },
-      "set": { "text": "我的播放器", "textSize": 20 } },
-
-    { "page": "MainActivity",
-      "image": { "src": "images/banner.png", "x": 16, "y": 120, "w": 320, "h": 90 } }
-  ]
+<h3>manifest.json</h3>
+<pre><code>{
+  "id": "com.example.bluefish",
+  "name": "蓝色大肥鱼 · 界面定制",
+  "version": "1.0.0",
+  "entry": "assets/index.html",
+  "description": "把工具箱改成蓝色大肥鱼：换标题、换图标、首页加横幅。",
+  "author": { "name": "示例作者", "homepage": "https://github.com/151shi23/AshenFlameFoundry" },
+  "contributes": {
+    "ui": [
+      { "page": "*", "find": { "text": "工具箱" },
+        "set": { "text": "蓝色大肥鱼" } },
+      { "page": "*", "find": { "text": "全部" },
+        "set": { "text": "大肥鱼", "textColor": "#2F6BFF" } },
+      { "page": "*", "find": { "text": "本地播放器" },
+        "set": { "text": "鲸歌播放器" } },
+      { "page": "*", "find": { "text": "搜功能、站点、分类（如：皮肤 / 存档 / 光影）" },
+        "set": { "text": "搜蓝色大肥鱼的宝贝" } },
+      { "page": "MainActivity",
+        "image": { "src": "images/banner.png", "x": 16, "y": 120, "w": 320, "h": 90, "gravity": "top|start" } }
+    ],
+    "icons": {
+      "真实世界生成": "images/icon_real.png",
+      "存档转 3D 模型": "images/icon_save.png"
+    }
+  }
 }</code></pre>
 
+<h3>每条规则在改什么</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>规则</th><th>作用页面</th><th>效果</th><th>匹配方式</th></tr></thead>
+<tbody>
+<tr><td><code>工具箱 → 蓝色大肥鱼</code></td><td>全部</td><td>首页大标题</td><td>Compose 页精确匹配，View 页包含匹配</td></tr>
+<tr><td><code>全部 → 大肥鱼</code> + 颜色</td><td>全部</td><td>底部第一个页签名变蓝</td><td>同上；颜色只对 View 页签生效</td></tr>
+<tr><td><code>本地播放器 → 鲸歌播放器</code></td><td>全部</td><td>功能卡标题与页签</td><td>精确匹配原文</td></tr>
+<tr><td><code>搜索占位 → 搜蓝色大肥鱼的宝贝</code></td><td>全部</td><td>首页搜索框占位文字</td><td>必须整句一致，差一个字不生效</td></tr>
+<tr><td><code>image</code> 横幅</td><td>MainActivity</td><td>首页顶部盖一张图，不挡点击</td><td>只盖层，不改布局</td></tr>
+<tr><td><code>icons</code> 两条</td><td>首页列表</td><td>两个功能卡换图标</td><td>键是显示标题，写错不报错、不生效</td></tr>
+</tbody>
+</table></div>
+
+<h3>assets/index.html（入口页）</h3>
+<pre><code>&lt;!doctype html&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;title&gt;蓝色大肥鱼&lt;/title&gt;
+&lt;body style="font-family:sans-serif;padding:24px;line-height:1.7"&gt;
+  &lt;h2&gt;蓝色大肥鱼 · 界面定制&lt;/h2&gt;
+  &lt;p&gt;这个插件只改界面，没有自己的页面功能。&lt;br&gt;
+     想关闭定制：到插件中心停用本插件，界面立刻恢复原样。&lt;/p&gt;
+&lt;/body&gt;</code></pre>
+<p>入口页不需要复杂逻辑：宿主只要求 <code>entry</code> 指向的文件存在。它出现在插件中心与首页卡片里，用户点开能看到说明就够了。</p>
+
+<h3>安装与验证</h3>
+<ol class="steps">
+  <li>把 <code>bluefish/</code> 里的内容打包成 zip —— <b>manifest.json 必须在 zip 根目录</b>，不能多套一层 <code>bluefish/</code>。</li>
+  <li>传到手机 → 插件中心 →「导入插件（.zip）」→ 选中这个包。</li>
+  <li><b>重启应用</b>（页签与图标在启动时读取）。</li>
+  <li>看效果：首页大标题变成「蓝色大肥鱼」、底部第一个页签变成「大肥鱼」、首页出现横幅、两个功能卡换了图标。</li>
+  <li>到插件中心停用 → 界面立刻恢复原文；重新启用 → 恢复定制。</li>
+</ol>
+
+<h3>为什么不生效</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead>
+<tbody>
+<tr><td>大标题没变，其它改了</td><td><code>find.text</code> 没对上原文（差空格/标点）</td><td>原文是「工具箱」三个字，照抄；Compose 页是精确匹配</td></tr>
+<tr><td>图标没换</td><td><code>icons</code> 的键不是首页显示标题</td><td>用功能卡的完整标题，如「真实世界生成」</td></tr>
+<tr><td>横幅没出现</td><td><code>page</code> 写成了别名或路径</td><td><code>image</code> 的 <code>page</code> 用 Activity 类名 <code>MainActivity</code></td></tr>
+<tr><td>装完没变化</td><td>没重启 / 插件没启用</td><td>重启应用，确认插件中心里是「已启用」</td></tr>
+<tr><td>部分文字恢复原样</td><td>插件被云控停用或下架</td><td>停用即失效是设计行为，不是 bug</td></tr>
+</tbody>
+</table></div>
+
+<h3>这套做法的边界</h3>
+<ul>
+  <li>只能改<b>文字、颜色、尺寸、显隐、图标、悬浮图</b>，不能给原生页面加按钮或交互逻辑 —— 这是声明式改写的天花板。</li>
+  <li>需要复杂界面就写插件自己的 HTML 页，挂进底部页签（<code>contributes.tabs</code>）。</li>
+  <li>改的是<b>显示</b>，不是功能：用户停用插件，一切回到原样。</li>
+</ul>
+
 <h2 id="cloud">云控边界</h2>
 <p>这一条不开放，插件改不了：</p>
 <ul>
@@ -1874,6 +1871,79 @@ PAGES["plugin/native-ui.html"] = {
 """,
 }
 
+PAGES["plugin/lifecycle.html"] = {
+    "title": "生命周期与权限",
+    "desc": "插件从导入、校验、安装、启停、运行到卸载的完整流程，以及权限模型、后台任务、定时任务与崩溃兜底。",
+    "toc": [("install", "安装流水线"), ("enable", "启停与开关"), ("run", "运行与进程"), ("bg", "后台任务、定时与事件"), ("crash", "崩溃兜底"), ("remove", "卸载与清理"), ("perm", "权限模型")],
+    "html": """
+<h1>生命周期与权限</h1>
+<p class="lead">插件的一生：选包 → 校验 → 安装 → 启停 → 运行 → 卸载。每一步失败都有明确提示。</p>
+
+<h2 id="install">安装流水线</h2>
+<ol class="steps">
+  <li>插件中心点「导入插件（.zip）」，系统文件选择器选包。</li>
+  <li>把包复制到缓存并限制 ≤ 2 GB，计算 SHA-256。</li>
+  <li>静态扫描包内 dex / so（单文件 ≤ 256 MB，分块扫描）：命中宿主敏感符号（云控、更新闸门、签名、解密核心、危险反射等）直接拒装并列出命中项。</li>
+  <li>读取根目录 <code>manifest.json</code> 并校验；检查版本（同 id 不允许降级，除非强制覆盖）。</li>
+  <li>解压到临时目录：拒绝 <code>..</code> / 绝对路径（zip slip），限制 200000 文件 / 4 GB；确认 <code>entry</code>、<code>icon</code>、<code>native.libs</code> 存在。</li>
+  <li>删旧目录后原子落位到 <code>files/plugins/&lt;id&gt;/</code>，写 <code>registry.json</code>；只保留最新版本。</li>
+  <li>应用启动时清理 <code>.tmp_</code> 残留，兜底安装中断。</li>
+</ol>
+
+<h2 id="enable">启停与开关</h2>
+<ul>
+  <li><b>用户启停</b>：插件中心每条有「启用 / 停用」，停用后首页卡片、关于页入口、站点、注入、主题一并失效；重新启用恢复。</li>
+  <li><b>云端开关</b>：插件系统总开关关闭时插件入口与插件中心全部消失；单插件也可被云端停用。</li>
+  <li><b>远程下架</b>：云端黑名单命中的插件会被删除目录、清理数据与定时任务并记入本地黑名单，恢复后不会自动回来（管理页会留「已被云端下架」记录）。</li>
+  <li><b>安装时清黑名单</b>：重新导入同一插件会解除它的本地黑名单。</li>
+</ul>
+
+<h2 id="run">运行与进程</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>类型</th><th>进程</th><th>加载方式</th></tr></thead>
+<tbody>
+<tr><td>网页功能 / 站点 / 主题 / 内容包 / 注入</td><td>主进程</td><td>插件页 WebView 加载 <code>file://</code> 入口；能力经 <code>window.AFFPlugin</code></td></tr>
+<tr><td>带 <code>native</code> 的插件</td><td><code>:plugin</code> 独立进程</td><td><code>PluginProcessService</code> 用受限 <code>DexClassLoader</code> 加载插件入口类，宿主 AIDL 调用</td></tr>
+</tbody>
+</table></div>
+<p>原生入口类需提供 <code>public static String invoke(String method, String args)</code>，单次调用超时 300 秒（连接等待 30 秒）；崩溃只影响 <code>:plugin</code> 进程。原生库按 manifest <code>native.libs</code> 声明，ABI 不设白名单。</p>
+
+<h2 id="bg">后台任务、定时与事件</h2>
+<ul>
+  <li><b>后台任务</b>：插件调用 <code>submitJob(title, method, args)</code> 提交任务中心，执行时在后台线程调用原生入口；进度/结果/取消/完成通知走任务中心统一体系；单次 300 秒。</li>
+  <li><b>定时任务</b>：<code>schedule(intervalMin, method, args)</code> 注册，最小 15 分钟；AlarmManager 到点在后台调用原生入口；开机与覆盖安装后自动重排；卸载/停用自动清理。用 <code>unschedule(id)</code> 取消。</li>
+  <li><b>启动事件</b>：应用启动时向所有已启用且带原生入口的插件异步派发 <code>invoke("event:app_start", "")</code>，每个插件独立线程，不阻塞启动。</li>
+</ul>
+
+<h2 id="crash">崩溃兜底</h2>
+<ul>
+  <li>同一插件 5 分钟内崩溃 3 次 → 自动停用，管理页显示「反复崩溃已自动停用」，可手动重新启用并清零计数。</li>
+  <li>插件页加载失败也会记一次失败。</li>
+  <li>注入连续失败 3 次 → 只熔断这条注入，插件其余功能仍可用。</li>
+</ul>
+
+<h2 id="remove">卸载与清理</h2>
+<ul>
+  <li>插件中心点「卸载」并确认：删除插件目录、注册表记录、定时任务、插件数据目录（<code>files/plugin_data/&lt;flagId&gt;/</code>）与插件自己的偏好数据（<code>aff_plugin_&lt;id&gt;</code>）。</li>
+  <li>卸载不影响主应用与其他插件；写进公共下载目录的文件不自动删除。</li>
+</ul>
+
+<h2 id="perm">权限模型</h2>
+<p>清单 <code>permissions</code> 声明后，页面里的每次能力调用都会再复核一次；未声明返回 <code>PERM_DENIED</code>。基础能力（存储、主题、确认框、宿主工具、任务/定时、插件数据目录等）无需权限。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>权限</th><th>对应能力</th></tr></thead>
+<tbody>
+<tr><td>（无需）</td><td><code>getInfo</code>、<code>theme</code>、<code>storageGet/Set/Remove</code>、<code>toast</code>、<code>log</code>、<code>confirm</code>、<code>cloudGet</code>、<code>hostTools</code>、<code>openTool</code>、<code>callPlugin</code>、<code>deviceInfo</code>、<code>vibrate</code>、<code>openUrl</code>、<code>submitJob</code>、<code>schedule</code>、<code>unschedule</code>、<code>pluginReadFile/WriteFile/ListFiles/DeleteFile</code></td></tr>
+<tr><td><code>storage.read</code></td><td><code>pickFile</code>（系统选择器选文件，读入 ≤ 64MB）</td></tr>
+<tr><td><code>storage.write</code></td><td><code>saveFile</code>（写入 <code>Download/MinewaysMobile/插件/插件名/</code>，支持子目录，单次 ≤ 64MB）</td></tr>
+<tr><td><code>share</code></td><td><code>share</code>（系统分享文本）</td></tr>
+<tr><td><code>clipboard</code></td><td><code>copy</code> / <code>clipboardGet</code>（写/读剪贴板）</td></tr>
+<tr><td><code>notify</code></td><td><code>notify</code>（独立通知渠道，每日最多 2000 条）</td></tr>
+<tr><td><code>network</code></td><td><code>fetch</code> / <code>fetchWithHeaders</code>（宿主代理转发，http/https 均可，单次 ≤ 64MB）</td></tr>
+</tbody>
+</table></div>
+""",
+}
 PAGES["plugin/lifecycle.html"] = {
     "title": "生命周期与权限",
     "desc": "插件从导入、校验、安装、启停、运行到卸载的完整流程，以及权限模型、后台任务、定时任务与崩溃兜底。",
@@ -2419,7 +2489,7 @@ PAGES["plugin/sample.html"] = {
 
 <h2 id="where">文件在哪</h2>
 <ul>
-  <li>源码目录：应用仓库 <code>plugin-sample/</code>（<code>C:/Users/admin/Downloads/MinewaysMobile/plugin-sample/</code>）。</li>
+  <li>源码目录：应用仓库根目录下的 <code>plugin-sample/</code>。</li>
   <li>打包好的 zip：<code>产物/plugin-sample-fourinone.zip</code>，可直接传到手机导入。</li>
 </ul>
 

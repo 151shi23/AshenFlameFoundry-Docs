@@ -5061,11 +5061,11 @@ PAGES["plugin/extend-map.html"] = {
 <div class="table-wrap"><table>
 <thead><tr><th>扩展点</th><th>位置</th><th>形态</th><th>状态</th></tr></thead>
 <tbody>
-<tr><td><b>事件钩子</b></td><td>宿主关键节点广播：<code>app_start</code>、<code>export_after</code> 等，插件 <code>AFF.on(event, fn)</code> 或原生 <code>onEvent(event, args)</code> 订阅</td><td>JS / 原生</td><td>已实现</td></tr>
+<tr><td><b>事件钩子</b></td><td>宿主关键节点广播：<code>app_start</code>、<code>export_after</code>（导出完成，带 ok/report/zip），插件 <code>AFF.on(event, fn)</code> 或原生 <code>onEvent(event, args)</code> 订阅</td><td>JS / 原生</td><td>已实现</td></tr>
 <tr><td><b>服务注册表</b></td><td>插件把能力注册成具名服务（<code>AFF.registerService</code>），其它插件 <code>AFF.callService</code> 调用；宿主可按服务名消费</td><td>JS / 原生</td><td>已实现</td></tr>
 <tr><td><b>UI 改写</b></td><td><code>contributes.ui</code> 声明式改文字/颜色/尺寸/显隐/贴图；<code>icons</code> 换图标；<code>tabs</code> 加底部页签</td><td>声明式</td><td>已实现</td></tr>
-<tr><td><b>UI 插槽</b></td><td>宿主固定位置留点（已开放 <code>slot:about.bottom</code>），插件用 <code>contributes.slots</code> 或 JS <code>AFF.provide(point,id,title,desc)</code> 往里插条目</td><td>声明 / JS</td><td>已实现（起步）</td></tr>
-<tr><td><b>UI 插槽</b></td><td>宿主固定位置留点（已开放 <code>slot:about.bottom</code>），插件用 <code>contributes.slots</code> 或 JS <code>AFF.provide(point,id,title,desc)</code> 往里插条目</td><td>声明 / JS</td><td>已实现（起步）</td></tr>
+<tr><td><b>UI 插槽</b></td><td>宿主固定位置留点（已开放 <code>slot:home.bottom</code>、<code>slot:about.bottom</code>），插件用 <code>contributes.slots</code> 或 JS <code>AFF.provide(point,id,title,desc)</code> 往里插条目</td><td>声明 / JS</td><td>已实现</td></tr>
+<tr><td><b>UI 插槽</b></td><td>宿主固定位置留点（已开放 <code>slot:home.bottom</code>、<code>slot:about.bottom</code>），插件用 <code>contributes.slots</code> 或 JS <code>AFF.provide(point,id,title,desc)</code> 往里插条目</td><td>声明 / JS</td><td>已实现</td></tr>
 <tr><td><b>主题包</b></td><td>预制字段（JSON）或 <code>"script": "theme.js"</code> 由 JS 计算令牌，三种写法同一入口</td><td>声明 / JS</td><td>已实现</td></tr>
 <tr><td><b>宿主 JS 运行时</b></td><td>清单 <code>script</code> 字段：在宿主进程隐藏 WebView 里运行插件脚本，提供 <code>AFF.*</code></td><td>JS</td><td>已实现</td></tr>
 <tr><td><b>原生插件 v2</b></td><td><code>:plugin</code> 进程：<code>onLoad()</code>、<code>onEvent(event,args)</code>、<code>invoke(method,args)</code> 三级回落</td><td>Java / dex / so</td><td>已实现</td></tr>
@@ -5088,7 +5088,7 @@ PAGES["plugin/extend-map.html"] = {
 <h2 id="gaps">还没开放的部分</h2>
 <p>诚实列出，避免把"现在能做"误当成"全部能做"：</p>
 <ul>
-  <li><b>UI 插槽</b>：已开放 <code>slot:about.bottom</code>（关于页底部「插件扩展」区块）；首页 / 设置页 / 功能页的插槽还没开（下一步）。</li>
+  <li><b>UI 插槽</b>：已开放 <code>slot:home.bottom</code>（首页最后一个分组）与 <code>slot:about.bottom</code>（关于页「插件扩展」）；设置页 / 功能页的插槽还没开（下一步）。</li>
   <li><b>导出管线钩子</b>：<code>export_after</code> 事件可订阅，但还不能在导出<b>过程中</b>替换网格/贴图（下一步）。</li>
   <li><b>JS 主题</b>：只覆盖主题令牌字段，不能自定义绘制（下一步）。</li>
   <li><b>宿主服务消费</b>：服务注册表已能跨插件调用；宿主内置功能主动按服务名消费还未接（下一步）。</li>
@@ -5147,7 +5147,7 @@ PAGES["plugin/host-script.html"] = {
 <thead><tr><th>事件</th><th>触发时机</th><th>args</th></tr></thead>
 <tbody>
 <tr><td><code>app_start</code></td><td>应用启动后</td><td><code>""</code></td></tr>
-<tr><td><code>export_after</code></td><td>导出完成后（预留）</td><td>JSON 字符串</td></tr>
+<tr><td><code>export_after</code></td><td>导出完成后</td><td><code>{"ok":true,"report":"...","zip":"..."}</code></td></tr>
 </tbody>
 </table></div>
 <pre><code>AFF.on('app_start', function () {
@@ -5225,11 +5225,11 @@ PAGES["plugin/extend-map.html"] = {
 <div class="table-wrap"><table>
 <thead><tr><th>扩展点</th><th>位置</th><th>形态</th><th>状态</th></tr></thead>
 <tbody>
-<tr><td><b>事件钩子</b></td><td>宿主关键节点广播：<code>app_start</code>、<code>export_after</code> 等，插件 <code>AFF.on(event, fn)</code> 或原生 <code>onEvent(event, args)</code> 订阅</td><td>JS / 原生</td><td>已实现</td></tr>
+<tr><td><b>事件钩子</b></td><td>宿主关键节点广播：<code>app_start</code>、<code>export_after</code>（导出完成，带 ok/report/zip），插件 <code>AFF.on(event, fn)</code> 或原生 <code>onEvent(event, args)</code> 订阅</td><td>JS / 原生</td><td>已实现</td></tr>
 <tr><td><b>服务注册表</b></td><td>插件把能力注册成具名服务（<code>AFF.registerService</code>），其它插件 <code>AFF.callService</code> 调用；宿主可按服务名消费</td><td>JS / 原生</td><td>已实现</td></tr>
 <tr><td><b>UI 改写</b></td><td><code>contributes.ui</code> 声明式改文字/颜色/尺寸/显隐/贴图；<code>icons</code> 换图标；<code>tabs</code> 加底部页签</td><td>声明式</td><td>已实现</td></tr>
-<tr><td><b>UI 插槽</b></td><td>宿主固定位置留点（已开放 <code>slot:about.bottom</code>），插件用 <code>contributes.slots</code> 或 JS <code>AFF.provide(point,id,title,desc)</code> 往里插条目</td><td>声明 / JS</td><td>已实现（起步）</td></tr>
-<tr><td><b>UI 插槽</b></td><td>宿主固定位置留点（已开放 <code>slot:about.bottom</code>），插件用 <code>contributes.slots</code> 或 JS <code>AFF.provide(point,id,title,desc)</code> 往里插条目</td><td>声明 / JS</td><td>已实现（起步）</td></tr>
+<tr><td><b>UI 插槽</b></td><td>宿主固定位置留点（已开放 <code>slot:home.bottom</code>、<code>slot:about.bottom</code>），插件用 <code>contributes.slots</code> 或 JS <code>AFF.provide(point,id,title,desc)</code> 往里插条目</td><td>声明 / JS</td><td>已实现</td></tr>
+<tr><td><b>UI 插槽</b></td><td>宿主固定位置留点（已开放 <code>slot:home.bottom</code>、<code>slot:about.bottom</code>），插件用 <code>contributes.slots</code> 或 JS <code>AFF.provide(point,id,title,desc)</code> 往里插条目</td><td>声明 / JS</td><td>已实现</td></tr>
 <tr><td><b>主题包</b></td><td>预制字段（JSON）或 <code>"script": "theme.js"</code> 由 JS 计算令牌，三种写法同一入口</td><td>声明 / JS</td><td>已实现</td></tr>
 <tr><td><b>宿主 JS 运行时</b></td><td>清单 <code>script</code> 字段：在宿主进程隐藏 WebView 里运行插件脚本，提供 <code>AFF.*</code></td><td>JS</td><td>已实现</td></tr>
 <tr><td><b>原生插件 v2</b></td><td><code>:plugin</code> 进程：<code>onLoad()</code>、<code>onEvent(event,args)</code>、<code>invoke(method,args)</code> 三级回落</td><td>Java / dex / so</td><td>已实现</td></tr>
@@ -5252,7 +5252,7 @@ PAGES["plugin/extend-map.html"] = {
 <h2 id="gaps">还没开放的部分</h2>
 <p>诚实列出，避免把"现在能做"误当成"全部能做"：</p>
 <ul>
-  <li><b>UI 插槽</b>：已开放 <code>slot:about.bottom</code>（关于页底部「插件扩展」区块）；首页 / 设置页 / 功能页的插槽还没开（下一步）。</li>
+  <li><b>UI 插槽</b>：已开放 <code>slot:home.bottom</code>（首页最后一个分组）与 <code>slot:about.bottom</code>（关于页「插件扩展」）；设置页 / 功能页的插槽还没开（下一步）。</li>
   <li><b>导出管线钩子</b>：<code>export_after</code> 事件可订阅，但还不能在导出<b>过程中</b>替换网格/贴图（下一步）。</li>
   <li><b>JS 主题</b>：只覆盖主题令牌字段，不能自定义绘制（下一步）。</li>
   <li><b>宿主服务消费</b>：服务注册表已能跨插件调用；宿主内置功能主动按服务名消费还未接（下一步）。</li>
@@ -5311,7 +5311,7 @@ PAGES["plugin/host-script.html"] = {
 <thead><tr><th>事件</th><th>触发时机</th><th>args</th></tr></thead>
 <tbody>
 <tr><td><code>app_start</code></td><td>应用启动后</td><td><code>""</code></td></tr>
-<tr><td><code>export_after</code></td><td>导出完成后（预留）</td><td>JSON 字符串</td></tr>
+<tr><td><code>export_after</code></td><td>导出完成后</td><td><code>{"ok":true,"report":"...","zip":"..."}</code></td></tr>
 </tbody>
 </table></div>
 <pre><code>AFF.on('app_start', function () {

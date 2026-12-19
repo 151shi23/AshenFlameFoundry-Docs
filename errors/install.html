@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=3233a9ee">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/install.html", "mainEntity": [{"@type": "Question", "name": "安装时提示「解析包错误」「应用未安装」", "acceptedAnswer": {"@type": "Answer", "text": "安装包没下完整，或手机上已有的版本签名不一样（同一渠道升级不用卸载，换过渠道要先卸旧版）。；看文件大小：安装包约 209 MB。明显偏小就是没下完，删掉重下（镜像与校验见 start/t-slow-download.html）。；只有提示「签名不一致」时才需要卸载旧版再装；同一渠道的新版直接覆盖安装，数据不丢。；确认手机是 64 位：设置 → 关于手机，处理器写 64 位 / arm64 才支持；32 位老机型装不了。；安装成功后闪退：在多任务里划掉重进；还不行按「打开某页面白屏 / 闪退」那条取日志反馈。；把提示原文截图 + 手机型号 + 系统版本发到 1871915299@qq.com。"}}, {"@type": "Question", "name": "打开后一直停在更新闸门 / 提示强制更新", "acceptedAnswer": {"@type": "Answer", "text": "启动时会检查更新；被标为强制更新的版本会拦一下，普通更新只是提示。；只是提示更新：点「继续使用当前版本」或直接关掉，就能继续用旧版。；提示强制更新：点「前往下载更新」，用浏览器下新版直接覆盖安装（同签名，数据不丢）。；一直转圈：补丁检查有 12 秒超时，超时会按放行处理；也可以把应用从多任务里划掉重开（离线默认放行）。；反复卡住：到「关于 → 诊断 → 日志记录」点「复制并关闭」，把日志发邮箱。"}}, {"@type": "Question", "name": "点更新后下载失败或很慢", "acceptedAnswer": {"@type": "Answer", "text": "更新按钮会用系统浏览器打开 GitHub 直链，国内线路常慢或中途断开。；在浏览器里长按下载链接 → 复制链接地址（或在浏览器地址栏直接复制）。；在链接前面加镜像前缀 https://gh-proxy.com/，原链接保持完整：把 https://gh-proxy.com/https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.61/AshenFlameFoundry-5.61.apk 粘到浏览器打开。；单线程还是慢：把上面的镜像地址粘进多线程下载器（ADM / 1DM / 迅雷）新建任务，支持断点续传，暂停后接着下。；下完看大小是否约 209 MB；偏小就是没下完，删掉重下。；完整镜像列表、其他分发方式与校验方法见 下载慢 / 下载失败。"}}, {"@type": "Question", "name": "打开某页面白屏 / 闪退", "acceptedAnswer": {"@type": "Answer", "text": "页面出错，或内置网页内核（WebView）版本太旧。；在多任务里把应用划掉，彻底重进一次。；内置网页类功能（Blockbench、皮肤工作室、视频剪辑等）白屏：到应用商店更新「Android System WebView」或 Chrome，再试。；崩溃会被记录：下次启动会自动弹出最近错误并可一键复制；也可以到「关于 → 诊断 → 日志记录」。；把复现步骤 + 日志发到邮箱。；只有某个网页工具白屏时，先在浏览器打开同一个网站对比，确认是网站本身还是手机内核的问题。"}}], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "基础", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/base/index.html"}, {"@type": "ListItem", "position": 3, "name": "故障排查", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/index.html"}, {"@type": "ListItem", "position": 4, "name": "启动与权限", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/index.html#startup"}, {"@type": "ListItem", "position": 5, "name": "安装与启动", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/install.html"}]}, "keywords": ["APK 解析包 错误", "安卓 安装失败 应用未安装", "Play 保护机制 拦截"]}</script>
 </head>
@@ -460,10 +460,11 @@
   </div>
   
 </div>
+<div class="read-pct" aria-hidden="true" data-read-pct>已读 <b>0%</b></div>
 <button class="to-top" type="button" aria-label="回到顶部" data-to-top>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>
 </button>
 <script>window.__BASE__ = "../";</script>
-<script src="../assets/app.js" defer></script>
+<script src="../assets/app.js?v=bc9a00f8" defer></script>
 </body>
 </html>

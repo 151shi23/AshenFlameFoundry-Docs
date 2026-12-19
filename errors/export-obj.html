@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=3233a9ee">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/export-obj.html", "mainEntity": [{"@type": "Question", "name": "导出结果 0 个方块 / ERR files=0 / world too old", "acceptedAnswer": {"@type": "Answer", "text": "选区没盖住建筑、维度选错，或直接拿基岩版存档来导。；确认是 Java 版世界（有 region/）；基岩版先在「基岩 → Java 转换」转完再导。；打开「导出选项 → 维度」，确认选的是建筑所在维度（主世界 / 下界 / 末地）。；坐标范围盖住建筑：不确定就先留空用默认 -64 / 319 / 64 导一次整图看效果。；看结果区里的原生报告（点「复制结果」），仍为 0 就把报告发邮箱。"}}, {"@type": "Question", "name": "地图是空的 / 只导出一半", "acceptedAnswer": {"@type": "Answer", "text": "坐标范围偏了或太小。；把起点 / 终点扩到建筑外沿再多留 16～32 格。；复制游戏里的 /tp ~ ~ ~ 坐标或网页上的坐标，直接粘进任意坐标框：3 个数填一组，6 个数同时填起点和终点，应用会自动按轴把小值放起点。；确认起点和终点是同一对角（最小角 + 最大角）。"}}, {"@type": "Question", "name": "材质不对 / 有贴图但预览里看不到", "acceptedAnswer": {"@type": "Answer", "text": "材质模式或自定义材质包选择不对。；「导出选项 → 材质与纹理」先改回「整幅大图（3 张马赛克）」重导一次对比。；用了自定义材质包：点「选择资源包(.zip)」时要选 .zip 文件本身，不是解压后的文件夹。；每次导出前都会清掉旧产物，不会混入上次贴图；还不对就把结果区报告发邮箱。"}}, {"@type": "Question", "name": "导出的 ZIP 在文件管理器里找不到", "acceptedAnswer": {"@type": "Answer", "text": "ZIP 放在公共下载目录，原始产物在应用私有目录，两个地方都可能被你翻错。；公共位置：内部存储/Download/MinewaysMobile/，文件名 mineways_export-时间.zip。；私有位置：Android/data/com.mineways/files/exports/，文件管理器看不到是正常的，用应用里的「预览模型」或分享按钮取出。；结果区有「已导出 ZIP：…」一行就按那个路径找；没有这一行说明 ZIP 开关关着或发布失败，原始产物仍在 exports/。"}}, {"@type": "Question", "name": "导出失败 / 想反馈问题", "acceptedAnswer": {"@type": "Answer", "text": "导出失败会自动写一份完整报告，里面已经带齐定位信息。；弹窗里点「复制」或「分享报错文件」。；报错文件也会留在 Download/MinewaysMobile/导出报错/。；把整段报告发到 1871915299@qq.com（含版本、机型、参数与原生输出，不用你再补）。"}}, {"@type": "Question", "name": "导出很慢或内存不足", "acceptedAnswer": {"@type": "Answer", "text": "范围太大、面数太多或选项太吃内存。；把坐标范围缩到建筑本身。；打开「面数简化（合并共面）」。；关掉不需要的选项（分组、单独纹理、自定义材质包等）。；超大建筑分成几块分别导出，再到电脑里合并。"}}, {"@type": "Question", "name": "取消导出后按钮仍不可用", "acceptedAnswer": {"@type": "Answer", "text": "原生内核要跑到下一个检查点才会响应取消。；等几秒，任务中心会把这条显示为已取消，按钮随之恢复。；超过 1 分钟仍未恢复：把应用划掉重进，重新导出一次。"}}], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "基础", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/base/index.html"}, {"@type": "ListItem", "position": 3, "name": "故障排查", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/index.html"}, {"@type": "ListItem", "position": 4, "name": "存档与导出", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/index.html#save"}, {"@type": "ListItem", "position": 5, "name": "导出 OBJ 与模型", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/export-obj.html"}]}, "keywords": ["OBJ 导出 失败", "模型 导入 全黑", "MTL 材质 丢失"]}</script>
 </head>
@@ -481,10 +481,11 @@
   </div>
   
 </div>
+<div class="read-pct" aria-hidden="true" data-read-pct>已读 <b>0%</b></div>
 <button class="to-top" type="button" aria-label="回到顶部" data-to-top>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>
 </button>
 <script>window.__BASE__ = "../";</script>
-<script src="../assets/app.js" defer></script>
+<script src="../assets/app.js?v=bc9a00f8" defer></script>
 </body>
 </html>

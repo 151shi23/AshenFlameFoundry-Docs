@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=3233a9ee">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/storage.html", "mainEntity": [{"@type": "Question", "name": "下载 / 导出的产物到底在哪", "acceptedAnswer": {"@type": "Answer", "text": "应用把文件分放在公共下载目录和应用私有目录两处。；公共位置：Download/MinewaysMobile/（含 网易存档/、真实世界地图/、P3D/obj/、像素地图/、导出报错/ 等子目录）。；私有位置：Android/data/com.mineways/files/，里面有 exports、converted、convert_src、repair、scrub、mocap、ysm、logs 等。；取私有文件的可靠方式：用页面上的「预览 / 分享 / 打开输出目录」，不要硬翻文件夹。"}}, {"@type": "Question", "name": "Android/data 文件管理器进不去", "acceptedAnswer": {"@type": "Answer", "text": "Android 11 起系统对 Android/data 做了隔离。；优先用应用内自带的「预览 / 分享 / 打开输出目录」。；要整目录复制：用支持 Shizuku 的文件管理器（如 MT 管理器，授权后可访问）。；想看各类文件占了多少：关于 → 快捷入口 → 存储中心。"}}, {"@type": "Question", "name": "占用空间越来越大", "acceptedAnswer": {"@type": "Answer", "text": "导出产物、转换结果与缓存累积。；关于 → 快捷入口 → 存储中心 → 一键清理缓存（只清缓存，不动导出产物）。；手动删旧产物：Download/MinewaysMobile/ 下旧的 zip、Android/data/com.mineways/files/exports/ 与 converted/ 里的旧结果。"}}, {"@type": "Question", "name": "缓存清理按钮点了没反应 / 显示缓存干净", "acceptedAnswer": {"@type": "Answer", "text": "缓存本来就是空的，占用大头在产物目录。；看存储中心里的「产物与数据」一栏，那才是占空间的地方。；按上一条手动清理 exports、converted 与 Download/MinewaysMobile 里的旧文件。"}}], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "基础", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/base/index.html"}, {"@type": "ListItem", "position": 3, "name": "故障排查", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/index.html"}, {"@type": "ListItem", "position": 4, "name": "文件与媒体", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/index.html#media"}, {"@type": "ListItem", "position": 5, "name": "文件与存储", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/storage.html"}]}}</script>
 </head>
@@ -460,10 +460,11 @@
   </div>
   
 </div>
+<div class="read-pct" aria-hidden="true" data-read-pct>已读 <b>0%</b></div>
 <button class="to-top" type="button" aria-label="回到顶部" data-to-top>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>
 </button>
 <script>window.__BASE__ = "../";</script>
-<script src="../assets/app.js" defer></script>
+<script src="../assets/app.js?v=bc9a00f8" defer></script>
 </body>
 </html>

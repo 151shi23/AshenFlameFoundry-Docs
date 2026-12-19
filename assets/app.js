@@ -241,6 +241,8 @@
   // ── 阅读进度条 + 回到顶部 ────────────────────────────────────────
   (function () {
     var bar = document.querySelector('[data-read-progress]');
+    var pct = document.querySelector('[data-read-pct]');
+    var pctNum = pct ? pct.querySelector('b') : null;
     var topBtn = document.querySelector('[data-to-top]');
     var doc = document.documentElement;
     var ticking = false;
@@ -250,6 +252,11 @@
       var h = doc.scrollHeight - window.innerHeight;
       var p = h > 0 ? Math.min(1, Math.max(0, y / h)) : 0;
       if (bar) bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      if (pct && pctNum) {
+        var n = Math.round(p * 100);
+        pctNum.textContent = n + '%';
+        pct.classList.toggle('is-on', y > 420 && n < 100);
+      }
       if (topBtn) topBtn.classList.toggle('is-on', y > 420);
     }
     function onScroll() {

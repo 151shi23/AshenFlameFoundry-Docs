@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=3233a9ee">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/permission.html", "mainEntity": [{"@type": "Question", "name": "Shizuku 工具提示未授权 / 服务未运行", "acceptedAnswer": {"@type": "Answer", "text": "Shizuku 服务没启动，或本应用还没被授权。；打开 Shizuku，按它的引导用「无线调试」或「ADB」启动服务。；回到本应用点授权，弹窗里允许。；之前拒绝过：到 Shizuku 应用 →「使用中的应用程序」里给本应用重新打开授权。；手机重启或服务被系统停掉后，要重新在 Shizuku 里启动。"}}, {"@type": "Question", "name": "提权扫描找不到网易存档", "acceptedAnswer": {"@type": "Answer", "text": "Shizuku 没运行，或存档在不常见的位置。；先确认 Shizuku 正在运行、已授权本应用，再点一次提权扫描。；仍找不到：点「手动指定存档文件夹」，选到含 level.dat 的那一层，应用会直接解密导出。"}}, {"@type": "Question", "name": "相机 / 麦克风 / 通知 / 悬浮窗没权限", "acceptedAnswer": {"@type": "Answer", "text": "这些权限要系统里手动开。；系统设置 → 应用 → 本应用 → 权限，把对应权限改成「允许」。；Android 13 以上：通知权限不打开，任务中心进度通知和音乐后台通知都不会出现。；悬浮条需要「显示在其他应用上层」权限。"}}, {"@type": "Question", "name": "存储权限提示", "acceptedAnswer": {"@type": "Answer", "text": "Android 版本不同，写下载目录的方式不同。；Android 10 及以上写公共下载目录走 MediaStore，一般不需要存储权限。；Android 8 / 9 没授权存储权限时，产物会退回到应用私有目录 Android/data/com.mineways/files/，用应用内分享取出即可。"}}], "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "基础", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/base/index.html"}, {"@type": "ListItem", "position": 3, "name": "故障排查", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/index.html"}, {"@type": "ListItem", "position": 4, "name": "启动与权限", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/index.html#startup"}, {"@type": "ListItem", "position": 5, "name": "权限与 Shizuku", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/errors/permission.html"}]}}</script>
 </head>
@@ -460,10 +460,11 @@
   </div>
   
 </div>
+<div class="read-pct" aria-hidden="true" data-read-pct>已读 <b>0%</b></div>
 <button class="to-top" type="button" aria-label="回到顶部" data-to-top>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>
 </button>
 <script>window.__BASE__ = "../";</script>
-<script src="../assets/app.js" defer></script>
+<script src="../assets/app.js?v=bc9a00f8" defer></script>
 </body>
 </html>

@@ -61,6 +61,16 @@ ICON = {
 }
 
 
+def asset_v(name):
+    """静态资源版本号：取文件内容短哈希，改样式/脚本后 URL 自动变，避免浏览器用旧缓存。"""
+    import hashlib
+    p = ROOT / "assets" / name
+    try:
+        return hashlib.md5(p.read_bytes()).hexdigest()[:8]
+    except Exception:
+        return "1"
+
+
 def logo_img(prefix, cls="brand-logo", size=28, alt="AshenFlame Foundry"):
     return f'<img class="{cls}" src="{prefix}assets/logo.png" alt="{esc(alt)}" width="{size}" height="{size}">'
 
@@ -558,7 +568,7 @@ def page_shell(rel_path, title, desc, body, toc=None, active="", jsonld=None, ed
 <link rel="icon" type="image/png" sizes="32x32" href="{prefix}assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="{prefix}assets/favicon-64.png">
 <link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png">
-<link rel="stylesheet" href="{prefix}assets/style.css">
+<link rel="stylesheet" href="{prefix}assets/style.css?v={asset_v('style.css')}">
 <link rel="alternate" type="text/plain" title="llms.txt" href="{prefix}llms.txt">
 {ld}
 </head>
@@ -618,11 +628,12 @@ def page_shell(rel_path, title, desc, body, toc=None, active="", jsonld=None, ed
   </div>
   {t_html}
 </div>
+<div class="read-pct" aria-hidden="true" data-read-pct>已读 <b>0%</b></div>
 <button class="to-top" type="button" aria-label="回到顶部" data-to-top>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>
 </button>
 <script>window.__BASE__ = "{prefix}";</script>
-<script src="{prefix}assets/app.js" defer></script>
+<script src="{prefix}assets/app.js?v={asset_v('app.js')}" defer></script>
 </body>
 </html>
 """

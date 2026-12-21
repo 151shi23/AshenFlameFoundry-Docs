@@ -359,6 +359,7 @@
 <summary class="nav-sub">网页与能力</summary>
 <div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/api.html">插件 API 参考</a>
+<a class="nav-link nav-leaf" href="../plugin/host-bridge.html">宿主桥与整页接管 API</a>
 <a class="nav-link nav-leaf" href="../plugin/host-script.html">宿主 JS 运行时（AFF）</a>
 <a class="nav-link nav-leaf" href="../plugin/theme.html">主题包规范（全局 + 自绘背景）</a>
 <a class="nav-link nav-leaf" href="../plugin/content.html">内容包与插件数据</a>
@@ -408,7 +409,7 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-ship">生命周期与排错</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">生命周期与权限</span></nav>
 <article class="doc">
 <h1>生命周期与权限</h1>
-<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.61+ · 插件能力 v.34+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-19">2026-12-19</time></span></div>
+<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.61+ · 插件能力 v.34+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-21">2026-12-21</time></span></div>
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#install">安装流水线</a><a href="#hooks">管理流程钩子</a><a href="#enable">启停与开关</a><a href="#run">运行与进程</a><a href="#bg">后台任务、定时与事件</a><a href="#crash">崩溃兜底</a><a href="#remove">卸载与清理</a><a href="#perm">权限模型</a></div></details>
 <p class="lead">插件的一生：选包 → 校验 → 安装 → 启停 → 运行 → 卸载。每一步失败都有明确提示。</p>
 
@@ -446,12 +447,8 @@
 <p>原生入口类需提供 <code>public static String invoke(String method, String args)</code>，单次调用超时 300 秒（连接等待 30 秒）；崩溃只影响 <code>:plugin</code> 进程。原生库按 manifest <code>native.libs</code> 声明，ABI 不设白名单。</p>
 
 <h2 id="bg">后台任务、定时与事件</h2>
-<ul>
-  <li><b>后台任务</b>：插件调用 <code>submitJob(title, method, args)</code> 提交任务中心，执行时在后台线程调用原生入口；进度/结果/取消/完成通知走任务中心统一体系；单次 300 秒。</li>
-  <li><b>定时任务</b>：<code>schedule(intervalMin, method, args)</code> 注册，最小 15 分钟；AlarmManager 到点在后台调用原生入口；开机与覆盖安装后自动重排；卸载/停用自动清理。用 <code>unschedule(id)</code> 取消。</li>
-  <li><b>启动事件</b>：应用启动时向所有已启用且带原生入口的插件异步派发 <code>invoke("event:app_start", "")</code>，每个插件独立线程，不阻塞启动。</li>
-</ul>
-
+<p>从生命周期角度看：插件停用、云控关闭或卸载时，未执行的任务与定时调度会被清掉；原生入口的 <code>invoke</code> 调用不因页面关闭而中断。</p>
+<p>方法签名与调用上限见 <a href="api.html#jobs">插件 API · 后台任务与定时</a>；原生侧实现细节（调度存储、Doze、启动事件）见 <a href="native.html#background">原生插件开发指南 · 后台任务、定时与事件钩子</a>。</p>
 <h2 id="crash">崩溃兜底</h2>
 <ul>
   <li>同一插件 5 分钟内崩溃 3 次 → 自动停用，管理页显示「反复崩溃已自动停用」，可手动重新启用并清零计数。</li>

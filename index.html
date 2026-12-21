@@ -359,6 +359,7 @@
 <summary class="nav-sub">网页与能力</summary>
 <div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf" href="plugin/api.html">插件 API 参考</a>
+<a class="nav-link nav-leaf" href="plugin/host-bridge.html">宿主桥与整页接管 API</a>
 <a class="nav-link nav-leaf" href="plugin/host-script.html">宿主 JS 运行时（AFF）</a>
 <a class="nav-link nav-leaf" href="plugin/theme.html">主题包规范（全局 + 自绘背景）</a>
 <a class="nav-link nav-leaf" href="plugin/content.html">内容包与插件数据</a>
@@ -410,7 +411,7 @@
   <div class="home-hero-top">
     <img class="home-logo" src="assets/logo.png" alt="AshenFlame Foundry 图标" width="56" height="56">
     <div class="home-hero-text">
-      <p class="eyebrow">官方文档 · v5.61+ · 最近更新 2026-12-19</p>
+      <p class="eyebrow">官方文档 · v5.61+ · 最近更新 2026-12-21</p>
       <h1>AshenFlame Foundry 文档</h1>
       <p class="lead"><span class="lead-wide">烬火工具箱的使用文档，分三大分类：<b>基础</b>（<b>教程</b>、<b>故障排查</b>、功能手册、在线工具）、<b>开发</b>（上架资源、发版、二次开发、插件开发）、<b>贡献</b>（改文档与联系）。教程是文档重点，按入门 / 配置 / 核心教程 / 常见麻烦 / 词典与问答组织。</span><span class="lead-narrow">烬火工具箱官方文档：教程、故障排查、功能手册与在线工具，按你要做的事分类。</span></p>
     </div>
@@ -425,7 +426,7 @@
     <li><b>50</b><span>本机功能</span></li>
     <li><b>132</b><span>在线工具</span></li>
     <li><b>102</b><span>基础文档</span></li>
-    <li><b>23</b><span>开发文档</span></li>
+    <li><b>24</b><span>开发文档</span></li>
   </ul>
 </section>
 
@@ -436,7 +437,7 @@
 
 <section class="home-block">
   <div class="block-head"><h2>文档分区</h2><p>按你要做的事选一个分区。</p></div>
-  <div class="section-grid"><a class="section-card" href="base/index.html"><span class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/></svg></span><h3>基础<span class="sc-meta">102 篇 · 面向使用者</span></h3><p>教程（重点，详细分类）、故障排查（每条给步骤与渠道）、功能手册（50 个本机功能）与在线工具（132 个站点）。</p><span class="sc-go">进入<span aria-hidden="true">→</span></span></a><a class="section-card" href="dev/index.html"><span class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 2 5.5 5.5 5.5 9.5L15 16H9l-2.5-3.5C6.5 8.5 8.5 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 4-1.5M15 16l2 4-4-1.5"/></svg></span><h3>开发<span class="sc-meta">23 篇 · 面向作者与维护者</span></h3><p>上架资源、推荐收录网站、发版与构建签名、二次开发接口，以及插件开发。</p><span class="sc-go">进入<span aria-hidden="true">→</span></span></a><a class="section-card" href="contribute/index.html"><span class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M17.5 14.4c2 .7 3.5 2.6 3.5 5.1"/></svg></span><h3>贡献<span class="sc-meta">3 篇 · 面向贡献者</span></h3><p>怎么改文档、写作规范、署名口径、联系与反馈。</p><span class="sc-go">进入<span aria-hidden="true">→</span></span></a></div>
+  <div class="section-grid"><a class="section-card" href="base/index.html"><span class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/></svg></span><h3>基础<span class="sc-meta">102 篇 · 面向使用者</span></h3><p>教程（重点，详细分类）、故障排查（每条给步骤与渠道）、功能手册（50 个本机功能）与在线工具（132 个站点）。</p><span class="sc-go">进入<span aria-hidden="true">→</span></span></a><a class="section-card" href="dev/index.html"><span class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 2 5.5 5.5 5.5 9.5L15 16H9l-2.5-3.5C6.5 8.5 8.5 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 4-1.5M15 16l2 4-4-1.5"/></svg></span><h3>开发<span class="sc-meta">24 篇 · 面向作者与维护者</span></h3><p>上架资源、推荐收录网站、发版与构建签名、二次开发接口，以及插件开发。</p><span class="sc-go">进入<span aria-hidden="true">→</span></span></a><a class="section-card" href="contribute/index.html"><span class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M17.5 14.4c2 .7 3.5 2.6 3.5 5.1"/></svg></span><h3>贡献<span class="sc-meta">3 篇 · 面向贡献者</span></h3><p>怎么改文档、写作规范、署名口径、联系与反馈。</p><span class="sc-go">进入<span aria-hidden="true">→</span></span></a></div>
 </section>
 
 <section class="home-block">

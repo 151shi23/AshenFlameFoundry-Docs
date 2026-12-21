@@ -2503,7 +2503,7 @@ PAGES['plugin/overview.html'] = {
 <ul>
   <li>在首页多出工具卡（点开是插件自己的网页，HTML/CSS/JS/WebGL 全开放）。</li>
   <li>在在线工具里多出站点；在插件中心提供主题包；附带任意内容包数据。</li>
-  <li>用 <code>window.AFFPlugin</code> 调宿主 36 个能力：文件、网络、剪贴板、通知、确认框、宿主工具、设备信息、插件数据目录等。</li>
+  <li>用 <code>window.AFFPlugin</code> 调宿主 47 个能力：文件、网络、剪贴板、通知、确认框、宿主工具、设备信息、插件数据目录等。</li>
   <li>带 <code>dex/so</code> 的原生插件在独立 <code>:plugin</code> 进程运行，可提交后台任务、注册定时任务、接收启动事件。</li>
   <li>CSS/JS 注入全部 WebView 页面；主题包全局生效；元数据覆盖可改宿主条目标题与描述。</li>
   <li>直接改原生界面：控件改字改色改尺寸、插按钮、盖悬浮图、加底部页签；<b>整页接管</b>任意非保护页面；往 Compose 页面的插槽里放原生渲染的声明式组件。</li>
@@ -2549,7 +2549,7 @@ PAGES['plugin/overview.html'] = {
 <tr><td>15</td><td><b>服务注册表</b></td><td>具名服务供其它插件、设置页按钮、插槽动作、界面插入控件按名调用</td><td><code>AFF.registerService</code> / <code>onRegisterServices</code></td><td><a href="host-script.html#services">服务</a></td></tr>
 <tr><td>16</td><td><b>管理流程钩子</b></td><td><code>install_before/after</code>、<code>uninstall_before/after</code>、<code>crash</code>、<code>permission_before/result</code></td><td><code>AFF.on(事件, fn)</code></td><td><a href="reference.html#hooks">管理流程钩子</a></td></tr>
 <tr><td>17</td><td><b>通用协议联动</b></td><td>网页通过 <code>aff://&lt;插件id&gt;/&lt;action&gt;</code> 唤起 App，插件自检状态后回调</td><td><code>contributes.links</code></td><td><a href="links.html">通用协议联动</a></td></tr>
-<tr><td>18</td><td><b>网页能力桥</b></td><td>插件页 <code>window.AFFPlugin</code> 36 个方法（存储、文件、网络、通知、任务、定时、宿主工具、数据目录、节庆…）</td><td>插件自己的 <code>entry</code> 页面</td><td><a href="api.html">插件 API 参考</a></td></tr>
+<tr><td>18</td><td><b>网页能力桥</b></td><td>插件页 <code>window.AFFPlugin</code> 47 个方法（存储、文件、网络、通知、任务、定时、宿主工具、数据目录、节庆…）</td><td>插件自己的 <code>entry</code> 页面</td><td><a href="api.html">插件 API 参考</a></td></tr>
 <tr><td>19</td><td><b>原生插件 v2</b></td><td><code>:plugin</code> 独立进程：<code>onLoad / onEvent / onProvideSlots / onRegisterServices / invoke</code>，后台任务、定时、启动事件</td><td><code>native.service</code> + 包内 dex/so</td><td><a href="native.html">原生插件开发指南</a></td></tr>
 </tbody>
 </table>
@@ -2577,7 +2577,7 @@ PAGES['plugin/overview.html'] = {
 <thead><tr><th>能力面</th><th>插件能做什么</th></tr></thead>
 <tbody>
 <tr><td>自定义界面</td><td>任意 HTML/CSS/JS：ES module、localStorage、Canvas、WebGL、音视频；插件页 WebView 开启 file 访问与跨域访问</td></tr>
-<tr><td>宿主能力桥</td><td><code>window.AFFPlugin</code> 36 个方法：存储、文件读写、HTTP(S)、请求头、剪贴板、通知、确认框、宿主工具、插件互调、设备信息、振动、打开链接、主题/节庆、数据目录</td></tr>
+<tr><td>宿主能力桥</td><td><code>window.AFFPlugin</code> 47 个方法：存储、文件读写、HTTP(S)、请求头、剪贴板、通知、确认框、宿主工具、插件互调、设备信息、振动、打开链接、主题/节庆、数据目录</td></tr>
 <tr><td>原生代码</td><td>任意 dex + so（JNI/OpenCV/FFmpeg/自研引擎），独立进程，AIDL 调用，单次 300 秒；ABI 不设白名单</td></tr>
 <tr><td>后台与定时</td><td>任务中心提交（进度/结果/取消/通知）；定时任务最小 15 分钟，开机与覆盖安装自动重排；启动事件 <code>app_start</code></td></tr>
 <tr><td>注入宿主页面</td><td>CSS/JS 注入插件页 + 全部 16 个内置 WebView 宿主页（在线工具、Blockbench、OpenCut、皮肤工作室、Snowstorm、蓝图等）</td></tr>
@@ -2801,89 +2801,20 @@ PAGES['plugin/reference.html'] = {
     "plain": '写插件时要查的都在这一页：字段、插槽、钩子、事件、API、错误码。',
     "html": r"""
 <h1>全量参考：参数 · API · 事件</h1>
-<p class="lead">写插件时查这一页就够了。字段表给类型、必填、默认值；API 给签名、参数、返回与示例；每一项都对应宿主已实现的能力（插件 API 版本 1）。</p>
+<p class="lead">写插件时先在这里找入口，再点链接到对应专题页看完整字段表与示例。本页保留插槽点、图标定义、错误码全表与重复字段速查；其余长表已合并到专题页，避免两处维护（插件 API 版本 1）。</p>
 
 <h2 id="manifest">manifest 字段</h2>
-<table>
-<thead><tr><th>字段</th><th>类型</th><th>必填</th><th>默认</th><th>说明</th></tr></thead>
-<tbody>
-<tr><td><code>id</code></td><td>string</td><td>是</td><td>—</td><td>小写字母/数字/点，至少两段，如 <code>com.aff.bluefish</code>；不能以 <code>plugin_</code> 或 <code>plugin.</code> 开头，不能与内置功能 key 冲突</td></tr>
-<tr><td><code>name</code></td><td>string</td><td>是</td><td>—</td><td>显示名</td></tr>
-<tr><td><code>version</code></td><td>string</td><td>是</td><td>—</td><td>数字版本，如 <code>1.0.0</code>；同 id 不允许降级（除非强制覆盖）</td></tr>
-<tr><td><code>apiVersion</code></td><td>int</td><td>否</td><td>1</td><td>高于宿主支持值（当前 1）拒装</td></tr>
-<tr><td><code>minAppVersion</code></td><td>int</td><td>否</td><td>0</td><td>最低应用 versionCode（当前仅保存）</td></tr>
-<tr><td><code>entry</code></td><td>string</td><td>是</td><td><code>assets/index.html</code></td><td>插件页入口（相对插件根目录，不能含 <code>..</code>），包内必须存在</td></tr>
-<tr><td><code>script</code></td><td>string</td><td>否</td><td>—</td><td>宿主 JS 运行时入口脚本（≤ 512 KB），见 <a href="host-script.html">宿主 JS 运行时</a></td></tr>
-<tr><td><code>icon</code></td><td>string</td><td>否</td><td>—</td><td>图标路径；写了就必须存在</td></tr>
-<tr><td><code>description</code></td><td>string</td><td>否</td><td>—</td><td>一句话说明</td></tr>
-<tr><td><code>author</code></td><td>object</td><td>否</td><td>—</td><td><code>{name, homepage}</code></td></tr>
-<tr><td><code>permissions</code></td><td>string[]</td><td>否</td><td>[]</td><td><code>storage.read / storage.write / share / clipboard / notify / network</code></td></tr>
-<tr><td><code>native</code></td><td>object</td><td>否</td><td>—</td><td><code>{service, libs[], abi[]}</code>；<code>service</code> 不能以 <code>com.mineways.</code> 开头，见<a href="#native">原生 v2 接口</a></td></tr>
-<tr><td><code>screenOrientation</code></td><td>string</td><td>否</td><td>auto</td><td><code>auto / portrait / landscape</code></td></tr>
-<tr><td><code>hideSourceBar</code></td><td>bool</td><td>否</td><td>false</td><td>true 时插件页不显示来源条</td></tr>
-<tr><td><code>depends</code></td><td>string[]</td><td>否</td><td>—</td><td>依赖声明（当前仅保存，不做依赖检查）</td></tr>
-<tr><td><code>contributes</code></td><td>object</td><td>否</td><td>{}</td><td>贡献内容，见下表</td></tr>
-</tbody>
-</table>
-
+<p>完整字段表、取值、示例与边界已合并到 <a href="manifest.html#fields">插件清单 · 字段说明</a>；本页只留字段名速查。</p>
+<p><code>id</code> · <code>name</code> · <code>version</code> · <code>apiVersion</code> · <code>minAppVersion</code> · <code>entry</code> · <code>assets/index.html</code> · <code>script</code> · <code>icon</code> · <code>description</code> · <code>author</code> · <code>{name, homepage}</code> · <code>permissions</code> · <code>storage.read / storage.write / share / clipboard / notify / network</code> · <code>native</code> · <code>screenOrientation</code> · <code>auto / portrait / landscape</code> · <code>hideSourceBar</code> · <code>depends</code> · <code>contributes</code></p>
 <h2 id="contributes">contributes 字段</h2>
-<table>
-<thead><tr><th>字段</th><th>类型</th><th>说明</th><th>详见</th></tr></thead>
-<tbody>
-<tr><td><code>tools</code></td><td>array</td><td>网页工具卡：<code>{key,title,desc}</code>；功能键为 <code>plugin_&lt;id&gt;_&lt;key&gt;</code></td><td><a href="quickstart.html">上手</a></td></tr>
-<tr><td><code>sites</code></td><td>array</td><td>收录站点：<code>{title,desc,url,cat}</code>；<code>cat</code> 缺省 <code>w_sinc</code></td><td><a href="quickstart.html">上手</a></td></tr>
-<tr><td><code>theme</code></td><td>object</td><td>主主题包：<code>{file,name}</code>；主题文件可写 <code>"script":"theme.js"</code>、<code>"backdrop":"themes/bg.html"</code>、<code>"festival":{…}</code></td><td><a href="theme.html">主题包</a></td></tr>
-<tr><td><code>themes</code></td><td>array</td><td>多套主题：<code>[{file,name}]</code>，与 <code>theme</code> 可共存，插件中心逐个列出、独立启用</td><td><a href="theme.html">主题包</a></td></tr>
-<tr><td><code>settings</code></td><td>array</td><td><b>设置页插件项</b>：<code>[{key,title,desc,type,default,options,service,…}]</code>，见下</td><td><a href="host-script.html#settings">设置项</a></td></tr>
-<tr><td><code>content</code></td><td>array</td><td>内容包：<code>[{key,title,file}]</code></td><td><a href="content.html">内容包</a></td></tr>
-<tr><td><code>inject</code></td><td>array</td><td>页面注入：<code>[{pages[],css,js}]</code>；单文件 ≤ 8 MB</td><td><a href="inject.html">页面注入</a></td></tr>
-<tr><td><code>ui</code></td><td>array</td><td><b>原生界面改写</b>：<code>[{page,find,set,icon,image,add,remove,replace,move}]</code>，见下</td><td><a href="native-ui.html">原生界面改写</a></td></tr>
-<tr><td><code>icons</code></td><td>object</td><td>按功能标题换图标：<code>{"标题":"icons/x.svg"}</code>（SVG / 图片 / URL）</td><td><a href="#icons">图标定义</a></td></tr>
-<tr><td><code>navIcons</code></td><td>object</td><td>按内置页签名换底部导航图标：<code>{"全部":"icons/all.svg"}</code></td><td><a href="#icons">图标定义</a></td></tr>
-<tr><td><code>tabs</code></td><td>array</td><td>底部导航页签：<code>[{title,page,icon}]</code>，最多 4 个；<code>icon</code> 支持 SVG / 图片 / URL / 内置名</td><td><a href="native-ui.html#tabs">页签</a></td></tr>
-<tr><td><code>slots</code></td><td>array</td><td><b>扩展点插槽条目</b>：<code>[{point,id,title,desc,action,url,icon,component}]</code></td><td><a href="#slots">插槽与组件</a></td></tr>
-<tr><td><code>pages</code></td><td>array</td><td><b>页面接管</b>：<code>[{target,entry,mode,priority}]</code></td><td><a href="#pages">页面接管</a></td></tr>
-<tr><td><code>links</code></td><td>array</td><td><b>通用协议联动</b>：<code>[{actions,script,hosts,transparent,timeout,features}]</code></td><td><a href="links.html">协议联动</a></td></tr>
-<tr><td><code>overrides</code></td><td>array</td><td>覆盖内置/插件条目标题与描述：<code>[{target,title,desc}]</code>（云控优先）</td><td>—</td></tr>
-<tr><td><code>probe</code></td><td>object</td><td>旧版教程探针声明，等价于 <code>links</code> 的 <code>probe</code> action（兼容老插件）</td><td><a href="links.html">协议联动</a></td></tr>
-</tbody>
-</table>
-
+<p>完整字段表、取值、示例与边界已合并到 <a href="manifest.html#contrib">插件清单 · contributes 可写什么</a>；本页只留字段名速查。</p>
+<p><code>tools</code> · <code>sites</code> · <code>theme</code> · <code>themes</code> · <code>settings</code> · <code>content</code> · <code>inject</code> · <code>ui</code> · <code>icons</code> · <code>navIcons</code> · <code>tabs</code> · <code>slots</code> · <code>pages</code> · <code>links</code> · <code>overrides</code> · <code>probe</code></p>
 <h2 id="ui">contributes.ui 规则字段</h2>
-<table>
-<thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
-<tbody>
-<tr><td><code>page</code></td><td>string</td><td><code>"*"</code> 全部页面；Activity 简单类名（<code>MainActivity</code> / <code>ExportActivity</code>）；或别名 <code>main / export / local-player / music / plaza / fourd / opencut / brand-scrub</code></td></tr>
-<tr><td><code>find</code></td><td>object</td><td>定位命中控件，四选一（按 <code>tag → text → cls → id</code> 顺序取第一个）：<code>tag</code>（前缀匹配 View 的 tag，也认 <code>slot:xxx</code> 旧写法）、<code>text</code>（TextView 文字包含；Compose 页是精确匹配）、<code>id</code>（资源名）、<code>cls</code>（类名包含）</td></tr>
-<tr><td><code>set</code></td><td>object</td><td>改已有属性：<code>text / textColor / textSize / bgColor / corner / visible / enabled / alpha / tint / width / height / padding / rotation / scale / elevation / click</code></td></tr>
-<tr><td><code>icon</code></td><td>string</td><td>把命中的 ImageView 换成指定图标（SVG / 包内图片 / URL，走与 <a href="#icons">图标定义</a> 同一套解析）</td></tr>
-<tr><td><code>image</code></td><td>object</td><td>悬浮贴图：<code>{src,x,y,w,h,gravity}</code>；单位 dp，<code>gravity</code> 如 <code>top|start</code> / <code>center</code> / <code>bottom|end</code>；不接收触摸</td></tr>
-<tr><td><code>add</code></td><td>object / array</td><td><b>在命中控件旁插入新控件</b>：<code>{text,textSize,textColor,bgColor,corner,padding,bold,where,click}</code>；<code>where</code> = <code>append</code>（容器末尾）/ <code>prepend</code>（容器开头）/ <code>before</code> / <code>after</code>（默认：容器 append，普通控件 after）</td></tr>
-<tr><td><code>remove</code></td><td>bool</td><td>true 时把命中的控件从父容器摘掉</td></tr>
-<tr><td><code>replace</code></td><td>object</td><td>用新控件替换命中的控件；字段与 <code>add</code> 相同</td></tr>
-<tr><td><code>move</code></td><td>string</td><td>在同级容器里移动命中控件：<code>up</code> / <code>down</code> / <code>first</code> / <code>last</code> / <code>before:&lt;文字&gt;</code> / <code>after:&lt;文字&gt;</code></td></tr>
-</tbody>
-</table>
-<p><code>click</code> 三种取值：<code>url:https://…</code>（打开网址）、<code>service:&lt;服务名&gt;</code>（调用插件服务）、<code>close</code>（关闭当前页面）。同一规则每次页面 resume 都会套用，插入的控件按规则哈希去重，不会重复叠加。</p>
-
+<p>完整字段表、取值、示例与边界已合并到 <a href="native-ui.html#find">原生界面改写 · 四步定位控件 / 属性 / 编辑</a>；本页只留字段名速查。</p>
+<p><code>page</code> · <code>find</code> · <code>set</code> · <code>icon</code> · <code>image</code> · <code>add</code> · <code>remove</code> · <code>replace</code> · <code>move</code></p>
 <h2 id="pages">页面接管（contributes.pages）</h2>
-<p>插件可以把某个内置界面<b>整页替换</b>成自己的网页：</p>
-<pre><code>"contributes": {
-  "pages": [
-    { "target": "ExportActivity", "entry": "pages/override.html", "mode": "override", "priority": 10 }
-  ]
-}</code></pre>
-<table>
-<thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
-<tbody>
-<tr><td><code>target</code></td><td>string</td><td>内置 Activity 的简单类名（也认全类名）；可省略 <code>Activity</code> 后缀，不区分大小写（<code>ExportActivity</code> / <code>export</code> / <code>music</code> / <code>localplayer</code> 都能命中）</td></tr>
-<tr><td><code>entry</code></td><td>string</td><td>插件包内的 HTML 入口，相对插件根目录</td></tr>
-<tr><td><code>mode</code></td><td>string</td><td><code>override</code> 整页接管（默认）或 <code>enhance</code> 只登记不接管</td></tr>
-<tr><td><code>priority</code></td><td>int</td><td>多个插件声明同一目标时取最大者（默认 0）</td></tr>
-</tbody>
-</table>
-<p><b>回退</b>：插件停用 / 卸载 / 云控下架 / 入口文件缺失时立刻回落原生页。判定类与插件自身管理页不在可接管范围内（<code>UpdateGateActivity</code>、<code>CloudGateActivity</code>、<code>LegalActivity</code>、<code>LegalConsentActivity</code>、<code>LoginActivity</code>、<code>PluginCenterActivity</code>、<code>PluginHostActivity</code>、<code>PluginSettingsActivity</code>、<code>PluginLinkActivity</code>、<code>PluginProbeActivity</code>、<code>GuardLinkActivity</code>、<code>GuardConfirmActivity</code>、<code>MagicLoader</code>、<code>GameActivity</code>、<code>MainActivity</code>）。命中后来源条会显示「接管页面 &lt;原类名&gt;」。</p>
-
+<p>完整字段表、取值、示例与边界已合并到 <a href="native-ui.html#override">原生界面改写 · 整页接管（contributes.pages）</a>；本页只留字段名速查。</p>
+<p><code>target</code> · <code>entry</code> · <code>mode</code> · <code>priority</code></p>
 <h2 id="slots">插槽与声明式组件</h2>
 <p>Compose 页面没有 View 树可遍历，插件通过<b>插槽 + 声明式组件 JSON</b> 往里加内容，宿主用原生 Compose 渲染（跟随主题与深浅色）。清单里写：</p>
 <pre><code>"slots": [{
@@ -2910,20 +2841,8 @@ PAGES['plugin/reference.html'] = {
 <p><code>action</code> 支持 <code>url:…</code> / <code>service:…</code> / <code>open:&lt;插件id&gt;[/&lt;页面&gt;]</code>。组件 JSON 可以是单个对象或数组。</p>
 
 <h2 id="hooks">管理流程钩子（安装 / 卸载 / 崩溃 / 权限）</h2>
-<table>
-<thead><tr><th>事件</th><th>时机</th><th>可返回</th></tr></thead>
-<tbody>
-<tr><td><code>install_before</code></td><td>安装前</td><td><code>{allow:false,message}</code> 拒绝安装；<code>{force:true}</code> 按强制覆盖处理</td></tr>
-<tr><td><code>install_after</code></td><td>安装完成（异步）</td><td>—（参数 <code>{id,version}</code>）</td></tr>
-<tr><td><code>uninstall_before</code></td><td>卸载前</td><td><code>{allow:false,message}</code> 阻止卸载</td></tr>
-<tr><td><code>uninstall_after</code></td><td>卸载完成（异步）</td><td>—（参数 <code>{id}</code>）</td></tr>
-<tr><td><code>crash</code></td><td>未捕获异常（异步）</td><td>—（参数 <code>{thread,type,message,stack}</code>，stack 为前 12 帧）</td></tr>
-<tr><td><code>permission_before</code></td><td>申请系统权限前</td><td><code>{decision:"allow"|"deny"|"explain", message}</code>；deny 直接拦下不弹系统框，explain 先弹说明再申请</td></tr>
-<tr><td><code>permission_result</code></td><td>权限结果回调（异步）</td><td>—（参数 <code>{permissions[],results[]}</code>）</td></tr>
-</tbody>
-</table>
-<p>插件只能「否决 / 解释 / 记录」，不能伪造系统授权结果；所有钩子受插件启用状态与云控总开关约束，插件停用后立即失效。同步钩子按插件顺序串行，取第一个非空判定。</p>
-
+<p>完整字段表、取值、示例与边界已合并到 <a href="lifecycle.html#hooks">生命周期与权限 · 管理流程钩子</a>；本页只留字段名速查。</p>
+<p><code>install_before</code> · <code>install_after</code> · <code>uninstall_before</code> · <code>uninstall_after</code> · <code>crash</code> · <code>permission_before</code> · <code>permission_result</code></p>
 <h2 id="icons">图标定义（SVG / 图片 / 外部 URL）</h2>
 <p>插件可以用 <b>SVG 矢量</b>、<b>包内图片</b>（png/webp/jpg）或<b>外部图片 URL</b> 定义图标，不再局限于宿主内置的 drawable 名。四个入口：</p>
 <table>
@@ -2940,34 +2859,11 @@ PAGES['plugin/reference.html'] = {
 <p>图标统一按当前强调色着色（单色 tint），与内置 vector 图标观感一致；加载失败或未配置时自动退回内置图标，不影响原界面。切换主题或启停插件会清图标缓存并刷新导航栏。</p>
 
 <h2 id="settings">contributes.settings 项字段</h2>
-<table>
-<thead><tr><th>字段</th><th>类型</th><th>必填</th><th>说明</th></tr></thead>
-<tbody>
-<tr><td><code>key</code></td><td>string</td><td>是</td><td>插件内唯一，值存在 <code>aff_plugin_settings</code> 的 <code>&lt;pluginId&gt;.&lt;key&gt;</code></td></tr>
-<tr><td><code>title</code></td><td>string</td><td>否</td><td>设置页显示标题，默认用 key</td></tr>
-<tr><td><code>desc</code></td><td>string</td><td>否</td><td>标题下的一行说明</td></tr>
-<tr><td><code>type</code></td><td>string</td><td>否</td><td><code>switch</code>（默认）/ <code>choice</code> / <code>text</code> / <code>number</code> / <code>textarea</code> / <code>slider</code> / <code>button</code> / <code>info</code></td></tr>
-<tr><td><code>default</code></td><td>bool / string / number</td><td>否</td><td>默认值；switch 默认 <code>false</code>；choice 没写时默认第一个选项</td></tr>
-<tr><td><code>options</code></td><td>array</td><td>否</td><td>choice 专用：<code>["a","b"]</code> 或 <code>[{"value":"a","label":"甲"}]</code></td></tr>
-<tr><td><code>min</code> / <code>max</code></td><td>int</td><td>否</td><td>slider 专用：默认 0–100</td></tr>
-<tr><td><code>label</code></td><td>string</td><td>否</td><td>button 专用：按钮文字，默认「执行」</td></tr>
-<tr><td><code>placeholder</code></td><td>string</td><td>否</td><td>text / number / textarea 输入框占位文字</td></tr>
-<tr><td><code>service</code></td><td>string</td><td>否</td><td>button 专用：点击时调用的服务名，返回结果以弹窗显示</td></tr>
-</tbody>
-</table>
-<p>同样可以用 <code>AFF.defineSetting(def)</code> 在脚本里动态登记（支持单个对象或数组）。带 <code>script</code> 的插件进入「插件设置」页时，宿主会在后台唤醒运行时，让动态登记的项出现。</p>
-
+<p>完整字段表、取值、示例与边界已合并到 <a href="host-script.html#settings">宿主 JS 运行时 · 设置项</a>；本页只留字段名速查。</p>
+<p><code>key</code> · <code>title</code> · <code>desc</code> · <code>type</code> · <code>default</code> · <code>options</code> · <code>label</code> · <code>placeholder</code> · <code>service</code></p>
 <h2 id="backdrop">主题自绘背景字段</h2>
-<table>
-<thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
-<tbody>
-<tr><td><code>backdrop</code></td><td>string</td><td>相对插件根目录的 <code>.html</code> 或 <code>.js</code>（≤ 512 KB）；HTML 自己写完整页面，JS 由宿主套一层空白页（<code>html,body</code> 透明、<code>overflow:hidden</code>）后执行</td></tr>
-<tr><td><code>backdropOpacity</code></td><td>0–1</td><td>整层不透明度，默认 1</td></tr>
-<tr><td><code>script</code></td><td>string</td><td>JS 主题：<code>AFF.themeTokens()</code> 返回值里也可以带 <code>backdrop</code> / <code>backdropOpacity</code></td></tr>
-</tbody>
-</table>
-<p>绘制层上下文里的 <code>AFF</code>：<code>dark</code>（bool）、<code>tokens</code>（{pluginId,name,accent,background,surface,textPrimary,textSecondary,radius,gap}）、<code>pluginId</code>、<code>setting(key, def)</code>、<code>log(msg)</code>、<code>toast(msg)</code>、<code>onResize(fn)</code>。详见 <a href="theme.html#backdrop">主题自绘</a>。</p>
-
+<p>完整字段表、取值、示例与边界已合并到 <a href="theme.html#backdrop">主题包规范 · 主题自绘背景</a>；本页只留字段名速查。</p>
+<p><code>backdrop</code> · <code>backdropOpacity</code> · <code>script</code></p>
 <h2 id="slotslist">插槽点一览</h2>
 <table>
 <thead><tr><th>插槽</th><th>位置</th><th>渲染方式</th></tr></thead>
@@ -2988,59 +2884,14 @@ PAGES['plugin/reference.html'] = {
 <p>登记方式：清单 <code>contributes.slots</code>，或 JS <code>AFF.provide / AFF.provideComponent</code>，或原生 <code>onProvideSlots()</code> 返回 JSON 数组。条目字段见<a href="#slots">插槽与声明式组件</a>；<code>action</code> 可写 <code>open:page</code> / <code>url:&lt;地址&gt;</code> / <code>service:&lt;服务名&gt;</code>。</p>
 
 <h2 id="events">事件列表</h2>
-<table>
-<thead><tr><th>事件</th><th>类型</th><th>触发时机</th><th>payload</th></tr></thead>
-<tbody>
-<tr><td><code>app_start</code></td><td>异步</td><td>应用启动后</td><td><code>""</code></td></tr>
-<tr><td><code>export_before</code></td><td>异步</td><td>点「开始导出」时（校验之前）</td><td><code>{"dir":"/path/to/world"}</code></td></tr>
-<tr><td><code>export_options</code></td><td>同步</td><td>内核启动前，可返回 <code>{opts}</code> 覆盖选项</td><td><code>{"opts":"...","dir":"...","min":[x,y,z],"max":[x,y,z]}</code></td></tr>
-<tr><td><code>export_grid</code></td><td>同步</td><td>核心导出后、打包前，可改写 OBJ/MTL</td><td><code>{"dir","obj","mtl","tex","ok","min","max"}</code></td></tr>
-<tr><td><code>export_texture</code></td><td>同步</td><td>与 export_grid 同时机，可覆盖贴图</td><td>同上</td></tr>
-<tr><td><code>export_after</code></td><td>异步</td><td>导出完成、ZIP 发布后</td><td><code>{"ok":bool,"report":"...","zip":"..."}</code></td></tr>
-</tbody>
-</table>
-<p>同步事件按插件顺序串行执行（单插件单次 5 秒超时），返回值会被宿主收集：<code>{changed, report}</code> 写进导出报告，<code>{opts}</code> 覆盖选项串。管理流程钩子（<code>install_before</code> 等 7 个）见<a href="#hooks">管理流程钩子</a>。</p>
-
+<p>完整字段表、取值、示例与边界已合并到 <a href="host-script.html#events">宿主 JS 运行时 · 事件列表</a>；本页只留字段名速查。</p>
+<p><code>app_start</code> · <code>""</code> · <code>export_before</code> · <code>{"dir":"/path/to/world"}</code> · <code>export_options</code> · <code>{"opts":"...","dir":"...","min":[x,y,z],"max":[x,y,z]}</code> · <code>export_grid</code> · <code>{"dir","obj","mtl","tex","ok","min","max"}</code> · <code>export_texture</code> · <code>export_after</code> · <code>{"ok":bool,"report":"...","zip":"..."}</code></p>
 <h2 id="aff">宿主 JS 运行时 AFF</h2>
-<p>全局对象 <code>AFF</code>，共 18 个方法，运行在插件隐藏 WebView 里；事件参数统一是 JSON 字符串。</p>
-<table>
-<thead><tr><th>API</th><th>参数</th><th>返回</th><th>示例</th></tr></thead>
-<tbody>
-<tr><td><code>AFF.on(ev, fn)</code></td><td><code>ev:string, fn:(payload)=&gt;void|object</code></td><td>—</td><td><code>AFF.on('export_after', fn)</code></td></tr>
-<tr><td><code>AFF.off(ev)</code></td><td><code>ev:string</code></td><td>—</td><td><code>AFF.off('app_start')</code></td></tr>
-<tr><td><code>AFF.log(msg)</code></td><td>string</td><td>—</td><td><code>AFF.log('hi')</code></td></tr>
-<tr><td><code>AFF.toast(msg)</code></td><td>string</td><td>—</td><td><code>AFF.toast('已保存')</code></td></tr>
-<tr><td><code>AFF.info()</code></td><td>—</td><td><code>{ok,id,name,version}</code></td><td><code>AFF.info().version</code></td></tr>
-<tr><td><code>AFF.theme()</code></td><td>—</td><td><code>{dark:boolean}</code></td><td><code>var dark = AFF.theme().dark</code></td></tr>
-<tr><td><code>AFF.provide(point,id,title,desc)</code></td><td>四个 string</td><td>—</td><td><code>AFF.provide('slot:about.footer','x','标题','说明')</code></td></tr>
-<tr><td><code>AFF.provideComponent(point,id,title,desc,comp)</code></td><td>四个 string + 对象或 JSON 串</td><td>—</td><td><code>AFF.provideComponent('slot:home.header','b','横幅','',{type:'card',title:'你好'})</code></td></tr>
-<tr><td><code>AFF.registerService(name, fn)</code></td><td><code>name:string, fn:(args)=&gt;string</code></td><td>—</td><td><code>AFF.registerService('p.greet', fn)</code></td></tr>
-<tr><td><code>AFF.callService(name, args)</code></td><td>两个 string</td><td>JSON 字符串</td><td><code>JSON.parse(AFF.callService('p.greet','a'))</code></td></tr>
-<tr><td><code>AFF.defineSetting(def)</code></td><td>对象或对象数组</td><td>—</td><td><code>AFF.defineSetting({key:'hud',type:'switch'})</code></td></tr>
-<tr><td><code>AFF.getSetting(key, def)</code></td><td>两个 string</td><td>string</td><td><code>AFF.getSetting('hud','true')</code></td></tr>
-<tr><td><code>AFF.setSetting(key, val)</code></td><td>两个 string</td><td>—</td><td><code>AFF.setSetting('density','high')</code></td></tr>
-<tr><td><code>AFF.readFile(path)</code></td><td>string</td><td>string / null</td><td><code>var s = AFF.readFile(ev.obj)</code></td></tr>
-<tr><td><code>AFF.writeFile(path, text)</code></td><td>两个 string</td><td>boolean</td><td><code>AFF.writeFile(ev.obj, s)</code></td></tr>
-<tr><td><code>AFF.writeBase64(path, b64)</code></td><td>两个 string</td><td>boolean</td><td><code>AFF.writeBase64(png, dataUrl)</code></td></tr>
-<tr><td><code>AFF.listFiles(dir)</code></td><td>string</td><td>string[]</td><td><code>AFF.listFiles(ev.tex)</code></td></tr>
-<tr><td><code>AFF.exists(path)</code></td><td>string</td><td>boolean</td><td><code>AFF.exists(ev.obj)</code></td></tr>
-</tbody>
-</table>
-<p>服务返回统一：<code>{"ok":true,"value":...}</code> 或 <code>{"ok":false,"code":"NO_SERVICE|DISABLED|NO_RUNTIME|ERROR"}</code>。文件方法只允许插件目录与本次导出目录。</p>
-
+<p>完整字段表、取值、示例与边界已合并到 <a href="host-script.html#api">宿主 JS 运行时 · AFF 全量 API</a>；本页只留字段名速查。</p>
+<p><code>AFF.on(ev, fn)</code> · <code>ev:string, fn:(payload)=&gt;void|object</code> · <code>AFF.on('export_after', fn)</code> · <code>AFF.off(ev)</code> · <code>ev:string</code> · <code>AFF.off('app_start')</code> · <code>AFF.log(msg)</code> · <code>AFF.log('hi')</code> · <code>AFF.toast(msg)</code> · <code>AFF.toast('已保存')</code> · <code>AFF.info()</code> · <code>{ok,id,name,version}</code> · <code>AFF.info().version</code> · <code>AFF.theme()</code> · <code>{dark:boolean}</code> · <code>var dark = AFF.theme().dark</code> · <code>AFF.provide(point,id,title,desc)</code> · <code>AFF.provide('slot:about.footer','x','标题','说明')</code> · <code>AFF.provideComponent(point,id,title,desc,comp)</code> · <code>AFF.provideComponent('slot:home.header','b','横幅','',{type:'card',title:'你好'})</code> · <code>AFF.registerService(name, fn)</code> · <code>name:string, fn:(args)=&gt;string</code> · <code>AFF.registerService('p.greet', fn)</code> · <code>AFF.callService(name, args)</code></p>
 <h2 id="native">原生 v2 接口</h2>
-<p>入口类（<code>manifest.native.service</code>）可以按需实现以下静态方法，宿主反射调用；都没有时退回 v1 的 <code>invoke</code>：</p>
-<table>
-<thead><tr><th>方法</th><th>签名</th><th>调用时机</th></tr></thead>
-<tbody>
-<tr><td><code>onLoad</code></td><td><code>public static void onLoad()</code></td><td>类首次加载（每个进程一次）</td></tr>
-<tr><td><code>onEvent</code></td><td><code>public static String onEvent(String event, String args)</code></td><td>宿主事件（<code>event:*</code>）优先走它</td></tr>
-<tr><td><code>onProvideSlots</code></td><td><code>public static String onProvideSlots()</code></td><td>首次加载，返回 JSON 数组 <code>[{point,id,title,desc,action,url}]</code></td></tr>
-<tr><td><code>onRegisterServices</code></td><td><code>public static String onRegisterServices()</code></td><td>首次加载，返回 JSON 字符串数组（服务名）</td></tr>
-<tr><td><code>invoke</code></td><td><code>public static String invoke(String method, String args)</code></td><td>兜底入口；<code>service:&lt;name&gt;</code> 调服务</td></tr>
-</tbody>
-</table>
-
+<p>完整字段表、取值、示例与边界已合并到 <a href="native.html#contract">原生插件开发指南 · 入口类契约</a>；本页只留字段名速查。</p>
+<p><code>onLoad</code> · <code>public static void onLoad()</code> · <code>onEvent</code> · <code>public static String onEvent(String event, String args)</code> · <code>onProvideSlots</code> · <code>public static String onProvideSlots()</code> · <code>onRegisterServices</code> · <code>public static String onRegisterServices()</code> · <code>invoke</code> · <code>public static String invoke(String method, String args)</code></p>
 <h2 id="codes">错误码</h2>
 <table>
 <thead><tr><th>code</th><th>含义</th><th>处理</th></tr></thead>
@@ -3062,7 +2913,7 @@ PAGES['plugin/reference.html'] = {
 <tr><td><code>JOB_DENIED</code></td><td>任务中心被云控关闭或尚未初始化</td><td>等任务中心可用再试</td></tr>
 </tbody>
 </table>
-<p>能力桥 <code>window.AFFPlugin</code> 的全部 36 个方法见 <a href="api.html">插件 API 参考</a>。</p>
+<p>能力桥 <code>window.AFFPlugin</code> 的全部 47 个方法见 <a href="api.html">插件 API 参考</a>。</p>
 """,
 }
 
@@ -3310,11 +3161,11 @@ if (r.ok) {
 
 PAGES['plugin/api.html'] = {
     "title": '插件 API 参考',
-    "desc": 'window.AFFPlugin 36 个桥方法全量说明与可复制示例：信息/主题/节庆、存储、文件、网络、宿主工具、插件互调、后台任务定时、数据目录、云控与错误码。',
+    "desc": 'window.AFFPlugin 47 个桥方法全量说明与可复制示例：信息/主题/节庆、存储、文件、网络、宿主工具、插件互调、后台任务定时、数据目录、云控与错误码。',
     "plain": '插件页里用 window.AFFPlugin 调宿主能力，方法都是同步的；按「要做什么」找到对应那一节，抄示例改参数即可。',
     "html": r"""
 <h1>插件 API 参考</h1>
-<p class="lead">插件页里用 <code>window.AFFPlugin</code> 调宿主能力。共 36 个桥方法，全部同步返回（JS 桥线程执行），失败返回错误码 JSON。可复制的场景脚本并入本页各节的示例；插槽、钩子、事件等清单侧字段见 <a href="reference.html">全量参考</a>。</p>
+<p class="lead">插件页里用 <code>window.AFFPlugin</code> 调宿主能力。共 47 个桥方法，全部同步返回（JS 桥线程执行），失败返回错误码 JSON。可复制的场景脚本并入本页各节的示例；插槽、钩子、事件等清单侧字段见 <a href="reference.html">全量参考</a>。</p>
 
 <h2 id="init">怎么用</h2>
 <pre><code>var info = JSON.parse(window.AFFPlugin.getInfo());
@@ -3420,6 +3271,7 @@ if (!r.ok) console.warn(r.code, r.error);</code></pre>
 </ul>
 
 <h2 id="host">宿主能力与插件互调</h2>
+<p>整页接管（<code>fullBleed</code>）另有一组宿主数据桥：<code>hostTab()</code> / <code>hostHome(tab,cat)</code> / <code>hostAbout()</code> / <code>hostApp()</code> / <code>hostPlaza()</code> / <code>hostRun(action,key,url)</code> / <code>hostAi(text)</code>，用来读宿主原生数据并把点击交回宿主放行；返回字段、动作号、主题槽位与事件契约见 <a href="host-bridge.html">宿主桥与整页接管 API</a>。</p>
 <table>
 <thead><tr><th>方法</th><th>权限</th><th>说明</th></tr></thead>
 <tbody>
@@ -3462,6 +3314,8 @@ if (s.ok) api.storageSet('sched_id', s.id);
 call(function () { return api.unschedule(s.id); });</code></pre>
 <p>任务在「关于 → 快捷入口 → 任务中心」查看；取消是协作式的（原生调用返回后才标记已取消）。完整机制与限制见 <a href="native.html#background">原生插件开发指南 · 后台任务与定时</a>。</p>
 
+
+<p>原生侧调度存储、启动事件与排错细节见 <a href="native.html#background">原生插件开发指南</a>；生命周期清理见 <a href="lifecycle.html#bg">生命周期与权限</a>。</p>
 <h2 id="files">插件专属数据目录</h2>
 <p>位置 <code>Android/data/com.mineways/files/plugin_data/&lt;flagId&gt;/</code>，无需权限，可建子目录，单文件 ≤ 64 MB，不设总配额；随插件卸载一起清空。包内只读文件用 <code>pluginAssetRead</code>。</p>
 <table>
@@ -3520,6 +3374,240 @@ public final class Entry {
   <li>原生调用单次超时 300 秒（连接 30 秒）；崩溃 5 分钟内 3 次自动停用。</li>
   <li>桥方法都在后台线程同步执行，不要在页面里并发狂调；<code>confirm</code> / <code>pickFile</code> 会阻塞等待用户操作。</li>
   <li>插件被停用 / 云控关闭 / 下架时页面立即失效；错误码全表见 <a href="reference.html#codes">全量参考 · 错误码</a>。</li>
+</ul>
+""",
+}
+
+PAGES['plugin/host-bridge.html'] = {
+    "title": '宿主桥与整页接管 API',
+    "desc": '插件整页接管宿主页签后怎么取原生数据：hostTab/hostHome/hostAbout/hostApp/hostPlaza/hostRun/hostAi 全量返回字段、动作号、主题九槽与底栏配置、事件契约与调试 API。',
+    "plain": '把整个内置页签换成自己的网页之后，怎么拿到宿主原本的数据、把点击交回宿主放行、跟随深浅色与主题包 —— 这一页把新增的桥方法和声明字段一次讲清。',
+    "html": r"""
+<h1>宿主桥与整页接管 API</h1>
+<p class="lead">从 <b>5.64</b> 起，插件可以用 <code>contributes.tabs[]</code> 的 <code>fullBleed</code> 把内置页签整个换成自己的网页，并通过 <code>window.AFFPlugin</code> 读宿主数据、把操作交回宿主。本文只讲这批新增能力；文件、网络、存储等通用方法仍见 <a href="api.html">插件 API 参考</a>。</p>
+<div class="callout"><b>先决条件</b>：这些方法与字段属于宿主 5.64+ 的插件系统；旧版本上调用会返回 <code>{"ok":false,"code":"NO_HOST"}</code> 或 <code>METHOD_NOT_FOUND</code>。请在清单的 <code>minAppVersion</code> 里写明最低版本。</div>
+
+<h2 id="tab">页签身份 hostTab()</h2>
+<p>一个页面模板服务多个页签时（例如「全部 / 免费 / 白名单功能」共用一份 HTML），用 <code>hostTab()</code> 判断当前是哪一个，不要只靠 URL 参数。</p>
+<pre><code>var t = JSON.parse(window.AFFPlugin.hostTab());
+// { ok:true, tab:0..4, title:"全部" }
+// 普通插件页（PluginHostActivity 打开）返回 tab:-1
+var activeTab = Math.max(0, Math.min(2, t.tab));</code></pre>
+<ul>
+  <li><code>tab</code> 是被顶替的<b>内置页签索引</b>：<code>0</code> 全部、<code>1</code> 免费、<code>2</code> 白名单功能、<code>3</code> 关于、<code>4</code> 资源。</li>
+  <li><code>title</code> 是清单里这条页签的显示名。</li>
+  <li>WebView 被复用、URL 没重新加载时，<code>?tab=</code> 会滞后；<code>hostTab()</code> 始终是当前值，优先用它。</li>
+</ul>
+
+<h2 id="fullbleed">整页接管 fullBleed</h2>
+<p>在 <code>contributes.tabs[]</code> 里写 <code>"fullBleed": true</code>（或等价的 <code>"chrome": "none"</code>），宿主就不再画自己的「页签名 + 插件来源」标题条，WebView 铺满内容区，页面从头到尾都是你的。</p>
+<pre><code>{
+  "id": "com.example.weui.theme",
+  "version": "1.0.0",
+  "minAppVersion": 564,
+  "contributes": {
+    "tabs": [
+      { "title": "全部",         "page": "pages/home.html", "replace": "all",       "fullBleed": true },
+      { "title": "免费",         "page": "pages/home.html", "replace": "free",      "fullBleed": true },
+      { "title": "白名单功能",   "page": "pages/home.html", "replace": "whitelist", "fullBleed": true },
+      { "title": "关于",         "page": "pages/about.html", "replace": "about",    "fullBleed": true },
+      { "title": "资源",         "page": "pages/plaza.html", "replace": "plaza",    "fullBleed": true }
+    ]
+  }
+}</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>字段</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>fullBleed</code></td><td><code>true</code> 或 <code>chrome:"none"</code>：去掉宿主标题条，页面整页接管；缺省为 <code>false</code>（插件页签外面仍有一行宿主标题）。</td></tr>
+<tr><td><code>replace</code></td><td>顶替内置页签：<code>all / free / whitelist / about / plaza</code>。被顶替的内置页签隐藏，点击原内置入口（含「关于」动作）会落到插件页。</td></tr>
+<tr><td><code>hidden</code> / <code>order</code></td><td>隐藏某个页签或调整顺序；与主题 JSON 的 <code>navHidden / navOrder</code> 共同组成底栏计划。</td></tr>
+<tr><td>数量</td><td><code>contributes.tabs[]</code> 最多 <b>8</b> 条（早期版本是 4 条），超出的忽略。</td></tr>
+</tbody>
+</table></div>
+<p>页面加载时宿主会附上 <code>?tab=&lt;内置索引&gt;&amp;title=&lt;页签名&gt;</code>，并在就绪后挂上 <code>window.AFFPlugin</code>、推入 <code>window.__AFF_THEME__</code>。导航栏、分类 tab、空态、按钮等 UI 由插件自己画；宿主只负责数据放行与主题令牌。</p>
+
+<h2 id="bridge">宿主数据桥</h2>
+<p>这批方法都是同步返回 JSON 字符串，统一用 <code>JSON.parse</code> 读。它们需要在宿主的主页界面（<code>MwUiHost</code>）上调用；普通插件页里调用返回 <code>NO_HOST</code>。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>方法</th><th>返回</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td><code>hostTab()</code></td><td><code>{ok,tab,title}</code></td><td>当前页签身份，见上文。</td></tr>
+<tr><td><code>hostHome(tab, category)</code></td><td><code>{ok,tab:{…},blocks:[…],labels:{…},ai,…}</code></td><td>首页三档（全部/免费/白名单）的元信息、分组与cells，已按云控过滤；<code>tab</code> 仅 0/1/2，<code>category</code> 为分类下标（越界自动钳到 0）。</td></tr>
+<tr><td><code>hostAbout()</code></td><td><code>{ok,meta:{…},sections:[…],blocks:[…]}</code></td><td>关于页身份卡文案、四大分区和全部分组；每块带 <code>section</code> 0..3。</td></tr>
+<tr><td><code>hostApp()</code></td><td><code>{ok,name,version,versionCode,dark,accent}</code></td><td>应用显示名 / 版本 / 深浅色 / 主色，用于身份卡。</td></tr>
+<tr><td><code>hostPlaza()</code></td><td><code>{ok,enabled,submitUrl,count,featuredTitle,featured:[…]}</code></td><td>资源广场摘要（缓存优先），精选最多 6 条。</td></tr>
+<tr><td><code>hostRun(action, key, url)</code></td><td><code>{ok}</code> 或错误码</td><td>把点击原样交回宿主放行，见下文动作号。</td></tr>
+<tr><td><code>hostAi(text)</code></td><td><code>{ok}</code> 或 <code>AI_LOCKED</code></td><td>打开全局 AI 浮层并预填文字；受 <code>AiAccess</code> 控制。</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="host-home">hostHome(tab, category) 的返回</h3>
+<pre><code>var d = JSON.parse(window.AFFPlugin.hostHome(tab, 0));
+// d.tab    = { title, heroTitle, hint, stats, searchHint, categories:[…] }
+// d.labels = { allTools, searchResults, clear, empty, emptySearch, askAi, search }
+// d.blocks = [{ title, subtitle, trailing, grid, expandable, cells:[…] }]
+// d.ai / d.aiSearch / d.aiCard / d.update = 布尔开关
+// 失败：{ ok:false, code:"BAD_TAB"|"NO_HOST" }</code></pre>
+<p><code>labels</code> 里的文案已经过主题 <code>strings</code> 规则改写，页面直接显示即可，不要自己写死「全部工具」「搜索结果」等文字。<code>emptySearch</code> 含 <code>%s</code> 占位，替换为查询词。</p>
+
+<h3 id="cell">cell 字段表</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>字段</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td><code>title / sub</code></td><td>主标题 / 副标题；<code>paragraph</code> 是长段落文案。</td></tr>
+<tr><td><code>badge / badgeColor</code></td><td>徽标文字与颜色。颜色是 Android 的 <b>AARRGGBB</b> 字符串（如 <code>#FF07C160</code>），不能直接写进 CSS 的 8 位 hex（会被解析成 RRGGBBAA）。</td></tr>
+<tr><td><code>value / note / noteColor</code></td><td>右侧值、补充说明及其颜色。</td></tr>
+<tr><td><code>actionLabel / primary</code></td><td>行内按钮文案 / 是否主按钮。</td></tr>
+<tr><td><code>action / key / url</code></td><td>交给 <code>hostRun</code> 的三个参数；<code>key</code> 是 HomeIndex 条目键。</td></tr>
+<tr><td><code>icon / tint / row</code></td><td>图标文件路径、着色；<code>row:true</code> 表示这一行原本带图标。</td></tr>
+<tr><td><code>index</code></td><td>在宿主列表中的序号。</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="host-about">hostAbout() 与 hostPlaza()</h3>
+<pre><code>var a = JSON.parse(window.AFFPlugin.hostAbout());
+// a.meta = { title, hint, stats }
+// a.sections = ["概览","社区","诊断","鸣谢"]（已应用文案规则）
+// a.blocks = [{ title, section:0..3, expandable, cells:[…] }]
+
+var p = JSON.parse(window.AFFPlugin.hostPlaza());
+// p.featured = [{ id,title,summary,author,cover,typeLabel,sizeText }, …]（≤6）
+// p.submitUrl 非空时可放「投稿」入口，点击用 openUrl(p.submitUrl)</code></pre>
+
+<h2 id="run">hostRun 动作号</h2>
+<p>动作号来自宿主 <code>MwUiHost</code>，页面只传数字，不要自行实现跳转。除 <code>1</code> 需要 <code>key</code> 外，其余动作把 <code>url</code> 原样透传。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>值</th><th>动作</th><th>参数</th></tr></thead>
+<tbody>
+<tr><td><code>1</code></td><td>打开条目（走宿主原有放行次序）</td><td><code>key</code> 必填，找不到返回 <code>NOT_FOUND</code></td></tr>
+<tr><td><code>2</code></td><td>立即刷新云端配置</td><td>无</td></tr>
+<tr><td><code>3</code></td><td>统一登录入口</td><td>无</td></tr>
+<tr><td><code>8</code></td><td>打开 cell 自带 URL</td><td><code>url</code></td></tr>
+<tr><td><code>9</code></td><td>跳到「关于」页签</td><td>无</td></tr>
+<tr><td><code>11 / 12</code></td><td>AI 浮层开合 / 长按功能卡「问 AI」</td><td><code>url=1|0</code> / <code>url=功能标题</code></td></tr>
+<tr><td><code>25</code></td><td>顶部「更新」按钮（原版更新页）</td><td>无</td></tr>
+</tbody>
+</table></div>
+<pre><code>function openCell(c) {
+  var r = window.AFFPlugin.hostRun(c.action, c.key || '', c.url || '');
+  var o = JSON.parse(r);
+  if (!o.ok) console.warn('宿主未放行：', o.code);
+}
+// 问 AI（宿主全局浮层，插件页也能显示）
+window.AFFPlugin.hostAi('帮我从这些功能里挑一个');</code></pre>
+
+<h2 id="theme">样式 / 底栏 / 文案 API</h2>
+<p>主题包和插件都可以通过清单的 <code>contributes.styles</code> 与主题 JSON 的 <code>styles</code> 控制原生组件；主题优先级更高。合并结果由 <code>PluginUi.styles()</code> 缓存，停用插件或云控关闭后立即失效。</p>
+
+<h3 id="slots">九个样式槽位</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>槽位</th><th>可写字段</th></tr></thead>
+<tbody>
+<tr><td><code>home.card</code></td><td>radius, fill, alpha, border, gap, rowHeight, showArrow, showSub, showDividers, titleAlign, iconSide, remove, add, replace</td></tr>
+<tr><td><code>home.topbar</code></td><td>height, titleSize, align, actions, remove, add, replace.title</td></tr>
+<tr><td><code>home.search</code></td><td>height, style, hint, showIcon, remove</td></tr>
+<tr><td><code>nav.bar</code></td><td>height, iconSize, labelSize, labels（另有 style / fullWidth / bg / hairline，见下）</td></tr>
+<tr><td><code>dialog</code></td><td>radius, bg, alpha, width</td></tr>
+<tr><td><code>button</code></td><td>height, radius, textSize, remove</td></tr>
+<tr><td><code>sectionBar</code></td><td>style, remove, add</td></tr>
+<tr><td><code>empty</code></td><td>title, remove</td></tr>
+<tr><td><code>badge</code></td><td>scale</td></tr>
+</tbody>
+</table></div>
+<p>每个槽位还支持受控子键：<code>remove:true</code> 隐藏该组件、<code>replace:{…}</code> 换标题文案、<code>add:[{text:"徽标"}]</code> 追加文本徽标（最多 3 个）。字段清单以 <code>uiSchema()</code> 返回为准，避免文档与代码脱节。</p>
+
+<h3 id="nav">nav.bar 底栏</h3>
+<pre><code>"styles": {
+  "nav.bar": {
+    "style": "flat",          // flat | wechat
+    "fullWidth": true,
+    "bg": "#F7F7F7",          // 浅色 --weui-BG-1；深色写 "#1E1E1E"
+    "hairline": true,
+    "height": 56,
+    "iconSize": 24,
+    "labelSize": 10
+  }
+}</code></pre>
+<ul>
+  <li><code>flat</code>：贴底纯色 + 0.5dp 发丝线，不画胶囊/滑块，也不抓帧模糊；<code>wechat</code> 保留通栏效果。</li>
+  <li>底栏页签的身份由 <code>PluginNav</code> 决定：<code>navHidden / navOrder / navTitles / navIcons</code>，可写在主题顶层或 <code>nav</code> 子对象；<b>只有 <code>nav</code> 子对象里的 <code>icons</code> 会被当成 navIcons 读</b>。</li>
+  <li>token 用内置索引 <code>all / free / whitelist / about / plaza</code>，也可以是插件页签名或 <code>插件id:标题</code>。</li>
+</ul>
+
+<h3 id="strings">strings 文案规则</h3>
+<p>主题 JSON 的 <code>strings</code>（顶层及 light/dark）或插件的 <code>contributes.strings</code> 可以改写原生文案；<code>hostHome()/hostAbout()</code> 返回的文案已经过这一层，页面不要再写死。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>字段</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>find</code> / <code>replace</code></td><td>要匹配的原文 / 新文案。</td></tr>
+<tr><td><code>match</code></td><td><code>exact</code>（默认）、<code>contains</code>、<code>regex</code>。</td></tr>
+<tr><td><code>page</code></td><td>限定生效页面：<code>MainActivity</code> / 别名 / <code>*</code>。</td></tr>
+<tr><td>占位符</td><td><code>{0}</code>=原文，<code>{1..9}</code>=正则捕获组，<code>{key}</code>=命名键。</td></tr>
+</tbody>
+</table></div>
+<p>取第一条命中的规则，后续命中的只记为 <code>shadowed</code>，不会叠加。用 <code>uiDebug()</code> 查看命中报告。</p>
+
+<h2 id="debug">调试 API</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>方法</th><th>返回要点</th></tr></thead>
+<tbody>
+<tr><td><code>uiSchema()</code></td><td><code>{ok,styleSlots:[9个],slotFields:{…},nav:{keys,fields},strings:{match,placeholders,fields},systemOn}</code>：能力表，写插件时先读它，别猜字段名。</td></tr>
+<tr><td><code>uiDebug()</code></td><td><code>{ok,systemOn,styles:{…},strings:{…},stringRuleCount}</code>：当前生效快照与文案规则命中报告。</td></tr>
+<tr><td><code>themeSchema()</code></td><td><code>{ok,tokens:[…]}</code>：主题令牌表。</td></tr>
+<tr><td><code>themeDebug()</code></td><td><code>{ok,dark,pluginId,file,name,overlay:{token:value}}</code>：当前主题包与每个令牌最终值。</td></tr>
+<tr><td><code>hostState()</code></td><td><code>{ok,alive,foreground,lastActivity,lastAt,fresh}</code>：宿主是否在 foreground、最后停留 Activity。</td></tr>
+</tbody>
+</table></div>
+<pre><code>console.log(JSON.parse(window.AFFPlugin.uiSchema()).styleSlots);
+console.log(JSON.parse(window.AFFPlugin.uiDebug()).strings);</code></pre>
+
+<h2 id="events">事件与生命周期</h2>
+<ul>
+  <li><code>window.AFFPlugin</code> 在 <code>onPageFinished</code> 后注入；页面脚本要监听宿主就绪，不要把桥调用写在同步顶层。</li>
+  <li><code>window.__AFF_THEME__ = {dark, accent, …}</code> 由宿主推入；主题/深浅色变化时派发 DOM 事件 <code>affthemechange</code>，<code>event.detail.dark</code> 是最新值。</li>
+  <li>从别的页面回到插件页签时派发 <code>affresume</code>；登录、云控刷新后应在这个事件里重新取数。</li>
+</ul>
+<pre><code>window.addEventListener('affthemechange', function (e) {
+  var dark = e.detail &amp;&amp; typeof e.detail.dark === 'boolean'
+    ? e.detail.dark : !!(window.__AFF_THEME__ &amp;&amp; window.__AFF_THEME__.dark);
+  document.body.setAttribute('data-weui-theme', dark ? 'dark' : 'light');
+});
+window.addEventListener('affresume', function () { location.reload(); });</code></pre>
+
+<h2 id="example">完整示例：一份 HTML 服务三个页签</h2>
+<pre><code>&lt;script&gt;
+(function () {
+  function api(name) { return function () {
+    return JSON.parse(window.AFFPlugin[name].apply(window.AFFPlugin, arguments));
+  }; }
+  var tab = api('hostTab')().tab;
+  var d = api('hostHome')(tab, 0);
+  document.title = d.tab.title || '工具';
+
+  var html = '&lt;div class="weui-cells"&gt;';
+  (d.blocks[0] &amp;&amp; d.blocks[0].cells || []).forEach(function (c) {
+    html += '&lt;a class="weui-cell weui-cell_access" data-key="' + c.key + '"&gt;'
+      + '&lt;div class="weui-cell__bd"&gt;' + c.title + '&lt;/div&gt;'
+      + '&lt;div class="weui-cell__ft"&gt;&lt;/div&gt;&lt;/a&gt;';
+  });
+  html += '&lt;/div&gt;';
+  document.body.innerHTML = html;
+
+  document.body.addEventListener('click', function (ev) {
+    var a = ev.target.closest('[data-key]');
+    if (a) api('hostRun')(1, a.getAttribute('data-key'), '');
+  });
+})();
+&lt;/script&gt;</code></pre>
+
+<h2 id="limits">边界与排错</h2>
+<ul>
+  <li>停用插件、云控下架或 <code>autoDisabled</code> 后页签与主题立即失效；这是宿主硬规则，插件无法绕过。</li>
+  <li>更新闸门与 <code>UpdateGateActivity</code> 的第一入口不属于插件能力；需要更新时用 <code>hostRun(25)</code> 交回原版更新页。</li>
+  <li>只接管界面，不替换功能名称与文案；文案改写走 <code>strings</code>，页面文案优先用 <code>hostHome()/hostAbout()</code> 返回的 <code>labels</code>。</li>
+  <li>桥方法同步执行，不要并发狂调；<code>hostHome/hostAbout/hostPlaza</code> 会切回 UI 线程取数，4 秒拿不到就返回 <code>NO_HOST</code>。</li>
+  <li>徽标色是 AARRGGBB，写 CSS 前拆成 <code>#RRGGBB</code> 或 <code>rgba()</code>；近白色建议直接用 WeUI 官方红。</li>
+  <li>完整错误码见 <a href="reference.html#codes">全量参考 · 错误码</a>；页签声明字段见 <a href="manifest.html">插件清单</a>，原生改写见 <a href="native-ui.html">原生界面改写与页签</a>。</li>
 </ul>
 """,
 }
@@ -4401,8 +4489,9 @@ PAGES['plugin/native-ui.html'] = {
   <li><code>title</code>：页签文字，必填；空字符串会被忽略。</li>
   <li><code>page</code>：插件目录内的页面，缺省用清单里的 <code>entry</code>。</li>
   <li><code>icon</code>：可以是<b>应用内置 drawable 名</b>（如 <code>ic_nav_all</code>），也可以是 <b>SVG 矢量 / 包内图片 / 外部图片 URL</b>（如 <code>icons/panel.svg</code>、<code>https://…/panel.png</code>、内联 <code>&lt;svg&gt;…&lt;/svg&gt;</code>）。写法与支持范围见 <a href="reference.html#icons">全量参考 · 图标定义</a>；加载失败或没填时退回默认图标。</li>
-  <li>最多 <b>4 个</b>，超出的忽略 —— 底部导航挤成一排按钮就没法用了。</li>
+  <li>最多 <b>8 个</b>，超出的忽略 —— 底部导航挤成一排按钮就没法用了。</li>
   <li>只读<b>已启用</b>插件：停用或云端关闭后页签立刻消失，不会留点不动的空壳。</li>
+  <li>写 <code>"fullBleed": true</code>（或 <code>"chrome":"none"</code>）可去掉宿主标题条、整页接管；写 <code>"replace": "all|free|whitelist|about|plaza"</code> 可顶替内置页签。取数与交回宿主放行见 <a href="host-bridge.html">宿主桥与整页接管 API</a>。</li>
 </ul>
 
 <h2 id="page">页面怎么匹配</h2>
@@ -4586,129 +4675,7 @@ PAGES['plugin/native-ui.html'] = {
 ]</code></pre>
 
 <h2 id="bluefish">完整示例：蓝色大肥鱼</h2>
-<p>前面是分项能力。这里给一个<b>能直接导入、整包跑通</b>的界面定制插件 —— 把工具箱改成「蓝色大肥鱼」：换标题、换页签名、换两个功能图标、首页盖一张横幅。整包 5 个文件，不写一行 Java。</p>
-
-<h3>目录结构</h3>
-<pre><code>bluefish/
-├── manifest.json
-├── assets/
-│   └── index.html          # 入口页（必须存在；只做界面定制时放个说明页即可）
-└── images/
-    ├── banner.png          # 首页横幅
-    ├── icon_real.png       # 替换「真实世界生成」的图标
-    └── icon_save.png       # 替换「存档转 3D 模型」的图标</code></pre>
-
-<h3>manifest.json</h3>
-<pre><code>{
-  "id": "com.example.bluefish",
-  "name": "蓝色大肥鱼 · 界面定制",
-  "version": "1.0.0",
-  "entry": "assets/index.html",
-  "description": "把工具箱改成蓝色大肥鱼：换标题、换图标、首页加横幅。",
-  "author": { "name": "示例作者", "homepage": "https://github.com/151shi23/AshenFlameFoundry" },
-  "contributes": {
-    "ui": [
-      { "page": "*", "find": { "text": "工具箱" },
-        "set": { "text": "蓝色大肥鱼" } },
-      { "page": "*", "find": { "text": "全部" },
-        "set": { "text": "大肥鱼", "textColor": "#2F6BFF" } },
-      { "page": "*", "find": { "text": "本地播放器" },
-        "set": { "text": "鲸歌播放器" } },
-      { "page": "*", "find": { "text": "搜功能、站点、分类（如：皮肤 / 存档 / 光影）" },
-        "set": { "text": "搜蓝色大肥鱼的宝贝" } },
-      { "page": "MainActivity",
-        "image": { "src": "images/banner.png", "x": 16, "y": 120, "w": 320, "h": 90, "gravity": "top|start" } }
-    ],
-    "icons": {
-      "真实世界生成": "images/icon_real.png",
-      "存档转 3D 模型": "images/icon_save.png"
-    }
-  }
-}</code></pre>
-
-<h3>每条规则在改什么</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>规则</th><th>作用页面</th><th>效果</th><th>匹配方式</th></tr></thead>
-<tbody>
-<tr><td><code>工具箱 → 蓝色大肥鱼</code></td><td>全部</td><td>首页大标题</td><td>Compose 页精确匹配，View 页包含匹配</td></tr>
-<tr><td><code>全部 → 大肥鱼</code> + 颜色</td><td>全部</td><td>底部第一个页签名变蓝</td><td>同上；颜色只对 View 页签生效</td></tr>
-<tr><td><code>本地播放器 → 鲸歌播放器</code></td><td>全部</td><td>功能卡标题与页签</td><td>精确匹配原文</td></tr>
-<tr><td><code>搜索占位 → 搜蓝色大肥鱼的宝贝</code></td><td>全部</td><td>首页搜索框占位文字</td><td>必须整句一致，差一个字不生效</td></tr>
-<tr><td><code>image</code> 横幅</td><td>MainActivity</td><td>首页顶部盖一张图，不挡点击</td><td>只盖层，不改布局</td></tr>
-<tr><td><code>icons</code> 两条</td><td>首页列表</td><td>两个功能卡换图标</td><td>键是显示标题，写错不报错、不生效</td></tr>
-</tbody>
-</table></div>
-
-<h3>assets/index.html（入口页）</h3>
-<pre><code>&lt;!doctype html&gt;
-&lt;meta charset="utf-8"&gt;
-&lt;title&gt;蓝色大肥鱼&lt;/title&gt;
-&lt;body style="font-family:sans-serif;padding:24px;line-height:1.7"&gt;
-  &lt;h2&gt;蓝色大肥鱼 · 界面定制&lt;/h2&gt;
-  &lt;p&gt;这个插件只改界面，没有自己的页面功能。&lt;br&gt;
-     想关闭定制：到插件中心停用本插件，界面立刻恢复原样。&lt;/p&gt;
-&lt;/body&gt;</code></pre>
-<p>入口页不需要复杂逻辑：宿主只要求 <code>entry</code> 指向的文件存在。它出现在插件中心与首页卡片里，用户点开能看到说明就够了。</p>
-
-<h3>安装与验证</h3>
-<ol class="steps">
-  <li>把 <code>bluefish/</code> 里的内容打包成 zip —— <b>manifest.json 必须在 zip 根目录</b>，不能多套一层 <code>bluefish/</code>。</li>
-  <li>传到手机 → 插件中心 →「导入插件（.zip）」→ 选中这个包。</li>
-  <li><b>重启应用</b>（页签与图标在启动时读取）。</li>
-  <li>看效果：首页大标题变成「蓝色大肥鱼」、底部第一个页签变成「大肥鱼」、首页出现横幅、两个功能卡换了图标。</li>
-  <li>到插件中心停用 → 界面立刻恢复原文；重新启用 → 恢复定制。</li>
-</ol>
-
-<h3>为什么不生效</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead>
-<tbody>
-<tr><td>大标题没变，其它改了</td><td><code>find.text</code> 没对上原文（差空格/标点）</td><td>原文是「工具箱」三个字，照抄；Compose 页是精确匹配</td></tr>
-<tr><td>图标没换</td><td><code>icons</code> 的键不是首页显示标题</td><td>用功能卡的完整标题，如「真实世界生成」</td></tr>
-<tr><td>横幅没出现</td><td><code>page</code> 写成了别名或路径</td><td><code>image</code> 的 <code>page</code> 用 Activity 类名 <code>MainActivity</code></td></tr>
-<tr><td>装完没变化</td><td>没重启 / 插件没启用</td><td>重启应用，确认插件中心里是「已启用」</td></tr>
-<tr><td>部分文字恢复原样</td><td>插件被云控停用或下架</td><td>停用即失效是设计行为，不是 bug</td></tr>
-</tbody>
-</table></div>
-
-<h3>升级版：加上 JS 运行时（主题计算 + 事件 + 服务）</h3>
-<p>纯声明式只能改字和图标。同一个插件补上 <code>script</code> 后，还能<b>算主题、订阅事件、注册服务</b>：</p>
-<pre><code>{
-  "id": "com.example.bluefish",
-  "name": "蓝色大肥鱼 · 界面定制",
-  "version": "1.1.0",
-  "entry": "assets/index.html",
-  "script": "main.js",
-  "contributes": {
-    "theme": { "file": "theme.json" },
-    "ui": [ ... 同上面的规则 ... ]
-  }
-}</code></pre>
-<pre><code>// theme.json —— 预制字段兜底，script 算出的值会覆盖它们
-{ "accent": "#2F6BFF", "script": "theme.js" }
-
-// theme.js —— 宿主 JS 运行时执行，按深浅色给不同强调色
-AFF.themeTokens = function () {
-  var dark = AFF.theme().dark;
-  return { accent: dark ? '#7AA2FF' : '#2F6BFF', radius: 18 };
-};
-
-// main.js —— 订阅事件 + 注册服务
-AFF.on('app_start', function () { AFF.log('bluefish ready'); });
-
-AFF.registerService('bluefish.greet', function (name) {
-  return 'hello ' + (name || 'world');
-});</code></pre>
-<p>验证：<code>AFF.callService('bluefish.greet','aff')</code> 返回 <code>{"ok":true,"value":"hello aff"}</code>；插件停用后返回 <code>{"ok":false,"code":"DISABLED"}</code>。</p>
-
-<h3>这套做法的边界</h3>
-<ul>
-  <li>声明式规则能改<b>文字、颜色、尺寸、显隐、图标、悬浮图</b>，能在控件旁插入 / 替换 / 移除 / 移动控件，也能整页接管；但<b>不能在原生页面里执行插件自己的脚本</b> —— 需要逻辑就写进插件页、全局 JS 运行时或服务。</li>
-  <li>需要复杂界面就写插件自己的 HTML 页，挂进底部页签（<code>contributes.tabs</code>）。</li>
-  <li>改的是<b>显示</b>，不是功能：用户停用插件，一切回到原样。</li>
-  <li>JS 运行时同样受云控约束：停用 / 下架 / 总开关关闭 → 运行时销毁，主题与服务立即失效。</li>
-</ul>
-
+<p>这个插件的完整拆解（清单、主题令牌、Canvas 自绘背景、宿主脚本、设置项链路与验证清单）单独成篇：<a href="bluefish.html">实战：蓝色大肥鱼全解</a>。本节不再重复整段代码。</p>
 <h2 id="cloud">云控边界</h2>
 <p>这一条不开放，插件改不了：</p>
 <ul>
@@ -5272,12 +5239,8 @@ PAGES['plugin/lifecycle.html'] = {
 <p>原生入口类需提供 <code>public static String invoke(String method, String args)</code>，单次调用超时 300 秒（连接等待 30 秒）；崩溃只影响 <code>:plugin</code> 进程。原生库按 manifest <code>native.libs</code> 声明，ABI 不设白名单。</p>
 
 <h2 id="bg">后台任务、定时与事件</h2>
-<ul>
-  <li><b>后台任务</b>：插件调用 <code>submitJob(title, method, args)</code> 提交任务中心，执行时在后台线程调用原生入口；进度/结果/取消/完成通知走任务中心统一体系；单次 300 秒。</li>
-  <li><b>定时任务</b>：<code>schedule(intervalMin, method, args)</code> 注册，最小 15 分钟；AlarmManager 到点在后台调用原生入口；开机与覆盖安装后自动重排；卸载/停用自动清理。用 <code>unschedule(id)</code> 取消。</li>
-  <li><b>启动事件</b>：应用启动时向所有已启用且带原生入口的插件异步派发 <code>invoke("event:app_start", "")</code>，每个插件独立线程，不阻塞启动。</li>
-</ul>
-
+<p>从生命周期角度看：插件停用、云控关闭或卸载时，未执行的任务与定时调度会被清掉；原生入口的 <code>invoke</code> 调用不因页面关闭而中断。</p>
+<p>方法签名与调用上限见 <a href="api.html#jobs">插件 API · 后台任务与定时</a>；原生侧实现细节（调度存储、Doze、启动事件）见 <a href="native.html#background">原生插件开发指南 · 后台任务、定时与事件钩子</a>。</p>
 <h2 id="crash">崩溃兜底</h2>
 <ul>
   <li>同一插件 5 分钟内崩溃 3 次 → 自动停用，管理页显示「反复崩溃已自动停用」，可手动重新启用并清零计数。</li>
@@ -5466,7 +5429,7 @@ PAGES['plugin/troubleshoot.html'] = {
 <h3>插件和内置功能有什么区别？</h3>
 <p>内置功能随安装包发布、由宿主代码实现；插件是独立 zip，用户手动导入，能新增工具、站点、主题、内容包、注入、原生能力，还能改原生界面、接管页面、参与管理流程。插件不参与宿主签名与云控核心。</p>
 <h3>插件到底能做什么、不能做什么？</h3>
-<p>能：任意网页界面、调 36 个宿主能力、读写自己的数据目录与下载目录、网络请求（http/https + 自定义头）、打开宿主功能、调其它插件、后台任务、定时任务、启动事件、全局主题与自绘背景、页面注入、原生界面改写、整页接管、声明式组件、管理流程钩子、原生 dex/so。<br>不能：修改云控 / 更新闸门 / APK 签名、调用网易解密与 KGM 解密核心、接管保护名单里的页面、替换应用启动图标、伪造系统授权结果、绕过权限模型访问未声明能力。完整矩阵见 <a href="overview.html#freedom">最高自由度能力矩阵</a>。</p>
+<p>能：任意网页界面、调 47 个宿主能力、读写自己的数据目录与下载目录、网络请求（http/https + 自定义头）、打开宿主功能、调其它插件、后台任务、定时任务、启动事件、全局主题与自绘背景、页面注入、原生界面改写、整页接管、声明式组件、管理流程钩子、原生 dex/so。<br>不能：修改云控 / 更新闸门 / APK 签名、调用网易解密与 KGM 解密核心、接管保护名单里的页面、替换应用启动图标、伪造系统授权结果、绕过权限模型访问未声明能力。完整矩阵见 <a href="overview.html#freedom">最高自由度能力矩阵</a>。</p>
 <h3>网页里能用 npm / 打包工具吗？</h3>
 <p>可以。用 Vite / esbuild 等把代码打成普通脚本（IIFE 或单文件），引用相对路径资源即可；不建议直接发布 <code>type="module"</code>，因为 <code>file://</code> 下模块加载可能被 CORS 拦截。</p>
 <h3>为什么 script 里取不到 AFFPlugin？</h3>

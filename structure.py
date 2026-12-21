@@ -164,8 +164,9 @@ PLUGIN_SUBS = [
     ("plugin-pkg", "清单与打包", "manifest 每个字段、contributes 全表、目录结构、校验限制与打包发布", [
         ("插件清单、目录与打包发布", "plugin/manifest.html"),
     ]),
-    ("plugin-web", "网页与能力", "能力桥全量接口、宿主 JS 运行时、主题、内容包、页面注入", [
+    ("plugin-web", "网页与能力", "能力桥全量接口、宿主数据桥与整页接管、宿主 JS 运行时、主题、内容包、页面注入", [
         ("插件 API 参考", "plugin/api.html"),
+        ("宿主桥与整页接管 API", "plugin/host-bridge.html"),
         ("宿主 JS 运行时（AFF）", "plugin/host-script.html"),
         ("主题包规范（全局 + 自绘背景）", "plugin/theme.html"),
         ("内容包与插件数据", "plugin/content.html"),

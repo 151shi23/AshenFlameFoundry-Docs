@@ -1409,6 +1409,7 @@ def git_last_commit_dates():
 #   其余页面统一用 VERSION_LABEL（正式版）。
 #   更新日期由 git_last_commit_dates() 自动取「最后提交日期」，不用手写。
 PAGE_VERSION = {
+    "plugin/host-bridge.html": "v5.64+",
     "plugin/": "v5.61+ · 插件能力 v.34+",
     "plugin/reference.html": "v5.61+ · 插件能力 v.34+",
     "plugin/native-ui.html": "v5.61+ · 插件能力 v.34+",

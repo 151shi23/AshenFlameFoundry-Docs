@@ -250,6 +250,11 @@ PAGE_SEO = {
         "desc": "插件开发文档（17 页）：manifest 字段与包结构、全量参考、能力桥 API、宿主 JS 运行时、主题与节庆覆盖、页面接管与声明式组件、生命周期与安全审核。",
         "kw": ["插件 开发 文档", "manifest 配置", "插件 API", "AFFPlugin", "主题包 开发"],
     },
+    "plugin/host-bridge.html": {
+        "title": "宿主桥与整页接管 API：hostHome / hostRun",
+        "desc": "插件整页接管宿主页签后怎么取原生数据：hostTab/hostHome/hostAbout/hostApp/hostPlaza/hostRun/hostAi 返回字段、动作号、主题九槽与底栏配置、事件契约与调试 API。",
+        "kw": ["插件 整页接管 API", "hostHome 宿主数据桥", "插件 底栏 主题 API"],
+    },
     "plugin/native-ui.html": {
         "title": "原生界面改写：控件 / 悬浮图 / 底部页签",
         "desc": "插件与主题包改原生界面的完整手册：往底部导航加页签、按 tag/文字/id 定位任意控件改样式、任意坐标悬浮贴图、按标题替换功能图标。",

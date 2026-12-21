@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宿主桥与整页接管 API：hostHome / hostRun · AshenFlame Foundry 文档</title>
+<meta name="description" content="插件整页接管宿主页签后怎么取原生数据：hostTab/hostHome/hostAbout/hostApp/hostPlaza/hostRun/hostAi 返回字段、动作号、主题九槽与底栏配置、事件契约与调试 API。">
+<link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/host-bridge.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AshenFlame Foundry 文档">
+<meta property="og:title" content="宿主桥与整页接管 API：hostHome / hostRun">
+<meta property="og:description" content="插件整页接管宿主页签后怎么取原生数据：hostTab/hostHome/hostAbout/hostApp/hostPlaza/hostRun/hostAi 返回字段、动作号、主题九槽与底栏配置、事件契约与调试 API。">
+<meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/host-bridge.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<meta name="msvalidate.01" content="213AA91B19479FCCCD53052372A404ED">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css?v=366e18f8">
+<link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "宿主桥与整页接管 API", "description": "插件整页接管宿主页签后怎么取原生数据：hostTab/hostHome/hostAbout/hostApp/hostPlaza/hostRun/hostAi 全量返回字段、动作号、主题九槽与底栏配置、事件契约与调试 API。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/host-bridge.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "网页与能力", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-web"}, {"@type": "ListItem", "position": 5, "name": "宿主桥与整页接管 API", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/host-bridge.html"}]}, "keywords": ["插件 整页接管 API", "hostHome 宿主数据桥", "插件 底栏 主题 API"]}</script>
+</head>
+<body>
+<a class="skip" href="#content">跳到正文</a>
+<div class="read-progress" aria-hidden="true"><span data-read-progress></span></div>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="../index.html">
+    <img class="brand-logo" src="../assets/logo.png" alt="AshenFlame Foundry" width="26" height="26">
+    <span class="brand-name">AshenFlame Foundry</span>
+    <span class="brand-name-short">烬火文档</span>
+    <span class="brand-sub">文档</span>
+  </a>
+  <nav class="topnav" aria-label="主导航"><a class="topnav-link" href="../base/index.html">基础</a><a class="topnav-link is-active" href="../dev/index.html">开发</a><a class="topnav-link" href="../contribute/index.html">贡献</a></nav>
+  <a class="to-site" href="https://151shi23.github.io/ACE-.github.io/" target="_blank" rel="noopener" title="打开 AFF 官网">官网<span aria-hidden="true">↗</span></a>
+  <div class="topbar-spacer"></div>
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+    <input type="search" placeholder="搜索文档" aria-label="搜索文档" data-search autocomplete="off" spellcheck="false">
+    <kbd class="search-kbd" aria-hidden="true">/</kbd>
+    <div class="search-panel" data-search-panel hidden></div>
+  </div>
+  <button class="icon-btn search-toggle" type="button" data-search-toggle aria-label="搜索文档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
+  <a class="icon-btn" href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.35.95.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="切换深浅色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+</header>
+<div class="ticker" aria-label="开发与致谢名单">
+  <div class="ticker-track"><span class="ticker-item">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span><span class="ticker-item" aria-hidden="true">开发人员：151shi123（123）　贡献人员：WINDQI2380570091　ZERO寂零　赤犹　特别感谢：犟去　天雨</span></div>
+</div>
+
+
+<div class="backdrop" data-nav-toggle></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="文档目录">
+    <nav class="nav" aria-label="文档导航">
+<div class="nav-tools"><button type="button" class="nav-tool" data-nav-expand>展开全部</button><button type="button" class="nav-tool" data-nav-collapse>只看当前</button></div>
+<details class="nav-sec" data-nav-key="sec:base">
+<summary class="nav-sec-sum"><a class="nav-sec-link" href="../base/index.html">基础</a><span class="nav-count">4 组</span></summary>
+<div class="nav-body nav-sec-body">
+<details class="nav-group" data-nav-key="grp:base/start"><summary><span class="sg-title">教程</span><span class="nav-count">21 篇</span></summary>
+<div class="nav-body nav-group-body">
+<details class="nav-subgroup" data-nav-key="sub:base/start/start-guide">
+<summary class="nav-sub">入门</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf" href="../start/what-is.html">这是什么</a>
+<a class="nav-link nav-leaf" href="../start/quickstart.html">5 分钟上手</a>
+<a class="nav-link nav-leaf" href="../start/install.html">安装、更新与卸载</a>
+<a class="nav-link nav-leaf" href="../start/ui.html">界面与导航</a>
+<a class="nav-link nav-leaf" href="../start/probe.html">识别当前功能并看教程</a>
+<a class="nav-link nav-leaf" href="../start/probe-result.html">识别结果 · 对应教程</a>
+</div></details>
+<details class="nav-subgroup" data-nav-key="sub:base/start/start-setup">
+<summary class="nav-sub">配置</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf" href="../start/permissions.html">权限、Shizuku 与兼容性</a>
+<a class="nav-link nav-leaf" href="../start/storage.html">数据与文件位置</a>
+<a class="nav-link nav-leaf" href="../start/t-find-save.html">存档目录怎么选</a>
+</div></details>
+<details class="nav-subgroup" data-nav-key="sub:base/start/start-core-save">
+<summary class="nav-sub">核心教程 · 存档变模型</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf" href="../start/flow-model.html">存档转模型（Java 版）</a>
+<a class="nav-link nav-leaf" href="../start/flow-convert.html">基岩版：转 Java 再导出</a>
+<a class="nav-link nav-leaf" href="../start/flow-netease.html">网易版：解密后导出</a>
+<a class="nav-link nav-leaf" href="../start/t-import-3d.html">导出之后：预览与使用模型</a>
+</div></details>
+<details class="nav-subgroup" data-nav-key="sub:base/start/start-core-model">
+<summary class="nav-sub">核心教程 · 模型与素材</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf" href="../start/t-pack.html">材质包互转与自定义材质</a>
+<a class="nav-link nav-leaf" href="../start/t-png2model.html">图片转模型：像素画变 3D</a>
+<a class="nav-link nav-leaf" href="../start/t-prisma.html">Prisma3D 动画：适配与导入</a>
+</div></details>
+<details class="nav-subgroup" data-nav-key="sub:base/start/start-core-more">
+<summary class="nav-sub">核心教程 · 资源与渲染</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf" href="../start/t-plaza.html">资源广场：找资源到用上</a>
+<a class="nav-link nav-leaf" href="../start/t-blender.html">Blender 渲染入门</a>
+</div></details>
+<details class="nav-subgroup" data-nav-key="sub:base/start/start-trouble">
+<summary class="nav-sub">常见麻烦</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf" href="../start/t-slow-download.html">下载慢与 GitHub 访问不了</a>
+</div></details>
+<details class="nav-subgroup" data-nav-key="sub:base/start/start-help">
+<summary class="nav-sub">词典与问答</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf" href="../start/glossary.html">术语表</a>
+<a class="nav-link nav-leaf" href="../start/faq.html">常见问题</a>
+</div></details>
+</div></details>
+<details class="nav-group" data-nav-key="grp:base/errors"><summary><span class="sg-title">故障排查</span><span class="nav-count">9 组</span></summary>
+<div class="nav-body nav-group-body">
+<details class="nav-subgroup" data-nav-key="sub:base/errors/startup">
+<summary class="nav-sub">启动与权限</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf" href="../errors/install.html">安装与启动</a>
+<a class="nav-link nav-leaf" href="../errors/permission.html">权限与 Shizuku</a>
+</div></details>
+<details class="nav-subgroup" data-nav-key="sub:base/errors/save">
+<summary class="nav-sub">存档与导出</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf" href="../errors/save-load.html">存档识别与加载</a>
+<a class="nav-link nav-leaf" href="../errors/export-obj.html">导出 OBJ 与模型</a>
+<a class="nav-link nav-leaf" href="../errors/save-convert.html">存档转换（基岩 ⇄ Java）</a>
+</div></details>
+<details class="nav-subgroup" data-nav-key="sub:base/errors/media">
+<summary class="nav-sub">文件与媒体</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf" href="../errors/storage.html">文件与存储</a>
+<a class="nav-link nav-leaf" href="../errors/network.html">网络与在线功能</a>
+<a class="nav-link nav-leaf" href="../errors/media.html">音频、视频与渲染</a>
+</div></details>
+<details class="nav-subgroup" data-nav-key="sub:base/errors/feedback">
+<summary class="nav-sub">反馈</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf" href="../errors/logs.html">日志与问题回报</a>
+</div></details>
+</div></details>
+<details class="nav-group" data-nav-key="grp:base/local"><summary><span class="sg-title">功能手册</span><span class="nav-count">50 项</span></summary>
+<div class="nav-body nav-group-body">
+<details class="nav-subgroup" data-nav-key="sub:base/local/world">
+<summary class="nav-sub">存档与世界</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-sub-link" href="../local/world/index.html">概览</a>
+<details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/world/import">
+<summary class="nav-sub nav-sub2">存档导入与转换</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf nav-leaf2" href="../local/world/save-to-model.html">存档转模型</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/world/bedrock-to-java.html">存档格式转换</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/world/netease-decrypt.html">网易存档解密</a>
+</div></details>
+<details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/world/map">
+<summary class="nav-sub nav-sub2">地图与生成</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf nav-leaf2" href="../local/world/real-world.html">真实世界生成</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/world/seed-map.html">离线种子地图</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/world/pixelmap.html">像素地图存档</a>
+</div></details>
+<details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/world/engineer">
+<summary class="nav-sub nav-sub2">工程与修复</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf nav-leaf2" href="../local/world/p3d-tools.html">P3D 工程工具</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/world/file-repair.html">文件修复</a>
+</div></details>
+</div></details>
+<details class="nav-subgroup" data-nav-key="sub:base/local/model">
+<summary class="nav-sub">模型与 3D 创作</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-sub-link" href="../local/model/index.html">概览</a>
+<details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/model/preview">
+<summary class="nav-sub nav-sub2">预览与陈列</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf nav-leaf2" href="../local/model/3d-preview.html">3D 预览</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/model/ar-place.html">AR 实景摆放</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/model/blueprint.html">蓝图中心</a>
+</div></details>
+<details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/model/build">
+<summary class="nav-sub nav-sub2">建模与转换</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf nav-leaf2" href="../local/model/png-to-model.html">图片转模型</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/model/bb-to-obj.html">bb 模型转 OBJ</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/model/skin-studio.html">角色皮肤工作室</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/model/universal-extract.html">通用资源提取</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/model/ysm-decrypt.html">YSM 解密</a>
+</div></details>
+<details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/model/anim">
+<summary class="nav-sub nav-sub2">动画与渲染</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf nav-leaf2" href="../local/model/mocap.html">动作捕捉</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/model/ai-animation.html">AI 动画助手</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/model/mineimator.html">Mine-imator 动画</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/model/blender-render.html">Blender 渲染</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/model/snowstorm.html">粒子编辑器</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/model/blockbench.html">Blockbench</a>
+</div></details>
+</div></details>
+<details class="nav-subgroup" data-nav-key="sub:base/local/media">
+<summary class="nav-sub">素材、转换与影音</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-sub-link" href="../local/media/index.html">概览</a>
+<details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/media/convert">
+<summary class="nav-sub nav-sub2">格式与材质包</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf nav-leaf2" href="../local/media/format-convert.html">格式转换</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/media/bedrock-pack-to-java.html">基岩材质包转 Java</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/media/java-pack-to-bedrock.html">Java 材质包转基岩</a>
+</div></details>
+<details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/media/visual">
+<summary class="nav-sub nav-sub2">图像与视频</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf nav-leaf2" href="../local/media/gif-workbench.html">GIF 工具</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/media/brand-scrub.html">剪辑标识清除</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/media/opencut.html">视频剪辑</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/media/landscape-enhance.html">风景增强</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/media/photocraft.html">PhotoCraft 修图</a>
+</div></details>
+<details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/media/audio">
+<summary class="nav-sub nav-sub2">音频播放</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf nav-leaf2" href="../local/media/music-player.html">音乐播放器</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/media/local-player.html">本地播放器</a>
+</div></details>
+<details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/media/text">
+<summary class="nav-sub nav-sub2">文本与代码</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf nav-leaf2" href="../local/media/phrase-toolbox.html">串词工具箱</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/media/color-code.html">颜色代码</a>
+</div></details>
+</div></details>
+<details class="nav-subgroup" data-nav-key="sub:base/local/play">
+<summary class="nav-sub">资源、社区与娱乐</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-sub-link" href="../local/play/index.html">概览</a>
+<details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/play/official">
+<summary class="nav-sub nav-sub2">官方资源与商店</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf nav-leaf2" href="../local/play/plaza.html">资源广场</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/play/komi-store.html">开源商店</a>
+</div></details>
+<details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/play/showcase">
+<summary class="nav-sub nav-sub2">演示与小游戏</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf nav-leaf2" href="../local/play/cloud-train.html">云间列车</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/play/rhine-lab.html">莱茵生命终端</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/play/mini-game.html">寂零快跑</a>
+</div></details>
+</div></details>
+<details class="nav-subgroup" data-nav-key="sub:base/local/system">
+<summary class="nav-sub">系统工具与进阶玩法</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-sub-link" href="../local/system/index.html">概览</a>
+<details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/system/files">
+<summary class="nav-sub nav-sub2">文件与存储</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf nav-leaf2" href="../local/system/vault.html">文件保险箱</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/system/sparse-file.html">稀疏文件制作器</a>
+</div></details>
+<details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/system/diag">
+<summary class="nav-sub nav-sub2">诊断与守护</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf nav-leaf2" href="../local/system/log-diagnosis.html">日志诊断</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/system/security-guard.html">安全守护</a>
+</div></details>
+<details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/system/power">
+<summary class="nav-sub nav-sub2">启动器与玩机</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf nav-leaf2" href="../local/system/magicloader.html">基岩版启动器</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/system/astrbot.html">AstrBot 机器人</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/system/gjgjx.html">搞机工具箱</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/system/prism.html">棱镜玩机</a>
+</div></details>
+</div></details>
+<details class="nav-subgroup" data-nav-key="sub:base/local/about">
+<summary class="nav-sub">统一功能（关于页）</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-sub-link" href="../local/about/index.html">概览</a>
+<details class="nav-subgroup nav-subgroup2" data-nav-key="sub2:base/local/about/unified">
+<summary class="nav-sub nav-sub2">统一层功能</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf nav-leaf2" href="../local/about/job-center.html">任务中心</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/about/inbox.html">消息中心</a>
+<a class="nav-link nav-leaf nav-leaf2" href="../local/about/storage-center.html">存储中心</a>
+</div></details>
+</div></details>
+</div></details>
+<details class="nav-group" data-nav-key="grp:base/online"><summary><span class="sg-title">在线工具</span><span class="nav-count">11 站</span></summary>
+<div class="nav-body nav-group-body">
+<details class="nav-subgroup" data-nav-key="sub:base/online/make">
+<summary class="nav-sub">创作与素材</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf" href="../online/w_skin.html">皮肤 / 头像<span class="nav-count">19</span></a>
+<a class="nav-link nav-leaf" href="../online/w_model.html">模型 / 粒子 / 3D<span class="nav-count">7</span></a>
+<a class="nav-link nav-leaf" href="../online/w_tex.html">材质 / 资源包<span class="nav-count">14</span></a>
+<a class="nav-link nav-leaf" href="../online/w_art.html">像素 / 美术<span class="nav-count">8</span></a>
+<a class="nav-link nav-leaf" href="../online/w_music.html">音乐 / 音符盒<span class="nav-count">4</span></a>
+</div></details>
+<details class="nav-subgroup" data-nav-key="sub:base/online/query">
+<summary class="nav-sub">查询与工具箱</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf" href="../online/w_sinc.html">Sincerity 工具箱<span class="nav-count">16</span></a>
+<a class="nav-link nav-leaf" href="../online/w_build.html">建筑 / 规划<span class="nav-count">9</span></a>
+<a class="nav-link nav-leaf" href="../online/w_cmd.html">命令 / 数据<span class="nav-count">21</span></a>
+<a class="nav-link nav-leaf" href="../online/w_serv.html">服务器 / 实用<span class="nav-count">18</span></a>
+</div></details>
+<details class="nav-subgroup" data-nav-key="sub:base/online/community">
+<summary class="nav-sub">素材与社区</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf" href="../online/w_stock.html">视频 / 图片素材<span class="nav-count">8</span></a>
+<a class="nav-link nav-leaf" href="../online/w_comm.html">社区 / 下载<span class="nav-count">8</span></a>
+</div></details>
+</div></details>
+</div></details>
+<details class="nav-sec has-active" data-nav-key="sec:dev" open>
+<summary class="nav-sec-sum"><a class="nav-sec-link" href="../dev/index.html">开发</a><span class="nav-count">4 组</span></summary>
+<div class="nav-body nav-sec-body">
+<details class="nav-group" data-nav-key="grp:dev/collect"><summary><span class="sg-title">资源与收录</span></summary>
+<div class="nav-body nav-group-body">
+<details class="nav-subgroup" data-nav-key="sub:dev/collect/collect">
+<summary class="nav-sub">投稿与收录</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf" href="../advanced/publish-resource.html">上架资源与推荐收录</a>
+<a class="nav-link nav-leaf" href="../advanced/resource-schema.html">资源条目与协议字段</a>
+</div></details>
+</div></details>
+<details class="nav-group" data-nav-key="grp:dev/release"><summary><span class="sg-title">发版</span></summary>
+<div class="nav-body nav-group-body">
+<details class="nav-subgroup" data-nav-key="sub:dev/release/release-all">
+<summary class="nav-sub">构建、签名与发布</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf" href="../advanced/release.html">构建、签名与发布</a>
+</div></details>
+</div></details>
+<details class="nav-group" data-nav-key="grp:dev/devdev"><summary><span class="sg-title">二次开发</span></summary>
+<div class="nav-body nav-group-body">
+<details class="nav-subgroup" data-nav-key="sub:dev/devdev/dev-ui">
+<summary class="nav-sub">界面与入口</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf" href="../advanced/ui-theme.html">界面主题令牌与新增本地功能</a>
+<a class="nav-link nav-leaf" href="../advanced/jobcenter-dev.html">接入任务中心与统一层 Kit</a>
+</div></details>
+</div></details>
+<details class="nav-group has-active" data-nav-key="grp:dev/plugin" open><summary><span class="sg-title">插件开发</span></summary>
+<div class="nav-body nav-group-body">
+<details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-start">
+<summary class="nav-sub">开始</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf" href="../plugin/overview.html">插件机制概览</a>
+<a class="nav-link nav-leaf" href="../plugin/quickstart.html">5 分钟做一个插件</a>
+<a class="nav-link nav-leaf" href="../plugin/reference.html">全量参考：参数 · API · 事件</a>
+</div></details>
+<details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-pkg">
+<summary class="nav-sub">清单与打包</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf" href="../plugin/manifest.html">插件清单、目录与打包发布</a>
+</div></details>
+<details class="nav-subgroup has-active" data-nav-key="sub:dev/plugin/plugin-web" open>
+<summary class="nav-sub">网页与能力</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf" href="../plugin/api.html">插件 API 参考</a>
+<a class="nav-link nav-leaf is-active" href="../plugin/host-bridge.html">宿主桥与整页接管 API</a>
+<a class="nav-link nav-leaf" href="../plugin/host-script.html">宿主 JS 运行时（AFF）</a>
+<a class="nav-link nav-leaf" href="../plugin/theme.html">主题包规范（全局 + 自绘背景）</a>
+<a class="nav-link nav-leaf" href="../plugin/content.html">内容包与插件数据</a>
+<a class="nav-link nav-leaf" href="../plugin/inject.html">页面注入指南</a>
+<a class="nav-link nav-leaf" href="../plugin/links.html">通用协议联动（网页 ↔ App）</a>
+</div></details>
+<details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-native">
+<summary class="nav-sub">界面与原生</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf" href="../plugin/native-ui.html">原生界面改写与页签</a>
+<a class="nav-link nav-leaf" href="../plugin/native.html">原生插件开发指南</a>
+<a class="nav-link nav-leaf" href="../plugin/bluefish.html">实战：蓝色大肥鱼全解</a>
+</div></details>
+<details class="nav-subgroup" data-nav-key="sub:dev/plugin/plugin-ship">
+<summary class="nav-sub">生命周期与排错</summary>
+<div class="nav-body nav-subgroup-body">
+<a class="nav-link nav-leaf" href="../plugin/lifecycle.html">生命周期与权限</a>
+<a class="nav-link nav-leaf" href="../plugin/review.html">安全与审核规范</a>
+<a class="nav-link nav-leaf" href="../plugin/troubleshoot.html">报错与排查 + FAQ</a>
+</div></details>
+</div></details>
+</div></details>
+<details class="nav-sec" data-nav-key="sec:contribute">
+<summary class="nav-sec-sum"><a class="nav-sec-link" href="../contribute/index.html">贡献</a><span class="nav-count">2 组</span></summary>
+<div class="nav-body nav-sec-body">
+<details class="nav-group" data-nav-key="grp:contribute/doc"><summary><span class="sg-title">文档贡献</span></summary>
+<div class="nav-body nav-group-body">
+<a class="nav-link" href="../contribute/guide.html">贡献指南与写作规范</a>
+</div></details>
+<details class="nav-group" data-nav-key="grp:contribute/project"><summary><span class="sg-title">关于项目</span></summary>
+<div class="nav-body nav-group-body">
+<a class="nav-link" href="../contribute/credits.html">署名、许可与联系反馈</a>
+</div></details>
+</div></details>
+</nav>
+    <div class="side-cta">
+      <div class="side-cta-title">参与改进</div>
+      <a href="../contribute/guide.html">贡献指南</a>
+      <a href="../contribute/credits.html#contact">联系与反馈</a>
+      <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener">修改此界面</a>
+      <a href="https://151shi23.github.io/ACE-.github.io/" target="_blank" rel="noopener">官网首页 ↗</a>
+      <a href="https://github.com/151shi23/AshenFlameFoundry-Docs" target="_blank" rel="noopener">GitHub 仓库</a>
+    </div>
+  </aside>
+  <div class="content-col">
+    <main class="content" id="content">
+<nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-web">网页与能力</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">宿主桥与整页接管 API</span></nav>
+<article class="doc">
+<h1>宿主桥与整页接管 API</h1>
+<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.64+</b></span></div>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#tab">页签身份 hostTab()</a><a href="#fullbleed">整页接管 fullBleed</a><a href="#bridge">宿主数据桥</a><a href="#run">hostRun 动作号</a><a href="#theme">样式 / 底栏 / 文案 API</a><a href="#debug">调试 API</a><a href="#events">事件与生命周期</a><a href="#example">完整示例：一份 HTML 服务三个页签</a><a href="#limits">边界与排错</a></div></details>
+<p class="lead">从 <b>5.64</b> 起，插件可以用 <code>contributes.tabs[]</code> 的 <code>fullBleed</code> 把内置页签整个换成自己的网页，并通过 <code>window.AFFPlugin</code> 读宿主数据、把操作交回宿主。本文只讲这批新增能力；文件、网络、存储等通用方法仍见 <a href="api.html">插件 API 参考</a>。</p>
+<div class="plain-talk"><span class="pt-k">说人话</span><p>把整个内置页签换成自己的网页之后，怎么拿到宿主原本的数据、把点击交回宿主放行、跟随深浅色与主题包 —— 这一页把新增的桥方法和声明字段一次讲清。</p></div>
+<div class="callout"><b>先决条件</b>：这些方法与字段属于宿主 5.64+ 的插件系统；旧版本上调用会返回 <code>{"ok":false,"code":"NO_HOST"}</code> 或 <code>METHOD_NOT_FOUND</code>。请在清单的 <code>minAppVersion</code> 里写明最低版本。</div>
+
+<h2 id="tab">页签身份 hostTab()</h2>
+<p>一个页面模板服务多个页签时（例如「全部 / 免费 / 白名单功能」共用一份 HTML），用 <code>hostTab()</code> 判断当前是哪一个，不要只靠 URL 参数。</p>
+<pre><code>var t = JSON.parse(window.AFFPlugin.hostTab());
+// { ok:true, tab:0..4, title:"全部" }
+// 普通插件页（PluginHostActivity 打开）返回 tab:-1
+var activeTab = Math.max(0, Math.min(2, t.tab));</code></pre>
+<ul>
+  <li><code>tab</code> 是被顶替的<b>内置页签索引</b>：<code>0</code> 全部、<code>1</code> 免费、<code>2</code> 白名单功能、<code>3</code> 关于、<code>4</code> 资源。</li>
+  <li><code>title</code> 是清单里这条页签的显示名。</li>
+  <li>WebView 被复用、URL 没重新加载时，<code>?tab=</code> 会滞后；<code>hostTab()</code> 始终是当前值，优先用它。</li>
+</ul>
+
+<h2 id="fullbleed">整页接管 fullBleed</h2>
+<p>在 <code>contributes.tabs[]</code> 里写 <code>"fullBleed": true</code>（或等价的 <code>"chrome": "none"</code>），宿主就不再画自己的「页签名 + 插件来源」标题条，WebView 铺满内容区，页面从头到尾都是你的。</p>
+<pre><code>{
+  "id": "com.example.weui.theme",
+  "version": "1.0.0",
+  "minAppVersion": 564,
+  "contributes": {
+    "tabs": [
+      { "title": "全部",         "page": "pages/home.html", "replace": "all",       "fullBleed": true },
+      { "title": "免费",         "page": "pages/home.html", "replace": "free",      "fullBleed": true },
+      { "title": "白名单功能",   "page": "pages/home.html", "replace": "whitelist", "fullBleed": true },
+      { "title": "关于",         "page": "pages/about.html", "replace": "about",    "fullBleed": true },
+      { "title": "资源",         "page": "pages/plaza.html", "replace": "plaza",    "fullBleed": true }
+    ]
+  }
+}</code></pre>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>字段</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>fullBleed</code></td><td><code>true</code> 或 <code>chrome:"none"</code>：去掉宿主标题条，页面整页接管；缺省为 <code>false</code>（插件页签外面仍有一行宿主标题）。</td></tr>
+<tr><td><code>replace</code></td><td>顶替内置页签：<code>all / free / whitelist / about / plaza</code>。被顶替的内置页签隐藏，点击原内置入口（含「关于」动作）会落到插件页。</td></tr>
+<tr><td><code>hidden</code> / <code>order</code></td><td>隐藏某个页签或调整顺序；与主题 JSON 的 <code>navHidden / navOrder</code> 共同组成底栏计划。</td></tr>
+<tr><td>数量</td><td><code>contributes.tabs[]</code> 最多 <b>8</b> 条（早期版本是 4 条），超出的忽略。</td></tr>
+</tbody>
+</table></div></div>
+<p>页面加载时宿主会附上 <code>?tab=&lt;内置索引&gt;&amp;title=&lt;页签名&gt;</code>，并在就绪后挂上 <code>window.AFFPlugin</code>、推入 <code>window.__AFF_THEME__</code>。导航栏、分类 tab、空态、按钮等 UI 由插件自己画；宿主只负责数据放行与主题令牌。</p>
+
+<h2 id="bridge">宿主数据桥</h2>
+<p>这批方法都是同步返回 JSON 字符串，统一用 <code>JSON.parse</code> 读。它们需要在宿主的主页界面（<code>MwUiHost</code>）上调用；普通插件页里调用返回 <code>NO_HOST</code>。</p>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>方法</th><th>返回</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td><code>hostTab()</code></td><td><code>{ok,tab,title}</code></td><td>当前页签身份，见上文。</td></tr>
+<tr><td><code>hostHome(tab, category)</code></td><td><code>{ok,tab:{…},blocks:[…],labels:{…},ai,…}</code></td><td>首页三档（全部/免费/白名单）的元信息、分组与cells，已按云控过滤；<code>tab</code> 仅 0/1/2，<code>category</code> 为分类下标（越界自动钳到 0）。</td></tr>
+<tr><td><code>hostAbout()</code></td><td><code>{ok,meta:{…},sections:[…],blocks:[…]}</code></td><td>关于页身份卡文案、四大分区和全部分组；每块带 <code>section</code> 0..3。</td></tr>
+<tr><td><code>hostApp()</code></td><td><code>{ok,name,version,versionCode,dark,accent}</code></td><td>应用显示名 / 版本 / 深浅色 / 主色，用于身份卡。</td></tr>
+<tr><td><code>hostPlaza()</code></td><td><code>{ok,enabled,submitUrl,count,featuredTitle,featured:[…]}</code></td><td>资源广场摘要（缓存优先），精选最多 6 条。</td></tr>
+<tr><td><code>hostRun(action, key, url)</code></td><td><code>{ok}</code> 或错误码</td><td>把点击原样交回宿主放行，见下文动作号。</td></tr>
+<tr><td><code>hostAi(text)</code></td><td><code>{ok}</code> 或 <code>AI_LOCKED</code></td><td>打开全局 AI 浮层并预填文字；受 <code>AiAccess</code> 控制。</td></tr>
+</tbody>
+</table></div></div>
+
+<h3 id="host-home">hostHome(tab, category) 的返回</h3>
+<pre><code>var d = JSON.parse(window.AFFPlugin.hostHome(tab, 0));
+// d.tab    = { title, heroTitle, hint, stats, searchHint, categories:[…] }
+// d.labels = { allTools, searchResults, clear, empty, emptySearch, askAi, search }
+// d.blocks = [{ title, subtitle, trailing, grid, expandable, cells:[…] }]
+// d.ai / d.aiSearch / d.aiCard / d.update = 布尔开关
+// 失败：{ ok:false, code:"BAD_TAB"|"NO_HOST" }</code></pre>
+<p><code>labels</code> 里的文案已经过主题 <code>strings</code> 规则改写，页面直接显示即可，不要自己写死「全部工具」「搜索结果」等文字。<code>emptySearch</code> 含 <code>%s</code> 占位，替换为查询词。</p>
+
+<h3 id="cell">cell 字段表</h3>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>字段</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td><code>title / sub</code></td><td>主标题 / 副标题；<code>paragraph</code> 是长段落文案。</td></tr>
+<tr><td><code>badge / badgeColor</code></td><td>徽标文字与颜色。颜色是 Android 的 <b>AARRGGBB</b> 字符串（如 <code>#FF07C160</code>），不能直接写进 CSS 的 8 位 hex（会被解析成 RRGGBBAA）。</td></tr>
+<tr><td><code>value / note / noteColor</code></td><td>右侧值、补充说明及其颜色。</td></tr>
+<tr><td><code>actionLabel / primary</code></td><td>行内按钮文案 / 是否主按钮。</td></tr>
+<tr><td><code>action / key / url</code></td><td>交给 <code>hostRun</code> 的三个参数；<code>key</code> 是 HomeIndex 条目键。</td></tr>
+<tr><td><code>icon / tint / row</code></td><td>图标文件路径、着色；<code>row:true</code> 表示这一行原本带图标。</td></tr>
+<tr><td><code>index</code></td><td>在宿主列表中的序号。</td></tr>
+</tbody>
+</table></div></div>
+
+<h3 id="host-about">hostAbout() 与 hostPlaza()</h3>
+<pre><code>var a = JSON.parse(window.AFFPlugin.hostAbout());
+// a.meta = { title, hint, stats }
+// a.sections = ["概览","社区","诊断","鸣谢"]（已应用文案规则）
+// a.blocks = [{ title, section:0..3, expandable, cells:[…] }]
+
+var p = JSON.parse(window.AFFPlugin.hostPlaza());
+// p.featured = [{ id,title,summary,author,cover,typeLabel,sizeText }, …]（≤6）
+// p.submitUrl 非空时可放「投稿」入口，点击用 openUrl(p.submitUrl)</code></pre>
+
+<h2 id="run">hostRun 动作号</h2>
+<p>动作号来自宿主 <code>MwUiHost</code>，页面只传数字，不要自行实现跳转。除 <code>1</code> 需要 <code>key</code> 外，其余动作把 <code>url</code> 原样透传。</p>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>值</th><th>动作</th><th>参数</th></tr></thead>
+<tbody>
+<tr><td><code>1</code></td><td>打开条目（走宿主原有放行次序）</td><td><code>key</code> 必填，找不到返回 <code>NOT_FOUND</code></td></tr>
+<tr><td><code>2</code></td><td>立即刷新云端配置</td><td>无</td></tr>
+<tr><td><code>3</code></td><td>统一登录入口</td><td>无</td></tr>
+<tr><td><code>8</code></td><td>打开 cell 自带 URL</td><td><code>url</code></td></tr>
+<tr><td><code>9</code></td><td>跳到「关于」页签</td><td>无</td></tr>
+<tr><td><code>11 / 12</code></td><td>AI 浮层开合 / 长按功能卡「问 AI」</td><td><code>url=1|0</code> / <code>url=功能标题</code></td></tr>
+<tr><td><code>25</code></td><td>顶部「更新」按钮（原版更新页）</td><td>无</td></tr>
+</tbody>
+</table></div></div>
+<pre><code>function openCell(c) {
+  var r = window.AFFPlugin.hostRun(c.action, c.key || '', c.url || '');
+  var o = JSON.parse(r);
+  if (!o.ok) console.warn('宿主未放行：', o.code);
+}
+// 问 AI（宿主全局浮层，插件页也能显示）
+window.AFFPlugin.hostAi('帮我从这些功能里挑一个');</code></pre>
+
+<h2 id="theme">样式 / 底栏 / 文案 API</h2>
+<p>主题包和插件都可以通过清单的 <code>contributes.styles</code> 与主题 JSON 的 <code>styles</code> 控制原生组件；主题优先级更高。合并结果由 <code>PluginUi.styles()</code> 缓存，停用插件或云控关闭后立即失效。</p>
+
+<h3 id="slots">九个样式槽位</h3>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>槽位</th><th>可写字段</th></tr></thead>
+<tbody>
+<tr><td><code>home.card</code></td><td>radius, fill, alpha, border, gap, rowHeight, showArrow, showSub, showDividers, titleAlign, iconSide, remove, add, replace</td></tr>
+<tr><td><code>home.topbar</code></td><td>height, titleSize, align, actions, remove, add, replace.title</td></tr>
+<tr><td><code>home.search</code></td><td>height, style, hint, showIcon, remove</td></tr>
+<tr><td><code>nav.bar</code></td><td>height, iconSize, labelSize, labels（另有 style / fullWidth / bg / hairline，见下）</td></tr>
+<tr><td><code>dialog</code></td><td>radius, bg, alpha, width</td></tr>
+<tr><td><code>button</code></td><td>height, radius, textSize, remove</td></tr>
+<tr><td><code>sectionBar</code></td><td>style, remove, add</td></tr>
+<tr><td><code>empty</code></td><td>title, remove</td></tr>
+<tr><td><code>badge</code></td><td>scale</td></tr>
+</tbody>
+</table></div></div>
+<p>每个槽位还支持受控子键：<code>remove:true</code> 隐藏该组件、<code>replace:{…}</code> 换标题文案、<code>add:[{text:"徽标"}]</code> 追加文本徽标（最多 3 个）。字段清单以 <code>uiSchema()</code> 返回为准，避免文档与代码脱节。</p>
+
+<h3 id="nav">nav.bar 底栏</h3>
+<pre><code>"styles": {
+  "nav.bar": {
+    "style": "flat",          // flat | wechat
+    "fullWidth": true,
+    "bg": "#F7F7F7",          // 浅色 --weui-BG-1；深色写 "#1E1E1E"
+    "hairline": true,
+    "height": 56,
+    "iconSize": 24,
+    "labelSize": 10
+  }
+}</code></pre>
+<ul>
+  <li><code>flat</code>：贴底纯色 + 0.5dp 发丝线，不画胶囊/滑块，也不抓帧模糊；<code>wechat</code> 保留通栏效果。</li>
+  <li>底栏页签的身份由 <code>PluginNav</code> 决定：<code>navHidden / navOrder / navTitles / navIcons</code>，可写在主题顶层或 <code>nav</code> 子对象；<b>只有 <code>nav</code> 子对象里的 <code>icons</code> 会被当成 navIcons 读</b>。</li>
+  <li>token 用内置索引 <code>all / free / whitelist / about / plaza</code>，也可以是插件页签名或 <code>插件id:标题</code>。</li>
+</ul>
+
+<h3 id="strings">strings 文案规则</h3>
+<p>主题 JSON 的 <code>strings</code>（顶层及 light/dark）或插件的 <code>contributes.strings</code> 可以改写原生文案；<code>hostHome()/hostAbout()</code> 返回的文案已经过这一层，页面不要再写死。</p>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>字段</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>find</code> / <code>replace</code></td><td>要匹配的原文 / 新文案。</td></tr>
+<tr><td><code>match</code></td><td><code>exact</code>（默认）、<code>contains</code>、<code>regex</code>。</td></tr>
+<tr><td><code>page</code></td><td>限定生效页面：<code>MainActivity</code> / 别名 / <code>*</code>。</td></tr>
+<tr><td>占位符</td><td><code>{0}</code>=原文，<code>{1..9}</code>=正则捕获组，<code>{key}</code>=命名键。</td></tr>
+</tbody>
+</table></div></div>
+<p>取第一条命中的规则，后续命中的只记为 <code>shadowed</code>，不会叠加。用 <code>uiDebug()</code> 查看命中报告。</p>
+
+<h2 id="debug">调试 API</h2>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>方法</th><th>返回要点</th></tr></thead>
+<tbody>
+<tr><td><code>uiSchema()</code></td><td><code>{ok,styleSlots:[9个],slotFields:{…},nav:{keys,fields},strings:{match,placeholders,fields},systemOn}</code>：能力表，写插件时先读它，别猜字段名。</td></tr>
+<tr><td><code>uiDebug()</code></td><td><code>{ok,systemOn,styles:{…},strings:{…},stringRuleCount}</code>：当前生效快照与文案规则命中报告。</td></tr>
+<tr><td><code>themeSchema()</code></td><td><code>{ok,tokens:[…]}</code>：主题令牌表。</td></tr>
+<tr><td><code>themeDebug()</code></td><td><code>{ok,dark,pluginId,file,name,overlay:{token:value}}</code>：当前主题包与每个令牌最终值。</td></tr>
+<tr><td><code>hostState()</code></td><td><code>{ok,alive,foreground,lastActivity,lastAt,fresh}</code>：宿主是否在 foreground、最后停留 Activity。</td></tr>
+</tbody>
+</table></div></div>
+<pre><code>console.log(JSON.parse(window.AFFPlugin.uiSchema()).styleSlots);
+console.log(JSON.parse(window.AFFPlugin.uiDebug()).strings);</code></pre>
+
+<h2 id="events">事件与生命周期</h2>
+<ul>
+  <li><code>window.AFFPlugin</code> 在 <code>onPageFinished</code> 后注入；页面脚本要监听宿主就绪，不要把桥调用写在同步顶层。</li>
+  <li><code>window.__AFF_THEME__ = {dark, accent, …}</code> 由宿主推入；主题/深浅色变化时派发 DOM 事件 <code>affthemechange</code>，<code>event.detail.dark</code> 是最新值。</li>
+  <li>从别的页面回到插件页签时派发 <code>affresume</code>；登录、云控刷新后应在这个事件里重新取数。</li>
+</ul>
+<pre><code>window.addEventListener('affthemechange', function (e) {
+  var dark = e.detail &amp;&amp; typeof e.detail.dark === 'boolean'
+    ? e.detail.dark : !!(window.__AFF_THEME__ &amp;&amp; window.__AFF_THEME__.dark);
+  document.body.setAttribute('data-weui-theme', dark ? 'dark' : 'light');
+});
+window.addEventListener('affresume', function () { location.reload(); });</code></pre>
+
+<h2 id="example">完整示例：一份 HTML 服务三个页签</h2>
+<pre><code>&lt;script&gt;
+(function () {
+  function api(name) { return function () {
+    return JSON.parse(window.AFFPlugin[name].apply(window.AFFPlugin, arguments));
+  }; }
+  var tab = api('hostTab')().tab;
+  var d = api('hostHome')(tab, 0);
+  document.title = d.tab.title || '工具';
+
+  var html = '&lt;div class="weui-cells"&gt;';
+  (d.blocks[0] &amp;&amp; d.blocks[0].cells || []).forEach(function (c) {
+    html += '&lt;a class="weui-cell weui-cell_access" data-key="' + c.key + '"&gt;'
+      + '&lt;div class="weui-cell__bd"&gt;' + c.title + '&lt;/div&gt;'
+      + '&lt;div class="weui-cell__ft"&gt;&lt;/div&gt;&lt;/a&gt;';
+  });
+  html += '&lt;/div&gt;';
+  document.body.innerHTML = html;
+
+  document.body.addEventListener('click', function (ev) {
+    var a = ev.target.closest('[data-key]');
+    if (a) api('hostRun')(1, a.getAttribute('data-key'), '');
+  });
+})();
+&lt;/script&gt;</code></pre>
+
+<h2 id="limits">边界与排错</h2>
+<ul>
+  <li>停用插件、云控下架或 <code>autoDisabled</code> 后页签与主题立即失效；这是宿主硬规则，插件无法绕过。</li>
+  <li>更新闸门与 <code>UpdateGateActivity</code> 的第一入口不属于插件能力；需要更新时用 <code>hostRun(25)</code> 交回原版更新页。</li>
+  <li>只接管界面，不替换功能名称与文案；文案改写走 <code>strings</code>，页面文案优先用 <code>hostHome()/hostAbout()</code> 返回的 <code>labels</code>。</li>
+  <li>桥方法同步执行，不要并发狂调；<code>hostHome/hostAbout/hostPlaza</code> 会切回 UI 线程取数，4 秒拿不到就返回 <code>NO_HOST</code>。</li>
+  <li>徽标色是 AARRGGBB，写 CSS 前拆成 <code>#RRGGBB</code> 或 <code>rgba()</code>；近白色建议直接用 WeUI 官方红。</li>
+  <li>完整错误码见 <a href="reference.html#codes">全量参考 · 错误码</a>；页签声明字段见 <a href="manifest.html">插件清单</a>，原生改写见 <a href="native-ui.html">原生界面改写与页签</a>。</li>
+</ul>
+</article>
+    </main>
+    <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/api.html"><span>上一页</span>插件 API 参考</a><a class="pager-next" href="../plugin/host-script.html"><span>下一页</span>宿主 JS 运行时（AFF）</a></nav>
+    <footer class="page-foot">
+      <div class="foot-meta">开发人员 151shi123（123） · 联系 <a href="mailto:1871915299@qq.com">1871915299@qq.com</a> · <a href="../contribute/credits.html">署名与许可</a></div>
+      <div class="foot-actions">
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/pages.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此页</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/edit/main/assets/style.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>修改此界面</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry-Docs/issues/new?title=%5B%E6%96%87%E6%A1%A3%5D%20%E5%AE%BF%E4%B8%BB%E6%A1%A5%E4%B8%8E%E6%95%B4%E9%A1%B5%E6%8E%A5%E7%AE%A1%20API%EF%BC%9AhostHome%20/%20hostRun&body=%E9%A1%B5%E9%9D%A2%EF%BC%9Ahttps%3A//151shi23.github.io/AshenFlameFoundry-Docs/plugin/host-bridge.html%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A" target="_blank" rel="noopener">问题反馈</a>
+      </div>
+    </footer>
+  </div>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#tab">页签身份 hostTab()</a><a href="#fullbleed">整页接管 fullBleed</a><a href="#bridge">宿主数据桥</a><a href="#run">hostRun 动作号</a><a href="#theme">样式 / 底栏 / 文案 API</a><a href="#debug">调试 API</a><a href="#events">事件与生命周期</a><a href="#example">完整示例：一份 HTML 服务三个页签</a><a href="#limits">边界与排错</a></details>
+</div>
+<div class="read-pct" aria-hidden="true" data-read-pct>已读 <b>0%</b></div>
+<button class="to-top" type="button" aria-label="回到顶部" data-to-top>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>
+</button>
+<script>window.__BASE__ = "../";</script>
+<script src="../assets/app.js?v=cebe3c22" defer></script>
+</body>
+</html>

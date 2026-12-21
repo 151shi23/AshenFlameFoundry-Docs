@@ -359,6 +359,7 @@
 <summary class="nav-sub">网页与能力</summary>
 <div class="nav-body nav-subgroup-body">
 <a class="nav-link nav-leaf" href="../plugin/api.html">插件 API 参考</a>
+<a class="nav-link nav-leaf" href="../plugin/host-bridge.html">宿主桥与整页接管 API</a>
 <a class="nav-link nav-leaf" href="../plugin/host-script.html">宿主 JS 运行时（AFF）</a>
 <a class="nav-link nav-leaf" href="../plugin/theme.html">主题包规范（全局 + 自绘背景）</a>
 <a class="nav-link nav-leaf" href="../plugin/content.html">内容包与插件数据</a>
@@ -408,7 +409,7 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-native">界面与原生</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">原生界面改写与页签</span></nav>
 <article class="doc">
 <h1>原生界面改写与页签</h1>
-<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.61+ · 插件能力 v.34+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-19">2026-12-19</time></span></div>
+<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.61+ · 插件能力 v.34+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-21">2026-12-21</time></span></div>
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#tabs">底部导航页签</a><a href="#page">页面怎么匹配</a><a href="#find">四步定位控件</a><a href="#text">改文字（Compose 页面也生效）</a><a href="#set">能改哪些属性</a><a href="#add">在任意位置插入新控件</a><a href="#image">悬浮图片</a><a href="#icons">替换功能图标</a><a href="#example">完整示例</a><a href="#edit">移除、替换、移动控件</a><a href="#override">整页接管（contributes.pages）</a><a href="#bluefish">完整示例：蓝色大肥鱼</a><a href="#cloud">云控边界</a><a href="#limits">限制</a></div></details>
 <p class="lead">前面几篇讲的是网页层：插件页、CSS/JS 注入。这一篇讲另一半 —— 直接改应用自己的原生界面。两块能力都在 <code>contributes</code> 里声明，不需要写一行 Java。</p>
 
@@ -422,8 +423,9 @@
   <li><code>title</code>：页签文字，必填；空字符串会被忽略。</li>
   <li><code>page</code>：插件目录内的页面，缺省用清单里的 <code>entry</code>。</li>
   <li><code>icon</code>：可以是<b>应用内置 drawable 名</b>（如 <code>ic_nav_all</code>），也可以是 <b>SVG 矢量 / 包内图片 / 外部图片 URL</b>（如 <code>icons/panel.svg</code>、<code>https://…/panel.png</code>、内联 <code>&lt;svg&gt;…&lt;/svg&gt;</code>）。写法与支持范围见 <a href="reference.html#icons">全量参考 · 图标定义</a>；加载失败或没填时退回默认图标。</li>
-  <li>最多 <b>4 个</b>，超出的忽略 —— 底部导航挤成一排按钮就没法用了。</li>
+  <li>最多 <b>8 个</b>，超出的忽略 —— 底部导航挤成一排按钮就没法用了。</li>
   <li>只读<b>已启用</b>插件：停用或云端关闭后页签立刻消失，不会留点不动的空壳。</li>
+  <li>写 <code>"fullBleed": true</code>（或 <code>"chrome":"none"</code>）可去掉宿主标题条、整页接管；写 <code>"replace": "all|free|whitelist|about|plaza"</code> 可顶替内置页签。取数与交回宿主放行见 <a href="host-bridge.html">宿主桥与整页接管 API</a>。</li>
 </ul>
 
 <h2 id="page">页面怎么匹配</h2>
@@ -607,129 +609,7 @@
 ]</code></pre>
 
 <h2 id="bluefish">完整示例：蓝色大肥鱼</h2>
-<p>前面是分项能力。这里给一个<b>能直接导入、整包跑通</b>的界面定制插件 —— 把工具箱改成「蓝色大肥鱼」：换标题、换页签名、换两个功能图标、首页盖一张横幅。整包 5 个文件，不写一行 Java。</p>
-
-<h3>目录结构</h3>
-<pre><code>bluefish/
-├── manifest.json
-├── assets/
-│   └── index.html          # 入口页（必须存在；只做界面定制时放个说明页即可）
-└── images/
-    ├── banner.png          # 首页横幅
-    ├── icon_real.png       # 替换「真实世界生成」的图标
-    └── icon_save.png       # 替换「存档转 3D 模型」的图标</code></pre>
-
-<h3>manifest.json</h3>
-<pre><code>{
-  "id": "com.example.bluefish",
-  "name": "蓝色大肥鱼 · 界面定制",
-  "version": "1.0.0",
-  "entry": "assets/index.html",
-  "description": "把工具箱改成蓝色大肥鱼：换标题、换图标、首页加横幅。",
-  "author": { "name": "示例作者", "homepage": "https://github.com/151shi23/AshenFlameFoundry" },
-  "contributes": {
-    "ui": [
-      { "page": "*", "find": { "text": "工具箱" },
-        "set": { "text": "蓝色大肥鱼" } },
-      { "page": "*", "find": { "text": "全部" },
-        "set": { "text": "大肥鱼", "textColor": "#2F6BFF" } },
-      { "page": "*", "find": { "text": "本地播放器" },
-        "set": { "text": "鲸歌播放器" } },
-      { "page": "*", "find": { "text": "搜功能、站点、分类（如：皮肤 / 存档 / 光影）" },
-        "set": { "text": "搜蓝色大肥鱼的宝贝" } },
-      { "page": "MainActivity",
-        "image": { "src": "images/banner.png", "x": 16, "y": 120, "w": 320, "h": 90, "gravity": "top|start" } }
-    ],
-    "icons": {
-      "真实世界生成": "images/icon_real.png",
-      "存档转 3D 模型": "images/icon_save.png"
-    }
-  }
-}</code></pre>
-
-<h3>每条规则在改什么</h3>
-<div class="table-wrap"><div class="table-wrap"><table>
-<thead><tr><th>规则</th><th>作用页面</th><th>效果</th><th>匹配方式</th></tr></thead>
-<tbody>
-<tr><td><code>工具箱 → 蓝色大肥鱼</code></td><td>全部</td><td>首页大标题</td><td>Compose 页精确匹配，View 页包含匹配</td></tr>
-<tr><td><code>全部 → 大肥鱼</code> + 颜色</td><td>全部</td><td>底部第一个页签名变蓝</td><td>同上；颜色只对 View 页签生效</td></tr>
-<tr><td><code>本地播放器 → 鲸歌播放器</code></td><td>全部</td><td>功能卡标题与页签</td><td>精确匹配原文</td></tr>
-<tr><td><code>搜索占位 → 搜蓝色大肥鱼的宝贝</code></td><td>全部</td><td>首页搜索框占位文字</td><td>必须整句一致，差一个字不生效</td></tr>
-<tr><td><code>image</code> 横幅</td><td>MainActivity</td><td>首页顶部盖一张图，不挡点击</td><td>只盖层，不改布局</td></tr>
-<tr><td><code>icons</code> 两条</td><td>首页列表</td><td>两个功能卡换图标</td><td>键是显示标题，写错不报错、不生效</td></tr>
-</tbody>
-</table></div></div>
-
-<h3>assets/index.html（入口页）</h3>
-<pre><code>&lt;!doctype html&gt;
-&lt;meta charset="utf-8"&gt;
-&lt;title&gt;蓝色大肥鱼&lt;/title&gt;
-&lt;body style="font-family:sans-serif;padding:24px;line-height:1.7"&gt;
-  &lt;h2&gt;蓝色大肥鱼 · 界面定制&lt;/h2&gt;
-  &lt;p&gt;这个插件只改界面，没有自己的页面功能。&lt;br&gt;
-     想关闭定制：到插件中心停用本插件，界面立刻恢复原样。&lt;/p&gt;
-&lt;/body&gt;</code></pre>
-<p>入口页不需要复杂逻辑：宿主只要求 <code>entry</code> 指向的文件存在。它出现在插件中心与首页卡片里，用户点开能看到说明就够了。</p>
-
-<h3>安装与验证</h3>
-<ol class="steps">
-  <li>把 <code>bluefish/</code> 里的内容打包成 zip —— <b>manifest.json 必须在 zip 根目录</b>，不能多套一层 <code>bluefish/</code>。</li>
-  <li>传到手机 → 插件中心 →「导入插件（.zip）」→ 选中这个包。</li>
-  <li><b>重启应用</b>（页签与图标在启动时读取）。</li>
-  <li>看效果：首页大标题变成「蓝色大肥鱼」、底部第一个页签变成「大肥鱼」、首页出现横幅、两个功能卡换了图标。</li>
-  <li>到插件中心停用 → 界面立刻恢复原文；重新启用 → 恢复定制。</li>
-</ol>
-
-<h3>为什么不生效</h3>
-<div class="table-wrap"><div class="table-wrap"><table>
-<thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead>
-<tbody>
-<tr><td>大标题没变，其它改了</td><td><code>find.text</code> 没对上原文（差空格/标点）</td><td>原文是「工具箱」三个字，照抄；Compose 页是精确匹配</td></tr>
-<tr><td>图标没换</td><td><code>icons</code> 的键不是首页显示标题</td><td>用功能卡的完整标题，如「真实世界生成」</td></tr>
-<tr><td>横幅没出现</td><td><code>page</code> 写成了别名或路径</td><td><code>image</code> 的 <code>page</code> 用 Activity 类名 <code>MainActivity</code></td></tr>
-<tr><td>装完没变化</td><td>没重启 / 插件没启用</td><td>重启应用，确认插件中心里是「已启用」</td></tr>
-<tr><td>部分文字恢复原样</td><td>插件被云控停用或下架</td><td>停用即失效是设计行为，不是 bug</td></tr>
-</tbody>
-</table></div></div>
-
-<h3>升级版：加上 JS 运行时（主题计算 + 事件 + 服务）</h3>
-<p>纯声明式只能改字和图标。同一个插件补上 <code>script</code> 后，还能<b>算主题、订阅事件、注册服务</b>：</p>
-<pre><code>{
-  "id": "com.example.bluefish",
-  "name": "蓝色大肥鱼 · 界面定制",
-  "version": "1.1.0",
-  "entry": "assets/index.html",
-  "script": "main.js",
-  "contributes": {
-    "theme": { "file": "theme.json" },
-    "ui": [ ... 同上面的规则 ... ]
-  }
-}</code></pre>
-<pre><code>// theme.json —— 预制字段兜底，script 算出的值会覆盖它们
-{ "accent": "#2F6BFF", "script": "theme.js" }
-
-// theme.js —— 宿主 JS 运行时执行，按深浅色给不同强调色
-AFF.themeTokens = function () {
-  var dark = AFF.theme().dark;
-  return { accent: dark ? '#7AA2FF' : '#2F6BFF', radius: 18 };
-};
-
-// main.js —— 订阅事件 + 注册服务
-AFF.on('app_start', function () { AFF.log('bluefish ready'); });
-
-AFF.registerService('bluefish.greet', function (name) {
-  return 'hello ' + (name || 'world');
-});</code></pre>
-<p>验证：<code>AFF.callService('bluefish.greet','aff')</code> 返回 <code>{"ok":true,"value":"hello aff"}</code>；插件停用后返回 <code>{"ok":false,"code":"DISABLED"}</code>。</p>
-
-<h3>这套做法的边界</h3>
-<ul>
-  <li>声明式规则能改<b>文字、颜色、尺寸、显隐、图标、悬浮图</b>，能在控件旁插入 / 替换 / 移除 / 移动控件，也能整页接管；但<b>不能在原生页面里执行插件自己的脚本</b> —— 需要逻辑就写进插件页、全局 JS 运行时或服务。</li>
-  <li>需要复杂界面就写插件自己的 HTML 页，挂进底部页签（<code>contributes.tabs</code>）。</li>
-  <li>改的是<b>显示</b>，不是功能：用户停用插件，一切回到原样。</li>
-  <li>JS 运行时同样受云控约束：停用 / 下架 / 总开关关闭 → 运行时销毁，主题与服务立即失效。</li>
-</ul>
-
+<p>这个插件的完整拆解（清单、主题令牌、Canvas 自绘背景、宿主脚本、设置项链路与验证清单）单独成篇：<a href="bluefish.html">实战：蓝色大肥鱼全解</a>。本节不再重复整段代码。</p>
 <h2 id="cloud">云控边界</h2>
 <p>这一条不开放，插件改不了：</p>
 <ul>

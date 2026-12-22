@@ -1469,7 +1469,7 @@ PAGES['start/t-slow-download.html'] = {
 <p>更新弹窗里的「前往下载更新」会用系统浏览器打开 GitHub 直链。直连慢时，把链接换成镜像地址，或者用多线程下载器抓镜像地址。</p>
 <h3>1. 直接复制下面的链接（以 5.61 为例）</h3>
 <ul class="dl-links">
-  <li><div class="dl-head"><span class="dl-name">镜像 1（优先）</span><a class="btn primary sm" href="https://gh-proxy.com/https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.61/AshenFlameFoundry-5.61.apk" target="_blank" rel="noopener">直接下载</a></div><code>https://gh-proxy.com/https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.61/AshenFlameFoundry-5.61.apk</code></li>
+  <li><div class="dl-head"><span class="dl-name">镜像 1（优先）</span><a class="btn primary sm" href="https://gh-proxy.com/https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.73/AshenFlameFoundry-5.73.apk" target="_blank" rel="noopener">直接下载</a></div><code>https://gh-proxy.com/https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.73/AshenFlameFoundry-5.73.apk</code></li>
   <li><div class="dl-head"><span class="dl-name">镜像 2（备选）</span><a class="btn sm" href="https://ghproxy.net/https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.61/AshenFlameFoundry-5.61.apk" target="_blank" rel="noopener">直接下载</a></div><code>https://ghproxy.net/https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.61/AshenFlameFoundry-5.61.apk</code></li>
   <li><div class="dl-head"><span class="dl-name">GitHub 直连（原链接）</span><a class="btn sm" href="https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.61/AshenFlameFoundry-5.61.apk" target="_blank" rel="noopener">直接下载</a></div><code>https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.61/AshenFlameFoundry-5.61.apk</code></li>
 </ul>
@@ -2503,11 +2503,20 @@ PAGES['plugin/overview.html'] = {
 <ul>
   <li>在首页多出工具卡（点开是插件自己的网页，HTML/CSS/JS/WebGL 全开放）。</li>
   <li>在在线工具里多出站点；在插件中心提供主题包；附带任意内容包数据。</li>
-  <li>用 <code>window.AFFPlugin</code> 调宿主 50 个能力：文件、网络、剪贴板、通知、确认框、宿主工具、设备信息、插件数据目录等。</li>
+  <li>用 <code>window.AFFPlugin</code> 调宿主 70+ 个能力：文件、网络、剪贴板、通知、确认框、宿主工具、设备信息、插件数据目录、四中心数据桥等。</li>
   <li>带 <code>dex/so</code> 的原生插件在独立 <code>:plugin</code> 进程运行，可提交后台任务、注册定时任务、接收启动事件。</li>
   <li>CSS/JS 注入全部 WebView 页面；主题包全局生效；元数据覆盖可改宿主条目标题与描述。</li>
   <li>直接改原生界面：控件改字改色改尺寸、插按钮、盖悬浮图、加底部页签；<b>整页接管</b>任意非保护页面；往 Compose 页面的插槽里放原生渲染的声明式组件。</li>
   <li>参与管理流程：安装 / 卸载前后、未捕获异常、申请系统权限前后都能挂钩子。</li>
+</ul>
+
+<h2 id="stage6">5.72+ 主题与结构控制（Stage 1–6）</h2>
+<ul>
+  <li><b>令牌表（167 项）</b>：主题 JSON 可用设计令牌统一改配色、圆角、字号、间距、玻璃、图标、动效与区块显隐；<code>AFFPlugin.themeSchema()</code> 给出字段表，<code>themeDebug()</code> 给出当前生效值。</li>
+  <li><b>组件样式钩子</b>：<code>contributes.styles</code> / 主题 <code>styles</code> 提供 <code>home.topbar / home.search / home.card / nav.bar / dialog / button / sectionBar / empty / badge</code> 九个槽位，支持 <code>remove / replace / add</code>。</li>
+  <li><b>底栏可配置</b>：<code>navHidden / navOrder / navTitles / navIcons</code> 与 <code>tabs[].replace / hidden / order</code>；<code>nav.bar = plugin</code> 时宿主隐藏原生底栏，插件页用 <code>hostNav()</code> 自绘 WeUI tabbar。</li>
+  <li><b>统一文案引擎</b>：<code>contributes.strings</code> / 主题 <code>strings</code> 按 <code>exact / contains / regex</code> 匹配，支持 <code>{0}/{1..9}/{key}</code> 占位、<code>page</code> 作用域与冲突报告；<code>uiSchema()</code> / <code>uiDebug()</code> 可在插件页调试。</li>
+  <li><b>整页接管四中心</b>：任务中心、消息中心、插件中心、存储中心均可由主题包替换为 WeUI 风格页面，下载后自动安装并启用主题；保护名单与失败回落见 <a href="native-ui.html#override">整页接管</a>。</li>
 </ul>
 
 <h2 id="constitution">内核与壳层：唯一硬边界</h2>
@@ -2549,7 +2558,7 @@ PAGES['plugin/overview.html'] = {
 <tr><td>15</td><td><b>服务注册表</b></td><td>具名服务供其它插件、设置页按钮、插槽动作、界面插入控件按名调用</td><td><code>AFF.registerService</code> / <code>onRegisterServices</code></td><td><a href="host-script.html#services">服务</a></td></tr>
 <tr><td>16</td><td><b>管理流程钩子</b></td><td><code>install_before/after</code>、<code>uninstall_before/after</code>、<code>crash</code>、<code>permission_before/result</code></td><td><code>AFF.on(事件, fn)</code></td><td><a href="reference.html#hooks">管理流程钩子</a></td></tr>
 <tr><td>17</td><td><b>通用协议联动</b></td><td>网页通过 <code>aff://&lt;插件id&gt;/&lt;action&gt;</code> 唤起 App，插件自检状态后回调</td><td><code>contributes.links</code></td><td><a href="links.html">通用协议联动</a></td></tr>
-<tr><td>18</td><td><b>网页能力桥</b></td><td>插件页 <code>window.AFFPlugin</code> 50 个方法（存储、文件、网络、通知、任务、定时、宿主工具、数据目录、节庆…）</td><td>插件自己的 <code>entry</code> 页面</td><td><a href="api.html">插件 API 参考</a></td></tr>
+<tr><td>18</td><td><b>网页能力桥</b></td><td>插件页 <code>window.AFFPlugin</code> 70+ 个方法（存储、文件、网络、通知、任务、定时、宿主工具、数据目录、节庆、四中心数据桥…）</td><td>插件自己的 <code>entry</code> 页面</td><td><a href="api.html">插件 API 参考</a></td></tr>
 <tr><td>19</td><td><b>原生插件 v2</b></td><td><code>:plugin</code> 独立进程：<code>onLoad / onEvent / onProvideSlots / onRegisterServices / invoke</code>，后台任务、定时、启动事件</td><td><code>native.service</code> + 包内 dex/so</td><td><a href="native.html">原生插件开发指南</a></td></tr>
 </tbody>
 </table>
@@ -2577,7 +2586,7 @@ PAGES['plugin/overview.html'] = {
 <thead><tr><th>能力面</th><th>插件能做什么</th></tr></thead>
 <tbody>
 <tr><td>自定义界面</td><td>任意 HTML/CSS/JS：ES module、localStorage、Canvas、WebGL、音视频；插件页 WebView 开启 file 访问与跨域访问</td></tr>
-<tr><td>宿主能力桥</td><td><code>window.AFFPlugin</code> 50 个方法：存储、文件读写、HTTP(S)、请求头、剪贴板、通知、确认框、宿主工具、插件互调、设备信息、振动、打开链接、主题/节庆、数据目录</td></tr>
+<tr><td>宿主能力桥</td><td><code>window.AFFPlugin</code> 70+ 个方法：存储、文件读写、HTTP(S)、请求头、剪贴板、通知、确认框、宿主工具、插件互调、设备信息、振动、打开链接、主题/节庆、数据目录、四中心数据与操作</td></tr>
 <tr><td>原生代码</td><td>任意 dex + so（JNI/OpenCV/FFmpeg/自研引擎），独立进程，AIDL 调用，单次 300 秒；ABI 不设白名单</td></tr>
 <tr><td>后台与定时</td><td>任务中心提交（进度/结果/取消/通知）；定时任务最小 15 分钟，开机与覆盖安装自动重排；启动事件 <code>app_start</code></td></tr>
 <tr><td>注入宿主页面</td><td>CSS/JS 注入插件页 + 全部 16 个内置 WebView 宿主页（在线工具、Blockbench、OpenCut、皮肤工作室、Snowstorm、蓝图等）</td></tr>
@@ -2805,10 +2814,10 @@ PAGES['plugin/reference.html'] = {
 
 <h2 id="manifest">manifest 字段</h2>
 <p>完整字段表、取值、示例与边界已合并到 <a href="manifest.html#fields">插件清单 · 字段说明</a>；本页只留字段名速查。</p>
-<p><code>id</code> · <code>name</code> · <code>version</code> · <code>apiVersion</code> · <code>minAppVersion</code> · <code>entry</code> · <code>assets/index.html</code> · <code>script</code> · <code>icon</code> · <code>description</code> · <code>author</code> · <code>{name, homepage}</code> · <code>permissions</code> · <code>storage.read / storage.write / share / clipboard / notify / network</code> · <code>native</code> · <code>screenOrientation</code> · <code>auto / portrait / landscape</code> · <code>hideSourceBar</code> · <code>depends</code> · <code>contributes</code></p>
+<p><code>id</code> · <code>name</code> · <code>version</code> · <code>apiVersion</code> · <code>minAppVersion</code> · <code>entry</code> · <code>assets/index.html</code> · <code>script</code> · <code>icon</code> · <code>description</code> · <code>author</code> · <code>{name, homepage}</code> · <code>permissions</code> · <code>storage.read / storage.write / share / clipboard / notify / network / jobs.read / jobs.write / inbox.read / plugins.read / plugins.manage</code> · <code>native</code> · <code>screenOrientation</code> · <code>auto / portrait / landscape</code> · <code>hideSourceBar</code> · <code>depends</code> · <code>contributes</code></p>
 <h2 id="contributes">contributes 字段</h2>
 <p>完整字段表、取值、示例与边界已合并到 <a href="manifest.html#contrib">插件清单 · contributes 可写什么</a>；本页只留字段名速查。</p>
-<p><code>tools</code> · <code>sites</code> · <code>theme</code> · <code>themes</code> · <code>settings</code> · <code>content</code> · <code>inject</code> · <code>ui</code> · <code>icons</code> · <code>navIcons</code> · <code>tabs</code> · <code>slots</code> · <code>pages</code> · <code>links</code> · <code>overrides</code> · <code>probe</code></p>
+<p><code>tools</code> · <code>sites</code> · <code>theme</code> · <code>themes</code> · <code>settings</code> · <code>content</code> · <code>inject</code> · <code>ui</code> · <code>icons</code> · <code>navIcons</code> · <code>nav</code> · <code>styles</code> · <code>strings</code> · <code>tabs</code> · <code>slots</code> · <code>pages</code> · <code>links</code> · <code>overrides</code> · <code>probe</code></p>
 <h2 id="ui">contributes.ui 规则字段</h2>
 <p>完整字段表、取值、示例与边界已合并到 <a href="native-ui.html#find">原生界面改写 · 四步定位控件 / 属性 / 编辑</a>；本页只留字段名速查。</p>
 <p><code>page</code> · <code>find</code> · <code>set</code> · <code>icon</code> · <code>image</code> · <code>add</code> · <code>remove</code> · <code>replace</code> · <code>move</code></p>
@@ -2901,7 +2910,7 @@ PAGES['plugin/reference.html'] = {
 <tr><td><code>NO_RUNTIME</code></td><td>JS 运行时未就绪或脚本未加载</td><td>确认清单 <code>script</code> 存在</td></tr>
 <tr><td><code>ERROR</code></td><td>插件内部抛错</td><td>看 logcat <code>MwPlugin:&lt;id&gt;</code></td></tr>
 <tr><td><code>BAD_JSON</code></td><td>返回不是合法 JSON</td><td>服务函数返回字符串</td></tr>
-<tr><td><code>PERM_DENIED</code></td><td>未声明对应权限，或 <code>cloudGet</code> 的 key 不是自己前缀</td><td>补 <code>permissions</code>；cloudGet 用 <code>plugin_&lt;flagId&gt;_*</code></td></tr>
+<tr><td><code>PERM_DENIED</code></td><td>未声明对应权限（含 jobs.read/write、inbox.read、plugins.read/manage），或 <code>cloudGet</code> 的 key 不是自己前缀</td><td>补 <code>permissions</code>；cloudGet 用 <code>plugin_&lt;flagId&gt;_*</code></td></tr>
 <tr><td><code>ONLY_HTTP</code></td><td>URL 不是 http/https 开头</td><td>补协议头</td></tr>
 <tr><td><code>TOO_LARGE</code></td><td>单次数据超过 64 MB</td><td>分片读写</td></tr>
 <tr><td><code>NETWORK</code></td><td>网络异常</td><td>看返回的 <code>error</code>；连接 30 秒、读取 120 秒</td></tr>
@@ -2913,7 +2922,7 @@ PAGES['plugin/reference.html'] = {
 <tr><td><code>JOB_DENIED</code></td><td>任务中心被云控关闭或尚未初始化</td><td>等任务中心可用再试</td></tr>
 </tbody>
 </table>
-<p>能力桥 <code>window.AFFPlugin</code> 的全部 50 个方法见 <a href="api.html">插件 API 参考</a>。</p>
+<p>能力桥 <code>window.AFFPlugin</code> 的全部 70+ 个方法见 <a href="api.html">插件 API 参考</a>。</p>
 """,
 }
 
@@ -3020,11 +3029,17 @@ PAGES['plugin/manifest.html'] = {
 <tr><td><code>content</code></td><td><code>[{key,title,file}]</code></td><td>内容包文件，插件用 <code>pluginAssetRead</code> 读取</td></tr>
 <tr><td><code>overrides</code></td><td><code>[{target,title,desc}]</code></td><td>覆盖内置/插件条目的标题与描述（云控优先级更高）</td></tr>
 <tr><td><code>inject</code></td><td><code>[{pages,css,js}]</code></td><td>注入页面；<code>pages</code> 可用 <code>["plugin"]</code>、<code>["web:*"]</code>、<code>["*"]</code>、<code>["web:blockbench"]</code> 等；单文件 ≤ 8 MB。见 <a href="inject.html">页面注入</a></td></tr>
-<tr><td><code>tabs</code></td><td><code>[{title,page,icon}]</code></td><td>底部导航页签，最多 4 个；<code>icon</code> 支持内置名 / SVG / 包内图片 / URL。见 <a href="native-ui.html#tabs">页签</a></td></tr>
+<tr><td><code>tabs</code></td><td><code>[{title,page,icon,replace,hidden,order,fullBleed}]</code></td><td>底部导航页签，最多 4 个；<code>replace</code> 顶替内置页签，<code>hidden/order</code> 控制显隐与排序，<code>fullBleed</code> 不要宿主标题条。见 <a href="native-ui.html#tabs">页签</a></td></tr>
 <tr><td><code>ui</code></td><td><code>[{page,find,set,icon,image,add,remove,replace,move}]</code></td><td>原生界面全开放改写。见 <a href="native-ui.html">原生界面改写</a></td></tr>
 <tr><td><code>icons</code> / <code>navIcons</code></td><td><code>{"条目标题": "图标规格"}</code> / <code>{"全部": "图标规格"}</code></td><td>换首页功能图标 / 底部导航内置页签图标。见 <a href="reference.html#icons">图标定义</a></td></tr>
 <tr><td><code>slots</code></td><td><code>[{point,id,title,desc,action,url,icon,component}]</code></td><td>插槽条目与声明式组件。见 <a href="reference.html#slots">插槽与组件</a></td></tr>
 <tr><td><code>pages</code></td><td><code>[{target,entry,mode,priority}]</code></td><td>整页接管内置界面。见 <a href="reference.html#pages">页面接管</a></td></tr>
+<tr><td><code>nav</code></td><td><code>{bar,hidden,order,titles,icons}</code></td><td>底栏配置；<code>bar=plugin</code> 隐藏原生底栏由插件自绘。见 <a href="host-bridge.html">宿主桥</a></td></tr>
+<tr><td><code>styles</code></td><td><code>{"home.card":{...}, …}</code></td><td>九个组件样式槽位，支持 remove/replace/add；与主题 JSON 的 styles 合并。见 <a href="theme.html#tokens">主题令牌与样式槽位</a></td></tr>
+<tr><td><code>strings</code></td><td><code>[{find,replace,match,page}]</code> / object</td><td>统一文案引擎，优先级高于 ui 规则；支持占位符与冲突报告。见 <a href="native-ui.html#find">原生界面改写</a></td></tr>
+<tr><td><code>nav</code></td><td><code>{bar,hidden,order,titles,icons}</code></td><td>底栏配置；<code>bar=plugin</code> 隐藏原生底栏由插件自绘。见 <a href="host-bridge.html">宿主桥</a></td></tr>
+<tr><td><code>styles</code></td><td><code>{"home.card":{...}, …}</code></td><td>九个组件样式槽位，支持 remove/replace/add；与主题 JSON 的 styles 合并。见 <a href="theme.html#tokens">主题令牌与样式槽位</a></td></tr>
+<tr><td><code>strings</code></td><td><code>[{find,replace,match,page}]</code> / object</td><td>统一文案引擎，优先级高于 ui 规则；支持占位符与冲突报告。见 <a href="native-ui.html#find">原生界面改写</a></td></tr>
 <tr><td><code>links</code></td><td><code>[{actions,script,hosts,transparent,timeout}]</code></td><td>通用协议联动 <code>aff://</code>。见 <a href="links.html">协议联动</a></td></tr>
 <tr><td><code>probe</code></td><td>object</td><td>旧版教程探针声明（兼容保留）</td></tr>
 </tbody>
@@ -3162,11 +3177,11 @@ if (r.ok) {
 
 PAGES['plugin/api.html'] = {
     "title": '插件 API 参考',
-    "desc": 'window.AFFPlugin 50 个桥方法全量说明与可复制示例：信息/主题/节庆、存储、文件、网络、宿主工具、插件互调、后台任务定时、数据目录、云控与错误码。',
+    "desc": 'window.AFFPlugin 70+ 个桥方法全量说明与可复制示例：信息/主题/节庆、存储、文件、网络、宿主工具、插件互调、后台任务定时、数据目录、云控与错误码。',
     "plain": '插件页里用 window.AFFPlugin 调宿主能力，方法都是同步的；按「要做什么」找到对应那一节，抄示例改参数即可。',
     "html": r"""
 <h1>插件 API 参考</h1>
-<p class="lead">插件页里用 <code>window.AFFPlugin</code> 调宿主能力。共 50 个桥方法，全部同步返回（JS 桥线程执行），失败返回错误码 JSON。可复制的场景脚本并入本页各节的示例；插槽、钩子、事件等清单侧字段见 <a href="reference.html">全量参考</a>。</p>
+<p class="lead">插件页里用 <code>window.AFFPlugin</code> 调宿主能力。共 70+ 个桥方法，全部同步返回（JS 桥线程执行），失败返回错误码 JSON。可复制的场景脚本并入本页各节的示例；插槽、钩子、事件等清单侧字段见 <a href="reference.html">全量参考</a>。</p>
 
 <h2 id="init">怎么用</h2>
 <pre><code>var info = JSON.parse(window.AFFPlugin.getInfo());
@@ -3195,6 +3210,10 @@ function call(fn) {
 <tr><td><code>festivalSet(json)</code></td><td><code>storage.write</code></td><td>临时覆盖节庆令牌（JSON 字符串，空串清除），只在本次进程有效、不改云控；返回 boolean</td></tr>
 <tr><td><code>festivalIntensity(v)</code></td><td><code>storage.write</code></td><td>临时改节庆强度 0–150，<code>-1</code> 取消覆盖；返回 boolean</td></tr>
 <tr><td><code>hostState()</code></td><td>无</td><td>宿主当前功能页状态：<code>{ok,alive,foreground,lastActivity,lastAt,fresh}</code>，供探测插件自检</td></tr>
+<tr><td><code>themeSchema()</code> / <code>themeDebug()</code></td><td>无</td><td>主题令牌表（167 项字段与说明）/ 当前生效令牌快照</td></tr>
+<tr><td><code>uiSchema()</code> / <code>uiDebug()</code></td><td>无</td><td>组件样式槽位、底栏 token、文案引擎语义 / 当前生效 styles、文案命中与冲突报告</td></tr>
+<tr><td><code>themeSchema()</code> / <code>themeDebug()</code></td><td>无</td><td>主题令牌表（167 项字段与说明）/ 当前生效令牌快照</td></tr>
+<tr><td><code>uiSchema()</code> / <code>uiDebug()</code></td><td>无</td><td>组件样式槽位、底栏 token、文案引擎语义 / 当前生效 styles、文案命中与冲突报告</td></tr>
 <tr><td><code>storageGet(key)</code></td><td>无</td><td>返回 JSON 字符串：<code>{ok,value}</code>（不存在时 value 为 null）</td></tr>
 <tr><td><code>storageSet(key, value)</code></td><td>无</td><td>写入插件自己的偏好（<code>aff_plugin_&lt;flagId&gt;</code>），返回 boolean</td></tr>
 <tr><td><code>storageRemove(key)</code></td><td>无</td><td>删除一个键，返回 boolean</td></tr>
@@ -3294,6 +3313,78 @@ call(function () { return api.openTool('storage', '{"from":"plugin"}'); });
 // 3) 调另一个插件的原生入口
 var r2 = api.callPlugin('com.example.other', 'ping', 'hello');</code></pre>
 <p>常见 key：<code>export</code>（存档转模型）、<code>plaza</code>（资源广场）、<code>storage</code>（存储中心）、<code>plugin_center</code>（插件中心）等；以 <code>hostTools()</code> 实际返回为准。用系统浏览器打开外部链接用 <code>openUrl(url)</code>。</p>
+
+<h2 id="centers">四中心数据与操作桥（5.72+）</h2>
+<p>整页接管任务 / 消息 / 插件 / 存储四个中心时，插件页用下列桥读写<b>宿主本来就展示的数据</b>；点击与写操作都经过宿主判定，停用或云控下架立即失效。所有方法返回 JSON 字符串。</p>
+<table>
+<thead><tr><th>方法</th><th>权限</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>hostJobs()</code></td><td><code>jobs.read</code></td><td>任务列表与 <code>running/queued/history</code> 计数</td></tr>
+<tr><td><code>hostJobCancel(id)</code> / <code>hostJobRetry(id)</code> / <code>hostJobRemove(id)</code></td><td><code>jobs.write</code></td><td>取消 / 重试 / 移除任务</td></tr>
+<tr><td><code>hostJobClear()</code> / <code>hostJobSelftest()</code></td><td><code>jobs.write</code></td><td>清空历史 / 提交自检任务</td></tr>
+<tr><td><code>hostInbox()</code></td><td><code>inbox.read</code></td><td>公告（含已读）+ 最近 12 条任务动态 + 更新状态；只读，不改已读标记</td></tr>
+<tr><td><code>hostPlugins()</code></td><td><code>plugins.read</code></td><td>插件 / 主题包 / 页面接管条数 / 云端下架与黑名单</td></tr>
+<tr><td><code>hostPluginToggle(id,on)</code> / <code>hostPluginUninstall(id)</code></td><td><code>plugins.manage</code></td><td>启停 / 卸载插件；操作自身时自动回落原生插件中心</td></tr>
+<tr><td><code>hostPluginSettings(id)</code> / <code>hostPluginImport()</code></td><td><code>plugins.manage</code></td><td>打开插件设置页 / 弹出系统文件选择器导入 zip 并等待安装结果</td></tr>
+<tr><td><code>hostThemeSelect(pid,file)</code> / <code>hostThemeClear()</code></td><td><code>plugins.manage</code></td><td>切换 / 取消主题包，节庆覆盖同步生效并向页面推送新令牌</td></tr>
+<tr><td><code>hostStorage()</code> / <code>hostStorageRescan()</code></td><td><code>storage.read</code></td><td>占用与缓存 / 产物清单；首次返回 <code>scanning=true</code> 后轮询到 <code>ready=true</code></td></tr>
+<tr><td><code>hostStorageClear()</code></td><td><code>storage.write</code></td><td>后台清理缓存，完成后自动重扫</td></tr>
+<tr><td><code>hostBack()</code> / <code>hostFinish()</code> / <code>hostOpenNative(target)</code></td><td>无</td><td>整页接管页返回 / 关闭 / 打开原生页面（仅 jobs、inbox、plugins、storage）</td></tr>
+</tbody>
+</table>
+<pre><code>// 任务中心：提交自检并轮询进度
+var j = call(function () { return api.hostJobs(); });
+console.log(j.running + ' 个进行中');
+call(function () { return api.hostJobSelftest(); });
+
+// 插件中心：导入 zip（阻塞直到用户选完并安装完成）
+var r = call(function () { return api.hostPluginImport(); });
+if (!r.ok) console.warn(r.code || r.message);
+
+// 存储中心：扫描中轮询
+function poll() {
+  var s = call(function () { return api.hostStorage(); });
+  if (s.ok &amp;&amp; !s.ready) setTimeout(poll, 350);
+  else console.log(s.cacheText, s.dataText);
+}
+poll();</code></pre>
+<p>资源广场下载带 <code>plugin</code> / <code>auto-theme</code> 标签的条目会自动安装；带 <code>auto-theme</code> 的还会自动选中该插件的主题包。</p>
+
+<h2 id="centers">四中心数据与操作桥（5.72+）</h2>
+<p>整页接管任务 / 消息 / 插件 / 存储四个中心时，插件页用下列桥读写<b>宿主本来就展示的数据</b>；点击与写操作都经过宿主判定，停用或云控下架立即失效。所有方法返回 JSON 字符串。</p>
+<table>
+<thead><tr><th>方法</th><th>权限</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>hostJobs()</code></td><td><code>jobs.read</code></td><td>任务列表与 <code>running/queued/history</code> 计数</td></tr>
+<tr><td><code>hostJobCancel(id)</code> / <code>hostJobRetry(id)</code> / <code>hostJobRemove(id)</code></td><td><code>jobs.write</code></td><td>取消 / 重试 / 移除任务</td></tr>
+<tr><td><code>hostJobClear()</code> / <code>hostJobSelftest()</code></td><td><code>jobs.write</code></td><td>清空历史 / 提交自检任务</td></tr>
+<tr><td><code>hostInbox()</code></td><td><code>inbox.read</code></td><td>公告（含已读）+ 最近 12 条任务动态 + 更新状态；只读，不改已读标记</td></tr>
+<tr><td><code>hostPlugins()</code></td><td><code>plugins.read</code></td><td>插件 / 主题包 / 页面接管条数 / 云端下架与黑名单</td></tr>
+<tr><td><code>hostPluginToggle(id,on)</code> / <code>hostPluginUninstall(id)</code></td><td><code>plugins.manage</code></td><td>启停 / 卸载插件；操作自身时自动回落原生插件中心</td></tr>
+<tr><td><code>hostPluginSettings(id)</code> / <code>hostPluginImport()</code></td><td><code>plugins.manage</code></td><td>打开插件设置页 / 弹出系统文件选择器导入 zip 并等待安装结果</td></tr>
+<tr><td><code>hostThemeSelect(pid,file)</code> / <code>hostThemeClear()</code></td><td><code>plugins.manage</code></td><td>切换 / 取消主题包，节庆覆盖同步生效并向页面推送新令牌</td></tr>
+<tr><td><code>hostStorage()</code> / <code>hostStorageRescan()</code></td><td><code>storage.read</code></td><td>占用与缓存 / 产物清单；首次返回 <code>scanning=true</code> 后轮询到 <code>ready=true</code></td></tr>
+<tr><td><code>hostStorageClear()</code></td><td><code>storage.write</code></td><td>后台清理缓存，完成后自动重扫</td></tr>
+<tr><td><code>hostBack()</code> / <code>hostFinish()</code> / <code>hostOpenNative(target)</code></td><td>无</td><td>整页接管页返回 / 关闭 / 打开原生页面（仅 jobs、inbox、plugins、storage）</td></tr>
+</tbody>
+</table>
+<pre><code>// 任务中心：提交自检并轮询进度
+var j = call(function () { return api.hostJobs(); });
+console.log(j.running + ' 个进行中');
+call(function () { return api.hostJobSelftest(); });
+
+// 插件中心：导入 zip（阻塞直到用户选完并安装完成）
+var r = call(function () { return api.hostPluginImport(); });
+if (!r.ok) console.warn(r.code || r.message);
+
+// 存储中心：扫描中轮询
+function poll() {
+  var s = call(function () { return api.hostStorage(); });
+  if (s.ok &amp;&amp; !s.ready) setTimeout(poll, 350);
+  else console.log(s.cacheText, s.dataText);
+}
+poll();</code></pre>
+<p>资源广场下载带 <code>plugin</code> / <code>auto-theme</code> 标签的条目会自动安装；带 <code>auto-theme</code> 的还会自动选中该插件的主题包。</p>
 
 <h2 id="jobs">后台任务与定时</h2>
 <p>两个方法都要求插件带 <code>native.service</code>（原生插件），否则返回 <code>NO_NATIVE</code>。方法名与参数会原样传给原生入口的 <code>invoke(method, args)</code>。</p>
@@ -3918,6 +4009,36 @@ PAGES['plugin/theme.html'] = {
   <li>启用后插件页可通过 <code>AFFPlugin.theme()</code> 读到 <code>pluginTheme</code> 名称与主题色；宿主页面加载完还会注入 <code>window.__AFF_THEME__</code>。</li>
 </ol>
 <p>一个插件可以放<b>多套主题</b>：在主 <code>theme</code> 之外再写 <code>"themes": [{ "file": "themes/festival.json", "name": "新春节庆 · 朱砂鎏金" }, …]</code>，插件中心会逐个列出，各自独立启用 / 取消。</p>
+
+<h2 id="tokens">主题令牌全表与样式槽位</h2>
+<p>主题 JSON 支持 <b>167 个设计令牌</b>（配色 / 圆角 / 间距 / 字体 / 图标 / 玻璃 / 动效 / 区块显隐），浅色与深色可作为 <code>light</code> / <code>dark</code> 子对象分写。插件页可调用 <code>AFFPlugin.themeSchema()</code> 取字段表、<code>themeDebug()</code> 取当前生效值；主题脚本 <code>script</code> 求值后覆盖预制字段，停用即失效。</p>
+<p><code>styles</code> 槽位（<code>home.topbar / home.search / home.card / nav.bar / dialog / button / sectionBar / empty / badge</code>）可改原生 Compose 控件与弹层样式，每个槽位支持受控子键 <code>remove / replace / add</code>；<code>nav.bar.mode = plugin</code> 时宿主隐藏原生底栏，由插件页自绘。字段详情用 <code>AFFPlugin.uiSchema()</code> / <code>uiDebug()</code> 查看。</p>
+<pre><code>{
+  "accent": "#07C160", "background": "#EDEDED", "surface": "#FFFFFF",
+  "radius": 8, "rowHeight": 56, "titleSize": 170,
+  "dark": { "background": "#111111", "surface": "#191919" },
+  "styles": { "home.card": { "radius": 0, "rowHeight": 56, "showDividers": true },
+              "nav.bar": { "mode": "plugin", "height": 56 } },
+  "festival": { "style": "crimson", "accent": "#D63F35",
+                "accentLight": "#B83A2E", "gilt": "#C8A265",
+                "giltLight": "#8A6A2F", "intensity": 100, "motif": true }
+}</code></pre>
+<p>节庆覆盖同样支持深浅两套颜色：深色用 <code>accent / gilt</code>，浅色用 <code>accentLight / giltLight</code>；选中主题后便生效，取消即恢复云控值。</p>
+
+<h2 id="tokens">主题令牌全表与样式槽位</h2>
+<p>主题 JSON 支持 <b>167 个设计令牌</b>（配色 / 圆角 / 间距 / 字体 / 图标 / 玻璃 / 动效 / 区块显隐），浅色与深色可作为 <code>light</code> / <code>dark</code> 子对象分写。插件页可调用 <code>AFFPlugin.themeSchema()</code> 取字段表、<code>themeDebug()</code> 取当前生效值；主题脚本 <code>script</code> 求值后覆盖预制字段，停用即失效。</p>
+<p><code>styles</code> 槽位（<code>home.topbar / home.search / home.card / nav.bar / dialog / button / sectionBar / empty / badge</code>）可改原生 Compose 控件与弹层样式，每个槽位支持受控子键 <code>remove / replace / add</code>；<code>nav.bar.mode = plugin</code> 时宿主隐藏原生底栏，由插件页自绘。字段详情用 <code>AFFPlugin.uiSchema()</code> / <code>uiDebug()</code> 查看。</p>
+<pre><code>{
+  "accent": "#07C160", "background": "#EDEDED", "surface": "#FFFFFF",
+  "radius": 8, "rowHeight": 56, "titleSize": 170,
+  "dark": { "background": "#111111", "surface": "#191919" },
+  "styles": { "home.card": { "radius": 0, "rowHeight": 56, "showDividers": true },
+              "nav.bar": { "mode": "plugin", "height": 56 } },
+  "festival": { "style": "crimson", "accent": "#D63F35",
+                "accentLight": "#B83A2E", "gilt": "#C8A265",
+                "giltLight": "#8A6A2F", "intensity": 100, "motif": true }
+}</code></pre>
+<p>节庆覆盖同样支持深浅两套颜色：深色用 <code>accent / gilt</code>，浅色用 <code>accentLight / giltLight</code>；选中主题后便生效，取消即恢复云控值。</p>
 
 <h2 id="festival">新春节庆覆盖（<code>festival</code> 对象）</h2>
 <p>主题包 JSON 里可以带一个 <code>"festival"</code> 对象：选中这套主题时，它<b>同时接管宿主的新春主题</b>（强调色 / 鎏金 / 落梅 / 强度 / 图形母题）；取消选择即恢复云控值。云端总闸 <code>newyear_theme=0</code> 仍然是最高优先，插件不能绕过。</p>
@@ -4711,9 +4832,14 @@ PAGES['plugin/native-ui.html'] = {
 <p>三项都在每次页面 resume 时套用；插件停用 / 云控下架后不再套用，已做的改动随页面重建消失。</p>
 
 <h2 id="override">整页接管（contributes.pages）</h2>
-<p>上面的规则都是「在原页面上改」；如果某个内置界面整体不适合改，可以直接<b>整页换成插件自己的网页</b>：清单写 <code>contributes.pages</code>，<code>target</code> 写 Activity 简单类名，<code>entry</code> 写包内 HTML，<code>mode</code> 默认 <code>override</code>（<code>enhance</code> 只登记不接管）。插件停用 / 卸载 / 云控下架 / 入口缺失时立刻回落原生页；更新闸门、云控闸门、登录、插件中心 / 宿主 / 设置页与主界面在保护名单内不可接管。字段与保护名单全表见 <a href="reference.html#pages">全量参考 · 页面接管</a>。</p>
+<p>上面的规则都是「在原页面上改」；如果某个内置界面整体不适合改，可以直接<b>整页换成插件自己的网页</b>：清单写 <code>contributes.pages</code>，<code>target</code> 写 Activity 简单类名或别名，<code>entry</code> 写包内 HTML，<code>mode</code> 默认 <code>override</code>（<code>enhance</code> 只登记不接管）。插件停用 / 卸载 / 云控下架 / 入口缺失 / 主文档加载失败时立刻回落原生页；更新闸门、云控闸门、协议、登录、插件宿主自身与主界面在保护名单内不可接管。字段与保护名单全表见 <a href="reference.html#pages">全量参考 · 页面接管</a>。</p>
+<p><b>5.72+ 可接管四中心</b>：<code>JobCenterActivity</code>（任务，别名 <code>jobs</code>）、<code>InboxActivity</code>（消息，<code>inbox</code>）、<code>PluginCenterActivity</code>（插件中心，<code>plugins</code>）、<code>StorageCenterActivity</code>（存储，<code>storage</code>）。整页接管模式下宿主不画顶栏与来源条，状态栏 / 导航栏随主题着色，由插件页自绘微信风格导航栏；插件页里可用 <code>hostBack()</code> 返回、<code>hostOpenNative('plugins')</code> 回到原生插件中心。停用自身时宿主自动打开原生插件中心，用户永远能恢复。</p>
 <pre><code>"pages": [
-  { "target": "ExportActivity", "entry": "pages/override.html", "mode": "override", "priority": 10 }
+  { "target": "ExportActivity", "entry": "pages/override.html", "mode": "override", "priority": 10 },
+  { "target": "JobCenterActivity", "entry": "pages/jobs.html", "mode": "override", "priority": 10 },
+  { "target": "InboxActivity", "entry": "pages/inbox.html", "mode": "override", "priority": 10 },
+  { "target": "PluginCenterActivity", "entry": "pages/plugins.html", "mode": "override", "priority": 10 },
+  { "target": "StorageCenterActivity", "entry": "pages/storage.html", "mode": "override", "priority": 10 }
 ]</code></pre>
 
 <h2 id="bluefish">完整示例：蓝色大肥鱼</h2>
@@ -5424,7 +5550,7 @@ PAGES['plugin/troubleshoot.html'] = {
 <div class="table-wrap"><table>
 <thead><tr><th>code</th><th>原因</th><th>怎么做</th></tr></thead>
 <tbody>
-<tr><td><code>PERM_DENIED</code></td><td>未在 <code>permissions</code> 声明对应权限（share / clipboard / notify / network / storage.read / storage.write），或 <code>cloudGet</code> 的 key 不是 <code>plugin_&lt;flagId&gt;_</code> 前缀</td><td>补声明后重新导入；cloudGet 换自己前缀</td></tr>
+<tr><td><code>PERM_DENIED</code></td><td>未在 <code>permissions</code> 声明对应权限（share / clipboard / notify / network / storage.read / storage.write / jobs.read / jobs.write / inbox.read / plugins.read / plugins.manage），或 <code>cloudGet</code> 的 key 不是 <code>plugin_&lt;flagId&gt;_</code> 前缀</td><td>补声明后重新导入；cloudGet 换自己前缀</td></tr>
 <tr><td><code>ONLY_HTTP</code></td><td>fetch 的 URL 不是 http/https 开头</td><td>补协议头</td></tr>
 <tr><td><code>TOO_LARGE</code></td><td>单次数据超过 64MB</td><td>分片读写，或改走数据目录 / 下载目录分块</td></tr>
 <tr><td><code>NETWORK</code></td><td>连接/读取失败、证书/超时</td><td>看返回的 <code>error</code>；确认 URL 可达与超时（连接 30s / 读取 120s）</td></tr>
@@ -5471,7 +5597,7 @@ PAGES['plugin/troubleshoot.html'] = {
 <h3>插件和内置功能有什么区别？</h3>
 <p>内置功能随安装包发布、由宿主代码实现；插件是独立 zip，用户手动导入，能新增工具、站点、主题、内容包、注入、原生能力，还能改原生界面、接管页面、参与管理流程。插件不参与宿主签名与云控核心。</p>
 <h3>插件到底能做什么、不能做什么？</h3>
-<p>能：任意网页界面、调 50 个宿主能力、读写自己的数据目录与下载目录、网络请求（http/https + 自定义头）、打开宿主功能、调其它插件、后台任务、定时任务、启动事件、全局主题与自绘背景、页面注入、原生界面改写、整页接管、声明式组件、管理流程钩子、原生 dex/so。<br>不能：修改云控 / 更新闸门 / APK 签名、调用网易解密与 KGM 解密核心、接管保护名单里的页面、替换应用启动图标、伪造系统授权结果、绕过权限模型访问未声明能力。完整矩阵见 <a href="overview.html#freedom">最高自由度能力矩阵</a>。</p>
+<p>能：任意网页界面、调 70+ 个宿主能力、读写自己的数据目录与下载目录、网络请求（http/https + 自定义头）、打开宿主功能、调其它插件、后台任务、定时任务、启动事件、全局主题与自绘背景、页面注入、原生界面改写、整页接管、声明式组件、管理流程钩子、原生 dex/so。<br>不能：修改云控 / 更新闸门 / APK 签名、调用网易解密与 KGM 解密核心、接管保护名单里的页面、替换应用启动图标、伪造系统授权结果、绕过权限模型访问未声明能力。完整矩阵见 <a href="overview.html#freedom">最高自由度能力矩阵</a>。</p>
 <h3>网页里能用 npm / 打包工具吗？</h3>
 <p>可以。用 Vite / esbuild 等把代码打成普通脚本（IIFE 或单文件），引用相对路径资源即可；不建议直接发布 <code>type="module"</code>，因为 <code>file://</code> 下模块加载可能被 CORS 拦截。</p>
 <h3>为什么 script 里取不到 AFFPlugin？</h3>

@@ -234,7 +234,7 @@
 - [插件清单、目录与打包发布](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/manifest.html): manifest.json 字段与 contributes 全表、标准目录与路径规则、体积上限与加载环境；打包成 zip 的步骤、四合一示例包、导入手机、版本更新与分发反馈。
 
 #### 网页与能力 — 能力桥全量接口、宿主数据桥与整页接管、宿主 JS 运行时、主题、内容包、页面注入
-- [插件 API 参考](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html): window.AFFPlugin 50 个桥方法全量说明与可复制示例：信息/主题/节庆、存储、文件、网络、宿主工具、插件互调、后台任务定时、数据目录、云控与错误码。
+- [插件 API 参考](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html): window.AFFPlugin 70+ 个桥方法全量说明与可复制示例：信息/主题/节庆、存储、文件、网络、宿主工具、插件互调、后台任务定时、数据目录、云控与错误码。
 - [宿主桥与整页接管 API](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/host-bridge.html): 插件整页接管宿主页签后怎么取原生数据：hostTab/hostHome/hostAbout/hostApp/hostPlaza/hostRun/hostAi 全量返回字段、动作号、主题九槽与底栏配置、事件契约与调试 API。
 - [宿主 JS 运行时（AFF）](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/host-script.html): manifest.script 在宿主隐藏 WebView 执行：AFF 全量 18 个方法、管理流程钩子、事件与导出切入、服务、设置项（8 种控件）、JS 主题、限制。
 - [主题包规范（全局 + 自绘背景）](https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/theme.html): 主题包完整字段：多套 themes、新春节庆 festival、首页重排、外部背景图、自绘背景、全部号值与合并顺序。

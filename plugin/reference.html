@@ -409,17 +409,17 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-start">开始</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">全量参考：参数 · API · 事件</span></nav>
 <article class="doc">
 <h1>全量参考：参数 · API · 事件</h1>
-<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.61+ · 插件能力 v.34+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-22">2026-12-22</time></span></div>
+<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.73+ · 插件能力 v.35+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-22">2026-12-22</time></span></div>
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#manifest">manifest 字段</a><a href="#contributes">contributes 字段</a><a href="#ui">contributes.ui 规则字段</a><a href="#pages">页面接管（contributes.pages）</a><a href="#slots">插槽与声明式组件</a><a href="#hooks">管理流程钩子（安装 / 卸载 / 崩溃 / 权限）</a><a href="#icons">图标定义（SVG / 图片 / 外部 URL）</a><a href="#settings">contributes.settings 项字段</a><a href="#backdrop">主题自绘背景字段</a><a href="#slotslist">插槽点一览</a><a href="#events">事件列表</a><a href="#aff">宿主 JS 运行时 AFF</a><a href="#native">原生 v2 接口</a><a href="#codes">错误码</a></div></details>
 <p class="lead">写插件时先在这里找入口，再点链接到对应专题页看完整字段表与示例。本页保留插槽点、图标定义、错误码全表与重复字段速查；其余长表已合并到专题页，避免两处维护（插件 API 版本 1）。</p>
 
 <div class="plain-talk"><span class="pt-k">说人话</span><p>写插件时要查的都在这一页：字段、插槽、钩子、事件、API、错误码。</p></div>
 <h2 id="manifest">manifest 字段</h2>
 <p>完整字段表、取值、示例与边界已合并到 <a href="manifest.html#fields">插件清单 · 字段说明</a>；本页只留字段名速查。</p>
-<p><code>id</code> · <code>name</code> · <code>version</code> · <code>apiVersion</code> · <code>minAppVersion</code> · <code>entry</code> · <code>assets/index.html</code> · <code>script</code> · <code>icon</code> · <code>description</code> · <code>author</code> · <code>{name, homepage}</code> · <code>permissions</code> · <code>storage.read / storage.write / share / clipboard / notify / network</code> · <code>native</code> · <code>screenOrientation</code> · <code>auto / portrait / landscape</code> · <code>hideSourceBar</code> · <code>depends</code> · <code>contributes</code></p>
+<p><code>id</code> · <code>name</code> · <code>version</code> · <code>apiVersion</code> · <code>minAppVersion</code> · <code>entry</code> · <code>assets/index.html</code> · <code>script</code> · <code>icon</code> · <code>description</code> · <code>author</code> · <code>{name, homepage}</code> · <code>permissions</code> · <code>storage.read / storage.write / share / clipboard / notify / network / jobs.read / jobs.write / inbox.read / plugins.read / plugins.manage</code> · <code>native</code> · <code>screenOrientation</code> · <code>auto / portrait / landscape</code> · <code>hideSourceBar</code> · <code>depends</code> · <code>contributes</code></p>
 <h2 id="contributes">contributes 字段</h2>
 <p>完整字段表、取值、示例与边界已合并到 <a href="manifest.html#contrib">插件清单 · contributes 可写什么</a>；本页只留字段名速查。</p>
-<p><code>tools</code> · <code>sites</code> · <code>theme</code> · <code>themes</code> · <code>settings</code> · <code>content</code> · <code>inject</code> · <code>ui</code> · <code>icons</code> · <code>navIcons</code> · <code>tabs</code> · <code>slots</code> · <code>pages</code> · <code>links</code> · <code>overrides</code> · <code>probe</code></p>
+<p><code>tools</code> · <code>sites</code> · <code>theme</code> · <code>themes</code> · <code>settings</code> · <code>content</code> · <code>inject</code> · <code>ui</code> · <code>icons</code> · <code>navIcons</code> · <code>nav</code> · <code>styles</code> · <code>strings</code> · <code>tabs</code> · <code>slots</code> · <code>pages</code> · <code>links</code> · <code>overrides</code> · <code>probe</code></p>
 <h2 id="ui">contributes.ui 规则字段</h2>
 <p>完整字段表、取值、示例与边界已合并到 <a href="native-ui.html#find">原生界面改写 · 四步定位控件 / 属性 / 编辑</a>；本页只留字段名速查。</p>
 <p><code>page</code> · <code>find</code> · <code>set</code> · <code>icon</code> · <code>image</code> · <code>add</code> · <code>remove</code> · <code>replace</code> · <code>move</code></p>
@@ -512,7 +512,7 @@
 <tr><td><code>NO_RUNTIME</code></td><td>JS 运行时未就绪或脚本未加载</td><td>确认清单 <code>script</code> 存在</td></tr>
 <tr><td><code>ERROR</code></td><td>插件内部抛错</td><td>看 logcat <code>MwPlugin:&lt;id&gt;</code></td></tr>
 <tr><td><code>BAD_JSON</code></td><td>返回不是合法 JSON</td><td>服务函数返回字符串</td></tr>
-<tr><td><code>PERM_DENIED</code></td><td>未声明对应权限，或 <code>cloudGet</code> 的 key 不是自己前缀</td><td>补 <code>permissions</code>；cloudGet 用 <code>plugin_&lt;flagId&gt;_*</code></td></tr>
+<tr><td><code>PERM_DENIED</code></td><td>未声明对应权限（含 jobs.read/write、inbox.read、plugins.read/manage），或 <code>cloudGet</code> 的 key 不是自己前缀</td><td>补 <code>permissions</code>；cloudGet 用 <code>plugin_&lt;flagId&gt;_*</code></td></tr>
 <tr><td><code>ONLY_HTTP</code></td><td>URL 不是 http/https 开头</td><td>补协议头</td></tr>
 <tr><td><code>TOO_LARGE</code></td><td>单次数据超过 64 MB</td><td>分片读写</td></tr>
 <tr><td><code>NETWORK</code></td><td>网络异常</td><td>看返回的 <code>error</code>；连接 30 秒、读取 120 秒</td></tr>
@@ -524,7 +524,7 @@
 <tr><td><code>JOB_DENIED</code></td><td>任务中心被云控关闭或尚未初始化</td><td>等任务中心可用再试</td></tr>
 </tbody>
 </table></div>
-<p>能力桥 <code>window.AFFPlugin</code> 的全部 50 个方法见 <a href="api.html">插件 API 参考</a>。</p>
+<p>能力桥 <code>window.AFFPlugin</code> 的全部 70+ 个方法见 <a href="api.html">插件 API 参考</a>。</p>
 </article>
     </main>
     <nav class="pager" aria-label="上一页 / 下一页"><a class="pager-prev" href="../plugin/quickstart.html"><span>上一页</span>5 分钟做一个插件</a><a class="pager-next" href="../plugin/manifest.html"><span>下一页</span>插件清单、目录与打包发布</a></nav>

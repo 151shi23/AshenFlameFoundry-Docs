@@ -409,8 +409,8 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-web">网页与能力</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">主题包规范（全局 + 自绘背景）</span></nav>
 <article class="doc">
 <h1>主题包规范（全局 + 重排 + 外部图片 + 自绘背景）</h1>
-<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.61+ · 插件能力 v.34+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-22">2026-12-22</time></span></div>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#how">怎么声明与选择</a><a href="#festival">新春节庆覆盖（festival 对象）</a><a href="#layout">首页区块重排与隐藏</a><a href="#bgimage">外部背景图（URL / 包内图片）</a><a href="#backdrop">主题自绘背景（HTML / JS / Canvas 动画）</a><a href="#fields">全部字段与取值范围</a><a href="#example">完整示例</a><a href="#global">全局生效合并顺序</a><a href="#screens">各个界面能改什么</a><a href="#tips">建议与限制</a></div></details>
+<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.73+ · 插件能力 v.35+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-22">2026-12-22</time></span></div>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#how">怎么声明与选择</a><a href="#tokens">主题令牌全表与样式槽位</a><a href="#tokens">主题令牌全表与样式槽位</a><a href="#festival">新春节庆覆盖（festival 对象）</a><a href="#layout">首页区块重排与隐藏</a><a href="#bgimage">外部背景图（URL / 包内图片）</a><a href="#backdrop">主题自绘背景（HTML / JS / Canvas 动画）</a><a href="#fields">全部字段与取值范围</a><a href="#example">完整示例</a><a href="#global">全局生效合并顺序</a><a href="#screens">各个界面能改什么</a><a href="#tips">建议与限制</a></div></details>
 <p class="lead">主题包放在插件里，在插件中心选中后作用于<b>整个应用</b>（Compose 界面与旧 View 页面都走同一份合并后的主题）；除样式外还能重排首页区块、隐藏区块、给页签单独上色、引用外部图片作背景。</p>
 
 <div class="plain-talk"><span class="pt-k">说人话</span><p>主题包不只是换颜色：它能重排首页区块、隐藏区块、改圆角字体间距玻璃、给每个页签上色、换外部背景图、自己画动画背景，还能整包接管新春节庆。</p></div>
@@ -423,6 +423,36 @@
   <li>启用后插件页可通过 <code>AFFPlugin.theme()</code> 读到 <code>pluginTheme</code> 名称与主题色；宿主页面加载完还会注入 <code>window.__AFF_THEME__</code>。</li>
 </ol>
 <p>一个插件可以放<b>多套主题</b>：在主 <code>theme</code> 之外再写 <code>"themes": [{ "file": "themes/festival.json", "name": "新春节庆 · 朱砂鎏金" }, …]</code>，插件中心会逐个列出，各自独立启用 / 取消。</p>
+
+<h2 id="tokens">主题令牌全表与样式槽位</h2>
+<p>主题 JSON 支持 <b>167 个设计令牌</b>（配色 / 圆角 / 间距 / 字体 / 图标 / 玻璃 / 动效 / 区块显隐），浅色与深色可作为 <code>light</code> / <code>dark</code> 子对象分写。插件页可调用 <code>AFFPlugin.themeSchema()</code> 取字段表、<code>themeDebug()</code> 取当前生效值；主题脚本 <code>script</code> 求值后覆盖预制字段，停用即失效。</p>
+<p><code>styles</code> 槽位（<code>home.topbar / home.search / home.card / nav.bar / dialog / button / sectionBar / empty / badge</code>）可改原生 Compose 控件与弹层样式，每个槽位支持受控子键 <code>remove / replace / add</code>；<code>nav.bar.mode = plugin</code> 时宿主隐藏原生底栏，由插件页自绘。字段详情用 <code>AFFPlugin.uiSchema()</code> / <code>uiDebug()</code> 查看。</p>
+<pre><code>{
+  "accent": "#07C160", "background": "#EDEDED", "surface": "#FFFFFF",
+  "radius": 8, "rowHeight": 56, "titleSize": 170,
+  "dark": { "background": "#111111", "surface": "#191919" },
+  "styles": { "home.card": { "radius": 0, "rowHeight": 56, "showDividers": true },
+              "nav.bar": { "mode": "plugin", "height": 56 } },
+  "festival": { "style": "crimson", "accent": "#D63F35",
+                "accentLight": "#B83A2E", "gilt": "#C8A265",
+                "giltLight": "#8A6A2F", "intensity": 100, "motif": true }
+}</code></pre>
+<p>节庆覆盖同样支持深浅两套颜色：深色用 <code>accent / gilt</code>，浅色用 <code>accentLight / giltLight</code>；选中主题后便生效，取消即恢复云控值。</p>
+
+<h2 id="tokens">主题令牌全表与样式槽位</h2>
+<p>主题 JSON 支持 <b>167 个设计令牌</b>（配色 / 圆角 / 间距 / 字体 / 图标 / 玻璃 / 动效 / 区块显隐），浅色与深色可作为 <code>light</code> / <code>dark</code> 子对象分写。插件页可调用 <code>AFFPlugin.themeSchema()</code> 取字段表、<code>themeDebug()</code> 取当前生效值；主题脚本 <code>script</code> 求值后覆盖预制字段，停用即失效。</p>
+<p><code>styles</code> 槽位（<code>home.topbar / home.search / home.card / nav.bar / dialog / button / sectionBar / empty / badge</code>）可改原生 Compose 控件与弹层样式，每个槽位支持受控子键 <code>remove / replace / add</code>；<code>nav.bar.mode = plugin</code> 时宿主隐藏原生底栏，由插件页自绘。字段详情用 <code>AFFPlugin.uiSchema()</code> / <code>uiDebug()</code> 查看。</p>
+<pre><code>{
+  "accent": "#07C160", "background": "#EDEDED", "surface": "#FFFFFF",
+  "radius": 8, "rowHeight": 56, "titleSize": 170,
+  "dark": { "background": "#111111", "surface": "#191919" },
+  "styles": { "home.card": { "radius": 0, "rowHeight": 56, "showDividers": true },
+              "nav.bar": { "mode": "plugin", "height": 56 } },
+  "festival": { "style": "crimson", "accent": "#D63F35",
+                "accentLight": "#B83A2E", "gilt": "#C8A265",
+                "giltLight": "#8A6A2F", "intensity": 100, "motif": true }
+}</code></pre>
+<p>节庆覆盖同样支持深浅两套颜色：深色用 <code>accent / gilt</code>，浅色用 <code>accentLight / giltLight</code>；选中主题后便生效，取消即恢复云控值。</p>
 
 <h2 id="festival">新春节庆覆盖（<code>festival</code> 对象）</h2>
 <p>主题包 JSON 里可以带一个 <code>"festival"</code> 对象：选中这套主题时，它<b>同时接管宿主的新春主题</b>（强调色 / 鎏金 / 落梅 / 强度 / 图形母题）；取消选择即恢复云控值。云端总闸 <code>newyear_theme=0</code> 仍然是最高优先，插件不能绕过。</p>
@@ -749,7 +779,7 @@ AFF.themeTokens = function () {
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#how">怎么声明与选择</a><a href="#festival">新春节庆覆盖（festival 对象）</a><a href="#layout">首页区块重排与隐藏</a><a href="#bgimage">外部背景图（URL / 包内图片）</a><a href="#backdrop">主题自绘背景（HTML / JS / Canvas 动画）</a><a href="#fields">全部字段与取值范围</a><a href="#example">完整示例</a><a href="#global">全局生效合并顺序</a><a href="#screens">各个界面能改什么</a><a href="#tips">建议与限制</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#how">怎么声明与选择</a><a href="#tokens">主题令牌全表与样式槽位</a><a href="#tokens">主题令牌全表与样式槽位</a><a href="#festival">新春节庆覆盖（festival 对象）</a><a href="#layout">首页区块重排与隐藏</a><a href="#bgimage">外部背景图（URL / 包内图片）</a><a href="#backdrop">主题自绘背景（HTML / JS / Canvas 动画）</a><a href="#fields">全部字段与取值范围</a><a href="#example">完整示例</a><a href="#global">全局生效合并顺序</a><a href="#screens">各个界面能改什么</a><a href="#tips">建议与限制</a></details>
 </div>
 <div class="read-pct" aria-hidden="true" data-read-pct>已读 <b>0%</b></div>
 <button class="to-top" type="button" aria-label="回到顶部" data-to-top>

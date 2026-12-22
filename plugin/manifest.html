@@ -409,7 +409,7 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-pkg">清单与打包</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">插件清单、目录与打包发布</span></nav>
 <article class="doc">
 <h1>插件清单、目录与打包发布</h1>
-<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.61+ · 插件能力 v.34+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-22">2026-12-22</time></span></div>
+<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.73+ · 插件能力 v.35+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-22">2026-12-22</time></span></div>
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#what">清单是什么</a><a href="#fields">字段说明</a><a href="#example">完整示例</a><a href="#rules">校验与上限</a><a href="#contrib">contributes 可写什么</a><a href="#tree">标准目录</a><a href="#pathrules">路径与引用规则</a><a href="#limits">包体积与文件限制</a><a href="#webview">入口页的加载环境</a><a href="#readasset">读取包内文件</a><a href="#writes">写文件的两个去处</a><a href="#publish">打包与发布</a><a href="#encoding">文本与编码</a></div></details>
 <p class="lead">插件根目录必须有一个 <code>manifest.json</code>，其余文件按清单里的相对路径摆放。这一页覆盖从写清单、摆目录、校验限制到打包成 zip 导入手机的全过程。</p>
 <div class="plain-talk"><span class="pt-k">说人话</span><p>清单就是插件的身份证：写明它是谁、入口在哪、要什么权限、往工具箱里加什么。zip 根目录放 manifest.json，其余文件按清单里的相对路径摆，压好 zip 导入手机就装上了。</p></div>
@@ -508,11 +508,17 @@
 <tr><td><code>content</code></td><td><code>[{key,title,file}]</code></td><td>内容包文件，插件用 <code>pluginAssetRead</code> 读取</td></tr>
 <tr><td><code>overrides</code></td><td><code>[{target,title,desc}]</code></td><td>覆盖内置/插件条目的标题与描述（云控优先级更高）</td></tr>
 <tr><td><code>inject</code></td><td><code>[{pages,css,js}]</code></td><td>注入页面；<code>pages</code> 可用 <code>["plugin"]</code>、<code>["web:*"]</code>、<code>["*"]</code>、<code>["web:blockbench"]</code> 等；单文件 ≤ 8 MB。见 <a href="inject.html">页面注入</a></td></tr>
-<tr><td><code>tabs</code></td><td><code>[{title,page,icon}]</code></td><td>底部导航页签，最多 4 个；<code>icon</code> 支持内置名 / SVG / 包内图片 / URL。见 <a href="native-ui.html#tabs">页签</a></td></tr>
+<tr><td><code>tabs</code></td><td><code>[{title,page,icon,replace,hidden,order,fullBleed}]</code></td><td>底部导航页签，最多 4 个；<code>replace</code> 顶替内置页签，<code>hidden/order</code> 控制显隐与排序，<code>fullBleed</code> 不要宿主标题条。见 <a href="native-ui.html#tabs">页签</a></td></tr>
 <tr><td><code>ui</code></td><td><code>[{page,find,set,icon,image,add,remove,replace,move}]</code></td><td>原生界面全开放改写。见 <a href="native-ui.html">原生界面改写</a></td></tr>
 <tr><td><code>icons</code> / <code>navIcons</code></td><td><code>{"条目标题": "图标规格"}</code> / <code>{"全部": "图标规格"}</code></td><td>换首页功能图标 / 底部导航内置页签图标。见 <a href="reference.html#icons">图标定义</a></td></tr>
 <tr><td><code>slots</code></td><td><code>[{point,id,title,desc,action,url,icon,component}]</code></td><td>插槽条目与声明式组件。见 <a href="reference.html#slots">插槽与组件</a></td></tr>
 <tr><td><code>pages</code></td><td><code>[{target,entry,mode,priority}]</code></td><td>整页接管内置界面。见 <a href="reference.html#pages">页面接管</a></td></tr>
+<tr><td><code>nav</code></td><td><code>{bar,hidden,order,titles,icons}</code></td><td>底栏配置；<code>bar=plugin</code> 隐藏原生底栏由插件自绘。见 <a href="host-bridge.html">宿主桥</a></td></tr>
+<tr><td><code>styles</code></td><td><code>{"home.card":{...}, …}</code></td><td>九个组件样式槽位，支持 remove/replace/add；与主题 JSON 的 styles 合并。见 <a href="theme.html#tokens">主题令牌与样式槽位</a></td></tr>
+<tr><td><code>strings</code></td><td><code>[{find,replace,match,page}]</code> / object</td><td>统一文案引擎，优先级高于 ui 规则；支持占位符与冲突报告。见 <a href="native-ui.html#find">原生界面改写</a></td></tr>
+<tr><td><code>nav</code></td><td><code>{bar,hidden,order,titles,icons}</code></td><td>底栏配置；<code>bar=plugin</code> 隐藏原生底栏由插件自绘。见 <a href="host-bridge.html">宿主桥</a></td></tr>
+<tr><td><code>styles</code></td><td><code>{"home.card":{...}, …}</code></td><td>九个组件样式槽位，支持 remove/replace/add；与主题 JSON 的 styles 合并。见 <a href="theme.html#tokens">主题令牌与样式槽位</a></td></tr>
+<tr><td><code>strings</code></td><td><code>[{find,replace,match,page}]</code> / object</td><td>统一文案引擎，优先级高于 ui 规则；支持占位符与冲突报告。见 <a href="native-ui.html#find">原生界面改写</a></td></tr>
 <tr><td><code>links</code></td><td><code>[{actions,script,hosts,transparent,timeout}]</code></td><td>通用协议联动 <code>aff://</code>。见 <a href="links.html">协议联动</a></td></tr>
 <tr><td><code>probe</code></td><td>object</td><td>旧版教程探针声明（兼容保留）</td></tr>
 </tbody>

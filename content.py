@@ -51,7 +51,7 @@ GLOBAL_ERRORS = [
     "why": "更新按钮会用系统浏览器打开 GitHub 直链，国内线路常慢或中途断开。",
     "steps": [
      "在浏览器里长按下载链接 → 复制链接地址（或在浏览器地址栏直接复制）。",
-     "在链接前面加镜像前缀 `https://gh-proxy.com/`，原链接保持完整：把 `https://gh-proxy.com/https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.61/AshenFlameFoundry-5.61.apk` 粘到浏览器打开。",
+     "在链接前面加镜像前缀 `https://gh-proxy.com/`，原链接保持完整：把 `https://gh-proxy.com/https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.73/AshenFlameFoundry-5.73.apk` 粘到浏览器打开。",
      "单线程还是慢：把上面的镜像地址粘进多线程下载器（ADM / 1DM / 迅雷）新建任务，支持断点续传，暂停后接着下。",
      "下完看大小是否约 209 MB；偏小就是没下完，删掉重下。"
     ],

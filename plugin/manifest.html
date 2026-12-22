@@ -434,6 +434,7 @@
 <tr><td><code>native</code></td><td>否</td><td><code>{"service":"插件入口类","libs":["lib/libx.so"],"abi":["arm64-v8a"]}</code>；<code>service</code> 不能以 <code>com.mineways.</code> 开头；ABI 不设白名单</td></tr>
 <tr><td><code>screenOrientation</code></td><td>否</td><td><code>auto</code>（默认）/ <code>portrait</code> / <code>landscape</code></td></tr>
 <tr><td><code>hideSourceBar</code></td><td>否</td><td>默认 false；true 时插件页不显示来源条</td></tr>
+<tr><td><code>hideWatermark</code></td><td>否</td><td><b>v5.67+</b>：默认 false；true 时隐藏宿主界面背景水印（也可写 <code>contributes.hideWatermark</code>），停用插件即恢复</td></tr>
 <tr><td><code>depends</code></td><td>否</td><td>依赖声明（当前仅保存，不做依赖检查）</td></tr>
 <tr><td><code>contributes</code></td><td>否</td><td>贡献内容：tools / sites / theme / themes / settings / content / inject / ui / icons / navIcons / tabs / slots / pages / links / overrides / probe，逐字段见 <a href="reference.html#contributes">全量参考</a></td></tr>
 </tbody>

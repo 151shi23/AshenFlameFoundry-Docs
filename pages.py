@@ -2946,6 +2946,7 @@ PAGES['plugin/manifest.html'] = {
 <tr><td><code>native</code></td><td>否</td><td><code>{"service":"插件入口类","libs":["lib/libx.so"],"abi":["arm64-v8a"]}</code>；<code>service</code> 不能以 <code>com.mineways.</code> 开头；ABI 不设白名单</td></tr>
 <tr><td><code>screenOrientation</code></td><td>否</td><td><code>auto</code>（默认）/ <code>portrait</code> / <code>landscape</code></td></tr>
 <tr><td><code>hideSourceBar</code></td><td>否</td><td>默认 false；true 时插件页不显示来源条</td></tr>
+<tr><td><code>hideWatermark</code></td><td>否</td><td><b>v5.67+</b>：默认 false；true 时隐藏宿主界面背景水印（也可写 <code>contributes.hideWatermark</code>），停用插件即恢复</td></tr>
 <tr><td><code>depends</code></td><td>否</td><td>依赖声明（当前仅保存，不做依赖检查）</td></tr>
 <tr><td><code>contributes</code></td><td>否</td><td>贡献内容：tools / sites / theme / themes / settings / content / inject / ui / icons / navIcons / tabs / slots / pages / links / overrides / probe，逐字段见 <a href="reference.html#contributes">全量参考</a></td></tr>
 </tbody>
@@ -3510,7 +3511,7 @@ window.AFFPlugin.hostAi('帮我从这些功能里挑一个');</code></pre>
 <tr><td><code>home.topbar</code></td><td>height, titleSize, align, actions, remove, add, replace.title</td></tr>
 <tr><td><code>home.search</code></td><td>height, style, hint, showIcon, remove</td></tr>
 <tr><td><code>nav.bar</code></td><td>height, iconSize, labelSize, labels（另有 style / fullWidth / bg / hairline / mode，见下）</td></tr>
-<tr><td><code>dialog</code></td><td>radius, bg, alpha, width</td></tr>
+<tr><td><code>dialog</code></td><td>radius, bg, alpha, width（另有 <code>style: "weui"</code> → 公告弹窗按 WeUI dialog 绘制，见下）</td></tr>
 <tr><td><code>button</code></td><td>height, radius, textSize, remove</td></tr>
 <tr><td><code>sectionBar</code></td><td>style, remove, add</td></tr>
 <tr><td><code>empty</code></td><td>title, remove</td></tr>
@@ -3559,6 +3560,21 @@ if (nav.bar === 'plugin') {
 }
 // 点击条目：异步交回宿主，立即返回
 window.AFFPlugin.hostRunAsync(1, key, '');</code></pre>
+
+<h3 id="stage5">隐藏水印、公告弹窗微信风格与新年主题兼容（v5.67+）</h3>
+<ul>
+  <li><b>隐藏背景水印</b>：清单写 <code>"hideWatermark": true</code>（或 <code>contributes.hideWatermark: true</code>）。任一已启用插件声明即隐藏宿主界面背景水印（<code>MainActivity</code> / <code>ExportActivity</code> 均生效），停用插件或云控关闭插件系统后立即恢复。</li>
+  <li><b>公告弹窗微信风格</b>：主题 JSON <code>styles["dialog"].style = "weui"</code> 时，宿主公告弹窗按 WeUI dialog 风格绘制（12dp 圆角卡片、标题居中 17sp、灰正文 15sp、底部发丝线 + 文字按钮，主按钮微信绿；≤2 个按钮横排、≥3 个纵排；正文超 45% 屏高才滚动）。旧宿主忽略该字段，仍用原样式。</li>
+  <li><b>兼容新年主题</b>：宿主主题 / 新年主题（节庆）切换时会把 <code>__AFF_THEME__</code> 推给常驻插件页（<code>affthemechange</code>）；令牌含 <code>festival / style / accent / festivalAccent / gilt / bg / text</code>。<code>festival=true</code> 时插件页可用 <code>festivalAccent</code>（节庆原始强调色，主题包 accent 覆盖时仍保留）与 <code>gilt / bg / text</code> 自行换色；微信主题 v4.0.2 自动把 <code>--weui-BRAND / --weui-BG-* / --weui-FG-*</code> 覆盖为朱砂 / 鎏金 / 宣纸 / 玄黑，非节庆恢复微信绿。</li>
+</ul>
+<pre><code>// 插件页兼容新年主题（节选）
+window.addEventListener('affthemechange', function (e) {
+  var t = e.detail || {};
+  if (t.festival) {
+    document.documentElement.style.setProperty('--weui-BRAND', t.festivalAccent || t.accent);
+    document.documentElement.style.setProperty('--weui-BG-0', t.bg);
+  }
+});</code></pre>
 
 <h3 id="strings">strings 文案规则</h3>
 <p>主题 JSON 的 <code>strings</code>（顶层及 light/dark）或插件的 <code>contributes.strings</code> 可以改写原生文案；<code>hostHome()/hostAbout()</code> 返回的文案已经过这一层，页面不要再写死。</p>

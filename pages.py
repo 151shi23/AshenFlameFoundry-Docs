@@ -2503,7 +2503,7 @@ PAGES['plugin/overview.html'] = {
 <ul>
   <li>在首页多出工具卡（点开是插件自己的网页，HTML/CSS/JS/WebGL 全开放）。</li>
   <li>在在线工具里多出站点；在插件中心提供主题包；附带任意内容包数据。</li>
-  <li>用 <code>window.AFFPlugin</code> 调宿主 47 个能力：文件、网络、剪贴板、通知、确认框、宿主工具、设备信息、插件数据目录等。</li>
+  <li>用 <code>window.AFFPlugin</code> 调宿主 50 个能力：文件、网络、剪贴板、通知、确认框、宿主工具、设备信息、插件数据目录等。</li>
   <li>带 <code>dex/so</code> 的原生插件在独立 <code>:plugin</code> 进程运行，可提交后台任务、注册定时任务、接收启动事件。</li>
   <li>CSS/JS 注入全部 WebView 页面；主题包全局生效；元数据覆盖可改宿主条目标题与描述。</li>
   <li>直接改原生界面：控件改字改色改尺寸、插按钮、盖悬浮图、加底部页签；<b>整页接管</b>任意非保护页面；往 Compose 页面的插槽里放原生渲染的声明式组件。</li>
@@ -2549,7 +2549,7 @@ PAGES['plugin/overview.html'] = {
 <tr><td>15</td><td><b>服务注册表</b></td><td>具名服务供其它插件、设置页按钮、插槽动作、界面插入控件按名调用</td><td><code>AFF.registerService</code> / <code>onRegisterServices</code></td><td><a href="host-script.html#services">服务</a></td></tr>
 <tr><td>16</td><td><b>管理流程钩子</b></td><td><code>install_before/after</code>、<code>uninstall_before/after</code>、<code>crash</code>、<code>permission_before/result</code></td><td><code>AFF.on(事件, fn)</code></td><td><a href="reference.html#hooks">管理流程钩子</a></td></tr>
 <tr><td>17</td><td><b>通用协议联动</b></td><td>网页通过 <code>aff://&lt;插件id&gt;/&lt;action&gt;</code> 唤起 App，插件自检状态后回调</td><td><code>contributes.links</code></td><td><a href="links.html">通用协议联动</a></td></tr>
-<tr><td>18</td><td><b>网页能力桥</b></td><td>插件页 <code>window.AFFPlugin</code> 47 个方法（存储、文件、网络、通知、任务、定时、宿主工具、数据目录、节庆…）</td><td>插件自己的 <code>entry</code> 页面</td><td><a href="api.html">插件 API 参考</a></td></tr>
+<tr><td>18</td><td><b>网页能力桥</b></td><td>插件页 <code>window.AFFPlugin</code> 50 个方法（存储、文件、网络、通知、任务、定时、宿主工具、数据目录、节庆…）</td><td>插件自己的 <code>entry</code> 页面</td><td><a href="api.html">插件 API 参考</a></td></tr>
 <tr><td>19</td><td><b>原生插件 v2</b></td><td><code>:plugin</code> 独立进程：<code>onLoad / onEvent / onProvideSlots / onRegisterServices / invoke</code>，后台任务、定时、启动事件</td><td><code>native.service</code> + 包内 dex/so</td><td><a href="native.html">原生插件开发指南</a></td></tr>
 </tbody>
 </table>
@@ -2577,7 +2577,7 @@ PAGES['plugin/overview.html'] = {
 <thead><tr><th>能力面</th><th>插件能做什么</th></tr></thead>
 <tbody>
 <tr><td>自定义界面</td><td>任意 HTML/CSS/JS：ES module、localStorage、Canvas、WebGL、音视频；插件页 WebView 开启 file 访问与跨域访问</td></tr>
-<tr><td>宿主能力桥</td><td><code>window.AFFPlugin</code> 47 个方法：存储、文件读写、HTTP(S)、请求头、剪贴板、通知、确认框、宿主工具、插件互调、设备信息、振动、打开链接、主题/节庆、数据目录</td></tr>
+<tr><td>宿主能力桥</td><td><code>window.AFFPlugin</code> 50 个方法：存储、文件读写、HTTP(S)、请求头、剪贴板、通知、确认框、宿主工具、插件互调、设备信息、振动、打开链接、主题/节庆、数据目录</td></tr>
 <tr><td>原生代码</td><td>任意 dex + so（JNI/OpenCV/FFmpeg/自研引擎），独立进程，AIDL 调用，单次 300 秒；ABI 不设白名单</td></tr>
 <tr><td>后台与定时</td><td>任务中心提交（进度/结果/取消/通知）；定时任务最小 15 分钟，开机与覆盖安装自动重排；启动事件 <code>app_start</code></td></tr>
 <tr><td>注入宿主页面</td><td>CSS/JS 注入插件页 + 全部 16 个内置 WebView 宿主页（在线工具、Blockbench、OpenCut、皮肤工作室、Snowstorm、蓝图等）</td></tr>
@@ -2913,7 +2913,7 @@ PAGES['plugin/reference.html'] = {
 <tr><td><code>JOB_DENIED</code></td><td>任务中心被云控关闭或尚未初始化</td><td>等任务中心可用再试</td></tr>
 </tbody>
 </table>
-<p>能力桥 <code>window.AFFPlugin</code> 的全部 47 个方法见 <a href="api.html">插件 API 参考</a>。</p>
+<p>能力桥 <code>window.AFFPlugin</code> 的全部 50 个方法见 <a href="api.html">插件 API 参考</a>。</p>
 """,
 }
 
@@ -3161,11 +3161,11 @@ if (r.ok) {
 
 PAGES['plugin/api.html'] = {
     "title": '插件 API 参考',
-    "desc": 'window.AFFPlugin 47 个桥方法全量说明与可复制示例：信息/主题/节庆、存储、文件、网络、宿主工具、插件互调、后台任务定时、数据目录、云控与错误码。',
+    "desc": 'window.AFFPlugin 50 个桥方法全量说明与可复制示例：信息/主题/节庆、存储、文件、网络、宿主工具、插件互调、后台任务定时、数据目录、云控与错误码。',
     "plain": '插件页里用 window.AFFPlugin 调宿主能力，方法都是同步的；按「要做什么」找到对应那一节，抄示例改参数即可。',
     "html": r"""
 <h1>插件 API 参考</h1>
-<p class="lead">插件页里用 <code>window.AFFPlugin</code> 调宿主能力。共 47 个桥方法，全部同步返回（JS 桥线程执行），失败返回错误码 JSON。可复制的场景脚本并入本页各节的示例；插槽、钩子、事件等清单侧字段见 <a href="reference.html">全量参考</a>。</p>
+<p class="lead">插件页里用 <code>window.AFFPlugin</code> 调宿主能力。共 50 个桥方法，全部同步返回（JS 桥线程执行），失败返回错误码 JSON。可复制的场景脚本并入本页各节的示例；插槽、钩子、事件等清单侧字段见 <a href="reference.html">全量参考</a>。</p>
 
 <h2 id="init">怎么用</h2>
 <pre><code>var info = JSON.parse(window.AFFPlugin.getInfo());
@@ -3271,7 +3271,7 @@ if (!r.ok) console.warn(r.code, r.error);</code></pre>
 </ul>
 
 <h2 id="host">宿主能力与插件互调</h2>
-<p>整页接管（<code>fullBleed</code>）另有一组宿主数据桥：<code>hostTab()</code> / <code>hostHome(tab,cat)</code> / <code>hostAbout()</code> / <code>hostApp()</code> / <code>hostPlaza()</code> / <code>hostRun(action,key,url)</code> / <code>hostAi(text)</code>，用来读宿主原生数据并把点击交回宿主放行；返回字段、动作号、主题槽位与事件契约见 <a href="host-bridge.html">宿主桥与整页接管 API</a>。</p>
+<p>整页接管（<code>fullBleed</code>）另有一组宿主数据桥：<code>hostTab()</code> / <code>hostHome(tab,cat)</code> / <code>hostAbout()</code> / <code>hostApp()</code> / <code>hostPlaza()</code> / <code>hostRun(action,key,url)</code> / <code>hostRunAsync(action,key,url)</code> / <code>hostNav()</code> / <code>hostSelectTab(index)</code> / <code>hostAi(text)</code>，用来读宿主原生数据、自绘底栏并把点击交回宿主放行；返回字段、动作号、主题槽位与事件契约见 <a href="host-bridge.html">宿主桥与整页接管 API</a>。</p>
 <table>
 <thead><tr><th>方法</th><th>权限</th><th>说明</th></tr></thead>
 <tbody>
@@ -3427,7 +3427,7 @@ var activeTab = Math.max(0, Math.min(2, t.tab));</code></pre>
 <p>页面加载时宿主会附上 <code>?tab=&lt;内置索引&gt;&amp;title=&lt;页签名&gt;</code>，并在就绪后挂上 <code>window.AFFPlugin</code>、推入 <code>window.__AFF_THEME__</code>。导航栏、分类 tab、空态、按钮等 UI 由插件自己画；宿主只负责数据放行与主题令牌。</p>
 
 <h2 id="bridge">宿主数据桥</h2>
-<p>这批方法都是同步返回 JSON 字符串，统一用 <code>JSON.parse</code> 读。它们需要在宿主的主页界面（<code>MwUiHost</code>）上调用；普通插件页里调用返回 <code>NO_HOST</code>。</p>
+<p>这批方法都返回 JSON 字符串，统一用 <code>JSON.parse</code> 读。它们需要在宿主的主页界面（<code>MwUiHost</code>）上调用；普通插件页里调用返回 <code>NO_HOST</code>。<code>hostHome / hostAbout / hostPlaza</code> 在宿主侧按页签 / 分类缓存，回前台、执行动作或切页后自动失效；<code>hostRunAsync / hostSelectTab</code> 是立即返回的异步方法，不阻塞 JS 线程。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>方法</th><th>返回</th><th>用途</th></tr></thead>
 <tbody>
@@ -3435,8 +3435,11 @@ var activeTab = Math.max(0, Math.min(2, t.tab));</code></pre>
 <tr><td><code>hostHome(tab, category)</code></td><td><code>{ok,tab:{…},blocks:[…],labels:{…},ai,…}</code></td><td>首页三档（全部/免费/白名单）的元信息、分组与cells，已按云控过滤；<code>tab</code> 仅 0/1/2，<code>category</code> 为分类下标（越界自动钳到 0）。</td></tr>
 <tr><td><code>hostAbout()</code></td><td><code>{ok,meta:{…},sections:[…],blocks:[…]}</code></td><td>关于页身份卡文案、四大分区和全部分组；每块带 <code>section</code> 0..3。</td></tr>
 <tr><td><code>hostApp()</code></td><td><code>{ok,name,version,versionCode,dark,accent}</code></td><td>应用显示名 / 版本 / 深浅色 / 主色，用于身份卡。</td></tr>
-<tr><td><code>hostPlaza()</code></td><td><code>{ok,enabled,submitUrl,count,featuredTitle,featured:[…]}</code></td><td>资源广场摘要（缓存优先），精选最多 6 条。</td></tr>
-<tr><td><code>hostRun(action, key, url)</code></td><td><code>{ok}</code> 或错误码</td><td>把点击原样交回宿主放行，见下文动作号。</td></tr>
+<tr><td><code>hostPlaza()</code></td><td><code>{ok,enabled,submitUrl,count,featuredTitle,featured:[…]}</code></td><td>资源广场摘要（只读磁盘缓存、不联网；首次打开原生活动时会刷新目录），精选最多 6 条。</td></tr>
+<tr><td><code>hostRun(action, key, url)</code></td><td><code>{ok}</code> 或错误码</td><td>把点击原样交回宿主放行，见下文动作号。同步返回，会等主线程执行完。</td></tr>
+<tr><td><code>hostRunAsync(action, key, url)</code></td><td><code>{ok, queued:true}</code></td><td><b>v5.65+</b>：与 <code>hostRun</code> 同一套放行，但投递主线程后立即返回，不阻塞 WebView 的 JS 线程；插件页点击推荐一律用它。</td></tr>
+<tr><td><code>hostNav()</code></td><td><code>{ok, bar, current, currentBase, items:[{index,base,token,title,icon,selected,plugin}]}</code></td><td><b>v5.65+</b>：当前底栏计划与可见页签表；<code>bar:"plugin"</code> 时宿主已隐藏原生底栏，插件页据此自绘 tabbar。</td></tr>
+<tr><td><code>hostSelectTab(index)</code></td><td><code>{ok, queued:true}</code></td><td><b>v5.65+</b>：切换底栏页签（<code>items[].index</code>），异步投递，走与原生底栏同一条 <code>selectTab</code>。</td></tr>
 <tr><td><code>hostAi(text)</code></td><td><code>{ok}</code> 或 <code>AI_LOCKED</code></td><td>打开全局 AI 浮层并预填文字；受 <code>AiAccess</code> 控制。</td></tr>
 </tbody>
 </table></div>
@@ -3506,7 +3509,7 @@ window.AFFPlugin.hostAi('帮我从这些功能里挑一个');</code></pre>
 <tr><td><code>home.card</code></td><td>radius, fill, alpha, border, gap, rowHeight, showArrow, showSub, showDividers, titleAlign, iconSide, remove, add, replace</td></tr>
 <tr><td><code>home.topbar</code></td><td>height, titleSize, align, actions, remove, add, replace.title</td></tr>
 <tr><td><code>home.search</code></td><td>height, style, hint, showIcon, remove</td></tr>
-<tr><td><code>nav.bar</code></td><td>height, iconSize, labelSize, labels（另有 style / fullWidth / bg / hairline，见下）</td></tr>
+<tr><td><code>nav.bar</code></td><td>height, iconSize, labelSize, labels（另有 style / fullWidth / bg / hairline / mode，见下）</td></tr>
 <tr><td><code>dialog</code></td><td>radius, bg, alpha, width</td></tr>
 <tr><td><code>button</code></td><td>height, radius, textSize, remove</td></tr>
 <tr><td><code>sectionBar</code></td><td>style, remove, add</td></tr>
@@ -3520,6 +3523,7 @@ window.AFFPlugin.hostAi('帮我从这些功能里挑一个');</code></pre>
 <pre><code>"styles": {
   "nav.bar": {
     "style": "flat",          // flat | wechat
+    "mode": "plugin",         // host（默认）| plugin：宿主隐藏原生底栏，插件页自绘 tabbar
     "fullWidth": true,
     "bg": "#F7F7F7",          // 浅色 --weui-BG-1；深色写 "#1E1E1E"
     "hairline": true,
@@ -3530,9 +3534,31 @@ window.AFFPlugin.hostAi('帮我从这些功能里挑一个');</code></pre>
 }</code></pre>
 <ul>
   <li><code>flat</code>：贴底纯色 + 0.5dp 发丝线，不画胶囊/滑块，也不抓帧模糊；<code>wechat</code> 保留通栏效果。</li>
+  <li><code>mode: "plugin"</code>（或 <code>owner: "plugin"</code>，<b>v5.65+</b>）：整条底栏交给插件自绘 —— 宿主隐藏原生 <code>LiquidGlassNav</code>、页面底部零让位，插件页用 <code>hostNav()</code> 拿页签表自己画（例如 WeUI <code>weui-tabbar</code>），点击走 <code>hostSelectTab(index)</code>。也可在 manifest 写 <code>contributes.nav.bar = "plugin"</code>（或 <code>pluginBar: true</code>），任一处命中即开启；<code>flat / height / bg</code> 等字段在旧宿主（≤5.64）上继续生效。</li>
   <li>底栏页签的身份由 <code>PluginNav</code> 决定：<code>navHidden / navOrder / navTitles / navIcons</code>，可写在主题顶层或 <code>nav</code> 子对象；<b>只有 <code>nav</code> 子对象里的 <code>icons</code> 会被当成 navIcons 读</b>。</li>
   <li>token 用内置索引 <code>all / free / whitelist / about / plaza</code>，也可以是插件页签名或 <code>插件id:标题</code>。</li>
 </ul>
+
+<h3 id="pluginbar">插件自绘底栏、首页重定向与切页缓存（v5.65+）</h3>
+<p>Stage 4 让「整页接管」真正做到首屏与底栏都无接缝，同时修掉切页 / 点击发卡：</p>
+<ul>
+  <li><b>首页重定向</b>：内置页签被 <code>replace</code> 后，<code>buildPage</code> 对被顶替的内置目的地一律渲染顶替它的插件页；冷启动 / 进程恢复落在 <code>page_all</code> 时，宿主立即 <code>navigate</code> 到插件页签目的地（不把原生页留在返回栈），首屏就是插件首页。</li>
+  <li><b>自绘底栏</b>：<code>contributes.nav.bar = "plugin"</code> / <code>styles["nav.bar"].mode = "plugin"</code> 开启后，原生底栏隐藏；插件页调 <code>hostNav()</code> 拿可见页签（含 <code>selected</code> 与 <code>token</code>）自己画 tabbar，点击调 <code>hostSelectTab(index)</code>。开启 / 关闭会进入 <code>PluginNav.signature()</code>，插件启停或换主题后 <code>recreate()</code> 热切换。</li>
+  <li><b>切页不重建 WebView</b>：宿主按页签缓存 <code>PluginTabView</code>，切页只 <code>web.onPause()</code>，回来 <code>web.onResume()</code> 复用同一个页面（不再销毁 / 重载）；<code>affresume</code> 只发给当前挂载的页签。</li>
+  <li><b>数据缓存与异步点击</b>：<code>hostHome / hostAbout / hostPlaza</code> 结果在宿主侧缓存（<code>hostRun / hostRunAsync / hostSelectTab / 回前台</code> 清空）；点击用 <code>hostRunAsync</code> 立即返回，JS 线程不再等主线程跑完 <code>host.run()</code>。</li>
+</ul>
+<pre><code>// 插件页自绘 WeUI tabbar（节选）
+var nav = JSON.parse(window.AFFPlugin.hostNav());
+if (nav.bar === 'plugin') {
+  // nav.items = [{index, base, token, title, icon, selected}, …]
+  // 渲染 &lt;a class="weui-tabbar__item" data-index="…"&gt; 后：
+  tabbar.addEventListener('click', function (e) {
+    var a = e.target.closest('.weui-tabbar__item');
+    if (a) window.AFFPlugin.hostSelectTab(parseInt(a.getAttribute('data-index'), 10));
+  });
+}
+// 点击条目：异步交回宿主，立即返回
+window.AFFPlugin.hostRunAsync(1, key, '');</code></pre>
 
 <h3 id="strings">strings 文案规则</h3>
 <p>主题 JSON 的 <code>strings</code>（顶层及 light/dark）或插件的 <code>contributes.strings</code> 可以改写原生文案；<code>hostHome()/hostAbout()</code> 返回的文案已经过这一层，页面不要再写死。</p>
@@ -3605,7 +3631,7 @@ window.addEventListener('affresume', function () { location.reload(); });</code>
   <li>停用插件、云控下架或 <code>autoDisabled</code> 后页签与主题立即失效；这是宿主硬规则，插件无法绕过。</li>
   <li>更新闸门与 <code>UpdateGateActivity</code> 的第一入口不属于插件能力；需要更新时用 <code>hostRun(25)</code> 交回原版更新页。</li>
   <li>只接管界面，不替换功能名称与文案；文案改写走 <code>strings</code>，页面文案优先用 <code>hostHome()/hostAbout()</code> 返回的 <code>labels</code>。</li>
-  <li>桥方法同步执行，不要并发狂调；<code>hostHome/hostAbout/hostPlaza</code> 会切回 UI 线程取数，4 秒拿不到就返回 <code>NO_HOST</code>。</li>
+  <li>桥方法不要并发狂调；<code>hostHome/hostAbout/hostPlaza</code> 会切回 UI 线程取数（结果有缓存，4 秒拿不到返回 <code>NO_HOST</code>）；<code>hostPlaza</code> 只读磁盘缓存不联网；点击优先用 <code>hostRunAsync</code> 避免阻塞 JS 线程。</li>
   <li>徽标色是 AARRGGBB，写 CSS 前拆成 <code>#RRGGBB</code> 或 <code>rgba()</code>；近白色建议直接用 WeUI 官方红。</li>
   <li>完整错误码见 <a href="reference.html#codes">全量参考 · 错误码</a>；页签声明字段见 <a href="manifest.html">插件清单</a>，原生改写见 <a href="native-ui.html">原生界面改写与页签</a>。</li>
 </ul>
@@ -5429,7 +5455,7 @@ PAGES['plugin/troubleshoot.html'] = {
 <h3>插件和内置功能有什么区别？</h3>
 <p>内置功能随安装包发布、由宿主代码实现；插件是独立 zip，用户手动导入，能新增工具、站点、主题、内容包、注入、原生能力，还能改原生界面、接管页面、参与管理流程。插件不参与宿主签名与云控核心。</p>
 <h3>插件到底能做什么、不能做什么？</h3>
-<p>能：任意网页界面、调 47 个宿主能力、读写自己的数据目录与下载目录、网络请求（http/https + 自定义头）、打开宿主功能、调其它插件、后台任务、定时任务、启动事件、全局主题与自绘背景、页面注入、原生界面改写、整页接管、声明式组件、管理流程钩子、原生 dex/so。<br>不能：修改云控 / 更新闸门 / APK 签名、调用网易解密与 KGM 解密核心、接管保护名单里的页面、替换应用启动图标、伪造系统授权结果、绕过权限模型访问未声明能力。完整矩阵见 <a href="overview.html#freedom">最高自由度能力矩阵</a>。</p>
+<p>能：任意网页界面、调 50 个宿主能力、读写自己的数据目录与下载目录、网络请求（http/https + 自定义头）、打开宿主功能、调其它插件、后台任务、定时任务、启动事件、全局主题与自绘背景、页面注入、原生界面改写、整页接管、声明式组件、管理流程钩子、原生 dex/so。<br>不能：修改云控 / 更新闸门 / APK 签名、调用网易解密与 KGM 解密核心、接管保护名单里的页面、替换应用启动图标、伪造系统授权结果、绕过权限模型访问未声明能力。完整矩阵见 <a href="overview.html#freedom">最高自由度能力矩阵</a>。</p>
 <h3>网页里能用 npm / 打包工具吗？</h3>
 <p>可以。用 Vite / esbuild 等把代码打成普通脚本（IIFE 或单文件），引用相对路径资源即可；不建议直接发布 <code>type="module"</code>，因为 <code>file://</code> 下模块加载可能被 CORS 拦截。</p>
 <h3>为什么 script 里取不到 AFFPlugin？</h3>

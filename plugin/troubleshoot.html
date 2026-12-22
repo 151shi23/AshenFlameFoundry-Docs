@@ -409,7 +409,7 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-ship">生命周期与排错</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">报错与排查 + FAQ</span></nav>
 <article class="doc">
 <h1>报错与排查</h1>
-<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.61+ · 插件能力 v.34+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-21">2026-12-21</time></span></div>
+<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.61+ · 插件能力 v.34+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-22">2026-12-22</time></span></div>
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#install">安装阶段报错</a><a href="#run">运行与打开</a><a href="#bridge">能力桥返回错误码</a><a href="#native">原生与定时</a><a href="#debug">排查步骤</a><a href="#faq">常见问答</a><a href="#feedback">取日志与反馈</a></div></details>
 <p class="lead">先找提示原文，再看原因与处理。安装失败会在弹窗里列出具体原因；运行期桥调用返回 <code>{"ok":false,"code":"..."}</code>。</p>
 
@@ -511,7 +511,7 @@
 <h3>插件和内置功能有什么区别？</h3>
 <p>内置功能随安装包发布、由宿主代码实现；插件是独立 zip，用户手动导入，能新增工具、站点、主题、内容包、注入、原生能力，还能改原生界面、接管页面、参与管理流程。插件不参与宿主签名与云控核心。</p>
 <h3>插件到底能做什么、不能做什么？</h3>
-<p>能：任意网页界面、调 47 个宿主能力、读写自己的数据目录与下载目录、网络请求（http/https + 自定义头）、打开宿主功能、调其它插件、后台任务、定时任务、启动事件、全局主题与自绘背景、页面注入、原生界面改写、整页接管、声明式组件、管理流程钩子、原生 dex/so。<br>不能：修改云控 / 更新闸门 / APK 签名、调用网易解密与 KGM 解密核心、接管保护名单里的页面、替换应用启动图标、伪造系统授权结果、绕过权限模型访问未声明能力。完整矩阵见 <a href="overview.html#freedom">最高自由度能力矩阵</a>。</p>
+<p>能：任意网页界面、调 50 个宿主能力、读写自己的数据目录与下载目录、网络请求（http/https + 自定义头）、打开宿主功能、调其它插件、后台任务、定时任务、启动事件、全局主题与自绘背景、页面注入、原生界面改写、整页接管、声明式组件、管理流程钩子、原生 dex/so。<br>不能：修改云控 / 更新闸门 / APK 签名、调用网易解密与 KGM 解密核心、接管保护名单里的页面、替换应用启动图标、伪造系统授权结果、绕过权限模型访问未声明能力。完整矩阵见 <a href="overview.html#freedom">最高自由度能力矩阵</a>。</p>
 <h3>网页里能用 npm / 打包工具吗？</h3>
 <p>可以。用 Vite / esbuild 等把代码打成普通脚本（IIFE 或单文件），引用相对路径资源即可；不建议直接发布 <code>type="module"</code>，因为 <code>file://</code> 下模块加载可能被 CORS 拦截。</p>
 <h3>为什么 script 里取不到 AFFPlugin？</h3>

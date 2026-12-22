@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>插件 API 参考 · AshenFlame Foundry 文档</title>
-<meta name="description" content="window.AFFPlugin 47 个桥方法全量说明与可复制示例：信息/主题/节庆、存储、文件、网络、宿主工具、插件互调、后台任务定时、数据目录、云控与错误码。">
+<meta name="description" content="window.AFFPlugin 50 个桥方法全量说明与可复制示例：信息/主题/节庆、存储、文件、网络、宿主工具、插件互调、后台任务定时、数据目录、云控与错误码。">
 <link rel="canonical" href="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AshenFlame Foundry 文档">
 <meta property="og:title" content="插件 API 参考">
-<meta property="og:description" content="window.AFFPlugin 47 个桥方法全量说明与可复制示例：信息/主题/节庆、存储、文件、网络、宿主工具、插件互调、后台任务定时、数据目录、云控与错误码。">
+<meta property="og:description" content="window.AFFPlugin 50 个桥方法全量说明与可复制示例：信息/主题/节庆、存储、文件、网络、宿主工具、插件互调、后台任务定时、数据目录、云控与错误码。">
 <meta property="og:url" content="https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css?v=366e18f8">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "插件 API 参考", "description": "window.AFFPlugin 47 个桥方法全量说明与可复制示例：信息/主题/节庆、存储、文件、网络、宿主工具、插件互调、后台任务定时、数据目录、云控与错误码。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "网页与能力", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-web"}, {"@type": "ListItem", "position": 5, "name": "插件 API 参考", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "插件 API 参考", "description": "window.AFFPlugin 50 个桥方法全量说明与可复制示例：信息/主题/节庆、存储、文件、网络、宿主工具、插件互调、后台任务定时、数据目录、云控与错误码。", "inLanguage": "zh-CN", "url": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html", "author": {"@type": "Person", "name": "151shi23"}, "breadcrumb": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/"}, {"@type": "ListItem", "position": 2, "name": "开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/dev/index.html"}, {"@type": "ListItem", "position": 3, "name": "插件开发", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html"}, {"@type": "ListItem", "position": 4, "name": "网页与能力", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/index.html#plugin-web"}, {"@type": "ListItem", "position": 5, "name": "插件 API 参考", "item": "https://151shi23.github.io/AshenFlameFoundry-Docs/plugin/api.html"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -409,9 +409,9 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-web">网页与能力</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">插件 API 参考</span></nav>
 <article class="doc">
 <h1>插件 API 参考</h1>
-<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.61+ · 插件能力 v.34+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-21">2026-12-21</time></span></div>
+<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.61+ · 插件能力 v.34+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-22">2026-12-22</time></span></div>
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#init">怎么用</a><a href="#basic">基础信息与存储</a><a href="#device">文件 / 分享 / 通知 / 系统</a><a href="#net">网络请求</a><a href="#host">宿主能力与插件互调</a><a href="#jobs">后台任务与定时</a><a href="#files">插件专属数据目录</a><a href="#cloud">云控读取</a><a href="#native">原生插件入口</a><a href="#limits">带上限与限制</a></div></details>
-<p class="lead">插件页里用 <code>window.AFFPlugin</code> 调宿主能力。共 47 个桥方法，全部同步返回（JS 桥线程执行），失败返回错误码 JSON。可复制的场景脚本并入本页各节的示例；插槽、钩子、事件等清单侧字段见 <a href="reference.html">全量参考</a>。</p>
+<p class="lead">插件页里用 <code>window.AFFPlugin</code> 调宿主能力。共 50 个桥方法，全部同步返回（JS 桥线程执行），失败返回错误码 JSON。可复制的场景脚本并入本页各节的示例；插槽、钩子、事件等清单侧字段见 <a href="reference.html">全量参考</a>。</p>
 
 <div class="plain-talk"><span class="pt-k">说人话</span><p>插件页里用 window.AFFPlugin 调宿主能力，方法都是同步的；按「要做什么」找到对应那一节，抄示例改参数即可。</p></div>
 <h2 id="init">怎么用</h2>
@@ -518,7 +518,7 @@ if (!r.ok) console.warn(r.code, r.error);</code></pre>
 </ul>
 
 <h2 id="host">宿主能力与插件互调</h2>
-<p>整页接管（<code>fullBleed</code>）另有一组宿主数据桥：<code>hostTab()</code> / <code>hostHome(tab,cat)</code> / <code>hostAbout()</code> / <code>hostApp()</code> / <code>hostPlaza()</code> / <code>hostRun(action,key,url)</code> / <code>hostAi(text)</code>，用来读宿主原生数据并把点击交回宿主放行；返回字段、动作号、主题槽位与事件契约见 <a href="host-bridge.html">宿主桥与整页接管 API</a>。</p>
+<p>整页接管（<code>fullBleed</code>）另有一组宿主数据桥：<code>hostTab()</code> / <code>hostHome(tab,cat)</code> / <code>hostAbout()</code> / <code>hostApp()</code> / <code>hostPlaza()</code> / <code>hostRun(action,key,url)</code> / <code>hostRunAsync(action,key,url)</code> / <code>hostNav()</code> / <code>hostSelectTab(index)</code> / <code>hostAi(text)</code>，用来读宿主原生数据、自绘底栏并把点击交回宿主放行；返回字段、动作号、主题槽位与事件契约见 <a href="host-bridge.html">宿主桥与整页接管 API</a>。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>方法</th><th>权限</th><th>说明</th></tr></thead>
 <tbody>

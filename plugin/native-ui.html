@@ -409,8 +409,8 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-native">界面与原生</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">原生界面改写与页签</span></nav>
 <article class="doc">
 <h1>原生界面改写与页签</h1>
-<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.73+ · 插件能力 v.35+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-22">2026-12-22</time></span></div>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#tabs">底部导航页签</a><a href="#page">页面怎么匹配</a><a href="#find">四步定位控件</a><a href="#text">改文字（Compose 页面也生效）</a><a href="#set">能改哪些属性</a><a href="#add">在任意位置插入新控件</a><a href="#image">悬浮图片</a><a href="#icons">替换功能图标</a><a href="#example">完整示例</a><a href="#edit">移除、替换、移动控件</a><a href="#override">整页接管（contributes.pages）</a><a href="#bluefish">完整示例：蓝色大肥鱼</a><a href="#cloud">云控边界</a><a href="#limits">限制</a></div></details>
+<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.83+ · 插件能力 v.35+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-24">2026-12-24</time></span></div>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#tabs">底部导航页签</a><a href="#page">页面怎么匹配</a><a href="#find">四步定位控件</a><a href="#text">改文字（Compose 页面也生效）</a><a href="#set">能改哪些属性</a><a href="#add">在任意位置插入新控件</a><a href="#image">悬浮图片</a><a href="#icons">替换功能图标</a><a href="#example">完整示例</a><a href="#edit">移除、替换、移动控件</a><a href="#override">整页接管（contributes.pages）</a><a href="#native-page">原生 View 整页接管（type: native，5.81+）</a><a href="#bluefish">完整示例：蓝色大肥鱼</a><a href="#cloud">云控边界</a><a href="#limits">限制</a></div></details>
 <p class="lead">前面几篇讲的是网页层：插件页、CSS/JS 注入。这一篇讲另一半 —— 直接改应用自己的原生界面。两块能力都在 <code>contributes</code> 里声明，不需要写一行 Java。</p>
 
 <div class="plain-talk"><span class="pt-k">说人话</span><p>不只是网页：插件能往底部导航加页签，改应用里原生页面的字、颜色、尺寸和显隐，能插按钮、替换或摘掉控件，能在任意位置盖图，还能把整个内置页面换成自己的网页。</p></div>
@@ -603,7 +603,7 @@
 <p>三项都在每次页面 resume 时套用；插件停用 / 云控下架后不再套用，已做的改动随页面重建消失。</p>
 
 <h2 id="override">整页接管（contributes.pages）</h2>
-<p>上面的规则都是「在原页面上改」；如果某个内置界面整体不适合改，可以直接<b>整页换成插件自己的网页</b>：清单写 <code>contributes.pages</code>，<code>target</code> 写 Activity 简单类名或别名，<code>entry</code> 写包内 HTML，<code>mode</code> 默认 <code>override</code>（<code>enhance</code> 只登记不接管）。插件停用 / 卸载 / 云控下架 / 入口缺失 / 主文档加载失败时立刻回落原生页；更新闸门、云控闸门、协议、登录、插件宿主自身与主界面在保护名单内不可接管。字段与保护名单全表见 <a href="reference.html#pages">全量参考 · 页面接管</a>。</p>
+<p>上面的规则都是「在原页面上改」；如果某个内置界面整体不适合改，可以直接<b>整页接管</b>：清单写 <code>contributes.pages</code>，<code>target</code> 写 Activity 简单类名或别名，<code>type</code> 默认 <code>web</code>（<code>entry</code> 写包内 HTML），也可写 <code>type:"native"</code>（<code>class</code> 写继承 <code>aff.api.NativePage</code> 的插件类，<code>dex</code> 写类所在 dex，见下节 <a href="#native-page">原生 View 整页接管</a>）；<code>mode</code> 默认 <code>override</code>（<code>enhance</code> 只登记不接管），多插件冲突按 <code>priority</code> 取最大。插件停用 / 卸载 / 云控下架 / 入口缺失 / 主文档加载失败 / dex 加载异常时立刻回落原生页；<b>保护名单</b>：<code>UpdateGateActivity / CloudGateActivity / LegalActivity / LegalConsentActivity / LoginActivity / PluginHostActivity / PluginSettingsActivity / PluginLinkActivity / PluginProbeActivity / GuardConfirmActivity / MagicLoader / GameActivity / MainActivity</code> 不可接管（<code>PluginCenterActivity</code> 自 5.72 起允许接管）。字段与保护名单全表见 <a href="reference.html#pages">全量参考 · 页面接管</a>。</p>
 <p><b>5.72+ 可接管四中心</b>：<code>JobCenterActivity</code>（任务，别名 <code>jobs</code>）、<code>InboxActivity</code>（消息，<code>inbox</code>）、<code>PluginCenterActivity</code>（插件中心，<code>plugins</code>）、<code>StorageCenterActivity</code>（存储，<code>storage</code>）。整页接管模式下宿主不画顶栏与来源条，状态栏 / 导航栏随主题着色，由插件页自绘微信风格导航栏；插件页里可用 <code>hostBack()</code> 返回、<code>hostOpenNative('plugins')</code> 回到原生插件中心。停用自身时宿主自动打开原生插件中心，用户永远能恢复。</p>
 <pre><code>"pages": [
   { "target": "ExportActivity", "entry": "pages/override.html", "mode": "override", "priority": 10 },
@@ -612,6 +612,96 @@
   { "target": "PluginCenterActivity", "entry": "pages/plugins.html", "mode": "override", "priority": 10 },
   { "target": "StorageCenterActivity", "entry": "pages/storage.html", "mode": "override", "priority": 10 }
 ]</code></pre>
+
+
+<h2 id="native-page">原生 View 整页接管（type: native，5.81+）</h2>
+<p>当目标页面是 <b>Compose</b>（无法用 <code>contributes.ui</code> 遍历）或需要完全自定义的原生控件与性能时，可以写一个 Java / Kotlin 类继承 <code>aff.api.NativePage</code>，返回一棵原生 Android View 树，由宿主把目标页面整页替换掉。它运行在主进程，只能通过宿主桥拿数据与操作系统能力，权限与 JS 桥一致；插件停用 / 卸载 / 云控下架 / dex 加载异常立即移除插件 View 并恢复原页面。</p>
+<h3 id="native-page-manifest">清单声明</h3>
+<pre><code>"pages": [
+  { "target": "JobCenterActivity", "type": "native", "class": "com.example.theme.JobsPage",
+    "dex": "classes.dex", "mode": "override", "priority": 20 },
+  { "target": "PlazaActivity", "type": "native", "class": "com.example.theme.PlazaPage", "dex": "classes.dex" }
+]</code></pre>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>字段</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>target</code></td><td>Activity 简单类名 / 全类名 / 别名（<code>jobs / inbox / plugins / storage</code> 等）；保护名单内的目标直接忽略。</td></tr>
+<tr><td><code>type</code></td><td><code>web</code>（默认，<code>entry</code> 接管为 WebView 页面）或 <code>native</code>（<code>class</code> + <code>dex</code>，原生 View 接管）。省略 <code>type</code> 但写了 <code>class</code> 时自动按 <code>native</code> 处理。</td></tr>
+<tr><td><code>class</code></td><td>继承 <code>aff.api.NativePage</code> 的完整类名，必须有公开无参构造函数。</td></tr>
+<tr><td><code>dex</code></td><td>插件包内 dex 相对路径，默认 <code>classes.dex</code>；根目录任意 <code>*.dex</code> 都会加入类路径，按需拆分。</td></tr>
+<tr><td><code>mode</code> / <code>priority</code></td><td><code>override</code> 整页接管（默认）或 <code>enhance</code> 只登记；多个插件命中同一目标取 <code>priority</code> 最大者，同分按启用顺序。</td></tr>
+</tbody>
+</table></div></div>
+<p>编译时不要打包 <code>aff.api</code>：宿主类加载器已经提供 <code>aff.api.NativePage</code> 与 <code>aff.api.NativeBridge</code>。插件代码只依赖 <code>android.*</code>、<code>java.*</code>、<code>org.json.*</code> 与 <code>aff.api</code>，不要引用宿主 <code>com.mineways.*</code>（类加载器会拦截，且会被扫描拒装）。</p>
+<h3 id="native-page-class">页面类骨架</h3>
+<pre><code>package com.example.theme;
+
+import aff.api.NativeBridge;
+import aff.api.NativePage;
+import android.content.Context;
+import android.view.View;
+import org.json.JSONObject;
+
+public final class JobsPage extends NativePage {
+    @Override
+    public View onCreateView(Context ctx, NativeBridge bridge) {
+        // 返回自己的 View 树；返回 null 或抛异常则保留原生页
+        // 数据与动作统一走 bridge.call(...)，例如读取任务：
+        String json = bridge.call("hostJobs", "[]");
+        ...
+        return rootView;
+    }
+
+    @Override public void onResume()  { /* 页面恢复，可刷新数据 */ }
+    @Override public void onPause()   { /* 页面暂停 */ }
+    @Override public void onDestroy() { /* 释放资源 */ }
+    @Override public boolean onBackPressed() {
+        return false; // 返回 true 表示已消费（如关闭自己的详情层）
+    }
+}</code></pre>
+<h3 id="native-bridge">NativeBridge 接口</h3>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>方法</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td><code>context()</code> / <code>pluginId()</code></td><td>页面 Context 与当前插件 id。</td></tr>
+<tr><td><code>call(method, argsJson)</code></td><td>同步调用宿主桥（<code>argsJson</code> 是参数数组，例如 <code>bridge.call("hostPlazaList", "[\"\",\"map\",\"all\",false,0]")</code>）；与 <a href="api.html">AFFPlugin</a> / <a href="host-bridge.html">宿主桥</a> 同名同参，返回 JSON 字符串；无此方法或参数不符返回 <code>{"ok":false,"code":"NO_METHOD"}</code>，异常返回 <code>BRIDGE_ERROR / BAD_ARGS</code>。</td></tr>
+<tr><td><code>callAsync(method, argsJson, Callback)</code></td><td>后台线程执行同一调用，回调在主线程；用于下载、目录同步等耗时操作。</td></tr>
+<tr><td><code>themeTokens()</code></td><td>当前主题令牌 JSON（颜色 / 圆角 / 字号 / 深浅色等），原生自绘用于跟随主题。</td></tr>
+<tr><td><code>toast(msg)</code> / <code>back()</code> / <code>closePage()</code></td><td>提示 / 返回上一页 / 关闭当前页面。</td></tr>
+<tr><td><code>openNative(target)</code></td><td>打开宿主原生页面（如 <code>plugins</code> 原生插件中心、<code>plaza</code> 等），走接管放行。</td></tr>
+<tr><td><code>pickDocument(mime, Callback)</code></td><td>调起系统文件选择器，回调返回选中文件 URI JSON（普通 Activity 与 Compose 宿主都可用）。</td></tr>
+<tr><td><code>runOnUi(r)</code></td><td>把 Runnable 投递到主线程。</td></tr>
+</tbody>
+</table></div></div>
+<h3 id="native-page-ui">读取原页面控件（可选）</h3>
+<p>原生页在接管前仍是宿主原页面，可以用快照与选择器读取 / 操作原控件（适合在自定义页里复用原页面的按钮、表单字段，或先取数据再自绘）：</p>
+<div class="table-wrap"><div class="table-wrap"><table>
+<thead><tr><th>方法</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>uiSnapshot()</code></td><td>返回当前原页面控件 JSON 数组；每项含 <code>key / seq / type / text / hint / checked / progress / max / enabled / group / label / options / selectedIndex / sub / bgColor / textColor</code>。<code>type</code> 如 <code>button / edit / switch / seek / spinner / text</code> 等。</td></tr>
+<tr><td><code>uiClick(selector)</code> / <code>uiLongClick(selector, ms)</code></td><td>点击 / 长按（<code>group:&lt;分组&gt;</code> 点击整组；普通选择器先匹配按钮再匹配任意控件）。</td></tr>
+<tr><td><code>uiSetText(selector, text)</code> / <code>uiSetChecked(selector, bool)</code> / <code>uiSetProgress(selector, n)</code></td><td>改输入框 / 开关 / 进度。</td></tr>
+<tr><td><code>uiOptions(selector)</code> / <code>uiSelect(selector, value)</code></td><td>读取下拉选项 / 选择下拉项（支持文本或 <code>#index</code>）。</td></tr>
+<tr><td><code>borrowOriginal(selector)</code> / <code>returnOriginal(view)</code> / <code>returnAllOriginals()</code></td><td>把原页面某个控件借出来嵌进自己的 View 树，用完归还（页面销毁宿主也会回收）。</td></tr>
+<tr><td><code>uiInvoke(methodName, arg)</code> / <code>targetName()</code></td><td>调用被接管 Activity 的无参公共方法 / 取目标 Activity 简单类名。</td></tr>
+</tbody>
+</table></div></div>
+<p><b>选择器语法</b>：<code>id:&lt;android:id 名&gt;</code>（如 <code>id:search_edit</code>）、<code>seq:&lt;快照序号&gt;</code>、<code>text:&lt;文字&gt;</code>（或裸文字，按包含 / 前缀匹配）、<code>group:&lt;分组名&gt;</code>。列表项需配合 <code>uiSelect</code> 或点击文本。</p>
+<pre><code>// 先看原页面有哪些控件
+JSONArray snap = new JSONArray(bridge.uiSnapshot());
+// 改输入框并点搜索按钮
+bridge.uiSetText("id:search_edit", "树屋");
+bridge.uiClick("搜索");
+// 拿到原页面的列表控件嵌入自己的布局
+View list = bridge.borrowOriginal("id:result_list");</code></pre>
+<h3 id="native-page-lifecycle">挂载、回退与限制</h3>
+<ul>
+  <li>宿主在 Activity 创建 / 恢复时替换内容并调用 <code>onCreateView</code>；返回 <code>null</code> 或抛异常视为接管失败，保留原生页；<code>onResume / onPause / onDestroy / onBackPressed</code> 由宿主转发。</li>
+  <li>插件停用、卸载、云控下架、入口 dex 缺失 / 加载失败 / 类校验失败时立即移除插件 View 并恢复原生界面；<code>PluginCenterActivity</code> 被接管后若插件不可用，宿主自动打开原生插件中心，用户永远能恢复。</li>
+  <li>原生页里不要持有 Activity / View 静态引用；数据与写操作一律用 <code>bridge.call(...)</code>，宿主会按 <code>manifest.permissions</code> 二次复核权限。</li>
+  <li>保护名单页（更新闸门、云控闸门、协议 / 登录、插件宿主、主界面等）不可接管；详见上文保护名单。</li>
+</ul>
+<p><b>完整参考实现</b>：<a href="theme.html#official">微信主题 5.6.2</a>（30 个原生接管页，源码与 dex 都在插件包内，可直接对照）。</p>
 
 <h2 id="bluefish">完整示例：蓝色大肥鱼</h2>
 <p>这个插件的完整拆解（清单、主题令牌、Canvas 自绘背景、宿主脚本、设置项链路与验证清单）单独成篇：<a href="bluefish.html">实战：蓝色大肥鱼全解</a>。本节不再重复整段代码。</p>
@@ -625,7 +715,7 @@
 
 <h2 id="limits">限制</h2>
 <ul>
-  <li>原生界面改写是<b>声明式</b>的：能改外观、文案、位置，不能在原生页里执行插件代码。原生页面没有 WebView 那样的隔离边界，能执行代码等于把宿主交出去 —— 需要复杂交互请写进插件自己的 HTML 页面。</li>
+  <li>原生界面改写（<code>contributes.ui</code>）是<b>声明式</b>的：能改外观、文案、位置；要执行插件代码做复杂整页交互，用 <a href="#native-page">原生 View 整页接管（type: native）</a> 或插件自己的 HTML 页，二者都在宿主主进程边界内、需通过宿主桥与权限复核，停用即撤销。</li>
   <li>Compose 页面的内部控件无法按 View 遍历改（Compose 不是 View 树）；这些页面能改的是 <code>image</code> 悬浮层，以及页面主动读取的 <code>slot</code> 配置（如本地播放器的标题、封面、强调色）。</li>
   <li>页签的导航目的地在每次启动时动态生成，进程被杀后恢复现场会退回第一个页签。</li>
   <li>新增 / 卸掉底部页签需要重启应用才会刷新；图标、文案与接管规则在页面下次 resume / 启动时生效。</li>
@@ -642,7 +732,7 @@
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#tabs">底部导航页签</a><a href="#page">页面怎么匹配</a><a href="#find">四步定位控件</a><a href="#text">改文字（Compose 页面也生效）</a><a href="#set">能改哪些属性</a><a href="#add">在任意位置插入新控件</a><a href="#image">悬浮图片</a><a href="#icons">替换功能图标</a><a href="#example">完整示例</a><a href="#edit">移除、替换、移动控件</a><a href="#override">整页接管（contributes.pages）</a><a href="#bluefish">完整示例：蓝色大肥鱼</a><a href="#cloud">云控边界</a><a href="#limits">限制</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#tabs">底部导航页签</a><a href="#page">页面怎么匹配</a><a href="#find">四步定位控件</a><a href="#text">改文字（Compose 页面也生效）</a><a href="#set">能改哪些属性</a><a href="#add">在任意位置插入新控件</a><a href="#image">悬浮图片</a><a href="#icons">替换功能图标</a><a href="#example">完整示例</a><a href="#edit">移除、替换、移动控件</a><a href="#override">整页接管（contributes.pages）</a><a href="#native-page">原生 View 整页接管（type: native，5.81+）</a><a href="#bluefish">完整示例：蓝色大肥鱼</a><a href="#cloud">云控边界</a><a href="#limits">限制</a></details>
 </div>
 <div class="read-pct" aria-hidden="true" data-read-pct>已读 <b>0%</b></div>
 <button class="to-top" type="button" aria-label="回到顶部" data-to-top>

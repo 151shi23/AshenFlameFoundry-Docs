@@ -409,7 +409,7 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-start">开始</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">插件机制概览</span></nav>
 <article class="doc">
 <h1>插件机制概览</h1>
-<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.73+ · 插件能力 v.35+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-22">2026-12-22</time></span></div>
+<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.83+ · 插件能力 v.35+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-24">2026-12-24</time></span></div>
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#what">插件能做什么</a><a href="#stage6">5.72+ 主题与结构控制（Stage 1–6）</a><a href="#constitution">内核与壳层：唯一硬边界</a><a href="#kinds">扩展形态与扩展点地图</a><a href="#how">安装与运行模型</a><a href="#freedom">最高自由度能力矩阵</a><a href="#boundary">仍然保留的硬边界</a><a href="#limits">数值上限</a><a href="#start">从哪开始</a></div></details>
 <p class="lead">插件系统已经在应用里开放（入口：关于 → 快捷入口 → 插件中心）。设计目标是「能力上限极大、自由度最高」：除篡改宿主完整性的少数核心外，插件几乎能做子应用能做的一切。</p>
 
@@ -466,7 +466,7 @@
 <tr><td>8</td><td><b>底部导航页签</b></td><td>内置页签之后追加插件页签（最多 4 个），图标支持 SVG / 图片 / URL</td><td><code>contributes.tabs</code></td><td><a href="native-ui.html#tabs">页签</a></td></tr>
 <tr><td>9</td><td><b>功能 / 导航图标</b></td><td>按标题换首页功能图标、按页签名换底部导航图标</td><td><code>contributes.icons</code> / <code>navIcons</code></td><td><a href="reference.html#icons">图标定义</a></td></tr>
 <tr><td>10</td><td><b>UI 插槽与声明式组件</b></td><td>首页 / 关于 / 年度总结 / 设置页预埋插槽，组件 JSON 由宿主原生 Compose 渲染</td><td><code>contributes.slots[].component</code> / <code>AFF.provideComponent</code></td><td><a href="reference.html#slots">插槽与组件</a></td></tr>
-<tr><td>11</td><td><b>页面接管</b></td><td>把任意非保护页面整页替换成插件网页；停用 / 卸载 / 云控下架即回落原生</td><td><code>contributes.pages</code></td><td><a href="reference.html#pages">页面接管</a></td></tr>
+<tr><td>11</td><td><b>页面接管</b></td><td>把任意非保护页面整页替换成插件网页（<code>type:web</code>）或插件原生 View（<code>type:native</code>，继承 <code>aff.api.NativePage</code>）；停用 / 卸载 / 云控下架即回落原生</td><td><code>contributes.pages</code></td><td><a href="native-ui.html#override">页面接管</a></td></tr>
 <tr><td>12</td><td><b>设置页插件项</b></td><td>插件设置页 + 设置页「插件设置」分组，8 种控件，值持久保存</td><td><code>contributes.settings</code> / <code>AFF.defineSetting</code></td><td><a href="host-script.html#settings">设置项</a></td></tr>
 <tr><td>13</td><td><b>宿主 JS 运行时（AFF）</b></td><td>隐藏 WebView 里跑插件脚本：事件、服务、设置项、导出切入、沙箱文件、主题令牌</td><td><code>manifest.script</code></td><td><a href="host-script.html">宿主 JS 运行时</a></td></tr>
 <tr><td>14</td><td><b>导出过程切入</b></td><td><code>export_options</code> 改写选项串、<code>export_grid</code> 改写 OBJ/MTL、<code>export_texture</code> 覆盖贴图</td><td>同步事件 + <code>AFF.readFile / writeFile / writeBase64</code></td><td><a href="host-script.html#export">导出过程切入</a></td></tr>
@@ -507,7 +507,7 @@
 <tr><td>注入宿主页面</td><td>CSS/JS 注入插件页 + 全部 16 个内置 WebView 宿主页（在线工具、Blockbench、OpenCut、皮肤工作室、Snowstorm、蓝图等）</td></tr>
 <tr><td>改宿主外观</td><td>主题包全局覆盖：色板、圆角、间距、字体、字号、玻璃、卡片样式、图标着色、首页重排、外部背景图；<b>主题自绘背景</b>（HTML / JS / Canvas 动画）；多套主题与节庆覆盖</td></tr>
 <tr><td>改宿主原生界面</td><td><code>contributes.ui</code>：任意 View 页面控件改 16 种属性、换图、悬浮贴图、插入 / 替换 / 移除 / 移动控件、绑定点击动作</td></tr>
-<tr><td>替换整页</td><td><code>contributes.pages</code>：任意非保护页面整页接管为插件网页，支持优先级与 <code>enhance</code> 只登记</td></tr>
+<tr><td>替换整页</td><td><code>contributes.pages</code>：任意非保护页面整页接管为插件网页或原生 View（<code>type:native</code> + <code>aff.api.NativePage</code> + <code>dex</code>），支持优先级与 <code>enhance</code> 只登记</td></tr>
 <tr><td>Compose 页面加内容</td><td>插槽 + 声明式组件 JSON（card/text/button/row/image/progress/switch/spacer），宿主原生渲染并跟随主题</td></tr>
 <tr><td>参与管理流程</td><td><code>install_before</code> 拒绝 / 强制覆盖，<code>uninstall_before</code> 阻止卸载，<code>crash</code> 记录，<code>permission_before</code> 允许 / 拒绝 / 解释</td></tr>
 <tr><td>改宿主设置页</td><td>插件设置页（点插件卡片进入）+ 设置页「插件设置」分组：开关 / 选项 / 输入 / 数字 / 多行 / 滑杆 / 按钮 / 说明</td></tr>
@@ -523,7 +523,7 @@
   <li><b>不能碰宿主核心</b>：插件（含原生 dex）引用云控、更新闸门、签名伪装、解密核心的符号会被静态扫描直接拒装；即使漏了，运行时类加载器也会拒绝加载 <code>com.mineways.*</code>。</li>
   <li><b>权限透明</b>：清单声明权限，能力桥每次调用复核；未声明的能力返回 <code>PERM_DENIED</code>。</li>
   <li><b>不绕过签名与更新</b>：插件不能修改 APK 签名、更新策略与更新闸门。</li>
-  <li><b>保护页面不可接管</b>：更新闸门、云控闸门、协议与登录类页面、插件中心 / 宿主 / 设置页、主界面在保护名单内，<code>contributes.pages</code> 无法替换。</li>
+  <li><b>保护页面不可接管</b>：更新闸门、云控闸门、协议与登录类页面、插件宿主 / 设置页、主界面在保护名单内，<code>contributes.pages</code> 无法替换；插件中心自 5.72 起允许接管（停用插件自动回落原生）。</li>
   <li><b>可停用可卸载</b>：停用后入口消失；卸载会清掉插件数据、定时任务与偏好。</li>
 </ul>
 

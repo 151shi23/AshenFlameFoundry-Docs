@@ -1467,13 +1467,13 @@ PAGES['start/t-slow-download.html'] = {
 <p class="lead">先看你下的是哪一类：安装包 / 更新 / 资源广场 / 大文件，还是浏览器里 GitHub 打不开。90% 的情况是「安装包 / 更新」走 GitHub 直链被限速——下面第一条就给完整的镜像链接，照着复制粘贴即可；GitHub 打不开的处理在页面后半。</p>
 <h2 id="apk">一、安装包 / 更新下载慢（最常见）</h2>
 <p>更新弹窗里的「前往下载更新」会用系统浏览器打开 GitHub 直链。直连慢时，把链接换成镜像地址，或者用多线程下载器抓镜像地址。</p>
-<h3>1. 直接复制下面的链接（以 5.61 为例）</h3>
+<h3>1. 直接复制下面的链接（以 5.83 为例）</h3>
 <ul class="dl-links">
-  <li><div class="dl-head"><span class="dl-name">镜像 1（优先）</span><a class="btn primary sm" href="https://gh-proxy.com/https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.73/AshenFlameFoundry-5.73.apk" target="_blank" rel="noopener">直接下载</a></div><code>https://gh-proxy.com/https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.73/AshenFlameFoundry-5.73.apk</code></li>
-  <li><div class="dl-head"><span class="dl-name">镜像 2（备选）</span><a class="btn sm" href="https://ghproxy.net/https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.61/AshenFlameFoundry-5.61.apk" target="_blank" rel="noopener">直接下载</a></div><code>https://ghproxy.net/https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.61/AshenFlameFoundry-5.61.apk</code></li>
-  <li><div class="dl-head"><span class="dl-name">GitHub 直连（原链接）</span><a class="btn sm" href="https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.61/AshenFlameFoundry-5.61.apk" target="_blank" rel="noopener">直接下载</a></div><code>https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.61/AshenFlameFoundry-5.61.apk</code></li>
+  <li><div class="dl-head"><span class="dl-name">镜像 1（优先）</span><a class="btn primary sm" href="https://gh-proxy.com/https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.83/AshenFlameFoundry-5.83.apk" target="_blank" rel="noopener">直接下载</a></div><code>https://gh-proxy.com/https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.83/AshenFlameFoundry-5.83.apk</code></li>
+  <li><div class="dl-head"><span class="dl-name">镜像 2（备选）</span><a class="btn sm" href="https://ghproxy.net/https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.83/AshenFlameFoundry-5.83.apk" target="_blank" rel="noopener">直接下载</a></div><code>https://ghproxy.net/https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.83/AshenFlameFoundry-5.83.apk</code></li>
+  <li><div class="dl-head"><span class="dl-name">GitHub 直连（原链接）</span><a class="btn sm" href="https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.83/AshenFlameFoundry-5.83.apk" target="_blank" rel="noopener">直接下载</a></div><code>https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.83/AshenFlameFoundry-5.83.apk</code></li>
 </ul>
-<p class="note">镜像规则就是「前缀 + 原链接」。以后出了新版本，把链接里的 <code>v5.61</code> 和 <code>AshenFlameFoundry-5.61.apk</code> 换成新版本号即可；也可以在 Release 页面复制新版链接后再加前缀。</p>
+<p class="note">镜像规则就是「前缀 + 原链接」。以后出了新版本，把链接里的 <code>v5.83</code> 和 <code>AshenFlameFoundry-5.83.apk</code> 换成新版本号即可；也可以在 Release 页面复制新版链接后再加前缀。</p>
 
 <h3>2. 用镜像链接下载</h3>
 <ol class="steps">
@@ -1483,7 +1483,7 @@ PAGES['start/t-slow-download.html'] = {
   <li><strong>下完核对大小</strong>文件应约 <b>209 MB</b>。偏小就是没下完，删掉重下。</li>
   <li><strong>覆盖安装</strong>点开 APK 直接安装。与旧版同签名，不用卸载，数据不丢。</li>
 </ol>
-<div class="callout"><b>5.61 安装包校验值</b><br>大小：<code>209 MB</code>　SHA256：<code>c38400f51dcdd56e5ba471a58de0f988020b9dec3a03e31c9576f80cac3ad65b</code><br>用 MT 管理器 / 文件管理器长按文件看大小；MT 管理器还能点「文件校验 → SHA256」比对，一致说明文件完整。</div>
+<div class="callout"><b>5.83 安装包校验值</b><br>大小：<code>209 MB</code>　SHA256：<code>54d3d7be6a7861c95fc85df2fb9b4acb1fb5cb8c64140c6619220e31a6d21a79</code><br>用 MT 管理器 / 文件管理器长按文件看大小；MT 管理器还能点「文件校验 → SHA256」比对，一致说明文件完整。</div>
 
 <h3>3. 对照处理</h3>
 <div class="table-wrap"><table>
@@ -2551,7 +2551,7 @@ PAGES['plugin/overview.html'] = {
 <tr><td>8</td><td><b>底部导航页签</b></td><td>内置页签之后追加插件页签（最多 4 个），图标支持 SVG / 图片 / URL</td><td><code>contributes.tabs</code></td><td><a href="native-ui.html#tabs">页签</a></td></tr>
 <tr><td>9</td><td><b>功能 / 导航图标</b></td><td>按标题换首页功能图标、按页签名换底部导航图标</td><td><code>contributes.icons</code> / <code>navIcons</code></td><td><a href="reference.html#icons">图标定义</a></td></tr>
 <tr><td>10</td><td><b>UI 插槽与声明式组件</b></td><td>首页 / 关于 / 年度总结 / 设置页预埋插槽，组件 JSON 由宿主原生 Compose 渲染</td><td><code>contributes.slots[].component</code> / <code>AFF.provideComponent</code></td><td><a href="reference.html#slots">插槽与组件</a></td></tr>
-<tr><td>11</td><td><b>页面接管</b></td><td>把任意非保护页面整页替换成插件网页；停用 / 卸载 / 云控下架即回落原生</td><td><code>contributes.pages</code></td><td><a href="reference.html#pages">页面接管</a></td></tr>
+<tr><td>11</td><td><b>页面接管</b></td><td>把任意非保护页面整页替换成插件网页（<code>type:web</code>）或插件原生 View（<code>type:native</code>，继承 <code>aff.api.NativePage</code>）；停用 / 卸载 / 云控下架即回落原生</td><td><code>contributes.pages</code></td><td><a href="native-ui.html#override">页面接管</a></td></tr>
 <tr><td>12</td><td><b>设置页插件项</b></td><td>插件设置页 + 设置页「插件设置」分组，8 种控件，值持久保存</td><td><code>contributes.settings</code> / <code>AFF.defineSetting</code></td><td><a href="host-script.html#settings">设置项</a></td></tr>
 <tr><td>13</td><td><b>宿主 JS 运行时（AFF）</b></td><td>隐藏 WebView 里跑插件脚本：事件、服务、设置项、导出切入、沙箱文件、主题令牌</td><td><code>manifest.script</code></td><td><a href="host-script.html">宿主 JS 运行时</a></td></tr>
 <tr><td>14</td><td><b>导出过程切入</b></td><td><code>export_options</code> 改写选项串、<code>export_grid</code> 改写 OBJ/MTL、<code>export_texture</code> 覆盖贴图</td><td>同步事件 + <code>AFF.readFile / writeFile / writeBase64</code></td><td><a href="host-script.html#export">导出过程切入</a></td></tr>
@@ -2592,7 +2592,7 @@ PAGES['plugin/overview.html'] = {
 <tr><td>注入宿主页面</td><td>CSS/JS 注入插件页 + 全部 16 个内置 WebView 宿主页（在线工具、Blockbench、OpenCut、皮肤工作室、Snowstorm、蓝图等）</td></tr>
 <tr><td>改宿主外观</td><td>主题包全局覆盖：色板、圆角、间距、字体、字号、玻璃、卡片样式、图标着色、首页重排、外部背景图；<b>主题自绘背景</b>（HTML / JS / Canvas 动画）；多套主题与节庆覆盖</td></tr>
 <tr><td>改宿主原生界面</td><td><code>contributes.ui</code>：任意 View 页面控件改 16 种属性、换图、悬浮贴图、插入 / 替换 / 移除 / 移动控件、绑定点击动作</td></tr>
-<tr><td>替换整页</td><td><code>contributes.pages</code>：任意非保护页面整页接管为插件网页，支持优先级与 <code>enhance</code> 只登记</td></tr>
+<tr><td>替换整页</td><td><code>contributes.pages</code>：任意非保护页面整页接管为插件网页或原生 View（<code>type:native</code> + <code>aff.api.NativePage</code> + <code>dex</code>），支持优先级与 <code>enhance</code> 只登记</td></tr>
 <tr><td>Compose 页面加内容</td><td>插槽 + 声明式组件 JSON（card/text/button/row/image/progress/switch/spacer），宿主原生渲染并跟随主题</td></tr>
 <tr><td>参与管理流程</td><td><code>install_before</code> 拒绝 / 强制覆盖，<code>uninstall_before</code> 阻止卸载，<code>crash</code> 记录，<code>permission_before</code> 允许 / 拒绝 / 解释</td></tr>
 <tr><td>改宿主设置页</td><td>插件设置页（点插件卡片进入）+ 设置页「插件设置」分组：开关 / 选项 / 输入 / 数字 / 多行 / 滑杆 / 按钮 / 说明</td></tr>
@@ -2608,7 +2608,7 @@ PAGES['plugin/overview.html'] = {
   <li><b>不能碰宿主核心</b>：插件（含原生 dex）引用云控、更新闸门、签名伪装、解密核心的符号会被静态扫描直接拒装；即使漏了，运行时类加载器也会拒绝加载 <code>com.mineways.*</code>。</li>
   <li><b>权限透明</b>：清单声明权限，能力桥每次调用复核；未声明的能力返回 <code>PERM_DENIED</code>。</li>
   <li><b>不绕过签名与更新</b>：插件不能修改 APK 签名、更新策略与更新闸门。</li>
-  <li><b>保护页面不可接管</b>：更新闸门、云控闸门、协议与登录类页面、插件中心 / 宿主 / 设置页、主界面在保护名单内，<code>contributes.pages</code> 无法替换。</li>
+  <li><b>保护页面不可接管</b>：更新闸门、云控闸门、协议与登录类页面、插件宿主 / 设置页、主界面在保护名单内，<code>contributes.pages</code> 无法替换；插件中心自 5.72 起允许接管（停用插件自动回落原生）。</li>
   <li><b>可停用可卸载</b>：停用后入口消失；卸载会清掉插件数据、定时任务与偏好。</li>
 </ul>
 
@@ -2823,7 +2823,8 @@ PAGES['plugin/reference.html'] = {
 <p><code>page</code> · <code>find</code> · <code>set</code> · <code>icon</code> · <code>image</code> · <code>add</code> · <code>remove</code> · <code>replace</code> · <code>move</code></p>
 <h2 id="pages">页面接管（contributes.pages）</h2>
 <p>完整字段表、取值、示例与边界已合并到 <a href="native-ui.html#override">原生界面改写 · 整页接管（contributes.pages）</a>；本页只留字段名速查。</p>
-<p><code>target</code> · <code>entry</code> · <code>mode</code> · <code>priority</code></p>
+<p><code>target</code> · <code>type</code>（<code>web</code> / <code>native</code>） · <code>entry</code> · <code>class</code> · <code>dex</code> · <code>mode</code> · <code>priority</code></p>
+<p>原生 View 接管（<code>type:"native"</code>）的 SPI、<code>NativeBridge</code> 与选择器语法见 <a href="native-ui.html#native-page">原生界面改写 · 原生 View 整页接管</a>。</p>
 <h2 id="slots">插槽与声明式组件</h2>
 <p>Compose 页面没有 View 树可遍历，插件通过<b>插槽 + 声明式组件 JSON</b> 往里加内容，宿主用原生 Compose 渲染（跟随主题与深浅色）。清单里写：</p>
 <pre><code>"slots": [{
@@ -3033,7 +3034,7 @@ PAGES['plugin/manifest.html'] = {
 <tr><td><code>ui</code></td><td><code>[{page,find,set,icon,image,add,remove,replace,move}]</code></td><td>原生界面全开放改写。见 <a href="native-ui.html">原生界面改写</a></td></tr>
 <tr><td><code>icons</code> / <code>navIcons</code></td><td><code>{"条目标题": "图标规格"}</code> / <code>{"全部": "图标规格"}</code></td><td>换首页功能图标 / 底部导航内置页签图标。见 <a href="reference.html#icons">图标定义</a></td></tr>
 <tr><td><code>slots</code></td><td><code>[{point,id,title,desc,action,url,icon,component}]</code></td><td>插槽条目与声明式组件。见 <a href="reference.html#slots">插槽与组件</a></td></tr>
-<tr><td><code>pages</code></td><td><code>[{target,entry,mode,priority}]</code></td><td>整页接管内置界面。见 <a href="reference.html#pages">页面接管</a></td></tr>
+<tr><td><code>pages</code></td><td><code>[{target,type,entry,class,dex,mode,priority}]</code></td><td>整页接管内置界面：<code>type:web</code> 用 <code>entry</code> 网页，<code>type:native</code> 用 <code>class</code> + <code>dex</code>（继承 <code>aff.api.NativePage</code>）。见 <a href="native-ui.html#override">页面接管</a></td></tr>
 <tr><td><code>nav</code></td><td><code>{bar,hidden,order,titles,icons}</code></td><td>底栏配置；<code>bar=plugin</code> 隐藏原生底栏由插件自绘。见 <a href="host-bridge.html">宿主桥</a></td></tr>
 <tr><td><code>styles</code></td><td><code>{"home.card":{...}, …}</code></td><td>九个组件样式槽位，支持 remove/replace/add；与主题 JSON 的 styles 合并。见 <a href="theme.html#tokens">主题令牌与样式槽位</a></td></tr>
 <tr><td><code>strings</code></td><td><code>[{find,replace,match,page}]</code> / object</td><td>统一文案引擎，优先级高于 ui 规则；支持占位符与冲突报告。见 <a href="native-ui.html#find">原生界面改写</a></td></tr>
@@ -3291,7 +3292,8 @@ if (!r.ok) console.warn(r.code, r.error);</code></pre>
 </ul>
 
 <h2 id="host">宿主能力与插件互调</h2>
-<p>整页接管（<code>fullBleed</code>）另有一组宿主数据桥：<code>hostTab()</code> / <code>hostHome(tab,cat)</code> / <code>hostAbout()</code> / <code>hostApp()</code> / <code>hostPlaza()</code> / <code>hostRun(action,key,url)</code> / <code>hostRunAsync(action,key,url)</code> / <code>hostNav()</code> / <code>hostSelectTab(index)</code> / <code>hostAi(text)</code>，用来读宿主原生数据、自绘底栏并把点击交回宿主放行；返回字段、动作号、主题槽位与事件契约见 <a href="host-bridge.html">宿主桥与整页接管 API</a>。</p>
+<p>整页接管（<code>fullBleed</code> / <code>contributes.pages</code>）另有一组宿主数据桥：<code>hostTab()</code> / <code>hostHome(tab,cat)</code> / <code>hostAbout()</code> / <code>hostApp()</code> / <code>hostPlaza()</code> / <code>hostPlazaState()</code> / <code>hostPlazaRefresh()</code> / <code>hostPlazaList(query,catsCsv,type,favOnly,page)</code> / <code>hostPlazaItem(id)</code> / <code>hostPlazaCollection(id)</code> / <code>hostPlazaCreator(id)</code> / <code>hostPlazaLibrary()</code> / <code>hostPlazaCacheStats()</code> / <code>hostPlazaCacheClear(scope)</code> / <code>hostRun(action,key,url)</code> / <code>hostRunAsync(action,key,url)</code> / <code>hostNav()</code> / <code>hostSelectTab(index)</code> / <code>hostAi(text)</code>，用来读宿主原生数据、自绘底栏并把点击交回宿主放行；返回字段、动作号、主题槽位与事件契约见 <a href="host-bridge.html">宿主桥与整页接管 API</a>。</p>
+<p>原生整页接管（<code>contributes.pages[].type = "native"</code>）通过 <code>aff.api.NativeBridge.call(method, argsJson)</code> 调用同一批宿主桥（<code>argsJson</code> 为参数数组），控件读写用 <code>uiSnapshot / uiClick / uiSetText</code> 等，见 <a href="native-ui.html#native-page">原生 View 整页接管</a>。</p>
 <table>
 <thead><tr><th>方法</th><th>权限</th><th>说明</th></tr></thead>
 <tbody>
@@ -3314,6 +3316,23 @@ call(function () { return api.openTool('storage', '{"from":"plugin"}'); });
 var r2 = api.callPlugin('com.example.other', 'ping', 'hello');</code></pre>
 <p>常见 key：<code>export</code>（存档转模型）、<code>plaza</code>（资源广场）、<code>storage</code>（存储中心）、<code>plugin_center</code>（插件中心）等；以 <code>hostTools()</code> 实际返回为准。用系统浏览器打开外部链接用 <code>openUrl(url)</code>。</p>
 
+
+<h2 id="plaza-bridge">资源广场数据桥（5.83+）</h2>
+<p>权限要求均为「无」，但在云控关闭广场 / 插件停用后所有调用立即返回失败。完整返回字段与示例见 <a href="host-bridge.html#plaza">宿主桥 · 资源广场数据桥</a>；原生接管页用 <code>NativeBridge.call</code> 调用同名方法。</p>
+<table>
+<thead><tr><th>方法</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>hostPlaza()</code></td><td>目录元数据：分类、精选、猜你喜欢、排行榜、创作者、合集、收藏 / 可更新 ID、开关 flags、版本与更新时间（只读磁盘快照）</td></tr>
+<tr><td><code>hostPlazaRefresh()</code> / <code>hostPlazaState()</code></td><td>后台强制联网同步目录；轮询直到 <code>refreshing=false</code></td></tr>
+<tr><td><code>hostPlazaList(query, catsCsv, type, favOnly, page)</code></td><td>列表筛选（30 条/页）；<code>hostPlazaItems</code> 为其旧接口</td></tr>
+<tr><td><code>hostPlazaItem(id)</code> / <code>hostPlazaFav(id)</code></td><td>详情（含模型参数 / 协议 / 使用限制）与收藏切换</td></tr>
+<tr><td><code>hostPlazaDownload(id)</code> / <code>hostPlazaOpen(id)</code></td><td>后台下载并处理插件安装 / 打开已下载资源</td></tr>
+<tr><td><code>hostPlazaCollection(id)</code> / <code>hostPlazaCreator(id)</code></td><td>合集与创作者详情（含资源列表）</td></tr>
+<tr><td><code>hostPlazaLibrary()</code> / <code>hostPlazaRemove(id)</code></td><td>资源管家列表（含可更新标记）/ 删除本地资源</td></tr>
+<tr><td><code>hostPlazaCacheStats()</code> / <code>hostPlazaCacheClear(scope)</code></td><td>封面 / 预览 / 模型缓存统计与清理（<code>preview / library / all</code>）</td></tr>
+</tbody>
+</table>
+
 <h2 id="centers">四中心数据与操作桥（5.72+）</h2>
 <p>整页接管任务 / 消息 / 插件 / 存储四个中心时，插件页用下列桥读写<b>宿主本来就展示的数据</b>；点击与写操作都经过宿主判定，停用或云控下架立即失效。所有方法返回 JSON 字符串。</p>
 <table>
@@ -3350,41 +3369,6 @@ function poll() {
 poll();</code></pre>
 <p>资源广场下载带 <code>plugin</code> / <code>auto-theme</code> 标签的条目会自动安装；带 <code>auto-theme</code> 的还会自动选中该插件的主题包。</p>
 
-<h2 id="centers">四中心数据与操作桥（5.72+）</h2>
-<p>整页接管任务 / 消息 / 插件 / 存储四个中心时，插件页用下列桥读写<b>宿主本来就展示的数据</b>；点击与写操作都经过宿主判定，停用或云控下架立即失效。所有方法返回 JSON 字符串。</p>
-<table>
-<thead><tr><th>方法</th><th>权限</th><th>说明</th></tr></thead>
-<tbody>
-<tr><td><code>hostJobs()</code></td><td><code>jobs.read</code></td><td>任务列表与 <code>running/queued/history</code> 计数</td></tr>
-<tr><td><code>hostJobCancel(id)</code> / <code>hostJobRetry(id)</code> / <code>hostJobRemove(id)</code></td><td><code>jobs.write</code></td><td>取消 / 重试 / 移除任务</td></tr>
-<tr><td><code>hostJobClear()</code> / <code>hostJobSelftest()</code></td><td><code>jobs.write</code></td><td>清空历史 / 提交自检任务</td></tr>
-<tr><td><code>hostInbox()</code></td><td><code>inbox.read</code></td><td>公告（含已读）+ 最近 12 条任务动态 + 更新状态；只读，不改已读标记</td></tr>
-<tr><td><code>hostPlugins()</code></td><td><code>plugins.read</code></td><td>插件 / 主题包 / 页面接管条数 / 云端下架与黑名单</td></tr>
-<tr><td><code>hostPluginToggle(id,on)</code> / <code>hostPluginUninstall(id)</code></td><td><code>plugins.manage</code></td><td>启停 / 卸载插件；操作自身时自动回落原生插件中心</td></tr>
-<tr><td><code>hostPluginSettings(id)</code> / <code>hostPluginImport()</code></td><td><code>plugins.manage</code></td><td>打开插件设置页 / 弹出系统文件选择器导入 zip 并等待安装结果</td></tr>
-<tr><td><code>hostThemeSelect(pid,file)</code> / <code>hostThemeClear()</code></td><td><code>plugins.manage</code></td><td>切换 / 取消主题包，节庆覆盖同步生效并向页面推送新令牌</td></tr>
-<tr><td><code>hostStorage()</code> / <code>hostStorageRescan()</code></td><td><code>storage.read</code></td><td>占用与缓存 / 产物清单；首次返回 <code>scanning=true</code> 后轮询到 <code>ready=true</code></td></tr>
-<tr><td><code>hostStorageClear()</code></td><td><code>storage.write</code></td><td>后台清理缓存，完成后自动重扫</td></tr>
-<tr><td><code>hostBack()</code> / <code>hostFinish()</code> / <code>hostOpenNative(target)</code></td><td>无</td><td>整页接管页返回 / 关闭 / 打开原生页面（仅 jobs、inbox、plugins、storage）</td></tr>
-</tbody>
-</table>
-<pre><code>// 任务中心：提交自检并轮询进度
-var j = call(function () { return api.hostJobs(); });
-console.log(j.running + ' 个进行中');
-call(function () { return api.hostJobSelftest(); });
-
-// 插件中心：导入 zip（阻塞直到用户选完并安装完成）
-var r = call(function () { return api.hostPluginImport(); });
-if (!r.ok) console.warn(r.code || r.message);
-
-// 存储中心：扫描中轮询
-function poll() {
-  var s = call(function () { return api.hostStorage(); });
-  if (s.ok &amp;&amp; !s.ready) setTimeout(poll, 350);
-  else console.log(s.cacheText, s.dataText);
-}
-poll();</code></pre>
-<p>资源广场下载带 <code>plugin</code> / <code>auto-theme</code> 标签的条目会自动安装；带 <code>auto-theme</code> 的还会自动选中该插件的主题包。</p>
 
 <h2 id="jobs">后台任务与定时</h2>
 <p>两个方法都要求插件带 <code>native.service</code>（原生插件），否则返回 <code>NO_NATIVE</code>。方法名与参数会原样传给原生入口的 <code>invoke(method, args)</code>。</p>
@@ -3472,7 +3456,7 @@ public final class Entry {
 
 PAGES['plugin/host-bridge.html'] = {
     "title": '宿主桥与整页接管 API',
-    "desc": '插件整页接管宿主页签后怎么取原生数据：hostTab/hostHome/hostAbout/hostApp/hostPlaza/hostRun/hostAi 全量返回字段、动作号、主题九槽与底栏配置、事件契约与调试 API。',
+    "desc": '插件整页接管宿主页签后怎么取原生数据：hostTab/hostHome/hostAbout/hostApp/hostPlaza* 资源广场数据桥/hostRun/hostAi 与原生 NativeBridge 全量返回字段、动作号、主题九槽与底栏配置、事件契约与调试 API。',
     "plain": '把整个内置页签换成自己的网页之后，怎么拿到宿主原本的数据、把点击交回宿主放行、跟随深浅色与主题包 —— 这一页把新增的桥方法和声明字段一次讲清。',
     "html": r"""
 <h1>宿主桥与整页接管 API</h1>
@@ -3519,7 +3503,7 @@ var activeTab = Math.max(0, Math.min(2, t.tab));</code></pre>
 <p>页面加载时宿主会附上 <code>?tab=&lt;内置索引&gt;&amp;title=&lt;页签名&gt;</code>，并在就绪后挂上 <code>window.AFFPlugin</code>、推入 <code>window.__AFF_THEME__</code>。导航栏、分类 tab、空态、按钮等 UI 由插件自己画；宿主只负责数据放行与主题令牌。</p>
 
 <h2 id="bridge">宿主数据桥</h2>
-<p>这批方法都返回 JSON 字符串，统一用 <code>JSON.parse</code> 读。它们需要在宿主的主页界面（<code>MwUiHost</code>）上调用；普通插件页里调用返回 <code>NO_HOST</code>。<code>hostHome / hostAbout / hostPlaza</code> 在宿主侧按页签 / 分类缓存，回前台、执行动作或切页后自动失效；<code>hostRunAsync / hostSelectTab</code> 是立即返回的异步方法，不阻塞 JS 线程。</p>
+<p>这批方法都返回 JSON 字符串，统一用 <code>JSON.parse</code> 读。其中 <code>hostHome / hostAbout</code> 需要在宿主主界面上下文（<code>MwUiHost</code>）里调用，普通插件页调用返回 <code>NO_HOST</code>；<code>hostPlaza*</code> 与 <code>hostApp</code> 在任意插件页和原生接管页都可用。<code>hostHome / hostAbout</code> 结果在宿主侧按页签 / 分类缓存，回前台、执行动作或切页后自动失效（<code>hostPlaza*</code> 不走旧缓存）；<code>hostRunAsync / hostSelectTab</code> 是立即返回的异步方法，不阻塞 JS 线程。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>方法</th><th>返回</th><th>用途</th></tr></thead>
 <tbody>
@@ -3527,7 +3511,8 @@ var activeTab = Math.max(0, Math.min(2, t.tab));</code></pre>
 <tr><td><code>hostHome(tab, category)</code></td><td><code>{ok,tab:{…},blocks:[…],labels:{…},ai,…}</code></td><td>首页三档（全部/免费/白名单）的元信息、分组与cells，已按云控过滤；<code>tab</code> 仅 0/1/2，<code>category</code> 为分类下标（越界自动钳到 0）。</td></tr>
 <tr><td><code>hostAbout()</code></td><td><code>{ok,meta:{…},sections:[…],blocks:[…]}</code></td><td>关于页身份卡文案、四大分区和全部分组；每块带 <code>section</code> 0..3。</td></tr>
 <tr><td><code>hostApp()</code></td><td><code>{ok,name,version,versionCode,dark,accent}</code></td><td>应用显示名 / 版本 / 深浅色 / 主色，用于身份卡。</td></tr>
-<tr><td><code>hostPlaza()</code></td><td><code>{ok,enabled,submitUrl,count,featuredTitle,featured:[…]}</code></td><td>资源广场摘要（只读磁盘缓存、不联网；首次打开原生活动时会刷新目录），精选最多 6 条。</td></tr>
+<tr><td><code>hostPlaza()</code></td><td><code>{ok,enabled,allowCloud,submitUrl,count,version,updatedAt,flags,categories,featured,rankings,creators,collections,recommends,favoriteIds,updateIds,…}</code></td><td>资源广场目录元数据（只读磁盘快照、不联网）。完整字段与配套方法见 <a href="#plaza">资源广场数据桥</a>。</td></tr>
+<tr><td><code>hostPlaza*(…)</code></td><td>见 <a href="#plaza">下节</a></td><td><b>v5.83+</b>：<code>hostPlazaState</code> / <code>hostPlazaRefresh</code> / <code>hostPlazaList</code> / <code>hostPlazaItem</code> / <code>hostPlazaCollection</code> / <code>hostPlazaCreator</code> / <code>hostPlazaLibrary</code> / <code>hostPlazaRemove</code> / <code>hostPlazaFav</code> / <code>hostPlazaDownload</code> / <code>hostPlazaOpen</code> / <code>hostPlazaCacheStats</code> / <code>hostPlazaCacheClear</code>。</td></tr>
 <tr><td><code>hostRun(action, key, url)</code></td><td><code>{ok}</code> 或错误码</td><td>把点击原样交回宿主放行，见下文动作号。同步返回，会等主线程执行完。</td></tr>
 <tr><td><code>hostRunAsync(action, key, url)</code></td><td><code>{ok, queued:true}</code></td><td><b>v5.65+</b>：与 <code>hostRun</code> 同一套放行，但投递主线程后立即返回，不阻塞 WebView 的 JS 线程；插件页点击推荐一律用它。</td></tr>
 <tr><td><code>hostNav()</code></td><td><code>{ok, bar, current, currentBase, items:[{index,base,token,title,icon,selected,plugin}]}</code></td><td><b>v5.65+</b>：当前底栏计划与可见页签表；<code>bar:"plugin"</code> 时宿主已隐藏原生底栏，插件页据此自绘 tabbar。</td></tr>
@@ -3566,8 +3551,47 @@ var activeTab = Math.max(0, Math.min(2, t.tab));</code></pre>
 // a.blocks = [{ title, section:0..3, expandable, cells:[…] }]
 
 var p = JSON.parse(window.AFFPlugin.hostPlaza());
-// p.featured = [{ id,title,summary,author,cover,typeLabel,sizeText }, …]（≤6）
-// p.submitUrl 非空时可放「投稿」入口，点击用 openUrl(p.submitUrl)</code></pre>
+// p.featuredTitle / p.featuredWeek / p.featured = [{ id,title,summary,author,cover,typeLabel,sizeText,favorite }, …]
+// p.categories / p.rankings / p.creators / p.collections / p.recommends / p.favoriteIds / p.updateIds
+// p.submitUrl 非空时可放「投稿」入口，点击用 openUrl(p.submitUrl)
+// 完整字段与配套方法见下方「资源广场数据桥（hostPlaza*）」</code></pre>
+
+
+<h2 id="plaza">资源广场数据桥（hostPlaza*，v5.83+）</h2>
+<p>资源广场整页接管（<code>PlazaActivity</code> / <code>PlazaLegacyActivity</code>）以及任意插件页都可以用这套桥：目录自动同步、分类筛选、详情、收藏、下载安装、合集 / 创作者、资源管家与缓存管理。全部返回 JSON 字符串；<b>原生接管页</b>用 <code>NativeBridge.call("方法名", "[参数1,参数2,…]")</code> 调用同一批方法（<code>argsJson</code> 是参数数组，见 <a href="native-ui.html#native-page">原生 View 整页接管</a>）。</p>
+<p><code>hostPlaza()</code> 每次直接读磁盘快照（不联网）；要拉最新目录用 <code>hostPlazaRefresh()</code> 后台联网强制同步，再用 <code>hostPlazaState()</code> 轮询到 <code>refreshing=false</code> 后重读元数据与列表。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>方法</th><th>返回</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>hostPlaza()</code></td><td><code>{ok,enabled,allowCloud,submitUrl,count,version,updatedAt,refreshing,refreshedAt,refreshError,flags,featuredTitle,featuredWeek,featured,categories,rankings,creators,collections,recommends,favoriteIds,updateIds}</code></td><td>目录元数据。<code>flags</code>：<code>featured/recommend/rankings/collections/creators/categories/library/updates/detail/detailSpecs/detailProtocol</code>；<code>categories</code>：<code>[{id,label,type,tag,level:"big"|"small",parent}]</code>；<code>featured</code>：最多 9 条 itemJson；<code>rankings</code>：<code>[{id,title,kind,window,entries:[itemJson+rank+delta]}]</code>；<code>creators</code>：<code>[{id,name,avatar,bio,github,homepage,official,count}]</code>；<code>collections</code>：<code>[{id,title,summary,kind,creatorId,cover,official,isCreator,count}]</code>；<code>recommends</code>：最多 6 条；<code>favoriteIds</code> / <code>updateIds</code>：字符串数组。</td></tr>
+<tr><td><code>hostPlazaRefresh()</code></td><td><code>{ok,queued,already?}</code></td><td>后台线程执行 <code>PlazaCatalog.load(ctx,true)</code> 强制同步远端目录；已有一轮在同步时返回 <code>already:true</code>。</td></tr>
+<tr><td><code>hostPlazaState()</code></td><td><code>{ok,refreshing,refreshedAt,error,count,version,updatedAt}</code></td><td>同步状态。轮询到 <code>refreshing=false</code>；<code>error</code> 非空表示本次失败（继续用旧快照）。</td></tr>
+<tr><td><code>hostPlazaCats()</code></td><td><code>{ok,items:[{id,label,type}]}</code></td><td>仅大分类（兼容旧页；新代码用 <code>hostPlaza().categories</code>）。</td></tr>
+<tr><td><code>hostPlazaList(query, catsCsv, type, favOnly, page)</code></td><td><code>{ok,items,total,hasMore}</code></td><td>列表，每页 30 条。<code>catsCsv</code> 逗号分隔的分类 id（多选）；<code>type</code> 取 <code>all/map/model/texture/other</code>；<code>favOnly</code> 只看收藏；自动按云控 <code>allowCloud</code> 过滤。</td></tr>
+<tr><td><code>hostPlazaItems(query, category, page)</code></td><td>同上</td><td>旧接口，等价于 <code>hostPlazaList(query, category, "all", false, page)</code>，保留兼容。</td></tr>
+<tr><td><code>hostPlazaItem(id)</code></td><td><code>{ok, …详情}</code></td><td>详情 itemJson + <code>license/licenseName/licenseUrl/updatedAt/tags/gallery/downloadUrl/downloaded/hasUpdate/favorite/attribution/thirdParty/protocolName/protocolUrl/usage/format/software/polygons/bones/animations/allowCommercial/allowModify/requireCredit/provider/source/cloudNote/releaseTag</code>。</td></tr>
+<tr><td><code>hostPlazaFav(id)</code></td><td><code>{ok,favorite}</code></td><td>切换收藏。</td></tr>
+<tr><td><code>hostPlazaDownload(id)</code></td><td><code>{ok,queued}</code></td><td>后台下载；插件类资源下载后自动走安装；完成后 <code>hostPlazaItem(id).downloaded=true</code>。</td></tr>
+<tr><td><code>hostPlazaOpen(id)</code></td><td><code>{ok,installing?}</code></td><td>打开已下载资源（插件自动安装）。错误码：<code>NOT_FOUND / NOT_DOWNLOADED</code>。</td></tr>
+<tr><td><code>hostPlazaCollection(id)</code></td><td><code>{ok,id,title,summary,official,items}</code></td><td>合集详情与资源列表。</td></tr>
+<tr><td><code>hostPlazaCreator(id)</code></td><td><code>{ok,creator:{…},items}</code></td><td>创作者资料与名下资源。</td></tr>
+<tr><td><code>hostPlazaLibrary()</code></td><td><code>{ok,items,totalSize,sizeText}</code></td><td>资源管家；条目含 <code>id/title/type/size/sizeText/releaseTag/path/downloadedAt/version/cover/typeLabel/hasUpdate</code>。</td></tr>
+<tr><td><code>hostPlazaRemove(id)</code></td><td><code>{ok}</code></td><td>从资源管家删除本地文件。</td></tr>
+<tr><td><code>hostPlazaCacheStats()</code></td><td><code>{ok,cover,preview,models,total,coverText,previewText,modelsText,totalText}</code></td><td>封面 / 预览 / 模型缓存占用。</td></tr>
+<tr><td><code>hostPlazaCacheClear(scope)</code></td><td><code>{ok,freed,freedText}</code></td><td><code>scope</code>：<code>"preview"</code> 清预览缓存；<code>"library"</code> 清空已下载资源；<code>"all"</code> 两者都清。</td></tr>
+</tbody>
+</table></div>
+<p><b>itemJson</b>：<code>{id,title,summary,author,creatorId,cover,type,typeLabel,sizeText,version,category,updatedAt,official,favorite}</code>；列表 / 精选 / 推荐 / 合集条目 / 排行条目 / 创作者资源都用这份结构（排行额外带 <code>rank / delta</code>，详情用 <code>hostPlazaItem</code>）。</p>
+<pre><code>// 打开资源广场页：先自动同步最新目录，再读元数据与列表
+var api = window.AFFPlugin;
+api.hostPlazaRefresh();
+(function poll() {
+  var st = JSON.parse(api.hostPlazaState());
+  if (st.refreshing) { setTimeout(poll, 800); return; }
+  var meta = JSON.parse(api.hostPlaza());
+  var list = JSON.parse(api.hostPlazaList('', '', 'all', false, 0));
+  console.log(meta.count, list.total, meta.categories.length, meta.rankings.length);
+})();</code></pre>
 
 <h2 id="run">hostRun 动作号</h2>
 <p>动作号来自宿主 <code>MwUiHost</code>，页面只传数字，不要自行实现跳转。除 <code>1</code> 需要 <code>key</code> 外，其余动作把 <code>url</code> 原样透传。</p>
@@ -3637,7 +3661,7 @@ window.AFFPlugin.hostAi('帮我从这些功能里挑一个');</code></pre>
   <li><b>首页重定向</b>：内置页签被 <code>replace</code> 后，<code>buildPage</code> 对被顶替的内置目的地一律渲染顶替它的插件页；冷启动 / 进程恢复落在 <code>page_all</code> 时，宿主立即 <code>navigate</code> 到插件页签目的地（不把原生页留在返回栈），首屏就是插件首页。</li>
   <li><b>自绘底栏</b>：<code>contributes.nav.bar = "plugin"</code> / <code>styles["nav.bar"].mode = "plugin"</code> 开启后，原生底栏隐藏；插件页调 <code>hostNav()</code> 拿可见页签（含 <code>selected</code> 与 <code>token</code>）自己画 tabbar，点击调 <code>hostSelectTab(index)</code>。开启 / 关闭会进入 <code>PluginNav.signature()</code>，插件启停或换主题后 <code>recreate()</code> 热切换。</li>
   <li><b>切页不重建 WebView</b>：宿主按页签缓存 <code>PluginTabView</code>，切页只 <code>web.onPause()</code>，回来 <code>web.onResume()</code> 复用同一个页面（不再销毁 / 重载）；<code>affresume</code> 只发给当前挂载的页签。</li>
-  <li><b>数据缓存与异步点击</b>：<code>hostHome / hostAbout / hostPlaza</code> 结果在宿主侧缓存（<code>hostRun / hostRunAsync / hostSelectTab / 回前台</code> 清空）；点击用 <code>hostRunAsync</code> 立即返回，JS 线程不再等主线程跑完 <code>host.run()</code>。</li>
+  <li><b>数据缓存与异步点击</b>：<code>hostHome / hostAbout</code> 结果在宿主侧缓存（<code>hostRun / hostRunAsync / hostSelectTab / 回前台</code> 清空），<code>hostPlaza*</code> 每次直接读磁盘快照与同步状态，不走旧缓存；点击用 <code>hostRunAsync</code> 立即返回，JS 线程不再等主线程跑完 <code>host.run()</code>。</li>
 </ul>
 <pre><code>// 插件页自绘 WeUI tabbar（节选）
 var nav = JSON.parse(window.AFFPlugin.hostNav());
@@ -3655,7 +3679,7 @@ window.AFFPlugin.hostRunAsync(1, key, '');</code></pre>
 <h3 id="stage5">隐藏水印、公告弹窗微信风格与新年主题兼容（v5.67+）</h3>
 <ul>
   <li><b>隐藏背景水印</b>：清单写 <code>"hideWatermark": true</code>（或 <code>contributes.hideWatermark: true</code>）。任一已启用插件声明即隐藏宿主界面背景水印（<code>MainActivity</code> / <code>ExportActivity</code> 均生效），停用插件或云控关闭插件系统后立即恢复。</li>
-  <li><b>公告弹窗微信风格</b>：主题 JSON <code>styles["dialog"].style = "weui"</code> 时，宿主公告弹窗按 WeUI dialog 风格绘制（12dp 圆角卡片、标题居中 17sp、灰正文 15sp、底部发丝线 + 文字按钮，主按钮微信绿；≤2 个按钮横排、≥3 个纵排；正文超 45% 屏高才滚动）。旧宿主忽略该字段，仍用原样式。</li>
+  <li><b>WeUI 弹窗预设</b>：主题 JSON <code>styles["dialog"].style = "weui"</code> 时，宿主公告弹窗、登录面板以及授权码 / 短信 / 邮箱等子级弹窗统一按 WeUI 原生绘制（公告弹窗：12dp 圆角卡片、标题居中 17sp、灰正文 15sp、底部发丝线 + 文字按钮，主按钮微信绿；≤2 个按钮横排、≥3 个纵排；正文超 45% 屏高才滚动）。旧宿主忽略该字段，仍用原样式。</li>
   <li><b>兼容新年主题</b>：宿主主题 / 新年主题（节庆）切换时会把 <code>__AFF_THEME__</code> 推给常驻插件页（<code>affthemechange</code>）；令牌含 <code>festival / style / accent / festivalAccent / gilt / bg / text</code>。<code>festival=true</code> 时插件页可用 <code>festivalAccent</code>（节庆原始强调色，主题包 accent 覆盖时仍保留）与 <code>gilt / bg / text</code> 自行换色；微信主题 v4.0.2 自动把 <code>--weui-BRAND / --weui-BG-* / --weui-FG-*</code> 覆盖为朱砂 / 鎏金 / 宣纸 / 玄黑，非节庆恢复微信绿。</li>
 </ul>
 <pre><code>// 插件页兼容新年主题（节选）
@@ -3738,7 +3762,7 @@ window.addEventListener('affresume', function () { location.reload(); });</code>
   <li>停用插件、云控下架或 <code>autoDisabled</code> 后页签与主题立即失效；这是宿主硬规则，插件无法绕过。</li>
   <li>更新闸门与 <code>UpdateGateActivity</code> 的第一入口不属于插件能力；需要更新时用 <code>hostRun(25)</code> 交回原版更新页。</li>
   <li>只接管界面，不替换功能名称与文案；文案改写走 <code>strings</code>，页面文案优先用 <code>hostHome()/hostAbout()</code> 返回的 <code>labels</code>。</li>
-  <li>桥方法不要并发狂调；<code>hostHome/hostAbout/hostPlaza</code> 会切回 UI 线程取数（结果有缓存，4 秒拿不到返回 <code>NO_HOST</code>）；<code>hostPlaza</code> 只读磁盘缓存不联网；点击优先用 <code>hostRunAsync</code> 避免阻塞 JS 线程。</li>
+  <li>桥方法不要并发狂调；<code>hostHome/hostAbout</code> 会切回 UI 线程取数（结果有缓存，4 秒拿不到返回 <code>NO_HOST</code>）；<code>hostPlaza*</code> 只读磁盘快照不联网，联网刷新用 <code>hostPlazaRefresh</code> 并在后台执行、用 <code>hostPlazaState</code> 轮询；点击优先用 <code>hostRunAsync</code> 避免阻塞 JS 线程。</li>
   <li>徽标色是 AARRGGBB，写 CSS 前拆成 <code>#RRGGBB</code> 或 <code>rgba()</code>；近白色建议直接用 WeUI 官方红。</li>
   <li>完整错误码见 <a href="reference.html#codes">全量参考 · 错误码</a>；页签声明字段见 <a href="manifest.html">插件清单</a>，原生改写见 <a href="native-ui.html">原生界面改写与页签</a>。</li>
 </ul>
@@ -4000,6 +4024,15 @@ PAGES['plugin/theme.html'] = {
 <h1>主题包规范（全局 + 重排 + 外部图片 + 自绘背景）</h1>
 <p class="lead">主题包放在插件里，在插件中心选中后作用于<b>整个应用</b>（Compose 界面与旧 View 页面都走同一份合并后的主题）；除样式外还能重排首页区块、隐藏区块、给页签单独上色、引用外部图片作背景。</p>
 
+<h2 id="official">官方主题包：微信主题 5.6.2 一键下载</h2>
+<p>官方参考实现「微信主题」：WeUI 2.6 风格，自带浅色 / 深色两套主题包，并以原生 View 整页接管 30 个宿主页面（首页五个页签、关于页、任务 / 消息 / 插件 / 存储四中心、资源广场、导出、转换、播放器等）。需要宿主 <b>5.83+</b>（原生 View 整页接管与资源广场数据桥）。素材来自 WeUI 2.6.26 / weui-miniprogram 1.3.1（MIT）。</p>
+<ul class="dl-links">
+  <li><div class="dl-head"><span class="dl-name">文档镜像（推荐）</span><a class="btn primary sm" href="{p}downloads/wechat-theme-5.6.2.zip" download>一键下载 微信主题 5.6.2</a></div><code>{p}downloads/wechat-theme-5.6.2.zip</code></li>
+  <li><div class="dl-head"><span class="dl-name">GitHub 源</span><a class="btn sm" href="https://github.com/151shi23/MinewaysMobile-Resources/releases/download/res-theme-wechat-v5.6.2/wechat-theme-5.6.2.zip" target="_blank" rel="noopener">直接下载</a></div><code>https://github.com/151shi23/MinewaysMobile-Resources/releases/download/res-theme-wechat-v5.6.2/wechat-theme-5.6.2.zip</code></li>
+</ul>
+<p class="note">安装：下载 zip 后打开应用「插件中心 → 导入插件」选择该 zip，装好自动启用主题；也可以直接在「资源广场」搜索「微信主题」更新到最新版（当前 5.6.3）。插件停用 / 卸载或云控下架后立即恢复原生界面。</p>
+
+
 <h2 id="how">怎么声明与选择</h2>
 <ol class="steps">
   <li>在插件里放一个 JSON，例如 <code>themes/seed.json</code>。</li>
@@ -4013,21 +4046,7 @@ PAGES['plugin/theme.html'] = {
 <h2 id="tokens">主题令牌全表与样式槽位</h2>
 <p>主题 JSON 支持 <b>167 个设计令牌</b>（配色 / 圆角 / 间距 / 字体 / 图标 / 玻璃 / 动效 / 区块显隐），浅色与深色可作为 <code>light</code> / <code>dark</code> 子对象分写。插件页可调用 <code>AFFPlugin.themeSchema()</code> 取字段表、<code>themeDebug()</code> 取当前生效值；主题脚本 <code>script</code> 求值后覆盖预制字段，停用即失效。</p>
 <p><code>styles</code> 槽位（<code>home.topbar / home.search / home.card / nav.bar / dialog / button / sectionBar / empty / badge</code>）可改原生 Compose 控件与弹层样式，每个槽位支持受控子键 <code>remove / replace / add</code>；<code>nav.bar.mode = plugin</code> 时宿主隐藏原生底栏，由插件页自绘。字段详情用 <code>AFFPlugin.uiSchema()</code> / <code>uiDebug()</code> 查看。</p>
-<pre><code>{
-  "accent": "#07C160", "background": "#EDEDED", "surface": "#FFFFFF",
-  "radius": 8, "rowHeight": 56, "titleSize": 170,
-  "dark": { "background": "#111111", "surface": "#191919" },
-  "styles": { "home.card": { "radius": 0, "rowHeight": 56, "showDividers": true },
-              "nav.bar": { "mode": "plugin", "height": 56 } },
-  "festival": { "style": "crimson", "accent": "#D63F35",
-                "accentLight": "#B83A2E", "gilt": "#C8A265",
-                "giltLight": "#8A6A2F", "intensity": 100, "motif": true }
-}</code></pre>
-<p>节庆覆盖同样支持深浅两套颜色：深色用 <code>accent / gilt</code>，浅色用 <code>accentLight / giltLight</code>；选中主题后便生效，取消即恢复云控值。</p>
-
-<h2 id="tokens">主题令牌全表与样式槽位</h2>
-<p>主题 JSON 支持 <b>167 个设计令牌</b>（配色 / 圆角 / 间距 / 字体 / 图标 / 玻璃 / 动效 / 区块显隐），浅色与深色可作为 <code>light</code> / <code>dark</code> 子对象分写。插件页可调用 <code>AFFPlugin.themeSchema()</code> 取字段表、<code>themeDebug()</code> 取当前生效值；主题脚本 <code>script</code> 求值后覆盖预制字段，停用即失效。</p>
-<p><code>styles</code> 槽位（<code>home.topbar / home.search / home.card / nav.bar / dialog / button / sectionBar / empty / badge</code>）可改原生 Compose 控件与弹层样式，每个槽位支持受控子键 <code>remove / replace / add</code>；<code>nav.bar.mode = plugin</code> 时宿主隐藏原生底栏，由插件页自绘。字段详情用 <code>AFFPlugin.uiSchema()</code> / <code>uiDebug()</code> 查看。</p>
+<p><b>弹窗主题化（5.83+）</b>：在 <code>styles["dialog"]</code> 写 <code>"style": "weui"</code>，宿主公告弹窗、登录面板以及授权码 / 短信 / 邮箱等子级弹窗都会按 WeUI 原生风格绘制（12dp 圆角卡片、居中标题、灰正文、发丝分隔线、微信绿主按钮）；任何插件主题都可声明该预设，停用或取消主题立即恢复。也可用 <code>mode: "flat"</code> 等令牌控制通用弹窗。</p>
 <pre><code>{
   "accent": "#07C160", "background": "#EDEDED", "surface": "#FFFFFF",
   "radius": 8, "rowHeight": 56, "titleSize": 170,
@@ -4832,7 +4851,7 @@ PAGES['plugin/native-ui.html'] = {
 <p>三项都在每次页面 resume 时套用；插件停用 / 云控下架后不再套用，已做的改动随页面重建消失。</p>
 
 <h2 id="override">整页接管（contributes.pages）</h2>
-<p>上面的规则都是「在原页面上改」；如果某个内置界面整体不适合改，可以直接<b>整页换成插件自己的网页</b>：清单写 <code>contributes.pages</code>，<code>target</code> 写 Activity 简单类名或别名，<code>entry</code> 写包内 HTML，<code>mode</code> 默认 <code>override</code>（<code>enhance</code> 只登记不接管）。插件停用 / 卸载 / 云控下架 / 入口缺失 / 主文档加载失败时立刻回落原生页；更新闸门、云控闸门、协议、登录、插件宿主自身与主界面在保护名单内不可接管。字段与保护名单全表见 <a href="reference.html#pages">全量参考 · 页面接管</a>。</p>
+<p>上面的规则都是「在原页面上改」；如果某个内置界面整体不适合改，可以直接<b>整页接管</b>：清单写 <code>contributes.pages</code>，<code>target</code> 写 Activity 简单类名或别名，<code>type</code> 默认 <code>web</code>（<code>entry</code> 写包内 HTML），也可写 <code>type:"native"</code>（<code>class</code> 写继承 <code>aff.api.NativePage</code> 的插件类，<code>dex</code> 写类所在 dex，见下节 <a href="#native-page">原生 View 整页接管</a>）；<code>mode</code> 默认 <code>override</code>（<code>enhance</code> 只登记不接管），多插件冲突按 <code>priority</code> 取最大。插件停用 / 卸载 / 云控下架 / 入口缺失 / 主文档加载失败 / dex 加载异常时立刻回落原生页；<b>保护名单</b>：<code>UpdateGateActivity / CloudGateActivity / LegalActivity / LegalConsentActivity / LoginActivity / PluginHostActivity / PluginSettingsActivity / PluginLinkActivity / PluginProbeActivity / GuardConfirmActivity / MagicLoader / GameActivity / MainActivity</code> 不可接管（<code>PluginCenterActivity</code> 自 5.72 起允许接管）。字段与保护名单全表见 <a href="reference.html#pages">全量参考 · 页面接管</a>。</p>
 <p><b>5.72+ 可接管四中心</b>：<code>JobCenterActivity</code>（任务，别名 <code>jobs</code>）、<code>InboxActivity</code>（消息，<code>inbox</code>）、<code>PluginCenterActivity</code>（插件中心，<code>plugins</code>）、<code>StorageCenterActivity</code>（存储，<code>storage</code>）。整页接管模式下宿主不画顶栏与来源条，状态栏 / 导航栏随主题着色，由插件页自绘微信风格导航栏；插件页里可用 <code>hostBack()</code> 返回、<code>hostOpenNative('plugins')</code> 回到原生插件中心。停用自身时宿主自动打开原生插件中心，用户永远能恢复。</p>
 <pre><code>"pages": [
   { "target": "ExportActivity", "entry": "pages/override.html", "mode": "override", "priority": 10 },
@@ -4841,6 +4860,96 @@ PAGES['plugin/native-ui.html'] = {
   { "target": "PluginCenterActivity", "entry": "pages/plugins.html", "mode": "override", "priority": 10 },
   { "target": "StorageCenterActivity", "entry": "pages/storage.html", "mode": "override", "priority": 10 }
 ]</code></pre>
+
+
+<h2 id="native-page">原生 View 整页接管（type: native，5.81+）</h2>
+<p>当目标页面是 <b>Compose</b>（无法用 <code>contributes.ui</code> 遍历）或需要完全自定义的原生控件与性能时，可以写一个 Java / Kotlin 类继承 <code>aff.api.NativePage</code>，返回一棵原生 Android View 树，由宿主把目标页面整页替换掉。它运行在主进程，只能通过宿主桥拿数据与操作系统能力，权限与 JS 桥一致；插件停用 / 卸载 / 云控下架 / dex 加载异常立即移除插件 View 并恢复原页面。</p>
+<h3 id="native-page-manifest">清单声明</h3>
+<pre><code>"pages": [
+  { "target": "JobCenterActivity", "type": "native", "class": "com.example.theme.JobsPage",
+    "dex": "classes.dex", "mode": "override", "priority": 20 },
+  { "target": "PlazaActivity", "type": "native", "class": "com.example.theme.PlazaPage", "dex": "classes.dex" }
+]</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>字段</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>target</code></td><td>Activity 简单类名 / 全类名 / 别名（<code>jobs / inbox / plugins / storage</code> 等）；保护名单内的目标直接忽略。</td></tr>
+<tr><td><code>type</code></td><td><code>web</code>（默认，<code>entry</code> 接管为 WebView 页面）或 <code>native</code>（<code>class</code> + <code>dex</code>，原生 View 接管）。省略 <code>type</code> 但写了 <code>class</code> 时自动按 <code>native</code> 处理。</td></tr>
+<tr><td><code>class</code></td><td>继承 <code>aff.api.NativePage</code> 的完整类名，必须有公开无参构造函数。</td></tr>
+<tr><td><code>dex</code></td><td>插件包内 dex 相对路径，默认 <code>classes.dex</code>；根目录任意 <code>*.dex</code> 都会加入类路径，按需拆分。</td></tr>
+<tr><td><code>mode</code> / <code>priority</code></td><td><code>override</code> 整页接管（默认）或 <code>enhance</code> 只登记；多个插件命中同一目标取 <code>priority</code> 最大者，同分按启用顺序。</td></tr>
+</tbody>
+</table></div>
+<p>编译时不要打包 <code>aff.api</code>：宿主类加载器已经提供 <code>aff.api.NativePage</code> 与 <code>aff.api.NativeBridge</code>。插件代码只依赖 <code>android.*</code>、<code>java.*</code>、<code>org.json.*</code> 与 <code>aff.api</code>，不要引用宿主 <code>com.mineways.*</code>（类加载器会拦截，且会被扫描拒装）。</p>
+<h3 id="native-page-class">页面类骨架</h3>
+<pre><code>package com.example.theme;
+
+import aff.api.NativeBridge;
+import aff.api.NativePage;
+import android.content.Context;
+import android.view.View;
+import org.json.JSONObject;
+
+public final class JobsPage extends NativePage {
+    @Override
+    public View onCreateView(Context ctx, NativeBridge bridge) {
+        // 返回自己的 View 树；返回 null 或抛异常则保留原生页
+        // 数据与动作统一走 bridge.call(...)，例如读取任务：
+        String json = bridge.call("hostJobs", "[]");
+        ...
+        return rootView;
+    }
+
+    @Override public void onResume()  { /* 页面恢复，可刷新数据 */ }
+    @Override public void onPause()   { /* 页面暂停 */ }
+    @Override public void onDestroy() { /* 释放资源 */ }
+    @Override public boolean onBackPressed() {
+        return false; // 返回 true 表示已消费（如关闭自己的详情层）
+    }
+}</code></pre>
+<h3 id="native-bridge">NativeBridge 接口</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>方法</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td><code>context()</code> / <code>pluginId()</code></td><td>页面 Context 与当前插件 id。</td></tr>
+<tr><td><code>call(method, argsJson)</code></td><td>同步调用宿主桥（<code>argsJson</code> 是参数数组，例如 <code>bridge.call("hostPlazaList", "[\"\",\"map\",\"all\",false,0]")</code>）；与 <a href="api.html">AFFPlugin</a> / <a href="host-bridge.html">宿主桥</a> 同名同参，返回 JSON 字符串；无此方法或参数不符返回 <code>{"ok":false,"code":"NO_METHOD"}</code>，异常返回 <code>BRIDGE_ERROR / BAD_ARGS</code>。</td></tr>
+<tr><td><code>callAsync(method, argsJson, Callback)</code></td><td>后台线程执行同一调用，回调在主线程；用于下载、目录同步等耗时操作。</td></tr>
+<tr><td><code>themeTokens()</code></td><td>当前主题令牌 JSON（颜色 / 圆角 / 字号 / 深浅色等），原生自绘用于跟随主题。</td></tr>
+<tr><td><code>toast(msg)</code> / <code>back()</code> / <code>closePage()</code></td><td>提示 / 返回上一页 / 关闭当前页面。</td></tr>
+<tr><td><code>openNative(target)</code></td><td>打开宿主原生页面（如 <code>plugins</code> 原生插件中心、<code>plaza</code> 等），走接管放行。</td></tr>
+<tr><td><code>pickDocument(mime, Callback)</code></td><td>调起系统文件选择器，回调返回选中文件 URI JSON（普通 Activity 与 Compose 宿主都可用）。</td></tr>
+<tr><td><code>runOnUi(r)</code></td><td>把 Runnable 投递到主线程。</td></tr>
+</tbody>
+</table></div>
+<h3 id="native-page-ui">读取原页面控件（可选）</h3>
+<p>原生页在接管前仍是宿主原页面，可以用快照与选择器读取 / 操作原控件（适合在自定义页里复用原页面的按钮、表单字段，或先取数据再自绘）：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>方法</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>uiSnapshot()</code></td><td>返回当前原页面控件 JSON 数组；每项含 <code>key / seq / type / text / hint / checked / progress / max / enabled / group / label / options / selectedIndex / sub / bgColor / textColor</code>。<code>type</code> 如 <code>button / edit / switch / seek / spinner / text</code> 等。</td></tr>
+<tr><td><code>uiClick(selector)</code> / <code>uiLongClick(selector, ms)</code></td><td>点击 / 长按（<code>group:&lt;分组&gt;</code> 点击整组；普通选择器先匹配按钮再匹配任意控件）。</td></tr>
+<tr><td><code>uiSetText(selector, text)</code> / <code>uiSetChecked(selector, bool)</code> / <code>uiSetProgress(selector, n)</code></td><td>改输入框 / 开关 / 进度。</td></tr>
+<tr><td><code>uiOptions(selector)</code> / <code>uiSelect(selector, value)</code></td><td>读取下拉选项 / 选择下拉项（支持文本或 <code>#index</code>）。</td></tr>
+<tr><td><code>borrowOriginal(selector)</code> / <code>returnOriginal(view)</code> / <code>returnAllOriginals()</code></td><td>把原页面某个控件借出来嵌进自己的 View 树，用完归还（页面销毁宿主也会回收）。</td></tr>
+<tr><td><code>uiInvoke(methodName, arg)</code> / <code>targetName()</code></td><td>调用被接管 Activity 的无参公共方法 / 取目标 Activity 简单类名。</td></tr>
+</tbody>
+</table></div>
+<p><b>选择器语法</b>：<code>id:&lt;android:id 名&gt;</code>（如 <code>id:search_edit</code>）、<code>seq:&lt;快照序号&gt;</code>、<code>text:&lt;文字&gt;</code>（或裸文字，按包含 / 前缀匹配）、<code>group:&lt;分组名&gt;</code>。列表项需配合 <code>uiSelect</code> 或点击文本。</p>
+<pre><code>// 先看原页面有哪些控件
+JSONArray snap = new JSONArray(bridge.uiSnapshot());
+// 改输入框并点搜索按钮
+bridge.uiSetText("id:search_edit", "树屋");
+bridge.uiClick("搜索");
+// 拿到原页面的列表控件嵌入自己的布局
+View list = bridge.borrowOriginal("id:result_list");</code></pre>
+<h3 id="native-page-lifecycle">挂载、回退与限制</h3>
+<ul>
+  <li>宿主在 Activity 创建 / 恢复时替换内容并调用 <code>onCreateView</code>；返回 <code>null</code> 或抛异常视为接管失败，保留原生页；<code>onResume / onPause / onDestroy / onBackPressed</code> 由宿主转发。</li>
+  <li>插件停用、卸载、云控下架、入口 dex 缺失 / 加载失败 / 类校验失败时立即移除插件 View 并恢复原生界面；<code>PluginCenterActivity</code> 被接管后若插件不可用，宿主自动打开原生插件中心，用户永远能恢复。</li>
+  <li>原生页里不要持有 Activity / View 静态引用；数据与写操作一律用 <code>bridge.call(...)</code>，宿主会按 <code>manifest.permissions</code> 二次复核权限。</li>
+  <li>保护名单页（更新闸门、云控闸门、协议 / 登录、插件宿主、主界面等）不可接管；详见上文保护名单。</li>
+</ul>
+<p><b>完整参考实现</b>：<a href="theme.html#official">微信主题 5.6.2</a>（30 个原生接管页，源码与 dex 都在插件包内，可直接对照）。</p>
 
 <h2 id="bluefish">完整示例：蓝色大肥鱼</h2>
 <p>这个插件的完整拆解（清单、主题令牌、Canvas 自绘背景、宿主脚本、设置项链路与验证清单）单独成篇：<a href="bluefish.html">实战：蓝色大肥鱼全解</a>。本节不再重复整段代码。</p>
@@ -4854,7 +4963,7 @@ PAGES['plugin/native-ui.html'] = {
 
 <h2 id="limits">限制</h2>
 <ul>
-  <li>原生界面改写是<b>声明式</b>的：能改外观、文案、位置，不能在原生页里执行插件代码。原生页面没有 WebView 那样的隔离边界，能执行代码等于把宿主交出去 —— 需要复杂交互请写进插件自己的 HTML 页面。</li>
+  <li>原生界面改写（<code>contributes.ui</code>）是<b>声明式</b>的：能改外观、文案、位置；要执行插件代码做复杂整页交互，用 <a href="#native-page">原生 View 整页接管（type: native）</a> 或插件自己的 HTML 页，二者都在宿主主进程边界内、需通过宿主桥与权限复核，停用即撤销。</li>
   <li>Compose 页面的内部控件无法按 View 遍历改（Compose 不是 View 树）；这些页面能改的是 <code>image</code> 悬浮层，以及页面主动读取的 <code>slot</code> 配置（如本地播放器的标题、封面、强调色）。</li>
   <li>页签的导航目的地在每次启动时动态生成，进程被杀后恢复现场会退回第一个页签。</li>
   <li>新增 / 卸掉底部页签需要重启应用才会刷新；图标、文案与接管规则在页面下次 resume / 启动时生效。</li>
@@ -4908,6 +5017,23 @@ PAGES['plugin/native.html'] = {
   <li><b>没有 Context 参数</b>：入口类拿不到 Android Context。需要文件/配置/路径时由网页层通过 <code>args</code> 传进来（例如数据目录路径由 JS 侧拼好，或直接让网页层完成文件 I/O）。</li>
   <li>入口类不要 <code>import</code> 或引用 <code>com.mineways.*</code> 的任何类：运行时类加载器会直接拒绝加载宿主包。</li>
 </ul>
+
+
+<h2 id="native-page">整页原生界面接管（NativePage）</h2>
+<p>如果目标只是把某个原生功能页整页换成自己的 Java / Kotlin View 树（而不是在 <code>:plugin</code> 进程跑后台任务），用 <code>contributes.pages[].type = "native"</code> + 继承 <code>aff.api.NativePage</code>。它与上面 <code>native.service</code> 的 <code>:plugin</code> 原生插件是两回事：<code>NativePage</code> 运行在主进程、由宿主挂载到目标 Activity，停用 / 卸载 / 云控下架立即回落原生页，并且可以调用全部宿主数据桥（<code>hostPlaza*</code>、<code>hostJobs</code> 等）与快照接口。</p>
+<pre><code>// manifest.json
+"pages": [{ "target": "PlazaActivity", "type": "native", "class": "com.example.theme.PlazaPage",
+            "dex": "classes.dex", "mode": "override", "priority": 20 }]
+
+// 插件代码（无需打包 aff.api，宿主提供）
+public final class PlazaPage extends aff.api.NativePage {
+    @Override
+    public android.view.View onCreateView(android.content.Context ctx, aff.api.NativeBridge b) {
+        // 返回自己的 View 树；返回 null 则保留原生页
+        return myRootView;
+    }
+}</code></pre>
+<p>完整 <code>NativeBridge</code> 接口、控件快照与选择器语法、生命周期与回退规则见 <a href="native-ui.html#native-page">原生界面改写 · 原生 View 整页接管</a>；官方参考实现：<a href="theme.html#official">微信主题 5.6.2</a>（30 个原生接管页）。</p>
 
 <h2 id="process">进程与调用模型</h2>
 <div class="table-wrap"><table>

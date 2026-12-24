@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本地工具原生功能页 · 重设计规范与线框图</title>
+<style>
+  :root {
+    --bg: #000000;
+    --bg-soft: #0a0b0e;
+    --ink: #ffffff;
+    --ink-2: rgba(255,255,255,.62);
+    --ink-3: rgba(255,255,255,.36);
+    --hair: rgba(255,255,255,.10);
+    --hair-strong: rgba(255,255,255,.18);
+    --glass: rgba(255,255,255,.055);
+    --glass-strong: rgba(255,255,255,.10);
+    --glass-edge: rgba(255,255,255,.34);
+    --panel: rgba(255,255,255,.06);
+    --panel-2: rgba(255,255,255,.09);
+    --accent: #ffffff;
+    --accent-2: #cfd6e2;
+    --on-accent: #000000;
+    --ok: #4FBF7B;
+    --info: #59A8FF;
+    --warn: #E09551;
+    --danger: #E07B7B;
+    --shadow: 0 18px 50px rgba(0,0,0,.55);
+    --radius: 16px;
+    --pill: 999px;
+    --ease-std: cubic-bezier(.2,0,0,1);
+    --ease-emph: cubic-bezier(.05,.7,.1,1);
+    --spring: cubic-bezier(.34,1.56,.64,1);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", system-ui, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Consolas, monospace;
+  }
+  body.light {
+    --bg: #F2F5FA;
+    --bg-soft: #EAF0F8;
+    --ink: #0E1117;
+    --ink-2: rgba(14,17,23,.70);
+    --ink-3: rgba(14,17,23,.46);
+    --hair: rgba(15,23,42,.12);
+    --hair-strong: rgba(15,23,42,.20);
+    --glass: rgba(255,255,255,.52);
+    --glass-strong: rgba(255,255,255,.78);
+    --glass-edge: rgba(255,255,255,.92);
+    --panel: rgba(255,255,255,.62);
+    --panel-2: rgba(255,255,255,.82);
+    --accent: #111318;
+    --accent-2: #2b3140;
+    --on-accent: #ffffff;
+    --ok: #168A4C;
+    --info: #1D6FE2;
+    --warn: #C26A18;
+    --danger: #D63E3E;
+    --shadow: 0 18px 50px rgba(30,45,80,.16);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background .4s var(--ease-std), color .4s var(--ease-std);
+  }
+
+  /* ---------- 流光背景 ---------- */
+  .flow { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .orb {
+    position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55;
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  .orb.a { width: 520px; height: 520px; left: -140px; top: -160px; background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.16), rgba(120,170,255,.08) 45%, transparent 70%); }
+  .orb.b { width: 460px; height: 460px; right: -120px; top: 30%; background: radial-gradient(circle at 50% 50%, rgba(160,200,255,.12), rgba(255,255,255,.05) 50%, transparent 72%); animation-delay: -6s; animation-duration: 22s; }
+  .orb.c { width: 600px; height: 380px; left: 20%; bottom: -220px; background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.10), transparent 70%); animation-delay: -11s; animation-duration: 26s; }
+  body.light .orb.a { background: radial-gradient(circle at 35% 35%, rgba(120,160,255,.20), rgba(180,210,255,.10) 45%, transparent 70%); }
+  body.light .orb.b { background: radial-gradient(circle at 50% 50%, rgba(160,190,255,.16), rgba(255,255,255,.10) 50%, transparent 72%); }
+  body.light .orb.c { background: radial-gradient(circle at 50% 50%, rgba(190,210,255,.18), transparent 70%); }
+  @keyframes drift {
+    0% { transform: translate3d(0,0,0) scale(1); }
+    50% { transform: translate3d(60px,40px,0) scale(1.08); }
+    100% { transform: translate3d(-40px,70px,0) scale(.96); }
+  }
+
+  /* ---------- 布局 ---------- */
+  .wrap { position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; padding: 28px 24px 80px; }
+  .topbar {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    padding: 12px 14px; border-radius: 22px;
+    background: var(--glass); border: 1px solid var(--hair);
+    backdrop-filter: blur(24px) saturate(150%); -webkit-backdrop-filter: blur(24px) saturate(150%);
+    box-shadow: inset 0 1px 0 var(--glass-edge), var(--shadow);
+    position: sticky; top: 14px; z-index: 30;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 0 6px; }
+  .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 18px var(--accent); animation: breathe 2.6s ease-in-out infinite; }
+  @keyframes breathe { 0%,100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.25); opacity: .55; } }
+  .brand b { font-size: 15px; letter-spacing: .02em; }
+  .brand small { color: var(--ink-3); font-size: 11px; font-family: var(--mono); }
+  .tabs { display: flex; gap: 4px; padding: 4px; border-radius: var(--pill); background: var(--glass); border: 1px solid var(--hair); margin-left: auto; }
+  .tab {
+    border: 0; background: transparent; color: var(--ink-2); font-family: var(--font);
+    font-size: 13px; font-weight: 600; padding: 9px 16px; border-radius: var(--pill); cursor: pointer;
+    transition: color .2s, background .25s var(--ease-std), transform .18s var(--spring);
+  }
+  .tab:hover { color: var(--ink); }
+  .tab:active { transform: scale(.96); }
+  .tab.on { background: var(--accent); color: var(--on-accent); box-shadow: 0 4px 18px rgba(0,0,0,.25); }
+  .tools { display: flex; gap: 8px; align-items: center; }
+  .tgl {
+    display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--hair);
+    background: var(--glass); color: var(--ink-2); font-size: 12px; font-weight: 600;
+    padding: 8px 13px; border-radius: var(--pill); cursor: pointer; font-family: var(--font);
+    transition: all .2s var(--ease-std);
+  }
+  .tgl:hover { color: var(--ink); border-color: var(--hair-strong); }
+  .tgl:active { transform: scale(.96); }
+  .tgl.on { color: var(--ink); border-color: var(--accent); background: var(--glass-strong); }
+
+  .view { display: none; }
+  .view.on { display: block; animation: viewIn .42s var(--ease-emph) both; }
+  @keyframes viewIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- 规范页 ---------- */
+  .hero { padding: 54px 8px 30px; }
+  .eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: .16em; color: var(--ink-3); text-transform: uppercase; margin-bottom: 12px; }
+  h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.12; letter-spacing: -.02em; margin: 0 0 14px; font-weight: 700; }
+  .lead { font-size: 15px; line-height: 1.7; color: var(--ink-2); max-width: 760px; margin: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .chip { font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: var(--pill); border: 1px solid var(--hair); background: var(--glass); color: var(--ink-2); }
+  .chip b { color: var(--ink); font-weight: 700; }
+
+  .grid { display: grid; gap: 16px; }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 980px) { .g3, .g2, .g4 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--glass); border: 1px solid var(--hair); border-radius: 20px; padding: 20px;
+    backdrop-filter: blur(20px) saturate(140%); -webkit-backdrop-filter: blur(20px) saturate(140%);
+    box-shadow: inset 0 1px 0 var(--glass-edge);
+    transition: transform .3s var(--ease-std), border-color .3s, background .3s;
+  }
+  .card:hover { border-color: var(--hair-strong); }
+  .card h3 { font-size: 14px; letter-spacing: .04em; margin: 0 0 8px; font-weight: 700; }
+  .card p { font-size: 13px; line-height: 1.65; color: var(--ink-2); margin: 0; }
+  .sec { margin-top: 44px; }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+  .sec-head h2 { font-size: 19px; margin: 0; letter-spacing: -.01em; }
+  .sec-head span { font-size: 12px; color: var(--ink-3); font-family: var(--mono); }
+  .num { font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
+
+  .swatch { border-radius: 14px; overflow: hidden; border: 1px solid var(--hair); background: var(--glass); }
+  .swatch .fill { height: 62px; position: relative; }
+  .swatch .meta { padding: 10px 12px; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .swatch .meta b { font-size: 12.5px; }
+  .swatch .meta code { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); }
+
+  .type-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--hair); }
+  .type-row:last-child { border-bottom: 0; }
+  .type-row .sample { color: var(--ink); }
+  .type-row code { font-family: var(--mono); font-size: 11px; color: var(--ink-3); white-space: nowrap; }
+
+  .demo-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    border: 0; cursor: pointer; font-family: var(--font); font-weight: 700; font-size: 14px;
+    padding: 14px 22px; border-radius: var(--pill); transition: transform .18s var(--spring), filter .18s, box-shadow .25s;
+  }
+  .btn:active { transform: scale(.96); }
+  .btn-primary { background: linear-gradient(180deg, var(--accent), var(--accent-2)); color: var(--on-accent); box-shadow: 0 10px 26px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.45); }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-ghost { background: var(--glass); color: var(--ink); border: 1px solid var(--hair); }
+  .btn-ghost:hover { border-color: var(--hair-strong); }
+  .btn-danger { background: rgba(224,123,123,.16); color: var(--danger); border: 1px solid rgba(224,123,123,.35); }
+  .btn[disabled] { opacity: .38; cursor: not-allowed; transform: none; }
+
+  .motion-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .motion-table th { text-align: left; font-size: 11px; letter-spacing: .08em; color: var(--ink-3); font-weight: 700; padding: 10px 12px; border-bottom: 1px solid var(--hair); }
+  .motion-table td { padding: 11px 12px; border-bottom: 1px solid var(--hair); color: var(--ink-2); vertical-align: top; }
+  .motion-table td:first-child { color: var(--ink); font-weight: 600; white-space: nowrap; }
+  .motion-table code { font-family: var(--mono); font-size: 11px; color: var(--ink); }
+
+  .motion-demo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+  @media (max-width: 980px) { .motion-demo { grid-template-columns: repeat(2, 1fr); } }
+  .mdemo { height: 118px; border-radius: 16px; border: 1px solid var(--hair); background: var(--glass); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; cursor: pointer; position: relative; overflow: hidden; transition: transform .2s var(--spring), border-color .2s; }
+  .mdemo:hover { border-color: var(--hair-strong); }
+  .mdemo:active { transform: scale(.96); }
+  .mdemo small { font-size: 11px; color: var(--ink-3); }
+  .mdemo .ball { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 18px var(--accent); }
+  .mdemo.pulse .ball { animation: pulseGlow 1.8s ease-in-out infinite; }
+  @keyframes pulseGlow { 0%,100% { transform: scale(1); box-shadow: 0 0 10px var(--accent); } 50% { transform: scale(1.35); box-shadow: 0 0 30px var(--accent); } }
+  .mdemo .bar { width: 70%; height: 6px; border-radius: 99px; background: var(--panel-2); overflow: hidden; position: relative; }
+  .mdemo .bar i { position: absolute; inset: 0; width: 45%; border-radius: 99px; background: linear-gradient(90deg, transparent, var(--accent), transparent); animation: shimmer 1.6s linear infinite; }
+  @keyframes shimmer { from { transform: translateX(-120%); } to { transform: translateX(260%); } }
+  .mdemo .ring { width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--panel-2); border-top-color: var(--accent); animation: spin 1.1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .mdemo .check { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--ok); position: relative; }
+  .mdemo .check::after { content: ""; position: absolute; left: 8px; top: 4px; width: 8px; height: 14px; border-right: 2.5px solid var(--ok); border-bottom: 2.5px solid var(--ok); transform: rotate(42deg) scale(0); animation: checkPop 2.4s var(--ease-emph) infinite; }
+  @keyframes checkPop { 0%, 20% { transform: rotate(42deg) scale(0); } 45%, 80% { transform: rotate(42deg) scale(1); } 100% { transform: rotate(42deg) scale(0); } }
+
+  /* ---------- 线框页 ---------- */
+  .wire-grid { display: grid; grid-template-columns: 414px 1fr; gap: 28px; align-items: start; padding-top: 28px; }
+  @media (max-width: 1020px) { .wire-grid { grid-template-columns: 1fr; } .phone-col { display: flex; justify-content: center; } }
+
+  .phone {
+    width: 390px; height: 812px; border-radius: 46px; position: relative; flex: none;
+    background: var(--bg); border: 1px solid var(--hair-strong);
+    box-shadow: 0 40px 90px rgba(0,0,0,.6), inset 0 0 0 6px rgba(0,0,0,.55), inset 0 0 0 7px var(--hair);
+    overflow: hidden; transition: background .4s;
+  }
+  body.light .phone { box-shadow: 0 40px 90px rgba(30,45,80,.22), inset 0 0 0 6px rgba(255,255,255,.85), inset 0 0 0 7px var(--hair); }
+  .phone .flow { position: absolute; inset: 0; }
+  .phone .orb.a { width: 320px; height: 320px; left: -90px; top: -100px; }
+  .phone .orb.b { width: 300px; height: 300px; right: -80px; top: 38%; }
+  .phone .orb.c { width: 340px; height: 240px; left: 10%; bottom: -140px; }
+  .statusbar { position: relative; z-index: 3; height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 26px; font-size: 12px; font-weight: 600; color: var(--ink); }
+  .statusbar .pill { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); width: 78px; height: 24px; border-radius: 99px; background: #000; }
+  body.light .statusbar .pill { background: #0e1117; }
+  .statusbar .sig { display: flex; gap: 4px; align-items: flex-end; }
+  .statusbar .sig i { display: block; width: 3px; border-radius: 2px; background: var(--ink); }
+  .statusbar .sig i:nth-child(1) { height: 4px; } .statusbar .sig i:nth-child(2) { height: 6px; } .statusbar .sig i:nth-child(3) { height: 8px; } .statusbar .sig i:nth-child(4) { height: 10px; opacity: .4; }
+
+  .screen { position: absolute; left: 0; right: 0; top: 44px; bottom: 0; z-index: 2; display: flex; flex-direction: column; }
+  .topglass {
+    flex: none; height: 54px; display: flex; align-items: center; gap: 10px; padding: 0 14px;
+    background: linear-gradient(180deg, var(--glass-strong), var(--glass));
+    border-bottom: 1px solid var(--hair);
+    backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%);
+  }
+  .iconbtn {
+    width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--hair); background: var(--glass);
+    display: inline-flex; align-items: center; justify-content: center; color: var(--ink); cursor: pointer; flex: none;
+    transition: transform .18s var(--spring), background .2s;
+  }
+  .iconbtn:hover { background: var(--glass-strong); }
+  .iconbtn:active { transform: scale(.92); }
+  .iconbtn svg { width: 17px; height: 17px; }
+  .topglass .ttl { font-size: 15px; font-weight: 700; letter-spacing: .01em; }
+  .topglass .spacer { flex: 1; }
+  .topglass .action { font-size: 12px; font-weight: 600; color: var(--ink-2); padding: 8px 12px; border-radius: 99px; border: 1px solid var(--hair); background: var(--glass); cursor: pointer; transition: all .2s; }
+  .topglass .action:hover { color: var(--ink); border-color: var(--hair-strong); }
+
+  .scroll { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 18px 16px 118px; scrollbar-width: none; }
+  .scroll::-webkit-scrollbar { display: none; }
+
+  .ph-title { font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1.14; margin: 4px 0 6px; }
+  .ph-sub { font-size: 12.5px; color: var(--ink-2); line-height: 1.55; margin: 0 0 16px; }
+  .ph-sec { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 700; letter-spacing: .1em; color: var(--ink-3); margin: 20px 4px 10px; text-transform: uppercase; }
+
+  /* 步骤导轨 */
+  .rail { display: flex; align-items: flex-start; gap: 0; margin: 2px 2px 18px; position: relative; }
+  .rail-step { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; cursor: pointer; }
+  .rail-step .dot { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--hair-strong); background: var(--glass); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--ink-3); transition: all .3s var(--spring); position: relative; z-index: 2; }
+  .rail-step .lbl { font-size: 10.5px; font-weight: 600; color: var(--ink-3); transition: color .25s; }
+  .rail-step.done .dot { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .rail-step.done .lbl { color: var(--ink-2); }
+  .rail-step.cur .dot { border-color: var(--accent); color: var(--ink); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent), 0 0 18px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .rail-step.cur .lbl { color: var(--ink); }
+  .rail-step.cur .dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--accent); opacity: .4; animation: pulseRing 1.8s ease-out infinite; }
+  @keyframes pulseRing { from { transform: scale(.85); opacity: .55; } to { transform: scale(1.35); opacity: 0; } }
+  .rail-line { position: absolute; top: 13px; left: 12.5%; right: 12.5%; height: 1.5px; background: var(--hair-strong); z-index: 1; }
+  .rail-line i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .45s var(--ease-emph); border-radius: 99px; }
+
+  /* 玻璃卡 */
+  .gcard {
+    border-radius: 16px; border: 1px solid var(--hair);
+    background: linear-gradient(180deg, var(--glass-strong), var(--glass));
+    backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+    box-shadow: inset 0 1px 0 var(--glass-edge);
+    margin-bottom: 10px; overflow: hidden;
+    transition: border-color .25s, transform .25s var(--ease-std), box-shadow .25s;
+  }
+  .gcard:hover { border-color: var(--hair-strong); }
+  .gcard.active { border-color: color-mix(in srgb, var(--accent) 38%, var(--hair)); box-shadow: inset 0 1px 0 var(--glass-edge), 0 0 0 1px color-mix(in srgb, var(--accent) 12%, transparent), 0 12px 30px rgba(0,0,0,.25); }
+  .gcard-head { display: flex; align-items: center; gap: 10px; padding: 13px 14px; cursor: pointer; user-select: none; }
+  .step-badge { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex: none; border: 1.5px solid var(--hair-strong); color: var(--ink-3); background: var(--glass); transition: all .3s var(--spring); }
+  .gcard.active .step-badge { border-color: var(--accent); color: var(--ink); }
+  .gcard.done .step-badge { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .gcard-head .ht { flex: 1; min-width: 0; }
+  .gcard-head .ht b { display: block; font-size: 13px; font-weight: 700; letter-spacing: .01em; }
+  .gcard-head .ht small { display: block; font-size: 11px; color: var(--ink-3); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chev { width: 16px; height: 16px; color: var(--ink-3); transition: transform .28s var(--ease-emph); flex: none; }
+  .gcard.open .chev { transform: rotate(180deg); color: var(--ink); }
+  .gcard-body { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .34s var(--ease-emph), opacity .24s; }
+  .gcard.open .gcard-body { max-height: 420px; opacity: 1; }
+  .gcard-inner { padding: 2px 14px 14px; }
+
+  /* 文件卡 */
+  .filecard { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 13px; border: 1px solid var(--hair); background: var(--panel); }
+  .fileicon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex: none; background: var(--glass-strong); border: 1px solid var(--hair); color: var(--ink); }
+  .fileicon svg { width: 20px; height: 20px; }
+  .filecard .fi { flex: 1; min-width: 0; }
+  .filecard .fi b { display: block; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .filecard .fi small { display: block; font-size: 11px; color: var(--ink-3); margin-top: 2px; font-family: var(--mono); }
+  .mini-btn { font-size: 11.5px; font-weight: 600; padding: 7px 11px; border-radius: 99px; border: 1px solid var(--hair); background: var(--glass); color: var(--ink-2); cursor: pointer; transition: all .18s; }
+  .mini-btn:hover { color: var(--ink); border-color: var(--hair-strong); }
+  .mini-btn:active { transform: scale(.94); }
+  .recent-line { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--ink-3); padding: 9px 4px 0; }
+  .recent-line b { color: var(--ink-2); font-weight: 600; }
+
+  /* 字段 / 开关 / chips */
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 11px; font-weight: 600; color: var(--ink-3); letter-spacing: .06em; margin: 0 2px 6px; }
+  .input { height: 46px; border-radius: 13px; border: 1px solid var(--hair); background: var(--glass); display: flex; align-items: center; padding: 0 13px; gap: 8px; transition: border-color .2s, box-shadow .2s; }
+  .input:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent); }
+  .input input { flex: 1; background: transparent; border: 0; outline: 0; color: var(--ink); font-size: 14px; font-family: var(--mono); width: 100%; }
+  .input span { font-size: 10.5px; color: var(--ink-3); font-family: var(--mono); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .chipsrow { display: flex; gap: 7px; flex-wrap: wrap; margin: 10px 0 2px; }
+  .fchip { font-size: 12px; font-weight: 600; padding: 8px 12px; border-radius: 99px; border: 1px solid var(--hair); background: var(--glass); color: var(--ink-2); cursor: pointer; transition: all .2s var(--spring); }
+  .fchip:hover { border-color: var(--hair-strong); color: var(--ink); }
+  .fchip:active { transform: scale(.94); }
+  .fchip.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+  .switchrow { display: flex; align-items: center; gap: 12px; padding: 11px 2px; border-bottom: 1px solid var(--hair); cursor: pointer; }
+  .switchrow:last-child { border-bottom: 0; }
+  .switchrow .st { flex: 1; }
+  .switchrow .st b { display: block; font-size: 13px; font-weight: 600; }
+  .switchrow .st small { display: block; font-size: 11px; color: var(--ink-3); margin-top: 2px; line-height: 1.45; }
+  .sw { width: 42px; height: 26px; border-radius: 99px; background: var(--panel-2); border: 1px solid var(--hair); position: relative; flex: none; transition: background .25s, border-color .25s; }
+  .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,.4); transition: transform .28s var(--spring), background .25s; }
+  .sw.on { background: var(--accent); border-color: var(--accent); }
+  .sw.on::after { transform: translateX(16px); background: var(--on-accent); }
+
+  /* 分段控件 */
+  .segmented { display: flex; position: relative; padding: 4px; border-radius: 99px; border: 1px solid var(--hair); background: var(--glass); margin: 2px 0 16px; }
+  .segmented .thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); border-radius: 99px; background: var(--accent); box-shadow: 0 6px 18px rgba(0,0,0,.28); transition: transform .36s var(--spring); z-index: 1; }
+  .segmented button { flex: 1; position: relative; z-index: 2; border: 0; background: transparent; font-family: var(--font); font-size: 12.5px; font-weight: 700; color: var(--ink-2); padding: 9px 0; border-radius: 99px; cursor: pointer; transition: color .22s; }
+  .segmented button.on { color: var(--on-accent); }
+
+  /* 输入文件虚线卡 */
+  .drop { border: 1.5px dashed var(--hair-strong); border-radius: 16px; padding: 18px 14px; display: flex; align-items: center; gap: 12px; background: var(--glass); cursor: pointer; transition: all .25s var(--ease-std); margin-bottom: 10px; }
+  .drop:hover { border-color: var(--accent); background: var(--glass-strong); }
+  .drop:active { transform: scale(.985); }
+  .drop .plus { width: 42px; height: 42px; border-radius: 13px; border: 1px solid var(--hair); background: var(--glass-strong); display: flex; align-items: center; justify-content: center; flex: none; }
+  .drop .plus svg { width: 18px; height: 18px; }
+  .drop .dt b { display: block; font-size: 13.5px; font-weight: 700; }
+  .drop .dt small { display: block; font-size: 11.5px; color: var(--ink-3); margin-top: 2px; }
+  .drop.has { border-style: solid; border-color: color-mix(in srgb, var(--accent) 34%, var(--hair)); }
+
+  /* 结果卡 */
+  .result { border-radius: 16px; border: 1px solid color-mix(in srgb, var(--ok) 40%, var(--hair)); background: linear-gradient(180deg, color-mix(in srgb, var(--ok) 14%, var(--glass)), var(--glass)); padding: 14px; margin-bottom: 10px; position: relative; overflow: hidden; display: none; }
+  .result.show { display: block; animation: resultIn .44s var(--ease-emph) both; }
+  .result.err { border-color: color-mix(in srgb, var(--danger) 45%, var(--hair)); background: linear-gradient(180deg, color-mix(in srgb, var(--danger) 14%, var(--glass)), var(--glass)); animation: shake .36s linear both; }
+  @keyframes resultIn { from { opacity: 0; transform: translateY(16px) scale(.985); } to { opacity: 1; transform: none; } }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  .result::before { content: ""; position: absolute; inset: -40%; background: radial-gradient(circle, color-mix(in srgb, var(--ok) 28%, transparent), transparent 62%); opacity: 0; animation: halo 1.2s ease-out .1s 1; pointer-events: none; }
+  @keyframes halo { 0% { opacity: 0; transform: scale(.5); } 35% { opacity: .8; } 100% { opacity: 0; transform: scale(1.1); } }
+  .result .rh { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; position: relative; }
+  .result .rcheck { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--ok); display: flex; align-items: center; justify-content: center; color: var(--ok); flex: none; }
+  .result .rcheck svg { width: 15px; height: 15px; stroke-dasharray: 22; stroke-dashoffset: 22; animation: draw .5s var(--ease-emph) .12s forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .result .rh b { font-size: 14px; font-weight: 700; }
+  .result .rh small { display: block; font-size: 11px; color: var(--ink-3); margin-top: 1px; }
+  .metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 11px; position: relative; }
+  .metric { border-radius: 11px; border: 1px solid var(--hair); background: var(--panel); padding: 9px 10px; }
+  .metric small { display: block; font-size: 10px; color: var(--ink-3); letter-spacing: .06em; }
+  .metric b { display: block; font-size: 14px; font-family: var(--mono); margin-top: 3px; }
+  .result .acts { display: flex; gap: 8px; position: relative; }
+
+  /* 底部玻璃 dock */
+  .dock { position: absolute; left: 12px; right: 12px; bottom: 16px; z-index: 6; padding: 10px; border-radius: 26px; background: var(--glass-strong); border: 1px solid var(--hair-strong); backdrop-filter: blur(26px) saturate(160%); -webkit-backdrop-filter: blur(26px) saturate(160%); box-shadow: 0 18px 40px rgba(0,0,0,.45), inset 0 1px 0 var(--glass-edge); animation: dockIn .5s var(--ease-emph) both; }
+  @keyframes dockIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .cta { width: 100%; height: 50px; border-radius: 99px; border: 0; cursor: pointer; font-family: var(--font); font-size: 14.5px; font-weight: 700; color: var(--on-accent); background: linear-gradient(180deg, var(--accent), var(--accent-2)); box-shadow: 0 10px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.4); display: flex; align-items: center; justify-content: center; gap: 8px; position: relative; overflow: hidden; transition: transform .18s var(--spring), opacity .25s, filter .2s; }
+  .cta:active { transform: scale(.97); }
+  .cta[disabled] { opacity: .4; cursor: not-allowed; transform: none; }
+  .cta svg { width: 16px; height: 16px; }
+  .cta .prog { position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); transform: translateX(-100%); animation: shimmer 1.3s linear infinite; display: none; }
+  .cta.busy .prog { display: block; }
+  .cta.busy { filter: saturate(.85); }
+
+  .toast { position: absolute; left: 50%; top: 56px; transform: translate(-50%, -16px); z-index: 20; padding: 9px 14px; border-radius: 99px; background: var(--glass-strong); border: 1px solid var(--hair-strong); backdrop-filter: blur(20px); font-size: 12px; font-weight: 600; color: var(--ink); opacity: 0; pointer-events: none; transition: all .28s var(--ease-emph); white-space: nowrap; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* 右侧说明 */
+  .notes { display: flex; flex-direction: column; gap: 14px; padding-top: 6px; }
+  .note-card { background: var(--glass); border: 1px solid var(--hair); border-radius: 18px; padding: 18px 20px; backdrop-filter: blur(20px); box-shadow: inset 0 1px 0 var(--glass-edge); }
+  .note-card h4 { margin: 0 0 8px; font-size: 13.5px; letter-spacing: .03em; }
+  .note-card p, .note-card li { font-size: 12.5px; line-height: 1.68; color: var(--ink-2); margin: 0; }
+  .note-card ul { margin: 0; padding-left: 18px; }
+  .note-card li { margin-bottom: 4px; }
+  .note-card code { font-family: var(--mono); font-size: 11px; color: var(--ink); background: var(--panel); padding: 1px 5px; border-radius: 5px; }
+  .kv { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; padding: 7px 0; border-bottom: 1px solid var(--hair); color: var(--ink-2); }
+  .kv:last-child { border-bottom: 0; }
+  .kv b { color: var(--ink); font-weight: 600; }
+
+  /* 关闭动效 */
+  body.no-motion *, body.no-motion *::before, body.no-motion *::after {
+    animation-duration: .001ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important; scroll-behavior: auto !important;
+  }
+  body.no-motion .orb { animation: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="flow" aria-hidden="true"><i class="orb a"></i><i class="orb b"></i><i class="orb c"></i></div>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <div><b>本地工具 · 原生功能页重设计</b><br><small>spec v1 · liquid glass / token-driven / motion max</small></div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-view="spec">设计规范</button>
+      <button class="tab" data-view="export">线框 1 · 存档导出</button>
+      <button class="tab" data-view="convert">线框 2 · 格式转换</button>
+    </div>
+    <div class="tools">
+      <button class="tgl on" id="btnMotion">动效 开</button>
+      <button class="tgl" id="btnTheme">浅色</button>
+    </div>
+  </div>
+
+  <!-- ================= 规范 ================= -->
+  <section class="view on" id="view-spec">
+    <div class="hero">
+      <div class="eyebrow">Local Tools · Native Pages · Redesign Spec</div>
+      <h1>黑底流光，玻璃浮层，<br>一屏一件事。</h1>
+      <p class="lead">统一本地工具原生功能页（Java View / Compose）的视觉与交互：沿用现有液态玻璃与主题令牌，保留白名单 / 云控门禁、插件 <b>ui / styles / strings</b> 与主题包兼容。本页给出规范与两个样板页线框，确认后再改代码。</p>
+      <div class="chips">
+        <span class="chip"><b>范围</b> Java / Compose 原生页</span>
+        <span class="chip"><b>排除</b> WebView 页 / so 自绘页</span>
+        <span class="chip"><b>令牌</b> MwViews / MwTokens</span>
+        <span class="chip"><b>动效</b> 全部拉满，可被 ui_motion=0 关闭</span>
+        <span class="chip"><b>兼容</b> 门禁 / 插件 / 主题</span>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><h2>设计原则</h2><span>01 / principles</span></div>
+      <div class="grid g4">
+        <div class="card"><div class="num">01</div><h3>黑底流光，玻璃是次界面</h3><p>内容坐在纯黑（浅色云白）底上；玻璃只做浮层：顶栏、步骤条、输入框、底部操作条，不做整页大玻璃。</p></div>
+        <div class="card"><div class="num">02</div><h3>一屏一件事</h3><p>长表单拆成「步骤卡 + 可折叠区」，当前步骤高亮，已完成可回看，底部常驻主操作条。</p></div>
+        <div class="card"><div class="num">03</div><h3>结果优先</h3><p>导出 / 转换结果不再是角落小字，而是带状态图标、指标网格与后续动作的结果面板。</p></div>
+        <div class="card"><div class="num">04</div><h3>动效有物理感</h3><p>按压回弹、入场错峰、成功描边 + 光晕；云控 ui_motion=0 或设备降档时自动退化。</p></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><h2>颜色令牌</h2><span>02 / tokens · 对应 MwViews / MwTokens</span></div>
+      <div class="grid g4" id="swatches">
+        <div class="swatch"><div class="fill" style="background:#000"></div><div class="meta"><b>bg 深色</b><code>#000000</code></div></div>
+        <div class="swatch"><div class="fill" style="background:#F2F5FA"></div><div class="meta"><b>bg 浅色</b><code>#F2F5FA</code></div></div>
+        <div class="swatch"><div class="fill" style="background:rgba(255,255,255,.62)"></div><div class="meta"><b>text2</b><code>white 60%</code></div></div>
+        <div class="swatch"><div class="fill" style="background:rgba(255,255,255,.10)"></div><div class="meta"><b>hairline</b><code>white 10%</code></div></div>
+        <div class="swatch"><div class="fill" style="background:#FFFFFF"></div><div class="meta"><b>accent 深色</b><code>#FFFFFF</code></div></div>
+        <div class="swatch"><div class="fill" style="background:#111318"></div><div class="meta"><b>accent 浅色</b><code>#111318</code></div></div>
+        <div class="swatch"><div class="fill" style="background:#4FBF7B"></div><div class="meta"><b>ok</b><code>#4FBF7B</code></div></div>
+        <div class="swatch"><div class="fill" style="background:#E07B7B"></div><div class="meta"><b>danger</b><code>#E07B7B</code></div></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><h2>字号与层级</h2><span>03 / typography</span></div>
+      <div class="card" style="padding:6px 20px">
+        <div class="type-row"><span class="sample" style="font-size:28px;font-weight:700;letter-spacing:-.02em">存档导出</span><code>Display 28 / 700 / -0.02em</code></div>
+        <div class="type-row"><span class="sample" style="font-size:19px;font-weight:700">导出完成</span><code>Title 19 / 700</code></div>
+        <div class="type-row"><span class="sample" style="font-size:13px;font-weight:700;letter-spacing:.04em">2 · 框选范围</span><code>Section 13 / 700 / +0.04em</code></div>
+        <div class="type-row"><span class="sample" style="font-size:14px">把 Java、基岩、网易存档导成带贴图的 OBJ</span><code>Body 14 / 400 / 1.5</code></div>
+        <div class="type-row"><span class="sample" style="font-size:11.5px;font-weight:600;letter-spacing:.08em">已选存档 · 12.4 MB</span><code>Label 11.5 / 600 / +0.08em</code></div>
+        <div class="type-row"><span class="sample" style="font-size:11px;font-family:var(--mono)">X1 -128  Z1 64  X2 256  Z2 512</span><code>Mono 11 / 400</code></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><h2>组件库 MwPageKit</h2><span>04 / components</span></div>
+      <div class="grid g3">
+        <div class="card"><h3>MwPage.header()</h3><p>56dp 玻璃顶栏：40dp 返回圆钮 + 标题 + 动作胶囊；下方大标题区（eyebrow / 28sp 标题 / 副标题）。滚动时 45% 淡出。</p></div>
+        <div class="card"><h3>MwPage.stepRail()</h3><p>横向步骤导轨：圆点 + 连接线 + 标签。完成节点实心打勾，当前节点呼吸光环，连接线 450ms 填充。</p></div>
+        <div class="card"><h3>MwPage.stepCard()</h3><p>步骤卡：徽标 + 标题 + 摘要 + 折叠箭头；展开高度 340ms 过渡，摘要随状态更新。</p></div>
+        <div class="card"><h3>MwPage.field() / segmented() / chips()</h3><p>48dp 玻璃输入框；胶囊分段控件带弹簧滑块；横向 Chip 导轨选中反色缩放。</p></div>
+        <div class="card"><h3>MwPage.resultPanel()</h3><p>状态图标 + 标题 + 2×N 指标网格 + 动作行；成功描边 + 光晕脉冲，失败抖动 + 红描边。</p></div>
+        <div class="card"><h3>MwPage.bottomDock() / sheet() / toast()</h3><p>底部玻璃操作条 72dp + 安全区；底部弹层 300ms 弹簧；顶部玻璃提示条。</p></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><h2>动效规范</h2><span>05 / motion · 全部拉满，可被云控关闭</span></div>
+      <div class="card" style="padding:6px 8px">
+        <table class="motion-table">
+          <thead><tr><th>场景</th><th>时长</th><th>曲线</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>页面进入</td><td><code>320ms</code></td><td><code>cubic-bezier(.05,.7,.1,1)</code></td><td>translateY 16dp → 0 + 淡入；子卡按 40ms 错峰</td></tr>
+            <tr><td>按压</td><td><code>170ms</code></td><td><code>spring(380, .72)</code></td><td>scale 0.97 + 亮度 86%，松手回弹</td></tr>
+            <tr><td>步骤切换</td><td><code>240ms</code></td><td><code>standard</code></td><td>旧内容淡出上移，新内容上浮淡入</td></tr>
+            <tr><td>折叠展开</td><td><code>340ms</code></td><td><code>emphasized</code></td><td>高度 + 透明度，箭头 180° 旋转</td></tr>
+            <tr><td>分段滑块</td><td><code>360ms</code></td><td><code>spring(420, .78)</code></td><td>弹簧跟手滑动</td></tr>
+            <tr><td>成功态</td><td><code>420ms + 1.2s</code></td><td><code>emphasized</code></td><td>对勾描边、结果卡上浮、光晕脉冲、数字滚动</td></tr>
+            <tr><td>失败态</td><td><code>360ms</code></td><td><code>linear</code></td><td>结果卡左右抖动 ±4dp + 红描边</td></tr>
+            <tr><td>背景流光</td><td><code>18s</code></td><td><code>ease-in-out</code></td><td>柔光缓慢漂移；ui_flow=0 时静止</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="motion-demo">
+        <div class="mdemo pulse"><span class="ball"></span><small>呼吸 / 光晕</small></div>
+        <div class="mdemo"><span class="bar"><i></i></span><small>进度流光</small></div>
+        <div class="mdemo"><span class="ring"></span><small>处理中</small></div>
+        <div class="mdemo"><span class="check"></span><small>成功描边</small></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><h2>兼容性红线</h2><span>06 / compatibility</span></div>
+      <div class="grid g3">
+        <div class="card"><h3>令牌唯一源</h3><p>不新增硬编码颜色；全部走 <code>MwViews</code> / <code>MwTokens</code>，主题包、节日主题、云控 <code>ui_accent / ui_radius / ui_glass</code> 自动生效。</p></div>
+        <div class="card"><h3>插件与门禁</h3><p>保留关键控件 <code>slot:*</code> tag 与文案，继续走 <code>PluginUi.text()</code>；白名单 / 登录 / <code>mode=ask</code> 放行逻辑一行不改。</p></div>
+        <div class="card"><h3>降级</h3><p><code>ui_motion=0</code>、<code>ui_glass=0</code>、<code>ui_flow=0</code>、省电模式、低端机档位自动退化；命中区 ≥ 48dp。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 线框 1：存档导出 ================= -->
+  <section class="view" id="view-export">
+    <div class="wire-grid">
+      <div class="phone-col">
+        <div class="phone" id="phoneExport">
+          <div class="flow" aria-hidden="true"><i class="orb a"></i><i class="orb b"></i><i class="orb c"></i></div>
+          <div class="statusbar"><span>9:41</span><span class="pill"></span><span class="sig"><i></i><i></i><i></i><i></i></span></div>
+          <div class="toast" id="toastExport">已打开系统文件选择器（示意）</div>
+          <div class="screen">
+            <div class="topglass">
+              <button class="iconbtn" onclick="toast('export','返回上一页（示意）')" aria-label="返回">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <span class="ttl">存档导出</span>
+              <span class="spacer"></span>
+              <button class="action" onclick="toast('export','导出说明：支持 Java / 基岩 / 网易存档')">帮助</button>
+            </div>
+            <div class="scroll" id="scrollExport">
+              <div class="ph-title">存档导出</div>
+              <p class="ph-sub">Java / 基岩 / 网易存档 → 带贴图 OBJ。选好存档、框选范围、调输出，一步导出。</p>
+
+              <div class="rail" id="railExport">
+                <div class="rail-line"><i id="railFill"></i></div>
+                <div class="rail-step cur" data-step="0"><span class="dot">1</span><span class="lbl">存档</span></div>
+                <div class="rail-step" data-step="1"><span class="dot">2</span><span class="lbl">范围</span></div>
+                <div class="rail-step" data-step="2"><span class="dot">3</span><span class="lbl">输出</span></div>
+                <div class="rail-step" data-step="3"><span class="dot">4</span><span class="lbl">导出</span></div>
+              </div>
+
+              <!-- 步骤 1 -->
+              <div class="gcard open active" data-card="0">
+                <div class="gcard-head" onclick="toggleCard(this)">
+                  <span class="step-badge">1</span>
+                  <div class="ht"><b>选择存档</b><small>world.zip · Java 1.20 · 12.4 MB</small></div>
+                  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                </div>
+                <div class="gcard-body">
+                  <div class="gcard-inner">
+                    <div class="filecard">
+                      <span class="fileicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5"/><path d="M6 3h8l5 5v13H6z"/></svg></span>
+                      <div class="fi"><b>world.zip</b><small>12.4 MB · Java 1.20</small></div>
+                      <button class="mini-btn" onclick="toast('export','已打开系统文件选择器（示意）')">更换</button>
+                    </div>
+                    <div class="recent-line">最近：<b>save-2.zip</b> · 8.1 MB</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 步骤 2 -->
+              <div class="gcard" data-card="1">
+                <div class="gcard-head" onclick="toggleCard(this)">
+                  <span class="step-badge">2</span>
+                  <div class="ht"><b>框选范围</b><small id="sumRange">全图 · 自动计算边界</small></div>
+                  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                </div>
+                <div class="gcard-body">
+                  <div class="gcard-inner">
+                    <div class="two">
+                      <div class="field"><label>X1</label><div class="input"><input value="-128" inputmode="numeric" onfocus="rangeEdit()"><span>方块</span></div></div>
+                      <div class="field"><label>Z1</label><div class="input"><input value="64" inputmode="numeric" onfocus="rangeEdit()"><span>方块</span></div></div>
+                      <div class="field"><label>X2</label><div class="input"><input value="256" inputmode="numeric" onfocus="rangeEdit()"><span>方块</span></div></div>
+                      <div class="field"><label>Z2</label><div class="input"><input value="512" inputmode="numeric" onfocus="rangeEdit()"><span>方块</span></div></div>
+                    </div>
+                    <div class="chipsrow">
+                      <span class="fchip on" onclick="pickRange(this,'全图 · 自动计算边界')">全图</span>
+                      <span class="fchip" onclick="pickRange(this,'出生点附近 · 半径 128')">出生点附近</span>
+                      <span class="fchip" onclick="pickRange(this,'自定义 · 384 × 448')">自定义</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 步骤 3 -->
+              <div class="gcard" data-card="2">
+                <div class="gcard-head" onclick="toggleCard(this)">
+                  <span class="step-badge">3</span>
+                  <div class="ht"><b>输出与选项</b><small id="sumOut">OBJ + 贴图 · 开启材质 · 导出到「下载」</small></div>
+                  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                </div>
+                <div class="gcard-body">
+                  <div class="gcard-inner">
+                    <div class="chipsrow" style="margin-top:0">
+                      <span class="fchip on" onclick="pickOut(this,'OBJ + 贴图')">OBJ + 贴图</span>
+                      <span class="fchip" onclick="pickOut(this,'仅模型 OBJ')">仅模型</span>
+                      <span class="fchip" onclick="pickOut(this,'GLB')">GLB</span>
+                    </div>
+                    <div style="margin-top:6px">
+                      <div class="switchrow" onclick="toggleSw(this)">
+                        <div class="st"><b>导出材质</b><small>生成 MTL 与贴图目录，模型自带颜色</small></div>
+                        <span class="sw on"></span>
+                      </div>
+                      <div class="switchrow" onclick="toggleSw(this)">
+                        <div class="st"><b>合并相邻面</b><small>减少面数，导出更快</small></div>
+                        <span class="sw"></span>
+                      </div>
+                      <div class="switchrow" onclick="toggleSw(this)">
+                        <div class="st"><b>保留空气方块</b><small>默认剔除，关闭后体素更完整但文件更大</small></div>
+                        <span class="sw"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 结果卡 -->
+              <div class="result" id="resExport">
+                <div class="rh">
+                  <span class="rcheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                  <div><b>导出完成</b><small>下载/world.obj · 已写入 3 个贴图</small></div>
+                </div>
+                <div class="metrics">
+                  <div class="metric"><small>模型面数</small><b data-count="184320">0</b></div>
+                  <div class="metric"><small>贴图</small><b data-count="3">0</b></div>
+                  <div class="metric"><small>文件大小</small><b data-count="48.6" data-suffix=" MB">0</b></div>
+                  <div class="metric"><small>耗时</small><b data-count="6.2" data-suffix=" s">0</b></div>
+                </div>
+                <div class="acts">
+                  <button class="mini-btn" style="flex:1;padding:10px" onclick="toast('export','打开导出文件（示意）')">打开</button>
+                  <button class="mini-btn" style="flex:1;padding:10px" onclick="toast('export','调起系统分享（示意）')">分享</button>
+                  <button class="mini-btn" style="flex:1;padding:10px" onclick="resetExport()">再导一次</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="dock">
+              <button class="cta" id="ctaExport" onclick="startExport()">
+                <span class="prog"></span>
+                <span class="cta-label">开始导出</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notes">
+        <div class="note-card">
+          <h4>信息架构调整</h4>
+          <p>旧版 4 张纵向卡片把「导出」按钮也埋在卡片里，结果只有一行小字。新版：<b>玻璃顶栏 + 步骤导轨 + 可折叠步骤卡 + 底部常驻操作条 + 独立结果面板</b>。当前步骤高亮，已完成步骤可回看，滚动内容从底部玻璃条下穿过。</p>
+        </div>
+        <div class="note-card">
+          <h4>动效清单</h4>
+          <ul>
+            <li>进入：整页内容 320ms 上浮淡入，卡片按 40ms 错峰</li>
+            <li>步骤卡展开：340ms 高度过渡，箭头 180° 旋转</li>
+            <li>步骤导轨：完成节点实心打勾，当前节点呼吸光环，连接线 450ms 填充</li>
+            <li>主按钮：按压 scale 0.97；导出中流光扫过 + 文字进度</li>
+            <li>成功：结果卡 440ms 上浮 + 对勾描边 + 光晕脉冲 + 指标数字滚动</li>
+          </ul>
+        </div>
+        <div class="note-card">
+          <h4>代码映射（只换布局，不动逻辑）</h4>
+          <div class="kv"><span>布局入口</span><b>ExportActivity.buildExportPage()</b></div>
+          <div class="kv"><span>保留字段</span><b>btnExport / tvResult / acConvertTarget / pageExport…</b></div>
+          <div class="kv"><span>结果回调</span><b>tvResult → MwPageKit.showResult()</b></div>
+          <div class="kv"><span>子页共用</span><b>存档导出 / 网易解密 / 基岩→Java</b></div>
+        </div>
+        <div class="note-card">
+          <h4>兼容与降级</h4>
+          <p>颜色 / 圆角 / 间距 / 时长全部取 <code>MwViews.style()</code> 与 <code>MwTokens</code>；<code>ui_motion=0</code>、<code>ui_glass=0</code>、<code>ui_flow=0</code> 时分别退化为无动效 / 实底卡 / 静底；保留 <code>slot:*</code> tag 供插件 <code>ui</code> 规则命中。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 线框 2：格式转换 ================= -->
+  <section class="view" id="view-convert">
+    <div class="wire-grid">
+      <div class="phone-col">
+        <div class="phone" id="phoneConvert">
+          <div class="flow" aria-hidden="true"><i class="orb a"></i><i class="orb b"></i><i class="orb c"></i></div>
+          <div class="statusbar"><span>9:41</span><span class="pill"></span><span class="sig"><i></i><i></i><i></i><i></i></span></div>
+          <div class="toast" id="toastConvert">已选择 photo.png（示意）</div>
+          <div class="screen">
+            <div class="topglass">
+              <button class="iconbtn" onclick="toast('convert','返回上一页（示意）')" aria-label="返回">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <span class="ttl">格式转换</span>
+              <span class="spacer"></span>
+              <button class="action" onclick="toast('convert','本地转换：图片 / 音频 / 模型')">说明</button>
+            </div>
+            <div class="scroll" id="scrollConvert">
+              <div class="ph-title">格式转换</div>
+              <p class="ph-sub">图片 · 音频 · 模型，本地互转。选文件、挑目标格式，一键转换。</p>
+
+              <div class="segmented" id="segConvert">
+                <span class="thumb" id="segThumb"></span>
+                <button class="on" data-mode="0">图片</button>
+                <button data-mode="1">音频</button>
+                <button data-mode="2">模型</button>
+              </div>
+
+              <div class="drop has" id="dropConvert" onclick="pickFile()">
+                <span class="plus" id="dropPlus">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                </span>
+                <div class="dt" id="dropText"><b>photo.png</b><small>2.4 MB · 1024 × 1024 · PNG</small></div>
+                <button class="mini-btn" onclick="event.stopPropagation();pickFile()">更换</button>
+              </div>
+
+              <div class="ph-sec"><span>目标格式</span><span id="fmtHint" style="letter-spacing:0;font-weight:500;text-transform:none">PNG</span></div>
+              <div class="chipsrow" id="fmtChips" style="margin-top:0">
+                <span class="fchip on" onclick="pickFmt(this,'PNG')">PNG</span>
+                <span class="fchip" onclick="pickFmt(this,'JPG')">JPG</span>
+                <span class="fchip" onclick="pickFmt(this,'WEBP')">WEBP</span>
+                <span class="fchip" onclick="pickFmt(this,'BMP')">BMP</span>
+                <span class="fchip" onclick="pickFmt(this,'ICO')">ICO</span>
+              </div>
+
+              <div class="gcard" data-card="c1" style="margin-top:16px">
+                <div class="gcard-head" onclick="toggleCard(this)">
+                  <span class="step-badge" style="border-radius:9px">⚙</span>
+                  <div class="ht"><b>转换选项</b><small>质量 90% · 保留透明通道 · 不缩放</small></div>
+                  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                </div>
+                <div class="gcard-body">
+                  <div class="gcard-inner">
+                    <div class="field"><label>质量</label><div class="input"><input value="90" inputmode="numeric"><span>%</span></div></div>
+                    <div class="switchrow" onclick="toggleSw(this)">
+                      <div class="st"><b>保留透明通道</b><small>目标格式不支持时自动降级并提示</small></div>
+                      <span class="sw on"></span>
+                    </div>
+                    <div class="switchrow" onclick="toggleSw(this)">
+                      <div class="st"><b>转换后打开</b><small>完成后直接调起系统查看器</small></div>
+                      <span class="sw"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="result" id="resConvert">
+                <div class="rh">
+                  <span class="rcheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                  <div><b>转换完成</b><small>下载/photo.webp · 1.1 MB</small></div>
+                </div>
+                <div class="metrics">
+                  <div class="metric"><small>原始大小</small><b>2.4 MB</b></div>
+                  <div class="metric"><small>输出大小</small><b data-count="1.1" data-suffix=" MB">0</b></div>
+                </div>
+                <div class="acts">
+                  <button class="mini-btn" style="flex:1;padding:10px" onclick="toast('convert','打开输出文件（示意）')">打开</button>
+                  <button class="mini-btn" style="flex:1;padding:10px" onclick="toast('convert','调起系统分享（示意）')">分享</button>
+                  <button class="mini-btn" style="flex:1;padding:10px" onclick="resetConvert()">再转一个</button>
+                </div>
+              </div>
+
+              <div class="ph-sec"><span>最近转换</span></div>
+              <div id="recentList">
+                <div class="recent-line" style="padding:8px 4px;border-bottom:1px solid var(--hair)">· <b>video.mp4</b> → GIF · 12:31</div>
+                <div class="recent-line" style="padding:8px 4px;border-bottom:1px solid var(--hair)">· <b>model.pmx</b> → GLB · 昨天</div>
+                <div class="recent-line" style="padding:8px 4px">· <b>bgm.wav</b> → MP3 · 12-20</div>
+              </div>
+            </div>
+
+            <div class="dock">
+              <button class="cta" id="ctaConvert" onclick="startConvert()">
+                <span class="prog"></span>
+                <span class="cta-label">开始转换</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notes">
+        <div class="note-card">
+          <h4>信息架构调整</h4>
+          <p>旧版顶部是三个文字 Tab + 一行格式按钮 + 规则说明 + 输出区，全部平铺。新版：<b>玻璃顶栏 + 弹簧分段控件 + 输入文件卡 + 目标格式 Chip 导轨 + 可折叠选项 + 底部常驻转换按钮 + 结果卡 + 最近记录</b>。</p>
+        </div>
+        <div class="note-card">
+          <h4>动效清单</h4>
+          <ul>
+            <li>分段滑块：360ms 弹簧滑动；切换模式时目标格式 Chip 与选项 180ms 交叉淡入</li>
+            <li>输入卡：按压 scale 0.985；选中后边框高亮，文件信息更新</li>
+            <li>格式 Chip：选中反色 + 轻微放大回弹</li>
+            <li>转换中：主按钮流光扫过；完成后结果卡 440ms 上浮 + 对勾描边 + 光晕</li>
+            <li>最近记录：新条目 300ms 高度展开 + 淡入插到顶部</li>
+          </ul>
+        </div>
+        <div class="note-card">
+          <h4>代码映射</h4>
+          <div class="kv"><span>布局入口</span><b>FormatConvertActivity.buildUi()</b></div>
+          <div class="kv"><span>分段控件</span><b>tabImage / tabAudio / tabModel</b></div>
+          <div class="kv"><span>格式导轨</span><b>formatRow → MwPageKit.chipRail()</b></div>
+          <div class="kv"><span>选项 / 结果</span><b>rulesBox / outBox → collapsible / resultPanel</b></div>
+          <div class="kv"><span>无障碍文本</span><b>tvInfo / tvReport 保留</b></div>
+        </div>
+        <div class="note-card">
+          <h4>兼容与降级</h4>
+          <p>保留全部既有回调与状态字段；主按钮禁用态、处理中锁定态沿用原逻辑；颜色 / 圆角 / 玻璃 / 动效仍由 <code>MwViews.style()</code> 与云控开关驱动。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // ---------- 顶栏切换 ----------
+  document.querySelectorAll('.tab').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.tab').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      document.querySelectorAll('.view').forEach(function (v) { v.classList.remove('on'); });
+      var v = document.getElementById('view-' + b.dataset.view);
+      if (v) v.classList.add('on');
+    });
+  });
+
+  // ---------- 动效开关 ----------
+  var motionBtn = document.getElementById('btnMotion');
+  motionBtn.addEventListener('click', function () {
+    var off = document.body.classList.toggle('no-motion');
+    motionBtn.classList.toggle('on', !off);
+    motionBtn.textContent = off ? '动效 关' : '动效 开';
+  });
+
+  // ---------- 深浅色 ----------
+  var themeBtn = document.getElementById('btnTheme');
+  themeBtn.addEventListener('click', function () {
+    var light = document.body.classList.toggle('light');
+    themeBtn.classList.toggle('on', light);
+    themeBtn.textContent = light ? '深色' : '浅色';
+  });
+
+  // ---------- 通用 toast ----------
+  function toast(which, msg) {
+    var el = document.getElementById('toast' + (which === 'export' ? 'Export' : 'Convert'));
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.classList.remove('show'); }, 1900);
+  }
+
+  // ---------- 步骤卡展开 ----------
+  function toggleCard(head) {
+    var card = head.parentElement;
+    var wasOpen = card.classList.contains('open');
+    var parent = card.parentElement;
+    Array.prototype.forEach.call(parent.querySelectorAll('.gcard[data-card]'), function (c) {
+      if (c === card) return;
+      if (c.classList.contains('open') && c.dataset.card !== 'c1') {
+        c.classList.remove('open');
+      }
+    });
+    if (wasOpen && card.dataset.card !== 'c1') {
+      card.classList.remove('open');
+      return;
+    }
+    card.classList.add('open');
+    if (card.dataset.card === 'c1') return;
+    syncSteps(card.dataset.card);
+    // 展开后把卡片滚进视野
+    setTimeout(function () {
+      var sc = card.closest('.scroll');
+      if (sc) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 120);
+  }
+
+  // ---------- 导出页步骤状态 ----------
+  var exportBusy = false;
+  function syncSteps(idx) {
+    var steps = document.querySelectorAll('#railExport .rail-step');
+    var cards = document.querySelectorAll('#view-export .gcard[data-card]');
+    Array.prototype.forEach.call(steps, function (s, i) {
+      s.classList.toggle('cur', String(i) === String(idx));
+      s.classList.toggle('done', i < Number(idx) || exportBusy && i <= Number(idx));
+    });
+    var fill = document.getElementById('railFill');
+    if (fill) fill.style.width = (Number(idx) / 3 * 100) + '%';
+    Array.prototype.forEach.call(cards, function (c, i) {
+      c.classList.toggle('active', String(i) === String(idx));
+      c.classList.toggle('done', i < Number(idx));
+    });
+  }
+  document.querySelectorAll('#railExport .rail-step').forEach(function (s) {
+    s.addEventListener('click', function () {
+      var i = s.dataset.step;
+      var card = document.querySelector('#view-export .gcard[data-card="' + i + '"]');
+      if (!card) return;
+      toggleCard(card.querySelector('.gcard-head'));
+      if (!card.classList.contains('open')) card.classList.add('open');
+      syncSteps(i);
+    });
+  });
+
+  // ---------- 范围 / 输出选择 ----------
+  function pickRange(el, text) {
+    Array.prototype.forEach.call(el.parentElement.children, function (c) { c.classList.remove('on'); });
+    el.classList.add('on');
+    document.getElementById('sumRange').textContent = text;
+    markStepDone(1);
+  }
+  function rangeEdit() {
+    Array.prototype.forEach.call(document.querySelectorAll('#view-export .chipsrow')[0].children, function (c) { c.classList.remove('on'); });
+    document.getElementById('sumRange').textContent = '自定义 · 384 × 448';
+    markStepDone(1);
+  }
+  function pickOut(el, text) {
+    Array.prototype.forEach.call(el.parentElement.children, function (c) { c.classList.remove('on'); });
+    el.classList.add('on');
+    document.getElementById('sumOut').textContent = text + ' · 导出到「下载」';
+    markStepDone(2);
+  }
+  function markStepDone(i) {
+    var card = document.querySelector('#view-export .gcard[data-card="' + i + '"]');
+    if (card) { card.classList.add('done'); }
+    var steps = document.querySelectorAll('#railExport .rail-step');
+    if (steps[i]) steps[i].classList.add('done');
+  }
+  function toggleSw(row) {
+    var sw = row.querySelector('.sw');
+    if (sw) sw.classList.toggle('on');
+  }
+
+  // ---------- 导出流程 ----------
+  function startExport() {
+    if (exportBusy) return;
+    exportBusy = true;
+    var cta = document.getElementById('ctaExport');
+    var label = cta.querySelector('.cta-label');
+    var res = document.getElementById('resExport');
+    res.classList.remove('show', 'err');
+    cta.classList.add('busy');
+    var steps = document.querySelectorAll('#railExport .rail-step');
+    steps[2].classList.add('done');
+    steps[3].classList.add('cur');
+    var p = 0;
+    var timer = setInterval(function () {
+      p += 7 + Math.random() * 9;
+      if (p > 100) p = 100;
+      label.textContent = '导出中 ' + Math.round(p) + '%';
+      if (p >= 100) {
+        clearInterval(timer);
+        setTimeout(function () {
+          cta.classList.remove('busy');
+          label.textContent = '开始导出';
+          exportBusy = false;
+          steps[3].classList.remove('cur');
+          steps[3].classList.add('done');
+          res.classList.add('show');
+          countUp(res);
+          setTimeout(function () {
+            res.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 80);
+        }, 260);
+      }
+    }, 160);
+  }
+  function resetExport() {
+    var res = document.getElementById('resExport');
+    res.classList.remove('show');
+    exportBusy = false;
+    var steps = document.querySelectorAll('#railExport .rail-step');
+    steps[3].classList.remove('done', 'cur');
+    syncSteps(0);
+    var card = document.querySelector('#view-export .gcard[data-card="0"]');
+    if (card) card.classList.add('open');
+    document.getElementById('scrollExport').scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function countUp(root) {
+    root.querySelectorAll('[data-count]').forEach(function (el) {
+      var target = parseFloat(el.dataset.count);
+      var suffix = el.dataset.suffix || '';
+      var dec = (String(target).split('.')[1] || '').length;
+      var t0 = performance.now();
+      var dur = 620;
+      function tick(now) {
+        var k = Math.min(1, (now - t0) / dur);
+        var e = 1 - Math.pow(1 - k, 3);
+        var v = target * e;
+        el.textContent = (dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US')) + suffix;
+        if (k < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  // ---------- 格式转换 ----------
+  var mode = 0;
+  var files = [
+    { name: 'photo.png', meta: '2.4 MB · 1024 × 1024 · PNG', fmts: ['PNG', 'JPG', 'WEBP', 'BMP', 'ICO'] },
+    { name: 'bgm.wav', meta: '18.6 MB · 44.1 kHz · 立体声', fmts: ['MP3', 'AAC', 'FLAC', 'OGG', 'WAV'] },
+    { name: 'model.pmx', meta: '7.2 MB · 顶点 12,840 · 骨骼 64', fmts: ['GLB', 'OBJ', 'FBX', 'STL', 'PMX'] }
+  ];
+  var convertBusy = false;
+
+  var seg = document.getElementById('segConvert');
+  var thumb = document.getElementById('segThumb');
+  seg.querySelectorAll('button').forEach(function (b, i) {
+    b.addEventListener('click', function () {
+      mode = i;
+      seg.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      thumb.style.transform = 'translateX(' + (i * 100) + '%)';
+      applyMode(true);
+    });
+  });
+
+  function applyMode(animate) {
+    var f = files[mode];
+    document.getElementById('dropText').innerHTML = '<b>' + f.name + '</b><small>' + f.meta + '</small>';
+    var chips = document.getElementById('fmtChips');
+    chips.innerHTML = '';
+    f.fmts.forEach(function (fmt, i) {
+      var s = document.createElement('span');
+      s.className = 'fchip' + (i === 0 ? ' on' : '');
+      s.textContent = fmt;
+      s.onclick = function () { pickFmt(s, fmt); };
+      chips.appendChild(s);
+    });
+    document.getElementById('fmtHint').textContent = f.fmts[0];
+    var res = document.getElementById('resConvert');
+    res.classList.remove('show');
+    if (animate) {
+      chips.style.opacity = '0';
+      chips.style.transform = 'translateY(6px)';
+      chips.style.transition = 'opacity .18s, transform .24s';
+      requestAnimationFrame(function () {
+        chips.style.opacity = '1';
+        chips.style.transform = 'none';
+      });
+    }
+  }
+  function pickFile() {
+    var next = files[(mode + 1) % files.length];
+    // 演示：在同模式下随机换一个名字
+    var names = ['photo.png', 'screenshot.png', 'banner.webp', 'avatar.jpg'];
+    var nm = names[Math.floor(Math.random() * names.length)];
+    var f = files[mode];
+    f.name = nm;
+    document.getElementById('dropText').innerHTML = '<b>' + f.name + '</b><small>' + f.meta + '</small>';
+    toast('convert', '已选择 ' + f.name + '（示意）');
+    var drop = document.getElementById('dropConvert');
+    drop.style.transform = 'scale(.985)';
+    setTimeout(function () { drop.style.transform = 'none'; }, 150);
+  }
+  function pickFmt(el, fmt) {
+    Array.prototype.forEach.call(el.parentElement.children, function (c) { c.classList.remove('on'); });
+    el.classList.add('on');
+    document.getElementById('fmtHint').textContent = fmt;
+    var res = document.getElementById('resConvert');
+    res.classList.remove('show');
+  }
+  function startConvert() {
+    if (convertBusy) return;
+    convertBusy = true;
+    var cta = document.getElementById('ctaConvert');
+    var label = cta.querySelector('.cta-label');
+    var res = document.getElementById('resConvert');
+    res.classList.remove('show', 'err');
+    cta.classList.add('busy');
+    var p = 0;
+    var timer = setInterval(function () {
+      p += 9 + Math.random() * 10;
+      if (p > 100) p = 100;
+      label.textContent = '转换中 ' + Math.round(p) + '%';
+      if (p >= 100) {
+        clearInterval(timer);
+        setTimeout(function () {
+          cta.classList.remove('busy');
+          label.textContent = '开始转换';
+          convertBusy = false;
+          var f = files[mode];
+          var fmt = document.getElementById('fmtHint').textContent.toLowerCase();
+          var base = f.name.replace(/\.[^.]+$/, '');
+          var outName = base + '.' + fmt;
+          var small = res.querySelector('.rh small');
+          small.textContent = '下载/' + outName + ' · 1.1 MB';
+          res.classList.add('show');
+          countUp(res);
+          // 最近转换插到顶部
+          var list = document.getElementById('recentList');
+          var row = document.createElement('div');
+          row.className = 'recent-line';
+          row.style.cssText = 'padding:8px 4px;border-bottom:1px solid var(--hair);opacity:0;transform:translateY(-8px);transition:all .3s var(--ease-emph)';
+          row.innerHTML = '· <b>' + f.name + '</b> → ' + fmt.toUpperCase() + ' · 刚刚';
+          list.insertBefore(row, list.firstChild);
+          requestAnimationFrame(function () {
+            row.style.opacity = '1';
+            row.style.transform = 'none';
+          });
+          setTimeout(function () {
+            res.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 80);
+        }, 240);
+      }
+    }, 160);
+  }
+  function resetConvert() {
+    document.getElementById('resConvert').classList.remove('show');
+    convertBusy = false;
+    document.getElementById('scrollConvert').scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>

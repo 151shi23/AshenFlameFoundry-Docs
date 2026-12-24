@@ -409,7 +409,7 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-start">开始</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">全量参考：参数 · API · 事件</span></nav>
 <article class="doc">
 <h1>全量参考：参数 · API · 事件</h1>
-<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.73+ · 插件能力 v.35+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-22">2026-12-22</time></span></div>
+<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.83+ · 插件能力 v.35+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-24">2026-12-24</time></span></div>
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#manifest">manifest 字段</a><a href="#contributes">contributes 字段</a><a href="#ui">contributes.ui 规则字段</a><a href="#pages">页面接管（contributes.pages）</a><a href="#slots">插槽与声明式组件</a><a href="#hooks">管理流程钩子（安装 / 卸载 / 崩溃 / 权限）</a><a href="#icons">图标定义（SVG / 图片 / 外部 URL）</a><a href="#settings">contributes.settings 项字段</a><a href="#backdrop">主题自绘背景字段</a><a href="#slotslist">插槽点一览</a><a href="#events">事件列表</a><a href="#aff">宿主 JS 运行时 AFF</a><a href="#native">原生 v2 接口</a><a href="#codes">错误码</a></div></details>
 <p class="lead">写插件时先在这里找入口，再点链接到对应专题页看完整字段表与示例。本页保留插槽点、图标定义、错误码全表与重复字段速查；其余长表已合并到专题页，避免两处维护（插件 API 版本 1）。</p>
 
@@ -425,7 +425,8 @@
 <p><code>page</code> · <code>find</code> · <code>set</code> · <code>icon</code> · <code>image</code> · <code>add</code> · <code>remove</code> · <code>replace</code> · <code>move</code></p>
 <h2 id="pages">页面接管（contributes.pages）</h2>
 <p>完整字段表、取值、示例与边界已合并到 <a href="native-ui.html#override">原生界面改写 · 整页接管（contributes.pages）</a>；本页只留字段名速查。</p>
-<p><code>target</code> · <code>entry</code> · <code>mode</code> · <code>priority</code></p>
+<p><code>target</code> · <code>type</code>（<code>web</code> / <code>native</code>） · <code>entry</code> · <code>class</code> · <code>dex</code> · <code>mode</code> · <code>priority</code></p>
+<p>原生 View 接管（<code>type:"native"</code>）的 SPI、<code>NativeBridge</code> 与选择器语法见 <a href="native-ui.html#native-page">原生界面改写 · 原生 View 整页接管</a>。</p>
 <h2 id="slots">插槽与声明式组件</h2>
 <p>Compose 页面没有 View 树可遍历，插件通过<b>插槽 + 声明式组件 JSON</b> 往里加内容，宿主用原生 Compose 渲染（跟随主题与深浅色）。清单里写：</p>
 <pre><code>"slots": [{

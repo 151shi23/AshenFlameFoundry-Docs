@@ -409,8 +409,8 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-native">界面与原生</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">原生插件开发指南</span></nav>
 <article class="doc">
 <h1>原生插件开发指南</h1>
-<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.73+ · 插件能力 v.35+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-22">2026-12-22</time></span></div>
-<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#when">什么时候需要原生</a><a href="#manifest">manifest.native 声明</a><a href="#contract">入口类契约</a><a href="#process">进程与调用模型</a><a href="#build">构建 dex 与 so</a><a href="#example">完整示例</a><a href="#scan">安全扫描红线</a><a href="#limits">超时、崩溃与限制</a><a href="#debug">调试建议</a><a href="#background">后台任务、定时与事件钩子</a></div></details>
+<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.83+ · 插件能力 v.35+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-24">2026-12-24</time></span></div>
+<details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#when">什么时候需要原生</a><a href="#manifest">manifest.native 声明</a><a href="#contract">入口类契约</a><a href="#native-page">整页原生界面接管（NativePage）</a><a href="#process">进程与调用模型</a><a href="#build">构建 dex 与 so</a><a href="#example">完整示例</a><a href="#scan">安全扫描红线</a><a href="#limits">超时、崩溃与限制</a><a href="#debug">调试建议</a><a href="#background">后台任务、定时与事件钩子</a></div></details>
 <p class="lead">原生插件 = 一个带 <code>native</code> 声明的普通插件 + 包内的 dex（和可选的 so）。网页层仍可照常使用；原生入口在独立 <code>:plugin</code> 进程里执行。</p>
 
 <div class="plain-talk"><span class="pt-k">说人话</span><p>网页插件不够用时（要跑 JNI 原生库、做大量计算、处理后端任务），可以往包里放 dex 和 so。宿主把它放进独立的 plugin 进程运行，崩溃不会拖垮主应用。</p></div>
@@ -452,6 +452,23 @@
   <li><b>没有 Context 参数</b>：入口类拿不到 Android Context。需要文件/配置/路径时由网页层通过 <code>args</code> 传进来（例如数据目录路径由 JS 侧拼好，或直接让网页层完成文件 I/O）。</li>
   <li>入口类不要 <code>import</code> 或引用 <code>com.mineways.*</code> 的任何类：运行时类加载器会直接拒绝加载宿主包。</li>
 </ul>
+
+
+<h2 id="native-page">整页原生界面接管（NativePage）</h2>
+<p>如果目标只是把某个原生功能页整页换成自己的 Java / Kotlin View 树（而不是在 <code>:plugin</code> 进程跑后台任务），用 <code>contributes.pages[].type = "native"</code> + 继承 <code>aff.api.NativePage</code>。它与上面 <code>native.service</code> 的 <code>:plugin</code> 原生插件是两回事：<code>NativePage</code> 运行在主进程、由宿主挂载到目标 Activity，停用 / 卸载 / 云控下架立即回落原生页，并且可以调用全部宿主数据桥（<code>hostPlaza*</code>、<code>hostJobs</code> 等）与快照接口。</p>
+<pre><code>// manifest.json
+"pages": [{ "target": "PlazaActivity", "type": "native", "class": "com.example.theme.PlazaPage",
+            "dex": "classes.dex", "mode": "override", "priority": 20 }]
+
+// 插件代码（无需打包 aff.api，宿主提供）
+public final class PlazaPage extends aff.api.NativePage {
+    @Override
+    public android.view.View onCreateView(android.content.Context ctx, aff.api.NativeBridge b) {
+        // 返回自己的 View 树；返回 null 则保留原生页
+        return myRootView;
+    }
+}</code></pre>
+<p>完整 <code>NativeBridge</code> 接口、控件快照与选择器语法、生命周期与回退规则见 <a href="native-ui.html#native-page">原生界面改写 · 原生 View 整页接管</a>；官方参考实现：<a href="theme.html#official">微信主题 5.6.2</a>（30 个原生接管页）。</p>
 
 <h2 id="process">进程与调用模型</h2>
 <div class="table-wrap"><div class="table-wrap"><table>
@@ -621,7 +638,7 @@ var ok = AFFPlugin.unschedule(s.id);      // 取消</code></pre>
       </div>
     </footer>
   </div>
-  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#when">什么时候需要原生</a><a href="#manifest">manifest.native 声明</a><a href="#contract">入口类契约</a><a href="#process">进程与调用模型</a><a href="#build">构建 dex 与 so</a><a href="#example">完整示例</a><a href="#scan">安全扫描红线</a><a href="#limits">超时、崩溃与限制</a><a href="#debug">调试建议</a><a href="#background">后台任务、定时与事件钩子</a></details>
+  <details class="toc" open aria-label="本页目录"><summary class="toc-title">本页目录</summary><a href="#when">什么时候需要原生</a><a href="#manifest">manifest.native 声明</a><a href="#contract">入口类契约</a><a href="#native-page">整页原生界面接管（NativePage）</a><a href="#process">进程与调用模型</a><a href="#build">构建 dex 与 so</a><a href="#example">完整示例</a><a href="#scan">安全扫描红线</a><a href="#limits">超时、崩溃与限制</a><a href="#debug">调试建议</a><a href="#background">后台任务、定时与事件钩子</a></details>
 </div>
 <div class="read-pct" aria-hidden="true" data-read-pct>已读 <b>0%</b></div>
 <button class="to-top" type="button" aria-label="回到顶部" data-to-top>

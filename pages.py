@@ -4024,13 +4024,13 @@ PAGES['plugin/theme.html'] = {
 <h1>主题包规范（全局 + 重排 + 外部图片 + 自绘背景）</h1>
 <p class="lead">主题包放在插件里，在插件中心选中后作用于<b>整个应用</b>（Compose 界面与旧 View 页面都走同一份合并后的主题）；除样式外还能重排首页区块、隐藏区块、给页签单独上色、引用外部图片作背景。</p>
 
-<h2 id="official">官方主题包：微信主题 5.7.3 一键下载</h2>
-<p>官方参考实现「微信主题」：WeUI 2.6 风格，自带浅色 / 深色两套主题包，并以原生 View 整页接管 30 个宿主页面（首页五个页签、关于页、任务 / 消息 / 插件 / 存储四中心、资源广场、导出、转换、播放器等）。5.7.3 起同步宿主 5.85 的动作捕捉全量增强（前后摄/分辨率/模型档位、倒计时、暂停续录、视频离线导入、实时角度可见度、录制回放、躯干/脚部/三节指骨/表情、关键帧编辑、撤销重做、叠加/裁剪、bbmodel/GIF/MP4/BVH 预览）。需要宿主 <b>5.85+</b>（原生 View 整页接管与资源广场数据桥自 5.83 起，动作捕捉增强需 5.85+）。素材来自 WeUI 2.6.26 / weui-miniprogram 1.3.1（MIT）。</p>
+<h2 id="official">官方主题包：微信主题 5.7.5 一键下载</h2>
+<p>官方参考实现「微信主题」：WeUI 2.6 风格，自带浅色 / 深色两套主题包，并以原生 View 整页接管 30 个宿主页面（首页五个页签、关于页、任务 / 消息 / 插件 / 存储四中心、资源广场、导出、转换、播放器等）。5.7.5 起同步宿主 5.85 的动作捕捉全量增强（前后摄/分辨率/模型档位、倒计时、暂停续录、视频离线导入、实时角度可见度、录制回放、躯干/脚部/三节指骨/表情、关键帧编辑、撤销重做、叠加/裁剪、bbmodel/GIF/MP4/BVH 预览）。需要宿主 <b>5.85+</b>（原生 View 整页接管与资源广场数据桥自 5.83 起，动作捕捉增强需 5.85+）。素材来自 WeUI 2.6.26 / weui-miniprogram 1.3.1（MIT）。</p>
 <ul class="dl-links">
-  <li><div class="dl-head"><span class="dl-name">文档镜像（推荐）</span><a class="btn primary sm" href="{p}downloads/wechat-theme-5.7.3.zip" download>一键下载 微信主题 5.7.3</a></div><code>{p}downloads/wechat-theme-5.7.3.zip</code></li>
-  <li><div class="dl-head"><span class="dl-name">GitHub 源</span><a class="btn sm" href="https://github.com/151shi23/MinewaysMobile-Resources/releases/download/res-theme-wechat-v5.7.3/wechat-theme-5.7.3.zip" target="_blank" rel="noopener">直接下载</a></div><code>https://github.com/151shi23/MinewaysMobile-Resources/releases/download/res-theme-wechat-v5.7.3/wechat-theme-5.7.3.zip</code></li>
+  <li><div class="dl-head"><span class="dl-name">文档镜像（推荐）</span><a class="btn primary sm" href="{p}downloads/wechat-theme-5.7.5.zip" download>一键下载 微信主题 5.7.5</a></div><code>{p}downloads/wechat-theme-5.7.5.zip</code></li>
+  <li><div class="dl-head"><span class="dl-name">GitHub 源</span><a class="btn sm" href="https://github.com/151shi23/MinewaysMobile-Resources/releases/download/res-theme-wechat-v5.7.5/wechat-theme-5.7.5.zip" target="_blank" rel="noopener">直接下载</a></div><code>https://github.com/151shi23/MinewaysMobile-Resources/releases/download/res-theme-wechat-v5.7.5/wechat-theme-5.7.5.zip</code></li>
 </ul>
-<p class="note">安装：下载 zip 后打开应用「插件中心 → 导入插件」选择该 zip，装好自动启用主题；也可以直接在「资源广场」搜索「微信主题」更新到最新版（当前 5.7.3）。插件停用 / 卸载或云控下架后立即恢复原生界面。</p>
+<p class="note">安装：下载 zip 后打开应用「插件中心 → 导入插件」选择该 zip，装好自动启用主题；也可以直接在「资源广场」搜索「微信主题」更新到最新版（当前 5.7.5）。插件停用 / 卸载或云控下架后立即恢复原生界面。</p>
 
 
 <h2 id="how">怎么声明与选择</h2>
@@ -4949,7 +4949,7 @@ View list = bridge.borrowOriginal("id:result_list");</code></pre>
   <li>原生页里不要持有 Activity / View 静态引用；数据与写操作一律用 <code>bridge.call(...)</code>，宿主会按 <code>manifest.permissions</code> 二次复核权限。</li>
   <li>保护名单页（更新闸门、云控闸门、协议 / 登录、插件宿主、主界面等）不可接管；详见上文保护名单。</li>
 </ul>
-<p><b>完整参考实现</b>：<a href="theme.html#official">微信主题 5.7.3</a>（30 个原生接管页，源码与 dex 都在插件包内，可直接对照）。</p>
+<p><b>完整参考实现</b>：<a href="theme.html#official">微信主题 5.7.5</a>（30 个原生接管页，源码与 dex 都在插件包内，可直接对照）。</p>
 
 <h2 id="bluefish">完整示例：蓝色大肥鱼</h2>
 <p>这个插件的完整拆解（清单、主题令牌、Canvas 自绘背景、宿主脚本、设置项链路与验证清单）单独成篇：<a href="bluefish.html">实战：蓝色大肥鱼全解</a>。本节不再重复整段代码。</p>
@@ -5033,7 +5033,7 @@ public final class PlazaPage extends aff.api.NativePage {
         return myRootView;
     }
 }</code></pre>
-<p>完整 <code>NativeBridge</code> 接口、控件快照与选择器语法、生命周期与回退规则见 <a href="native-ui.html#native-page">原生界面改写 · 原生 View 整页接管</a>；官方参考实现：<a href="theme.html#official">微信主题 5.7.3</a>（30 个原生接管页）。</p>
+<p>完整 <code>NativeBridge</code> 接口、控件快照与选择器语法、生命周期与回退规则见 <a href="native-ui.html#native-page">原生界面改写 · 原生 View 整页接管</a>；官方参考实现：<a href="theme.html#official">微信主题 5.7.5</a>（30 个原生接管页）。</p>
 
 <h2 id="process">进程与调用模型</h2>
 <div class="table-wrap"><table>

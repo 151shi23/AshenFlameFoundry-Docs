@@ -701,7 +701,7 @@ View list = bridge.borrowOriginal("id:result_list");</code></pre>
   <li>原生页里不要持有 Activity / View 静态引用；数据与写操作一律用 <code>bridge.call(...)</code>，宿主会按 <code>manifest.permissions</code> 二次复核权限。</li>
   <li>保护名单页（更新闸门、云控闸门、协议 / 登录、插件宿主、主界面等）不可接管；详见上文保护名单。</li>
 </ul>
-<p><b>完整参考实现</b>：<a href="theme.html#official">微信主题 5.7.3</a>（30 个原生接管页，源码与 dex 都在插件包内，可直接对照）。</p>
+<p><b>完整参考实现</b>：<a href="theme.html#official">微信主题 5.7.5</a>（30 个原生接管页，源码与 dex 都在插件包内，可直接对照）。</p>
 
 <h2 id="bluefish">完整示例：蓝色大肥鱼</h2>
 <p>这个插件的完整拆解（清单、主题令牌、Canvas 自绘背景、宿主脚本、设置项链路与验证清单）单独成篇：<a href="bluefish.html">实战：蓝色大肥鱼全解</a>。本节不再重复整段代码。</p>

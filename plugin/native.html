@@ -409,7 +409,7 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-native">界面与原生</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">原生插件开发指南</span></nav>
 <article class="doc">
 <h1>原生插件开发指南</h1>
-<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.83+ · 插件能力 v.35+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-24">2026-12-24</time></span></div>
+<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.85+ · 插件能力 v.35+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-25">2026-12-25</time></span></div>
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#when">什么时候需要原生</a><a href="#manifest">manifest.native 声明</a><a href="#contract">入口类契约</a><a href="#native-page">整页原生界面接管（NativePage）</a><a href="#process">进程与调用模型</a><a href="#build">构建 dex 与 so</a><a href="#example">完整示例</a><a href="#scan">安全扫描红线</a><a href="#limits">超时、崩溃与限制</a><a href="#debug">调试建议</a><a href="#background">后台任务、定时与事件钩子</a></div></details>
 <p class="lead">原生插件 = 一个带 <code>native</code> 声明的普通插件 + 包内的 dex（和可选的 so）。网页层仍可照常使用；原生入口在独立 <code>:plugin</code> 进程里执行。</p>
 
@@ -468,7 +468,7 @@ public final class PlazaPage extends aff.api.NativePage {
         return myRootView;
     }
 }</code></pre>
-<p>完整 <code>NativeBridge</code> 接口、控件快照与选择器语法、生命周期与回退规则见 <a href="native-ui.html#native-page">原生界面改写 · 原生 View 整页接管</a>；官方参考实现：<a href="theme.html#official">微信主题 5.6.2</a>（30 个原生接管页）。</p>
+<p>完整 <code>NativeBridge</code> 接口、控件快照与选择器语法、生命周期与回退规则见 <a href="native-ui.html#native-page">原生界面改写 · 原生 View 整页接管</a>；官方参考实现：<a href="theme.html#official">微信主题 5.7.0</a>（30 个原生接管页）。</p>
 
 <h2 id="process">进程与调用模型</h2>
 <div class="table-wrap"><div class="table-wrap"><table>

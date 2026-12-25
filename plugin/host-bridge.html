@@ -409,7 +409,7 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html">插件开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../plugin/index.html#plugin-web">网页与能力</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">宿主桥与整页接管 API</span></nav>
 <article class="doc">
 <h1>宿主桥与整页接管 API</h1>
-<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.65+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-24">2026-12-24</time></span></div>
+<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.65+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-25">2026-12-25</time></span></div>
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#tab">页签身份 hostTab()</a><a href="#fullbleed">整页接管 fullBleed</a><a href="#bridge">宿主数据桥</a><a href="#plaza">资源广场数据桥（hostPlaza*，v5.83+）</a><a href="#run">hostRun 动作号</a><a href="#theme">样式 / 底栏 / 文案 API</a><a href="#debug">调试 API</a><a href="#events">事件与生命周期</a><a href="#example">完整示例：一份 HTML 服务三个页签</a><a href="#limits">边界与排错</a></div></details>
 <p class="lead">从 <b>5.64</b> 起，插件可以用 <code>contributes.tabs[]</code> 的 <code>fullBleed</code> 把内置页签整个换成自己的网页，并通过 <code>window.AFFPlugin</code> 读宿主数据、把操作交回宿主。本文只讲这批新增能力；文件、网络、存储等通用方法仍见 <a href="api.html">插件 API 参考</a>。</p>
 <div class="plain-talk"><span class="pt-k">说人话</span><p>把整个内置页签换成自己的网页之后，怎么拿到宿主原本的数据、把点击交回宿主放行、跟随深浅色与主题包 —— 这一页把新增的桥方法和声明字段一次讲清。</p></div>

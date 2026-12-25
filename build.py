@@ -30,7 +30,7 @@ SITE_URL = "https://151shi23.github.io/AshenFlameFoundry-Docs"
 REPO_URL = "https://github.com/151shi23/AshenFlameFoundry-Docs"
 MAIN_REPO_URL = "https://github.com/151shi23/AshenFlameFoundry"
 SITE_NAME = "AshenFlame Foundry 文档"
-VERSION_LABEL = "v5.83"
+VERSION_LABEL = "v5.85"
 
 CONTACT_EMAIL = "1871915299@qq.com"
 
@@ -1410,18 +1410,18 @@ def git_last_commit_dates():
 #   更新日期由 git_last_commit_dates() 自动取「最后提交日期」，不用手写。
 PAGE_VERSION = {
     "plugin/host-bridge.html": "v5.65+",
-    "plugin/": "v5.83+ · 插件能力 v.35+",
-    "plugin/reference.html": "v5.83+ · 插件能力 v.35+",
-    "plugin/native-ui.html": "v5.83+ · 插件能力 v.35+",
-    "plugin/host-script.html": "v5.83+ · 插件能力 v.35+",
-    "plugin/lifecycle.html": "v5.83+ · 插件能力 v.35+",
-    "plugin/manifest.html": "v5.83+ · 插件能力 v.35+",
-    "plugin/quickstart.html": "v5.83+ · 插件能力 v.35+",
-    "plugin/troubleshoot.html": "v5.83+ · 插件能力 v.35+",
+    "plugin/": "v5.85+ · 插件能力 v.35+",
+    "plugin/reference.html": "v5.85+ · 插件能力 v.35+",
+    "plugin/native-ui.html": "v5.85+ · 插件能力 v.35+",
+    "plugin/host-script.html": "v5.85+ · 插件能力 v.35+",
+    "plugin/lifecycle.html": "v5.85+ · 插件能力 v.35+",
+    "plugin/manifest.html": "v5.85+ · 插件能力 v.35+",
+    "plugin/quickstart.html": "v5.85+ · 插件能力 v.35+",
+    "plugin/troubleshoot.html": "v5.85+ · 插件能力 v.35+",
 }
 
 def page_version(rel_path):
-    """页面适用版本：插件页标「v5.83+ · 插件能力 v.35+」，其余标正式版号。"""
+    """页面适用版本：插件页标「v5.85+ · 插件能力 v.35+」，其余标正式版号。"""
     if rel_path in PAGE_VERSION:
         return PAGE_VERSION[rel_path]
     for k, v in PAGE_VERSION.items():

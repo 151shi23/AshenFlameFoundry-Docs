@@ -409,7 +409,7 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html">开发</a><span class="sep sep-mid" aria-hidden="true">/</span><a class="crumb-mid" href="../dev/index.html#release">发版</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">构建、签名与发布</span></nav>
 <article class="doc">
 <h1>构建、签名与发布</h1>
-<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.83+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-24">2026-12-24</time></span></div>
+<div class="doc-ver" aria-label="适用版本与更新时间"><span class="doc-ver-chip">适用版本 <b>v5.85+</b></span><span class="doc-ver-item">最近更新 <time datetime="2026-12-25">2026-12-25</time></span></div>
 <details class="toc-inline"><summary>本页目录</summary><div class="toc-inline-body"><a href="#rel-bump">第 1 步 · 改版本号</a><a href="#rel-notes">第 2 步 · 写更新说明</a><a href="#rel-verify">第 4 步 · 出包核验</a><a href="#rel-publish">第 5 步 · 发布 Release</a><a href="#rel-checklist">发版自检清单</a><a href="#rel-env">构建环境与编译</a><a href="#rel-sign">签名与证书管理</a><a href="#rel-faq">发版常见问题</a><a href="#rel-cmd">常用命令速查</a></div></details>
 <p class="lead">这一页给维护者与要自己编译安装包的人看：从一个新版本改号开始，到本地构建、对齐签名、出包核验，再到 GitHub Release 发布的完整流水线。只装应用的用户不需要读。</p>
 <div class="plain-talk"><span class="pt-k">说人话</span><p>给维护者：改版本号 → 写更新说明 → 配好环境 → 构建 → 对齐签名 → 核验 → 发 Release；签名证书永不更换，否则老用户装不上。</p></div>
